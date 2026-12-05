@@ -34,8 +34,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Update Google Slides collateral from one messaging sheet with Gemini", "description": "Gemini in Google Slides can now edit a whole deck from one prompt. How to pair it with a messaging sheet, real page sizes, slot tags, copy rules and a free starter pack.", "datePublished": "2026-11-09", "dateModified": "2026-11-09", "image": "https://svgslid.es/static/blog/img/og-collateral-gemini.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/google-slides-collateral-messaging-sheet-gemini"}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "Update Google Slides collateral from one messaging sheet with Gemini", "item": "https://svgslid.es/blog/google-slides-collateral-messaging-sheet-gemini"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Collateral goes stale one file at a time. Update it from one sheet.", "description": "Gemini in Google Slides can now edit a whole deck from one prompt. How to pair it with a messaging sheet, real page sizes, slot tags, copy rules and a free starter pack.", "datePublished": "2026-11-09", "dateModified": "2026-12-05", "image": "https://svgslid.es/static/blog/img/og-collateral-gemini.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/google-slides-collateral-messaging-sheet-gemini"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "Collateral goes stale one file at a time. Update it from one sheet.", "item": "https://svgslid.es/blog/google-slides-collateral-messaging-sheet-gemini"}]}</script>
   <!-- ld:end -->
 <style>
 html{scroll-behavior:smooth}
@@ -262,19 +262,26 @@ a{color:inherit}
   <article class="post" style="--pc:#F4B400;--pci:#1C1E22;--pct:#8A5A00">
     <p class="crumb" style="margin:0"><a href="/blog">Blog</a></p>
     <div class="kick"><span class="pchip">Google Slides</span>Product marketing in Slides</div>
-    <h1>Update Google Slides collateral from one messaging sheet with Gemini</h1>
-    <p class="dek">Write the brief once in a sheet. Gemini writes each line to a recipe and a character limit, and a script puts it in every one-pager, brief, whitepaper and battlecard.</p>
+    <h1>Collateral goes stale one file at a time. Update it from one sheet.</h1>
+    <p class="dek">Write each message once in a sheet. Gemini writes the line to a recipe and a character limit, and a script puts it into every one-pager, brief, whitepaper and battlecard.</p>
     <p class="meta"><time datetime="2026-11-09">Nov 9, 2026, updated Nov 10</time> &middot; 14 min read &middot; Joe Gelman</p>
     
     <a class="jump" href="#pack"><span class="ar" aria-hidden="true">&darr;</span><span><b>Skip ahead:</b> the Drive starter pack with templates, the messaging sheet, prompts and the sync script</span></a>
     <div class="herofig"><picture><source type="image/webp" srcset="/static/blog/img/hero-collateral-gemini.webp"><img src="/static/blog/img/hero-collateral-gemini.png" width="2400" height="1260" alt="Mockup of a one-pager in Google Slides with the Gemini side panel showing an update prompt and a summary of changed text boxes" decoding="async"></picture></div>
-    <div class="tldr"><b class="h">TL;DR</b><ul><li>Since Oct 30, 2026, <b>Gemini in Google Slides can edit a whole presentation from one prompt</b>, grounded in a Drive file.</li><li>Point that prompt at a <b>messaging sheet</b> and one asset updates in one step.</li><li>For exact wording across many assets, <b>tag text boxes with a slot name</b> and use a script or an agent.</li><li><b>Gemini writes each line</b> under a recipe, voice rules and a hard character limit. There is no approval column. Look at every changed page.</li><li>The <a href="#pack">starter pack</a> has five templates, the sheet, prompts and the script.</li></ul></div>
+    <div class="tldr"><b class="h">TL;DR</b><ul><li>Collateral goes out of date because <b>every file holds its own copy of the message</b>. Keep the copy in one sheet and push it out.</li><li>Since Oct 30, 2026, <b>Gemini in Google Slides can edit a whole presentation from one prompt</b> that points at a Drive file. Point it at the <b>messaging sheet</b> to update one asset.</li><li>For exact wording across many assets, <b>tag text boxes with a slot name</b> and use a script or an agent.</li><li><b>Gemini writes each line</b> to a recipe, voice rules and a hard character limit. Nobody approves each line, so a person looks at every changed page.</li><li>The <a href="#pack">starter pack</a> has five templates, the sheet, prompts and the script.</li></ul></div>
 
-<h2 id="what">What changed on October 30</h2>
-<p>Product messaging changes. A capability ships or a competitor moves, and every solution brief, one-pager, sales deck and battlecard that mentions it is out of date.</p>
-<p>The fix is to write the message in one place and have every asset take its copy from there. Google Slides&trade; was missing a piece for this. It can link a chart or a table to Google Sheets&trade;, but a headline in a text box is linked to nothing, so a copy change meant opening every file.</p>
+<p>Every product marketing team has a folder of one-pagers, briefs and battlecards that are each slightly wrong. Nobody wrote them badly. The message changed after they were written, and every file holds its own copy of it.</p>
+<p>The usual fix is a tracker of which asset says what, and someone who opens each file. It fails in the same three ways every time:</p>
+<ul>
+<li><b>A file gets missed.</b> The tracker says eight assets mention SSO. There are eleven.</li>
+<li><b>The wording drifts.</b> Each person who updates a file rephrases the line a little.</li>
+<li><b>The layout breaks.</b> The new line is longer than the old one, and nobody checks that it still fits its box.</li>
+</ul>
+
+<h2 id="what">Messaging changes faster than files do</h2>
+<p>What works is writing each message once and having every asset take its copy from there. Google Slides&trade; was missing a piece for this. It can link a chart or a table to Google Sheets&trade;, but a headline in a text box is linked to nothing.</p>
 <p>On October 30, 2026, Google announced that <a href="https://workspaceupdates.googleblog.com/2026/10/edit-entire-presentations-with-gemini-in-Google-Slides.html">Gemini in Google Slides can edit an entire presentation from one prompt</a>. You type one instruction. Gemini decides which slides it applies to and edits them in place, as ordinary text and shapes. The instruction can point at a file in Drive. Google&rsquo;s own example prompt is &ldquo;Update this presentation to include more details based on [reference file].&rdquo;</p>
-<p>Make the reference file your messaging sheet, and updating an asset is one prompt. The rest of this post is the setup that makes that prompt worth running, and what to use when you need more control than a prompt gives you.</p>
+<p>Make the reference file your messaging sheet, and updating an asset is one prompt. The rest of this post is the setup that makes that prompt worth running, what to use when you need more control than a prompt gives you, and how the setup handles each of the three failures.</p>
 <p>This is part 1 of a series. <a href="/blog/messaging-workshop-brand-style-sheet-google-sheets">Part 2</a> covers where the messaging comes from, with a workshop form, a messaging architecture and a brand style sheet.</p>
 
 <h2 id="setup">The setup in one picture</h2>
@@ -329,8 +336,8 @@ a{color:inherit}
 <li><b>Logos and icons as vectors.</b> Drop them in as SVG with SVG to Slides so they stay sharp at print size and can be recoloured.</li>
 </ul>
 
-<h2 id="sheet">The messaging sheet</h2>
-<p>One row per message. The sheet is the only place copy is written, and Gemini writes it.</p>
+<h2 id="sheet">One row per message, and Gemini writes the line</h2>
+<p>The sheet is the only place copy is written. A person writes the brief. Gemini writes the line from it.</p>
 <figure><a href="/static/blog/img/messaging-sheet.png"><picture><source type="image/webp" srcset="/static/blog/img/messaging-sheet.webp"><img src="/static/blog/img/messaging-sheet.png" width="2400" height="1330" alt="Mockup of the Messages tab with columns Key, Role, Source, Brief, Prompt, Line, Budget, Length, Fits and Used in; one row is flagged Over by 9" loading="lazy" decoding="async"></picture></a><figcaption>The Messages tab. The Line column is the only one that reaches an asset. Mockup.</figcaption></figure>
 <ul>
 <li><b>Key:</b> the name of the slot, like <code>headline</code> or <code>benefit_1_title</code>.</li>
@@ -361,7 +368,7 @@ a{color:inherit}
 <li>A model can miscount characters. The Fits column and the sync script both check the length again.</li>
 </ul>
 
-<h2 id="data">Tables and charts: link them</h2>
+<h2 id="data">Tables and charts already link to Sheets</h2>
 <p>Data is the part Slides already handles. Copy a range or a chart in Sheets, paste it into Slides, and choose <b>Link to spreadsheet</b>.</p>
 <figure><a href="/static/blog/img/linked-objects-update.png"><picture><source type="image/webp" srcset="/static/blog/img/linked-objects-update.webp"><img src="/static/blog/img/linked-objects-update.png" width="2400" height="1210" alt="Mockup of a linked table on a slide with an Update button, and the Linked objects sidebar listing a table and a chart with Update all" loading="lazy" decoding="async"></picture></a><figcaption>A linked table and the Linked objects sidebar. Mockup.</figcaption></figure>
 <ul>
@@ -426,8 +433,8 @@ Do not add or delete pages.</pre>
 <figure><a href="/static/blog/img/approvals-sidebar.png"><picture><source type="image/webp" srcset="/static/blog/img/approvals-sidebar.webp"><img src="/static/blog/img/approvals-sidebar.png" width="2400" height="1240" alt="Mockup of the messaging sheet with the Approvals sidebar showing a pending approval, one approver done and one awaiting review" loading="lazy" decoding="async"></picture></a><figcaption>An approval request on the messaging sheet. Mockup.</figcaption></figure>
 <p>Two things from <a href="https://support.google.com/drive/answer/9387535">Google&rsquo;s help page</a> shape the order. Unlocking a file during an approval resets the approvals already given. And edits made after approval leave the approval attached to the previous version. So settle the briefs and rules first, approve, then sync. Approvals are available on eligible work or school accounts.</p>
 
-<h2 id="shift">Layout shift</h2>
-<p>Slides does not shrink text to fit a box. A longer line spills out or runs into the element below it.</p>
+<h2 id="shift">Slides won&rsquo;t shrink text to fit, so budget every slot</h2>
+<p>Slides does not shrink text to fit a fixed box. A longer line spills out or runs into the element below it.</p>
 <figure><a href="/static/blog/img/layout-shift-before-after.png"><picture><source type="image/webp" srcset="/static/blog/img/layout-shift-before-after.webp"><img src="/static/blog/img/layout-shift-before-after.png" width="2400" height="1334" alt="Two versions of the same one-pager: a 41 character headline that fits and an 88 character headline that spills into the subhead" loading="lazy" decoding="async"></picture></a><figcaption>The same headline box with a line inside its budget and a line over it.</figcaption></figure>
 <ul>
 <li><b>Budget every slot.</b> Fill the box with the longest line that still looks right, count the characters, and put that number in the sheet.</li>
@@ -436,6 +443,14 @@ Do not add or delete pages.</pre>
 <li><b>Look after every update.</b> A character count is an estimate. Wide letters and long words still break lines differently.</li>
 <li><b>Update linked objects last</b>, then check the pages they sit on. A table with a new row is taller.</li>
 </ul>
+
+<h2 id="failures">The three failures, handled</h2>
+<ul>
+<li><b>A file gets missed.</b> Every deck is listed on the Assets tab, and Sync all runs on all of them. Dry run reports what would change in each before anything is written.</li>
+<li><b>The wording drifts.</b> There is one Line column. The script writes it into tagged boxes as is, and the Gemini prompt says to use the wording exactly.</li>
+<li><b>The layout breaks.</b> Every slot has a budget. The Fits column shows an over-budget line in the sheet, and the script skips it instead of shrinking the type.</li>
+</ul>
+<p>What it doesn&rsquo;t handle: a line that fits and is wrong. That&rsquo;s why the last step is always a person looking at every changed page.</p>
 
 <h2 id="pack">The starter pack</h2>
 <p><a href="https://drive.google.com/drive/folders/12DEX6TnEHQ8goCO29j9ubwYfHP5K72-q"><b>Open the Drive folder</b></a>. Everything is view-only. Make your own copies.</p>
@@ -465,13 +480,20 @@ Do not add or delete pages.</pre>
 <li><b>Whole-deck edit not available to us yet:</b> the same account refused the prompt that pointed at the messaging sheet. Gemini answered that it could only edit the currently active slide. Google said the rollout could take longer than 15 days. Until it reaches you, paste the lines into the prompt, one slide at a time.</li>
 </ul>
 <p>We will keep updating this post as we test each part.</p>
+
+<h2 id="rules">Rules of thumb</h2>
+<ul>
+<li><b>Write each message once.</b> The sheet is the only place copy changes.</li>
+<li><b>Budget every slot.</b> Skip a line that runs over. Never shrink the type to make it fit.</li>
+<li><b>Look at every changed page.</b> A character count and a model are both estimates.</li>
+</ul>
 <p style="font-size:14px;color:var(--mute)">The screens in this post are mockups, not captures of Google&rsquo;s products. Google Slides, Google Sheets, Google Drive and Gemini are trademarks of Google LLC.</p>
 
     <div class="endcta">
       <p><b>Building decks with real design assets?</b> SVG to Slides drops SVG logos and icons into Google Slides as native, editable shapes &mdash; recolor any part, no PNG blur. Free forever. Every feature, no daily cap, no account, no Pro tier.</p>
       <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi?utm_source=svgslid.es&amp;utm_medium=web&amp;utm_campaign=blog-google-slides-collateral-messaging-sheet-gemini&amp;utm_content=post-end" data-cta="post-end"><img src="/static/chrome-glyph.svg" alt="">Add to Chrome &mdash; free</a>
     </div>
-    <section class="rel"><h2>Related posts</h2><a class="rc" href="/blog/audit-gemini-whole-deck-edits-google-slides" style="--pc:#F4B400;--pci:#1C1E22;--pct:#8A5A00"><span class="pchip">Google Slides</span><b>Audit what Gemini's whole-deck edit changed</b><span class="d">Nov 3, 2026</span></a><a class="rc" href="/blog/competitor-matrix-google-sheets-gemini-citations" style="--pc:#188038;--pci:#FFFFFF;--pct:#137333"><span class="pchip">Google Sheets</span><b>A competitor matrix where every cell cites its source</b><span class="d">Oct 29, 2026</span></a><a class="rc" href="/blog/workspace-studio-shared-files-messaging-flow" style="--pc:#E8710A;--pci:#1C1E22;--pct:#B4500A"><span class="pchip">Workspace Studio</span><b>Workspace Studio won't run on shared files. Design around it.</b><span class="d">Oct 13, 2026</span></a></section>
+    <section class="rel"><h2>Related posts</h2><a class="rc" href="/blog/audit-gemini-whole-deck-edits-google-slides" style="--pc:#F4B400;--pci:#1C1E22;--pct:#8A5A00"><span class="pchip">Google Slides</span><b>Gemini tells you what it changed. Check anyway.</b><span class="d">Nov 3, 2026</span></a><a class="rc" href="/blog/competitor-matrix-google-sheets-gemini-citations" style="--pc:#188038;--pci:#FFFFFF;--pct:#137333"><span class="pchip">Google Sheets</span><b>An uncited &ldquo;Yes&rdquo; is worse than a blank. Make every cell cite its source.</b><span class="d">Oct 29, 2026</span></a><a class="rc" href="/blog/workspace-studio-shared-files-messaging-flow" style="--pc:#E8710A;--pci:#1C1E22;--pct:#B4500A"><span class="pchip">Workspace Studio</span><b>Workspace Studio won't run on shared files. Design around it.</b><span class="d">Oct 13, 2026</span></a></section>
     <section class="sources"><h2>Sources</h2><ul><li><a href="https://workspaceupdates.googleblog.com/2026/10/edit-entire-presentations-with-gemini-in-Google-Slides.html">Edit entire presentations with Gemini in Google Slides (Google Workspace Updates, Oct 30, 2026)</a></li><li><a href="https://support.google.com/docs/answer/7009814">Link a chart, table, or slides to Google Docs or Slides (Google Docs Editors Help)</a></li><li><a href="https://support.google.com/drive/answer/9387535">Get approvals on files in Google Drive (Google Drive Help)</a></li><li><a href="https://support.google.com/docs/answer/15877199">Use the AI function in Google Sheets (Google Docs Editors Help)</a></li></ul></section>
   </article>
 </main>

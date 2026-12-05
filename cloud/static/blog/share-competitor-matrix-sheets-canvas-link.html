@@ -34,8 +34,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Share the competitor matrix, not the spreadsheet", "description": "Publish a Google Sheets canvas to a standalone, read-only link with its own audience: share a competitor matrix with the whole company while the source spreadsheet stays with the research team.", "datePublished": "2026-11-18", "dateModified": "2026-11-18", "image": "https://svgslid.es/static/blog/img/og-canvas.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/share-competitor-matrix-sheets-canvas-link"}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "Share the competitor matrix, not the spreadsheet", "item": "https://svgslid.es/blog/share-competitor-matrix-sheets-canvas-link"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The whole company needs the matrix. Almost nobody should have the spreadsheet.", "description": "Publish a Google Sheets canvas to a standalone, read-only link with its own audience: share a competitor matrix with the whole company while the source spreadsheet stays with the research team.", "datePublished": "2026-11-18", "dateModified": "2026-12-05", "image": "https://svgslid.es/static/blog/img/og-canvas.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/share-competitor-matrix-sheets-canvas-link"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "The whole company needs the matrix. Almost nobody should have the spreadsheet.", "item": "https://svgslid.es/blog/share-competitor-matrix-sheets-canvas-link"}]}</script>
   <!-- ld:end -->
 <style>
 html{scroll-behavior:smooth}
@@ -262,16 +262,17 @@ a{color:inherit}
   <article class="post" style="--pc:#188038;--pci:#FFFFFF;--pct:#137333">
     <p class="crumb" style="margin:0"><a href="/blog">Blog</a></p>
     <div class="kick"><span class="pchip">Google Sheets</span>Competitive intel</div>
-    <h1>Share the competitor matrix, not the spreadsheet</h1>
+    <h1>The whole company needs the matrix. Almost nobody should have the spreadsheet.</h1>
     <p class="dek">Sheets can now publish a canvas to its own link with its own audience. Keep the research sheet with three people and give the whole company a read-only view of what you've confirmed.</p>
     <p class="meta"><time datetime="2026-11-18">Nov 18, 2026</time> &middot; 3 min read &middot; Joe Gelman</p>
     
     
     <div class="herofig"><picture><source type="image/webp" srcset="/static/blog/img/hero-canvas.webp"><img src="/static/blog/img/hero-canvas.png" width="2400" height="1260" alt="A published Sheets canvas showing a competitor matrix as cards, marked view only for anyone at the company" decoding="async"></picture></div>
-    <div class="tldr"><b class="h">TL;DR</b><ul><li>Since November 11, an editor can publish a Sheets canvas to a <b>standalone link</b>, separate from the spreadsheet URL, with <b>its own audience</b>. Scheduled Release domains start December 2.</li><li>Viewers get read-only access to the canvas. They don&rsquo;t get the source spreadsheet.</li><li>Choose <b>automatic republishing</b> for a live view, or a <b>static view</b> of the data as it is now.</li><li>Build the canvas from confirmed rows only. The published view is for reading. The sheet is still where claims get checked.</li></ul></div>
+    <div class="tldr"><b class="h">TL;DR</b><ul><li>Most of a competitor matrix is working notes. Publish the confirmed view and keep the sheet with the researchers.</li><li>Since November 11, an editor can publish a Sheets canvas to a <b>standalone link</b>, separate from the spreadsheet URL, with <b>its own audience</b>. Scheduled Release domains start December 2.</li><li>Viewers get read-only access to the canvas. They don&rsquo;t get the source spreadsheet.</li><li>Choose <b>automatic republishing</b> for a live view, or a <b>static view</b> of the data as it is now.</li><li>Build the canvas from confirmed rows only. The published view is for reading. The sheet is still where claims get checked.</li></ul></div>
 
 <h2 id="problem">The matrix has two audiences</h2>
 <p>The <a href="/blog/competitor-matrix-google-sheets-gemini-citations">competitor matrix</a> has columns that only the research team should see: rows nobody has checked yet, the evidence phrases, who confirmed what and when. Sales and the rest of the company need the confirmed answers, filtered by competitor, without the working notes.</p>
+<p>Sharing the file with all of them goes wrong in three ways. Unchecked rows get quoted on calls. The working columns, evidence and internal notes travel with the file. And anyone given edit access can change a cell.</p>
 <p>Sheets canvas could already turn the data into an interactive view. But when Google <a href="https://workspaceupdates.googleblog.com/2026/08/use-google-sheets-canvas-to-visualize-data.html">launched canvas in August</a>, it shared with the same settings as the spreadsheet. Anyone who could see the canvas could see the file.</p>
 
 <h2 id="what">What changed on November 11</h2>
@@ -293,9 +294,10 @@ a{color:inherit}
 <pre>Create a competitor comparison from the Published tab only. One card per competitor. A filter by capability. Show the value, a short evidence phrase and the source URL on every card.</pre>
 <p>Check the canvas against the tab before you publish. You&rsquo;re putting company-wide eyes on it.</p>
 
-<h2 id="live">Live or static</h2>
+<h2 id="live">Publish live for the team, static for reps</h2>
 <p>For the internal matrix, <b>automatic republishing</b> makes sense. When someone confirms a row, everyone sees it.</p>
 <p>For anything reps will repeat to a customer, publish a <b>static view</b> and republish on purpose. A rep who read a claim on Monday should find the same claim on Tuesday, unless you changed it and told them. Put the date in the canvas title so readers know what they&rsquo;re looking at.</p>
+<p>That handles the three risks. Unchecked rows never reach the Published tab. The working columns stay in the file. And viewers of a published canvas can&rsquo;t edit anything.</p>
 
 <h2 id="how">Publish it</h2>
 <ol class="steps">
@@ -313,9 +315,16 @@ a{color:inherit}
 <li><b>Not yet run by us:</b> the FILTER formula and the canvas prompt, and publishing itself. Publishing was still rolling out when we wrote this.</li>
 <li><b>Availability, per Google:</b> Business and Enterprise Standard and Plus, Google AI Pro and Ultra, Google AI Pro for Education and AI Expanded Access. Creating and editing canvases has per-user usage limits.</li>
 </ul>
+
+<h2 id="rules">Rules of thumb</h2>
+<ul>
+<li><b>Publish the view, not the file.</b> The spreadsheet stays with the people who check it.</li>
+<li><b>Filter to confirmed rows.</b> A row nobody has checked never reaches the canvas.</li>
+<li><b>Publish static for anything reps repeat.</b> Republish on purpose, with the date in the title.</li>
+</ul>
 <p style="font-size:14px;color:var(--mute)">The screens in this post are mockups, not captures of Google&rsquo;s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.</p>
     <p class="byline-end">Joe Gelman is a copywriter and competitive strategist. He also builds <a href="/">SVG to Slides</a>. <a href="/about">About</a></p>
-    <section class="rel"><h2>Related posts</h2><a class="rc" href="/blog/competitor-matrix-google-sheets-gemini-citations" style="--pc:#188038;--pci:#FFFFFF;--pct:#137333"><span class="pchip">Google Sheets</span><b>A competitor matrix where every cell cites its source</b><span class="d">Oct 29, 2026</span></a><a class="rc" href="/blog/battlecard-site-gemini-notebook" style="--pc:#3B5BDB;--pci:#FFFFFF;--pct:#3B5BDB"><span class="pchip">Gemini</span><b>Turn competitive research into a battlecard site</b><span class="d">Nov 25, 2026</span></a><a class="rc" href="/blog/customer-proof-points-expiry-google-sheets" style="--pc:#E8710A;--pci:#1C1E22;--pct:#B4500A"><span class="pchip">Workspace Studio</span><b>Customer proof points expire. Track them.</b><span class="d">Sep 9, 2026</span></a></section>
+    <section class="rel"><h2>Related posts</h2><a class="rc" href="/blog/competitor-matrix-google-sheets-gemini-citations" style="--pc:#188038;--pci:#FFFFFF;--pct:#137333"><span class="pchip">Google Sheets</span><b>An uncited &ldquo;Yes&rdquo; is worse than a blank. Make every cell cite its source.</b><span class="d">Oct 29, 2026</span></a><a class="rc" href="/blog/battlecard-site-gemini-notebook" style="--pc:#3B5BDB;--pci:#FFFFFF;--pct:#3B5BDB"><span class="pchip">Gemini</span><b>A battlecard site takes one prompt. The sources take the work.</b><span class="d">Nov 25, 2026</span></a><a class="rc" href="/blog/customer-proof-points-expiry-google-sheets" style="--pc:#E8710A;--pci:#1C1E22;--pct:#B4500A"><span class="pchip">Workspace Studio</span><b>Customer proof points expire. Track them.</b><span class="d">Sep 9, 2026</span></a></section>
     <section class="sources"><h2>Sources</h2><ul><li><a href="https://workspaceupdates.googleblog.com/2026/11/publish-sheets-canvas-as-standalone-link.html">Publish a Sheets canvas as a standalone link (Google Workspace Updates, Nov 11, 2026)</a></li><li><a href="https://workspaceupdates.googleblog.com/2026/08/use-google-sheets-canvas-to-visualize-data.html">Use Sheets canvas to visualize data in custom, interactive mini-apps (Google Workspace Updates, Aug 2026)</a></li></ul></section>
   </article>
 </main>

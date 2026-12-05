@@ -5,10 +5,13 @@
 Google Pics moved to Nano Banana 2.1, with cleaner text in generated and edited images. Use it for the scene. Keep headlines, numbers and logos out of the picture.
 
 ## TL;DR
+- If anyone might ask you to change it, it doesn’t belong in the image.
 - On November 16, Google Pics moved to Nano Banana 2.1: more detail, edits that stay closer to the original, and cleaner, more accurate text in new and edited images.
 - It applies in the Pics app and when you edit images with Pics inside Docs and Slides.
 - Readable text in an image is still part of the image. Find and replace, translation, a font change and a rebrand all miss it.
 - Generate the scene without words. Put the headline, numbers and logo on top as text boxes and shapes.
+
+For two years the advice was simple: don’t put text in AI images, because the model will misspell it. That advice was right for the wrong reason, and the reason just went away.
 
 ## What changed
 
@@ -60,4 +63,11 @@ The right-hand column has a home already. Logos and icons go in as vectors with 
 - Find and replace and font changes acting on text, not images, is standard Slides behaviour.
 
 Availability, per Google: Business and Enterprise Standard and Plus, Google AI Plus, Pro and Ultra, Google AI Pro for Education and AI Expanded Access.
+
+## Rules of thumb
+
+- **Generate the scene without words.** Ask for empty space where the text will go.
+- **Put words, numbers and logos on top.** As text boxes and shapes.
+- **Fix single images with Pics, not systems.** Every edit is a new picture.
+
 The screens in this post are mockups, not captures of Google’s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.

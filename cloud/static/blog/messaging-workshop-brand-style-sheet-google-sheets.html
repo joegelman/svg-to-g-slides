@@ -34,8 +34,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Run a messaging workshop in Google Forms and build a brand style sheet in Google Sheets", "description": "Run a messaging workshop as a Google Form, turn the answers into a five-level messaging architecture, and keep fonts, colours and voice in a brand style sheet in Google Sheets.", "datePublished": "2026-11-09", "dateModified": "2026-11-09", "image": "https://svgslid.es/static/blog/img/og-messaging-architecture.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/messaging-workshop-brand-style-sheet-google-sheets"}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "Run a messaging workshop in Google Forms and build a brand style sheet in Google Sheets", "item": "https://svgslid.es/blog/messaging-workshop-brand-style-sheet-google-sheets"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The messaging sheet is the easy half. Write down what feeds it.", "description": "Run a messaging workshop as a Google Form, turn the answers into a five-level messaging architecture, and keep fonts, colours and voice in a brand style sheet in Google Sheets.", "datePublished": "2026-11-09", "dateModified": "2026-12-05", "image": "https://svgslid.es/static/blog/img/og-messaging-architecture.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/messaging-workshop-brand-style-sheet-google-sheets"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "The messaging sheet is the easy half. Write down what feeds it.", "item": "https://svgslid.es/blog/messaging-workshop-brand-style-sheet-google-sheets"}]}</script>
   <!-- ld:end -->
 <style>
 html{scroll-behavior:smooth}
@@ -262,17 +262,24 @@ a{color:inherit}
   <article class="post" style="--pc:#7248B9;--pci:#FFFFFF;--pct:#6A3FB0">
     <p class="crumb" style="margin:0"><a href="/blog">Blog</a></p>
     <div class="kick"><span class="pchip">Google Forms</span>Product marketing in Slides, part 2</div>
-    <h1>Run a messaging workshop in Google Forms and build a brand style sheet in Google Sheets</h1>
-    <p class="dek">A form collects the answers. One sheet turns them into messaging. A second sheet holds the brand's colours, type and voice in a form scripts and Gems can read.</p>
+    <h1>The messaging sheet is the easy half. Write down what feeds it.</h1>
+    <p class="dek">A form collects the workshop answers. One sheet turns them into 17 lines of messaging. A second sheet holds the brand's colours, type and voice in a form scripts and Gems can read.</p>
     <p class="meta"><time datetime="2026-11-09">Nov 9, 2026, updated Nov 10</time> &middot; 15 min read &middot; Joe Gelman</p>
     
     <a class="jump" href="#example"><span class="ar" aria-hidden="true">&darr;</span><span><b>Skip ahead:</b> the worked example, with every sheet and template filled in for SVG to Slides</span></a>
     <div class="herofig"><picture><source type="image/webp" srcset="/static/blog/img/hero-messaging-architecture.webp"><img src="/static/blog/img/hero-messaging-architecture.png" width="2400" height="1228" alt="Messaging architecture for SVG to Slides on five levels, from the lead message down to secondary points" decoding="async"></picture></div>
-    <div class="tldr"><b class="h">TL;DR</b><ul><li>A <b>messaging workshop runs as a Google Form</b>: 38 questions in 11 sections, built by script from one tab.</li><li>Answers feed a <b>five-level messaging architecture</b> of 17 lines. Those lines are the briefs Gemini writes every slot from.</li><li><b>Icons and UI mockups</b> live in two library decks of native shapes. Asset decks pull from them by tag.</li><li><b>Page recipes</b> from seven live pages give a formula for each block of a solution or product page.</li><li>A <b>brand style sheet</b> holds colours, type, voice and personality, and exports itself as one cell of text.</li><li><b>Roles</b> tie the two sheets together, so a script can set fonts and colours on tagged text boxes.</li><li>The <a href="#example">worked example</a> fills all of it in for SVG to Slides.</li></ul></div>
+    <div class="tldr"><b class="h">TL;DR</b><ul><li>Most messaging problems start <b>upstream of the deck</b>: briefs invented per asset, and a brand that lives in someone&rsquo;s head. Write both down in sheets.</li><li>A <b>messaging workshop runs as a Google Form</b>: 38 questions in 11 sections, built by script from one tab.</li><li>Answers feed a <b>five-level messaging architecture</b> of 17 lines. Those lines are the briefs Gemini writes every slot from.</li><li><b>Icons and UI mockups</b> live in two library decks of native shapes. Asset decks pull from them by tag.</li><li><b>Page recipes</b> from seven live pages give a formula for each block of a solution or product page.</li><li>A <b>brand style sheet</b> holds colours, type, voice and personality, and exports itself as one cell of text.</li><li><b>Roles</b> tie the two sheets together, so a script can set fonts and colours on tagged text boxes.</li><li>The <a href="#example">worked example</a> fills all of it in for SVG to Slides.</li></ul></div>
+
+<p>A messaging sheet that pushes lines into every deck sounds like the whole job. It&rsquo;s the easy half. <a href="/blog/google-slides-collateral-messaging-sheet-gemini">Part 1</a> built that sheet and showed how its lines reach Google Slides&trade; assets, and it quietly assumed the briefs were already written.</p>
+<p>They usually aren&rsquo;t. Upstream of the deck, three things go wrong:</p>
+<ul>
+<li><b>Briefs get invented per asset.</b> Each one-pager restates the product from scratch, because there is no agreed list of messages to take from.</li>
+<li><b>The brand lives in someone&rsquo;s head.</b> Fonts, colours and voice are known to two people. Everyone else guesses, and a script can&rsquo;t guess at all.</li>
+<li><b>Graphics are pasted pictures.</b> Icons and product screens go in as images, so they can&rsquo;t be recoloured or updated with the copy.</li>
+</ul>
 
 <h2 id="what">What part 2 adds</h2>
-<p><a href="/blog/google-slides-collateral-messaging-sheet-gemini">Part 1</a> set up a messaging sheet and showed how to push its lines into Google Slides&trade; assets. It started with the briefs already written.</p>
-<p>This part covers what comes before and beside that sheet:</p>
+<p>This part covers what comes before and beside the messaging sheet:</p>
 <ul>
 <li><b>A workshop, run as a Google Form</b>, that collects the raw material for the messaging.</li>
 <li><b>A messaging architecture</b>: five levels of message, drafted from the workshop answers. It supplies the briefs for the Messages tab.</li>
@@ -283,7 +290,7 @@ a{color:inherit}
 </ul>
 <figure><a href="/static/blog/img/flow-workshop-to-assets.png"><picture><source type="image/webp" srcset="/static/blog/img/flow-workshop-to-assets.webp"><img src="/static/blog/img/flow-workshop-to-assets.png" width="2400" height="812" alt="Flow diagram: workshop form, workshop tab, architecture, messages, assets, with the brand style sheet and its export block feeding fonts, sizes and colours by role" loading="lazy" decoding="async"></picture></a><figcaption>The messaging sheet carries the words. The style sheet carries how they look and sound.</figcaption></figure>
 
-<h2 id="workshop">The workshop, as a Google Form</h2>
+<h2 id="workshop">A workshop is a fixed list of questions, so run it as a form</h2>
 <p>A messaging workshop is a set of questions asked in a fixed order. A form does that well. People answer on their own time, the answers land in one row, and nobody has to take notes.</p>
 <figure><a href="/static/blog/img/workshop-form.png"><picture><source type="image/webp" srcset="/static/blog/img/workshop-form.webp"><img src="/static/blog/img/workshop-form.png" width="2000" height="1474" alt="Mockup of a Google Form titled Messaging workshop, on section 3 of 11, Champion, with two answered text questions and a multiple choice question" loading="lazy" decoding="async"></picture></a><figcaption>One section of the workshop form. Mockup.</figcaption></figure>
 <p>The form has 38 questions in 11 sections:</p>
@@ -309,7 +316,7 @@ a{color:inherit}
 </ul>
 <p>You can skip the form and type straight into Override. The example below was filled that way.</p>
 
-<h2 id="architecture">The messaging architecture</h2>
+<h2 id="architecture">Seventeen lines a person sets, and everything else follows</h2>
 <p>The workshop produces notes. The architecture turns them into a small set of lines, ordered the way a buyer meets them.</p>
 <figure><a href="/static/blog/img/messaging-architecture-levels.png"><picture><source type="image/webp" srcset="/static/blog/img/messaging-architecture-levels.webp"><img src="/static/blog/img/messaging-architecture-levels.png" width="2400" height="1228" alt="Messaging architecture for SVG to Slides on five levels: lead message, then context, problem and promise, then three how-it-works steps, then benefits and proof, then secondary points" loading="lazy" decoding="async"></picture></a><figcaption>The five levels, filled in for SVG to Slides.</figcaption></figure>
 <ul>
@@ -338,7 +345,7 @@ a{color:inherit}
 <li><b>Audiences:</b> variants of a line for a named reader, drafted by formula from the base line.</li>
 <li><b>Proof:</b> each claim, its evidence, where the evidence lives, and when it was last checked.</li>
 </ul>
-<h2 id="style">A style sheet for Workspace</h2>
+<h2 id="style">Write the brand down where a script can read it</h2>
 <p>Web pages keep their look in a style sheet. Collateral in Slides usually keeps it in someone&rsquo;s head. The brand style sheet is a Google Sheets file that writes it down in a form a script can read.</p>
 <figure><a href="/static/blog/img/style-sheet-colors-type.png"><picture><source type="image/webp" srcset="/static/blog/img/style-sheet-colors-type.webp"><img src="/static/blog/img/style-sheet-colors-type.png" width="2400" height="682" alt="Mockups of the Colors tab with tokens, hex values, roles and swatches, and the Type tab with roles, fonts, weights and point sizes for print and deck" loading="lazy" decoding="async"></picture></a><figcaption>The Colors and Type tabs for SVG to Slides. Mockup.</figcaption></figure>
 <ul>
@@ -352,7 +359,7 @@ a{color:inherit}
 </ul>
 <p>Roles tie the two sheets together. The Messages tab says a slot is a headline. The Type tab says a headline is Overpass SemiBold at 34 points in ink. The <b>Apply style</b> menu item reads both and sets the font, size and colour on every tagged text box, without touching the words.</p>
 
-<h2 id="export">The export block</h2>
+<h2 id="export">One cell carries the whole brand</h2>
 <p>The <b>Export</b> tab joins every other tab into one cell of plain text, by formula. Change a hex value on the Colors tab and the block changes.</p>
 <figure><a href="/static/blog/img/style-export-block.png"><picture><source type="image/webp" srcset="/static/blog/img/style-export-block.webp"><img src="/static/blog/img/style-export-block.png" width="2400" height="1030" alt="A dark code block listing colours, type, voice and personality rules for SVG to Slides, with arrows to three users: Gems, agents and a script" loading="lazy" decoding="async"></picture></a><figcaption>One cell holds the whole style sheet as text.</figcaption></figure>
 <p>That one cell is what you hand to anything that writes or reviews for the brand. An agent reads it before it drafts. A reviewer pastes it next to a deck. A Gem carries it permanently.</p>
@@ -416,6 +423,13 @@ a{color:inherit}
 <li><b>Personality was the gap.</b> The copy rules were written down. The archetype and tone scores were not, so the sheet marks them as proposed until a workshop confirms them.</li>
 </ul>
 
+<h2 id="gaps">The three gaps, closed</h2>
+<ul>
+<li><b>Briefs get invented per asset.</b> Every brief now comes from one of 17 architecture lines, looked up by formula. Change the line and every brief that uses it changes.</li>
+<li><b>The brand lives in someone&rsquo;s head.</b> The style sheet writes it down by role, and Apply style sets fonts, sizes and colours from it on every tagged box.</li>
+<li><b>Graphics are pasted pictures.</b> Icons and mockups are native shapes in two library decks. Place icons and UIs swaps them into tagged slots, coloured from the style sheet.</li>
+</ul>
+
 <h2 id="tests">What happened when we ran it</h2>
 <p><i>Updated Nov 10, 2026.</i></p>
 <ul>
@@ -442,13 +456,20 @@ a{color:inherit}
 <li><a href="https://drive.google.com/drive/folders/1nLE-gRlhLr7hRUhoTTagoFaJzTZ3TT7U">Scripts</a> as separate files. These are also the first versions. The current script is the one attached to the example sheet.</li>
 </ul>
 <p>To set up: copy the example messaging sheet. The script comes with it. Reload, and the Collateral and Workshop menus appear. Point <code>STYLE_SHEET_URL</code>, <code>ICON_LIBRARY_URL</code> and <code>UI_LIBRARY_URL</code> in the script at your own copies. <b>Workshop &rsaquo; Build the form</b> creates the form and writes its links to the Workshop tab.</p>
+
+<h2 id="rules">Rules of thumb</h2>
+<ul>
+<li><b>Set the architecture by hand.</b> Seventeen lines are worth a person&rsquo;s time. Every brief downstream inherits them.</li>
+<li><b>Store the brand by role.</b> A headline, a body line and a label each get one font, size and colour.</li>
+<li><b>Keep graphics native.</b> A shape can be recoloured and replaced from a library. A pasted image can&rsquo;t.</li>
+</ul>
 <p style="font-size:14px;color:var(--mute)">The screens in this post are mockups, not captures of Google&rsquo;s products. Google Slides, Google Sheets, Google Forms, Google Drive and Gemini are trademarks of Google LLC.</p>
 
     <div class="endcta">
       <p><b>Building decks with real design assets?</b> SVG to Slides drops SVG logos and icons into Google Slides as native, editable shapes &mdash; recolor any part, no PNG blur. Free forever. Every feature, no daily cap, no account, no Pro tier.</p>
       <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi?utm_source=svgslid.es&amp;utm_medium=web&amp;utm_campaign=blog-messaging-workshop-brand-style-sheet-google-sheets&amp;utm_content=post-end" data-cta="post-end"><img src="/static/chrome-glyph.svg" alt="">Add to Chrome &mdash; free</a>
     </div>
-    <section class="rel"><h2>Related posts</h2><a class="rc" href="/blog/gemini-skills-messaging-recipes" style="--pc:#3B5BDB;--pci:#FFFFFF;--pct:#3B5BDB"><span class="pchip">Gemini</span><b>Turn your messaging recipes into Gemini skills</b><span class="d">Oct 8, 2026</span></a><a class="rc" href="/blog/sales-enablement-quiz-google-forms" style="--pc:#7248B9;--pci:#FFFFFF;--pct:#6A3FB0"><span class="pchip">Google Forms</span><b>Certify reps on the new message with a Forms quiz</b><span class="d">Aug 4, 2026</span></a><a class="rc" href="/blog/native-ui-mockups-google-slides" style="--pc:#F4B400;--pci:#1C1E22;--pct:#8A5A00"><span class="pchip">Google Slides</span><b>Product screenshots go stale. Native UI mockups don't.</b><span class="d">Nov 10, 2026</span></a></section>
+    <section class="rel"><h2>Related posts</h2><a class="rc" href="/blog/gemini-skills-messaging-recipes" style="--pc:#3B5BDB;--pci:#FFFFFF;--pct:#3B5BDB"><span class="pchip">Gemini</span><b>Your copy rules live in a doc nobody opens. Make them skills.</b><span class="d">Oct 8, 2026</span></a><a class="rc" href="/blog/sales-enablement-quiz-google-forms" style="--pc:#7248B9;--pci:#FFFFFF;--pct:#6A3FB0"><span class="pchip">Google Forms</span><b>The deck changed. What reps say didn't.</b><span class="d">Aug 4, 2026</span></a><a class="rc" href="/blog/native-ui-mockups-google-slides" style="--pc:#F4B400;--pci:#1C1E22;--pct:#8A5A00"><span class="pchip">Google Slides</span><b>Product screenshots go stale. Native UI mockups don't.</b><span class="d">Nov 10, 2026</span></a></section>
     <section class="sources"><h2>Sources</h2><ul><li><a href="https://support.google.com/docs/answer/15877199">Use the AI function in Google Sheets (Google Docs Editors Help)</a></li><li><a href="https://workspaceupdates.googleblog.com/2026/10/edit-entire-presentations-with-gemini-in-Google-Slides.html">Edit entire presentations with Gemini in Google Slides (Google Workspace Updates, Oct 30, 2026)</a></li></ul></section>
   </article>
 </main>

@@ -34,8 +34,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Find which slide draws the objections", "description": "Google Meet's Take notes for me now embeds screenshots of presented slides. Use them to log sales call objections per slide in Google Sheets and find which slides of a sales deck need work.", "datePublished": "2026-08-12", "dateModified": "2026-08-12", "image": "https://svgslid.es/static/blog/img/og-meet.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/google-meet-notes-screenshots-slide-objections"}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "Find which slide draws the objections", "item": "https://svgslid.es/blog/google-meet-notes-screenshots-slide-objections"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Every deck has a slide that loses the room. Find it.", "description": "Google Meet's Take notes for me now embeds screenshots of presented slides. Use them to log sales call objections per slide in Google Sheets and find which slides of a sales deck need work.", "datePublished": "2026-08-12", "dateModified": "2026-12-05", "image": "https://svgslid.es/static/blog/img/og-meet.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/google-meet-notes-screenshots-slide-objections"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "Every deck has a slide that loses the room. Find it.", "item": "https://svgslid.es/blog/google-meet-notes-screenshots-slide-objections"}]}</script>
   <!-- ld:end -->
 <style>
 html{scroll-behavior:smooth}
@@ -262,15 +262,16 @@ a{color:inherit}
   <article class="post" style="--pc:#00897B;--pci:#FFFFFF;--pct:#00796B">
     <p class="crumb" style="margin:0"><a href="/blog">Blog</a></p>
     <div class="kick"><span class="pchip">Google Meet</span>Deck feedback</div>
-    <h1>Find which slide draws the objections</h1>
+    <h1>Every deck has a slide that loses the room. Find it.</h1>
     <p class="dek">Meet notes now capture the slide on screen. Log each objection against that slide and the weak spots in your deck show up in a week.</p>
     <p class="meta"><time datetime="2026-08-12">Aug 12, 2026</time> &middot; 3 min read &middot; Joe Gelman</p>
     
     
     <div class="herofig"><picture><source type="image/webp" srcset="/static/blog/img/hero-meet.webp"><img src="/static/blog/img/hero-meet.png" width="2400" height="1260" alt="Meet notes document with an embedded slide screenshot and two objections logged next to it" decoding="async"></picture></div>
-    <div class="tldr"><b class="h">TL;DR</b><ul><li>Since August 3, Meet&rsquo;s <b>Take notes for me</b> can embed screenshots of presented content, such as slides, in the notes doc.</li><li>That ties what was said to the slide on screen. Log each objection with the slide it came up on.</li><li>A simple Objections tab plus COUNTIFS shows which slides draw pushback.</li><li>Presenters are notified and can turn capture off. Tell prospects notes are being taken.</li></ul></div>
+    <div class="tldr"><b class="h">TL;DR</b><ul><li>Objections tend to cluster on a few slides. Call notes rarely say which ones.</li><li>Since August 3, Meet&rsquo;s <b>Take notes for me</b> can embed screenshots of presented content, such as slides, in the notes doc.</li><li>That ties what was said to the slide on screen. Log each objection with the slide it came up on.</li><li>A simple Objections tab plus COUNTIFS shows which slides draw pushback.</li><li>Presenters are notified and can turn capture off. Tell prospects notes are being taken.</li></ul></div>
 
 <h2 id="gap">Call notes lose the slide</h2>
+<p>The usual way to find a weak slide is to ask the reps. Reps remember the call, not the slide.</p>
 <p>Call notes say &ldquo;pricing concern&rdquo; or &ldquo;asked about SSO.&rdquo; They rarely say which slide was up. So when product marketing asks which part of the deck isn&rsquo;t working, the answer is a guess.</p>
 <p>On August 3, Google <a href="https://workspaceupdates.googleblog.com/2026/08/visual-screenshots-now-included-in-Google-Meet-meeting-notes.html">started including screenshots of presented content in Meet&rsquo;s meeting notes</a>. When you present during a call with <b>Take notes for me</b> on, Gemini can capture slides, charts and diagrams into the notes document, next to the summary. Now the notes know which slide was on screen.</p>
 <figure><a href="/static/blog/img/meet-notes-doc.png"><picture><source type="image/webp" srcset="/static/blog/img/meet-notes-doc.webp"><img src="/static/blog/img/meet-notes-doc.png" width="2400" height="1576" alt="Mockup of a Google Docs meeting notes document with a captured slide image, summary bullets and an objection highlighted" loading="lazy" decoding="async"></picture></a><figcaption>Meeting notes with a captured slide. Mockup.</figcaption></figure>
@@ -293,7 +294,7 @@ a{color:inherit}
 </ul>
 <p>Gemini in the Docs side panel can draft this for you from the notes. Ask for a table with those columns, then check each row against the notes before you paste it.</p>
 
-<h2 id="heat">Count by slide</h2>
+<h2 id="heat">Ten calls are enough to see the pattern</h2>
 <p>On a Summary tab, list the slides and count:</p>
 <pre>=COUNTIFS(Objections!C:C, A2)</pre>
 <p>Add a colour scale to the count column and you have a heat map of the deck. After ten calls the pattern is usually obvious: one or two slides draw most of the pushback.</p>
@@ -308,9 +309,16 @@ a{color:inherit}
 <li><b>Checked in Sheets:</b> the COUNTIFS summary formula.</li>
 <li><b>Not yet checked by us:</b> screenshot capture itself. It was rolling out when we wrote this; availability depends on your Workspace edition and admin settings.</li>
 </ul>
+
+<h2 id="rules">Rules of thumb</h2>
+<ul>
+<li><b>Log the slide with the objection.</b> A complaint without a slide number can&rsquo;t be fixed.</li>
+<li><b>Count by slide, read by quote.</b> The count finds the slide. The quotes say what&rsquo;s wrong with it.</li>
+<li><b>Tell prospects notes are on.</b> Every call, before you present.</li>
+</ul>
 <p style="font-size:14px;color:var(--mute)">The screens in this post are mockups, not captures of Google&rsquo;s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.</p>
     <p class="byline-end">Joe Gelman is a copywriter and competitive strategist. He also builds <a href="/">SVG to Slides</a>. <a href="/about">About</a></p>
-    <section class="rel"><h2>Related posts</h2><a class="rc" href="/blog/workspace-studio-shared-files-messaging-flow" style="--pc:#E8710A;--pci:#1C1E22;--pct:#B4500A"><span class="pchip">Workspace Studio</span><b>Workspace Studio won't run on shared files. Design around it.</b><span class="d">Oct 13, 2026</span></a><a class="rc" href="/blog/customer-proof-points-expiry-google-sheets" style="--pc:#E8710A;--pci:#1C1E22;--pct:#B4500A"><span class="pchip">Workspace Studio</span><b>Customer proof points expire. Track them.</b><span class="d">Sep 9, 2026</span></a><a class="rc" href="/blog/sales-enablement-quiz-google-forms" style="--pc:#7248B9;--pci:#FFFFFF;--pct:#6A3FB0"><span class="pchip">Google Forms</span><b>Certify reps on the new message with a Forms quiz</b><span class="d">Aug 4, 2026</span></a></section>
+    <section class="rel"><h2>Related posts</h2><a class="rc" href="/blog/workspace-studio-shared-files-messaging-flow" style="--pc:#E8710A;--pci:#1C1E22;--pct:#B4500A"><span class="pchip">Workspace Studio</span><b>Workspace Studio won't run on shared files. Design around it.</b><span class="d">Oct 13, 2026</span></a><a class="rc" href="/blog/customer-proof-points-expiry-google-sheets" style="--pc:#E8710A;--pci:#1C1E22;--pct:#B4500A"><span class="pchip">Workspace Studio</span><b>Customer proof points expire. Track them.</b><span class="d">Sep 9, 2026</span></a><a class="rc" href="/blog/sales-enablement-quiz-google-forms" style="--pc:#7248B9;--pci:#FFFFFF;--pct:#6A3FB0"><span class="pchip">Google Forms</span><b>The deck changed. What reps say didn't.</b><span class="d">Aug 4, 2026</span></a></section>
     <section class="sources"><h2>Sources</h2><ul><li><a href="https://workspaceupdates.googleblog.com/2026/08/visual-screenshots-now-included-in-Google-Meet-meeting-notes.html">Visual screenshots now included in Google Meet meeting notes (Google Workspace Updates, Aug 3, 2026)</a></li><li><a href="https://support.google.com/meet/answer/14754724">Take notes for me in Google Meet (Google Meet Help)</a></li><li><a href="https://support.google.com/workspace-studio/answer/16765661">Guide to Starters &amp; Steps in Workspace Studio</a></li></ul></section>
   </article>
 </main>

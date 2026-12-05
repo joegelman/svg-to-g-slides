@@ -34,8 +34,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Apps Script for GTM superpowers, part 1", "description": "A practical Google Apps Script guide for product marketing and GTM teams: custom menus, a copy-length formula, personalised decks from a template, Gmail drafts from a sheet, time triggers and onEdit. Embedded slides, copyable code and a two-page cheat sheet.", "datePublished": "2026-11-10", "dateModified": "2026-11-14", "image": "https://svgslid.es/static/blog/img/og-appscript-1.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/apps-script-for-gtm-part-1"}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "Apps Script for GTM superpowers, part 1", "item": "https://svgslid.es/blog/apps-script-for-gtm-part-1"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Launch work is the same five chores on repeat. Script them.", "description": "A practical Google Apps Script guide for product marketing and GTM teams: custom menus, a copy-length formula, personalised decks from a template, Gmail drafts from a sheet, time triggers and onEdit. Embedded slides, copyable code and a two-page cheat sheet.", "datePublished": "2026-11-10", "dateModified": "2026-12-05", "image": "https://svgslid.es/static/blog/img/og-appscript-1.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/apps-script-for-gtm-part-1"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "Launch work is the same five chores on repeat. Script them.", "item": "https://svgslid.es/blog/apps-script-for-gtm-part-1"}]}</script>
   <!-- ld:end -->
 <style>
 html{scroll-behavior:smooth}
@@ -262,16 +262,16 @@ a{color:inherit}
   <article class="post" style="--pc:#1A73E8;--pci:#FFFFFF;--pct:#1967D2">
     <p class="crumb" style="margin:0"><a href="/blog">Blog</a></p>
     <div class="kick"><span class="pchip">Apps Script</span>Apps Script for GTM, part 1</div>
-    <h1>Apps Script for GTM superpowers, part 1</h1>
+    <h1>Launch work is the same five chores on repeat. Script them.</h1>
     <p class="dek">Five scripts that turn Sheets into a launch control panel: a copy-length formula, one deck per account, follow-up drafts, a Monday digest and a change log. Slides, code and a cheat sheet.</p>
-    <p class="meta"><time datetime="2026-11-10">Nov 10, 2026</time> &middot; 5 min read &middot; Joe Gelman</p>
+    <p class="meta"><time datetime="2026-11-10">Nov 10, 2026</time> &middot; 6 min read &middot; Joe Gelman</p>
     
     
     <div class="herofig"><picture><source type="image/webp" srcset="/static/blog/img/hero-appscript-1.webp"><img src="/static/blog/img/hero-appscript-1.png" width="2400" height="1260" alt="Apps Script code that builds one Google Slides deck per account from a template" decoding="async"></picture></div>
-    <div class="tldr"><b class="h">TL;DR</b><ul><li>Apps Script is JavaScript inside Google Workspace. Open a sheet, then <b>Extensions &rsaquo; Apps Script</b>.</li><li>Five scripts: <code>FITS()</code> for copy length, <code>buildDecks()</code>, <code>draftFollowUps()</code>, a Monday trigger, an <code>onEdit</code> change stamp.</li><li>Draft before you send, copy before you overwrite, read the permission screen.</li><li>Slides embedded below, plus a two-page cheat sheet. Part 2 connects scripts to outside APIs.</li></ul></div>
+    <div class="tldr"><b class="h">TL;DR</b><ul><li>Most repeated launch chores need a short script, not a developer. Apps Script is JavaScript already inside Workspace: open a sheet, then <b>Extensions &rsaquo; Apps Script</b>.</li><li>Five scripts: <code>FITS()</code> for copy length, <code>buildDecks()</code>, <code>draftFollowUps()</code>, a Monday trigger, an <code>onEdit</code> change stamp.</li><li>A script can hurt you three ways: it sends, it overwrites, it runs with your access. Each script here is built against one of them.</li><li>Slides embedded below, plus a two-page cheat sheet. Part 2 connects scripts to outside APIs.</li></ul></div>
 
-<p>Launch work in Google Workspace is mostly the same few moves, repeated: copy a deck, change the company name, paste a line from a sheet, draft the same email twenty times. Apps Script does those moves for you. It&rsquo;s JavaScript that runs inside Workspace, it&rsquo;s already in your account, and it needs no server.</p>
-<p>Part 1 is five scripts a product marketer can run this week. The deck below walks through them. The post has the same code to copy, and the cheat sheet puts all of it on two pages.</p>
+<p>Launch work looks like strategy from the outside. From the inside, a lot of it is the same few moves on repeat: copy a deck, change the company name, paste a line from a sheet, draft the same email twenty times. None of that needs a developer. It needs a few short scripts.</p>
+<p>Apps Script is JavaScript that runs inside Google Workspace. It&rsquo;s already in your account and needs no server. Part 1 is five scripts a product marketer can run this week. The deck below walks through them, the post has the code to copy, and the cheat sheet puts all of it on two pages.</p>
 
 <div class="deckembed"><div class="fr"><iframe src="https://docs.google.com/presentation/d/1MW2JGarOCNQnrnOQB96S4jwry3sLnud6JhM42LrvjK0/embed?start=false&loop=false&delayms=5000" title="Apps Script for GTM, part 1: slides" allowfullscreen loading="lazy"></iframe></div></div>
 <div class="deckacts">
@@ -283,6 +283,15 @@ a{color:inherit}
 
 <h2 id="where">Where it lives</h2>
 <p>Open any Google Sheet and choose <b>Extensions &rsaquo; Apps Script</b>. That opens a script bound to the sheet: it can add menus to that sheet and react when someone edits it. Standalone scripts live at script.google.com and suit jobs that span many files. Everything here is bound to a sheet.</p>
+
+<h2 id="risks">Three ways a script can hurt you</h2>
+<p>A script does exactly what it says, as many times as there are rows. That&rsquo;s the point, and it&rsquo;s also the risk:</p>
+<ul>
+<li><b>It sends when you meant to draft.</b> Twenty customers get an email with <code>{{Company}}</code> still in it.</li>
+<li><b>It overwrites when you meant to copy.</b> The template now says &ldquo;Acme&rdquo; on every slide.</li>
+<li><b>It runs with your access.</b> Anything you can open, it can change, for anyone who runs it as you.</li>
+</ul>
+<p>Every script below is built to avoid one of these, and the <a href="#safety">last section</a> comes back to them.</p>
 
 <h2 id="menu">First script: a GTM menu</h2>
 <pre class="code"><code><span class="kw">function</span> <span class="fn">onOpen</span>() {
@@ -378,13 +387,13 @@ a{color:inherit}
 }</code></pre>
 <p>Run the test function from the editor. <code>console.log</code> output shows in the execution log, and <b>View &rsaquo; Executions</b> lists every run.</p>
 
-<h2 id="safety">Before you share a script</h2>
+<h2 id="safety">The three risks, handled</h2>
 <ul>
-<li>Read the permission screen. It lists exactly what the script can touch.</li>
-<li>Scripts run as whoever runs them, with that person&rsquo;s access.</li>
-<li>Draft before you send. Copy before you overwrite. Test on copies of real files.</li>
-<li>Quotas apply: one run stops at 6 minutes, and email has daily limits. See Google&rsquo;s <a href="https://developers.google.com/apps-script/guides/services/quotas">quotas page</a>.</li>
+<li><b>Sends instead of drafts.</b> <code>draftFollowUps()</code> only creates drafts. A person reads each one and clicks Send.</li>
+<li><b>Overwrites instead of copies.</b> <code>buildDecks()</code> copies the template first and fills in the copy. The template is never edited.</li>
+<li><b>Runs with your access.</b> Read the permission screen. It lists exactly what the script can touch, and a script runs as whoever runs it.</li>
 </ul>
+<p>Test on copies of real files. Quotas apply: one run stops at 6 minutes, and email has daily limits. See Google&rsquo;s <a href="https://developers.google.com/apps-script/guides/services/quotas">quotas page</a>.</p>
 
 <div class="cheat"><a href="/static/blog/files/apps-script-for-gtm-part-1-cheat-sheet.pdf" download><img src="/static/blog/img/cheat-appscript-1.png" width="816" height="1056" alt="Page 1 of the Apps Script for GTM cheat sheet" loading="lazy"></a>
 <div><p><b>The cheat sheet.</b> Two pages: where scripts live, how to run them, all five superpowers with code, the safety checklist. Print it or keep it next to the editor.</p>
@@ -397,7 +406,8 @@ a{color:inherit}
 <li>Launch updates posted to a Google Chat space.</li>
 <li>Gemini, called from a script, drafting copy to a character budget.</li>
 <li>A tiny internal web app with <code>doGet()</code>.</li>
-</ul></div>
+</ul>
+<p><i>Update, Nov 2026:</i> <a href="/blog/apps-script-for-gtm-part-2">part 2 is out</a>, with all four.</p></div>
 
 <h2 id="status">What we have tested</h2>
 <ul>
@@ -405,6 +415,13 @@ a{color:inherit}
 <li><b>Not yet run by us in Apps Script:</b> the menu, deck, draft, trigger and onEdit scripts. They&rsquo;re written against Google&rsquo;s <a href="https://developers.google.com/apps-script/reference">Apps Script reference</a>. Run them on copies first.</li>
 </ul>
 <p>More builds on the same sheet: <a href="/blog/google-slides-collateral-messaging-sheet-gemini">update collateral from one messaging sheet</a>, <a href="/blog/workspace-studio-shared-files-messaging-flow">Workspace Studio flows on shared files</a>, <a href="/blog/audit-gemini-whole-deck-edits-google-slides">diffing Gemini&rsquo;s deck edits</a>.</p>
+
+<h2 id="rules">Rules of thumb</h2>
+<ul>
+<li><b>Draft, never send.</b> A person clicks Send on anything that leaves the company.</li>
+<li><b>Copy, never overwrite.</b> Templates and source files stay untouched.</li>
+<li><b>Test on copies.</b> Real files get a script only after it has run cleanly on a copy.</li>
+</ul>
 <script>
 (function(){var b=document.getElementById('sharedeck');if(!b)return;
 b.addEventListener('click',function(){var u=b.getAttribute('data-url'),t=b.getAttribute('data-title');
@@ -414,7 +431,7 @@ if(navigator.clipboard){navigator.clipboard.writeText(u).then(done)}else{prompt(
 </script>
 <p style="font-size:14px;color:var(--mute)">The screens in this post are mockups, not captures of Google&rsquo;s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace and Apps Script are trademarks of Google LLC.</p>
     <p class="byline-end">Joe Gelman is a copywriter and competitive strategist. He also builds <a href="/">SVG to Slides</a>. <a href="/about">About</a></p>
-    <section class="rel"><h2>Related posts</h2><a class="rc" href="/blog/customer-proof-points-expiry-google-sheets" style="--pc:#E8710A;--pci:#1C1E22;--pct:#B4500A"><span class="pchip">Workspace Studio</span><b>Customer proof points expire. Track them.</b><span class="d">Sep 9, 2026</span></a><a class="rc" href="/blog/localize-one-pager-google-slides" style="--pc:#188038;--pci:#FFFFFF;--pct:#137333"><span class="pchip">Google Sheets</span><b>Localize a one-pager without breaking the layout</b><span class="d">Jul 31, 2026</span></a><a class="rc" href="/blog/google-slides-collateral-messaging-sheet-gemini" style="--pc:#F4B400;--pci:#1C1E22;--pct:#8A5A00"><span class="pchip">Google Slides</span><b>Update Google Slides collateral from one messaging sheet with Gemini</b><span class="d">Nov 9, 2026, updated Nov 10</span></a></section>
+    <section class="rel"><h2>Related posts</h2><a class="rc" href="/blog/customer-proof-points-expiry-google-sheets" style="--pc:#E8710A;--pci:#1C1E22;--pct:#B4500A"><span class="pchip">Workspace Studio</span><b>Customer proof points expire. Track them.</b><span class="d">Sep 9, 2026</span></a><a class="rc" href="/blog/localize-one-pager-google-slides" style="--pc:#188038;--pci:#FFFFFF;--pct:#137333"><span class="pchip">Google Sheets</span><b>Translations don't break the copy. They break the layout.</b><span class="d">Jul 31, 2026</span></a><a class="rc" href="/blog/google-slides-collateral-messaging-sheet-gemini" style="--pc:#F4B400;--pci:#1C1E22;--pct:#8A5A00"><span class="pchip">Google Slides</span><b>Collateral goes stale one file at a time. Update it from one sheet.</b><span class="d">Nov 9, 2026, updated Nov 10</span></a></section>
     <section class="sources"><h2>Sources</h2><ul><li><a href="https://developers.google.com/apps-script/reference">Apps Script reference (Google for Developers)</a></li><li><a href="https://developers.google.com/apps-script/guides/sheets/functions">Custom functions in Google Sheets (Apps Script guide)</a></li><li><a href="https://developers.google.com/apps-script/guides/triggers">Triggers (Apps Script guide)</a></li><li><a href="https://developers.google.com/apps-script/guides/services/quotas">Quotas for Google services (Apps Script guide)</a></li></ul></section>
   </article>
 </main>

@@ -5,10 +5,13 @@
 Sheets added four scatter chart types with straight and smooth lines, plus styling per series. Excel files keep their lines on import. How to style them, and when to redraw one for a slide.
 
 ## TL;DR
+- A line on a scatter chart says the points come in order. Use one only when they do.
 - December 2: four new scatter types in Sheets, with straight or smooth lines, with or without markers. Marker-only scatter charts were already there.
 - Per series you can set dash type, colour, opacity, thickness and point size.
 - Excel scatter charts with lines used to arrive as markers only. All five types, and mixed styles per series, now carry over on import and export.
 - Draw lines only when the points have an order. Then link the chart into Slides, or redraw it as native shapes for a customer deck.
+
+Lines on a scatter chart look like decoration. They’re a claim: that your points come in order. Sheets can now draw them, and Excel files finally keep them.
 
 ## What changed
 
@@ -46,5 +49,11 @@ For a customer deck, redraw it as native shapes so it takes your type and colour
 ## What we have tested
 
 - **Not yet tried by us:** the new scatter types or an Excel round trip. The details come from Google’s announcement.
+
+## Rules of thumb
+
+- **Draw lines only when x has an order.** Time, size, price, dose.
+- **Use straight lines unless the data is continuous.** Smooth lines invent values between your points.
+- **Colour one series.** Grey and dash the rest.
 
 The screens in this post are mockups, not captures of Google’s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.

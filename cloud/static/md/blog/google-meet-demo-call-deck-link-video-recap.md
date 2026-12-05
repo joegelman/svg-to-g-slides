@@ -5,10 +5,13 @@
 Meet can now hand viewers the file you're presenting, fix their access mid-call, and make a short AI video recap afterwards. Decide what goes out before the call, not after.
 
 ## TL;DR
+- The file you present is now the file they can get. Present a customer copy.
 - November 19: while presenting a Doc, Sheet or Slides file in Meet, you can share its link once, always share file links, or update file access, from the presentation toolbar. Off by default.
 - Sharing the link doesn’t change Drive permissions. Update file access does.
 - December 3: with recording and Take notes for me on, Meet makes a short AI-narrated video recap, built with Vids. English meetings only at launch.
 - Present a customer copy, not the working deck. Check who can see the recording before an external call, because the recap follows its sharing.
+
+The riskiest file on a sales call isn’t the follow-up you send afterwards. It’s the one on screen, and Meet can now hand it to everyone watching.
 
 ## The deck link, from the presentation toolbar
 
@@ -53,5 +56,11 @@ The notes stay internal. They feed the objection log from finding the slides tha
 
 - **Not yet tried by us:** file links or video recaps. Both come from Google’s announcements.
 - **Video recaps, availability per Google:** Business and Enterprise Standard and Plus, Google AI Pro and Ultra, Frontline Plus, Google AI Pro for Education, AI Expanded Access and AI Ultra Access.
+
+## Rules of thumb
+
+- **Present the customer copy.** Never the working deck.
+- **Give view access only.** Not comment, not edit.
+- **Watch the recap before it travels.** Trim it in Vids first.
 
 The screens in this post are mockups, not captures of Google’s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.

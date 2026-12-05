@@ -1,10 +1,11 @@
-# Find which slide draws the objections
+# Every deck has a slide that loses the room. Find it.
 
 *Aug 12, 2026 · svgslid.es blog*
 
 Meet notes now capture the slide on screen. Log each objection against that slide and the weak spots in your deck show up in a week.
 
 ## TL;DR
+- Objections tend to cluster on a few slides. Call notes rarely say which ones.
 - Since August 3, Meet’s Take notes for me can embed screenshots of presented content, such as slides, in the notes doc.
 - That ties what was said to the slide on screen. Log each objection with the slide it came up on.
 - A simple Objections tab plus COUNTIFS shows which slides draw pushback.
@@ -12,6 +13,7 @@ Meet notes now capture the slide on screen. Log each objection against that slid
 
 ## Call notes lose the slide
 
+The usual way to find a weak slide is to ask the reps. Reps remember the call, not the slide.
 Call notes say “pricing concern” or “asked about SSO.” They rarely say which slide was up. So when product marketing asks which part of the deck isn’t working, the answer is a guess.
 On August 3, Google started including screenshots of presented content in Meet’s meeting notes (https://workspaceupdates.googleblog.com/2026/08/visual-screenshots-now-included-in-Google-Meet-meeting-notes.html). When you present during a call with **Take notes for me** on, Gemini can capture slides, charts and diagrams into the notes document, next to the summary. Now the notes know which slide was on screen.
 
@@ -36,7 +38,7 @@ Open the notes doc. For each objection, add a row to an Objections tab in your d
 
 Gemini in the Docs side panel can draft this for you from the notes. Ask for a table with those columns, then check each row against the notes before you paste it.
 
-## Count by slide
+## Ten calls are enough to see the pattern
 
 On a Summary tab, list the slides and count:
 
@@ -56,5 +58,11 @@ Workspace Studio has a starter that runs when a meeting transcript is ready, and
 
 - **Checked in Sheets:** the COUNTIFS summary formula.
 - **Not yet checked by us:** screenshot capture itself. It was rolling out when we wrote this; availability depends on your Workspace edition and admin settings.
+
+## Rules of thumb
+
+- **Log the slide with the objection.** A complaint without a slide number can’t be fixed.
+- **Count by slide, read by quote.** The count finds the slide. The quotes say what’s wrong with it.
+- **Tell prospects notes are on.** Every call, before you present.
 
 The screens in this post are mockups, not captures of Google’s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.

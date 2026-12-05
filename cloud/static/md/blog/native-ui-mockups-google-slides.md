@@ -52,6 +52,7 @@ Put every component on its own slide in a single deck: the UI library. Under eac
 [Figure: One rename, every mockup in the deck. Mockup.]
 
 Labels are live text, so **Edit › Find and replace** updates every mockup in a deck at once. Colours are fills, so a rebrand is a recolour: change the colour of any shape or icon in Google Slides (https://svgslid.es/guides/recolor-svg-in-google-slides) with the fill picker. To swap one brand colour for another in every mockup at once, replace a colour throughout the deck (https://svgslid.es/guides/replace-color-google-slides). And the same mockup works in Docs and Drawings, since it’s native shapes.
+That covers three of the four problems: a rename is a find and replace, the shapes stay sharp in print, and the labels translate like any text box. Finding every deck that uses a component is still manual. Tag mockups in their alt text, as in part 1 (https://svgslid.es/blog/google-slides-collateral-messaging-sheet-gemini), and a script can find and replace them.
 Logo designers build marks as vectors so one file works at every size. If you want to see that discipline up close, Will Paterson’s logo design channel (https://www.youtube.com/@WillPaterson) walks through it. Your product visuals deserve the same treatment: one source, every size, no blur. That’s the SVG vs PNG (https://svgslid.es/guides/svg-vs-png-google-slides) argument in practice.
 
 ## Where this fits
@@ -62,5 +63,11 @@ This is the visual side of the collateral system in part 1 (https://svgslid.es/b
 
 - **Checked:** a 16-element UI mockup SVG converted to 12 native shapes and 2 text boxes with the SVG to Slides converter and our placement script, and the shapes recolour with the fill picker.
 - **Note:** the Chrome extension doesn’t convert SVG text. Add labels as text boxes, as above.
+
+## Rules of thumb
+
+- **Draw the one thing the slide is about.** Grey the rest.
+- **Keep labels as text boxes.** They rename, recolour and translate.
+- **Copy from the library, never from an old deck.**
 
 The screens in this post are mockups, not captures of Google’s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.

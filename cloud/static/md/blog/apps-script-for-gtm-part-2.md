@@ -1,10 +1,11 @@
-# Apps Script for GTM superpowers, part 2
+# Gemini can write your scripts now. You still have to read them.
 
 *Nov 23, 2026 · svgslid.es blog*
 
 Gemini in the Apps Script editor is now generally available. Describe the script, review it block by block, fix errors from the log. Then the four scripts part 1 promised: CRM data in, Chat updates out, Gemini to a character budget, a small web app.
 
 ## TL;DR
+- Gemini in the Apps Script editor writes the script. You review it block by block, like code someone else wrote.
 - The Gemini side panel in Apps Script is generally available, rolling out from November 12. It opens on new scripts, or from the Ask Gemini icon in the editor.
 - You describe the script, then accept or reject Gemini’s code block by block. Fix errors in the execution log explains a failure and offers a fix.
 - Write the prompt like a spec: where the data is, what happens per row, what must never happen.
@@ -162,5 +163,11 @@ Deploy it from **Deploy › New deployment › Web app**. “Execute as me” me
 
 - **Checked:** all four scripts pass a JavaScript syntax check.
 - **Not yet run by us in Apps Script:** any of the four, or the Gemini side panel. The scripts are written against Google’s references, linked above. The CRM endpoint and response shape are placeholders. Run everything on copies first.
+
+## Rules of thumb
+
+- **Write the prompt like a spec.** Data, rows, what must never happen, where secrets live, how it runs.
+- **Accept only blocks you understand.** Reject and re-prompt the rest.
+- **Keep secrets in Script properties.** Never in the code, and never in the prompt.
 
 The screens in this post are mockups, not captures of Google’s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace and Apps Script are trademarks of Google LLC.

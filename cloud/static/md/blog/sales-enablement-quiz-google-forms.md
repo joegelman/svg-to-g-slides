@@ -1,10 +1,11 @@
-# Certify reps on the new message with a Forms quiz
+# The deck changed. What reps say didn't.
 
 *Aug 4, 2026 · svgslid.es blog*
 
 A launch isn't landed until the people selling it can say it. Build a short quiz from the messaging, score it in Sheets, and follow up with whoever missed.
 
 ## TL;DR
+- A launch isn’t done until reps can say the new message. Ten questions show who can.
 - Since July 30, Help me create in Google Forms can generate a quiz, with correct answers, from a prompt and files.
 - The best wrong answers are your own retired lines. They are plausible because you used to say them.
 - Score in Sheets, set a pass mark, and follow up one to one.
@@ -12,8 +13,10 @@ A launch isn't landed until the people selling it can say it. Build a short quiz
 
 ## A message nobody can repeat isn't launched
 
+Enablement usually measures attendance: who came to the session, who opened the deck. Attendance doesn’t tell you who can say the new message.
 Product marketing ships the new positioning, the deck, the one-pager. Two weeks later a rep describes the product the old way on a call. The assets changed. The words in people’s mouths didn’t.
 A ten-question quiz after the enablement session tells you who has the new message and who needs a second pass. Google Forms has done quizzes for years. What changed is how fast you can build one.
+A quiz fails in three ways. The wrong answers are so obviously wrong that everyone passes. The questions test details nobody needs to say. Or the results go on a leaderboard, and a check becomes a contest.
 
 ## Route 1: let Gemini draft the quiz
 
@@ -65,9 +68,17 @@ Run `buildMessagingQuiz`. It creates a quiz form, one question per row, with the
 - **Follow up one to one.** A short call beats a public leaderboard.
 - **Re-run after a change.** When a line changes, it moves to a Retired column and becomes a wrong answer in the next quiz.
 
+Back to the three failures. Retired lines make wrong answers people actually pick. Ten questions, all about lines, keep the quiz on the message. One-to-one follow-up keeps it a check.
+
 ## What we have tested
 
 - **Not yet run by us:** the script above. It is written against the FormApp reference. Run it on a copy of your sheet first.
 - **Not yet tried by us:** quiz generation with Help me create. Our account did not have it when we wrote this.
+
+## Rules of thumb
+
+- **Use retired lines as wrong answers.** They’re what reps will say if the new line didn’t stick.
+- **Ask about lines, not details.** Ten questions, all on the message.
+- **Follow up one to one.** A miss is a conversation, not a ranking.
 
 The screens in this post are mockups, not captures of Google’s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.

@@ -22,11 +22,18 @@ AI_FN = "https://support.google.com/docs/answer/15877199"
 PRE = '<pre style="background:var(--tint);border-radius:10px;padding:14px 16px;font-size:13.5px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 1.05em">'
 
 BODY = """
-<h2 id="what">What changed on October 30</h2>
-<p>Product messaging changes. A capability ships or a competitor moves, and every solution brief, one-pager, sales deck and battlecard that mentions it is out of date.</p>
-<p>The fix is to write the message in one place and have every asset take its copy from there. Google Slides&trade; was missing a piece for this. It can link a chart or a table to Google Sheets&trade;, but a headline in a text box is linked to nothing, so a copy change meant opening every file.</p>
+<p>Every product marketing team has a folder of one-pagers, briefs and battlecards that are each slightly wrong. Nobody wrote them badly. The message changed after they were written, and every file holds its own copy of it.</p>
+<p>The usual fix is a tracker of which asset says what, and someone who opens each file. It fails in the same three ways every time:</p>
+<ul>
+<li><b>A file gets missed.</b> The tracker says eight assets mention SSO. There are eleven.</li>
+<li><b>The wording drifts.</b> Each person who updates a file rephrases the line a little.</li>
+<li><b>The layout breaks.</b> The new line is longer than the old one, and nobody checks that it still fits its box.</li>
+</ul>
+
+<h2 id="what">Messaging changes faster than files do</h2>
+<p>What works is writing each message once and having every asset take its copy from there. Google Slides&trade; was missing a piece for this. It can link a chart or a table to Google Sheets&trade;, but a headline in a text box is linked to nothing.</p>
 <p>On October 30, 2026, Google announced that <a href="%GEM_EDIT%">Gemini in Google Slides can edit an entire presentation from one prompt</a>. You type one instruction. Gemini decides which slides it applies to and edits them in place, as ordinary text and shapes. The instruction can point at a file in Drive. Google&rsquo;s own example prompt is &ldquo;Update this presentation to include more details based on [reference file].&rdquo;</p>
-<p>Make the reference file your messaging sheet, and updating an asset is one prompt. The rest of this post is the setup that makes that prompt worth running, and what to use when you need more control than a prompt gives you.</p>
+<p>Make the reference file your messaging sheet, and updating an asset is one prompt. The rest of this post is the setup that makes that prompt worth running, what to use when you need more control than a prompt gives you, and how the setup handles each of the three failures.</p>
 <p>This is part 1 of a series. <a href="/blog/messaging-workshop-brand-style-sheet-google-sheets">Part 2</a> covers where the messaging comes from, with a workshop form, a messaging architecture and a brand style sheet.</p>
 
 <h2 id="setup">The setup in one picture</h2>
@@ -81,8 +88,8 @@ BODY = """
 <li><b>Logos and icons as vectors.</b> Drop them in as SVG with SVG to Slides so they stay sharp at print size and can be recoloured.</li>
 </ul>
 
-<h2 id="sheet">The messaging sheet</h2>
-<p>One row per message. The sheet is the only place copy is written, and Gemini writes it.</p>
+<h2 id="sheet">One row per message, and Gemini writes the line</h2>
+<p>The sheet is the only place copy is written. A person writes the brief. Gemini writes the line from it.</p>
 {fig:messaging-sheet|Mockup of the Messages tab with columns Key, Role, Source, Brief, Prompt, Line, Budget, Length, Fits and Used in; one row is flagged Over by 9|The Messages tab. The Line column is the only one that reaches an asset. Mockup.}
 <ul>
 <li><b>Key:</b> the name of the slot, like <code>headline</code> or <code>benefit_1_title</code>.</li>
@@ -113,7 +120,7 @@ BODY = """
 <li>A model can miscount characters. The Fits column and the sync script both check the length again.</li>
 </ul>
 
-<h2 id="data">Tables and charts: link them</h2>
+<h2 id="data">Tables and charts already link to Sheets</h2>
 <p>Data is the part Slides already handles. Copy a range or a chart in Sheets, paste it into Slides, and choose <b>Link to spreadsheet</b>.</p>
 {fig:linked-objects-update|Mockup of a linked table on a slide with an Update button, and the Linked objects sidebar listing a table and a chart with Update all|A linked table and the Linked objects sidebar. Mockup.}
 <ul>
@@ -178,8 +185,8 @@ Do not add or delete pages.</pre>
 {fig:approvals-sidebar|Mockup of the messaging sheet with the Approvals sidebar showing a pending approval, one approver done and one awaiting review|An approval request on the messaging sheet. Mockup.}
 <p>Two things from <a href="%APPROVALS%">Google&rsquo;s help page</a> shape the order. Unlocking a file during an approval resets the approvals already given. And edits made after approval leave the approval attached to the previous version. So settle the briefs and rules first, approve, then sync. Approvals are available on eligible work or school accounts.</p>
 
-<h2 id="shift">Layout shift</h2>
-<p>Slides does not shrink text to fit a box. A longer line spills out or runs into the element below it.</p>
+<h2 id="shift">Slides won&rsquo;t shrink text to fit, so budget every slot</h2>
+<p>Slides does not shrink text to fit a fixed box. A longer line spills out or runs into the element below it.</p>
 {fig:layout-shift-before-after|Two versions of the same one-pager: a 41 character headline that fits and an 88 character headline that spills into the subhead|The same headline box with a line inside its budget and a line over it.}
 <ul>
 <li><b>Budget every slot.</b> Fill the box with the longest line that still looks right, count the characters, and put that number in the sheet.</li>
@@ -188,6 +195,14 @@ Do not add or delete pages.</pre>
 <li><b>Look after every update.</b> A character count is an estimate. Wide letters and long words still break lines differently.</li>
 <li><b>Update linked objects last</b>, then check the pages they sit on. A table with a new row is taller.</li>
 </ul>
+
+<h2 id="failures">The three failures, handled</h2>
+<ul>
+<li><b>A file gets missed.</b> Every deck is listed on the Assets tab, and Sync all runs on all of them. Dry run reports what would change in each before anything is written.</li>
+<li><b>The wording drifts.</b> There is one Line column. The script writes it into tagged boxes as is, and the Gemini prompt says to use the wording exactly.</li>
+<li><b>The layout breaks.</b> Every slot has a budget. The Fits column shows an over-budget line in the sheet, and the script skips it instead of shrinking the type.</li>
+</ul>
+<p>What it doesn&rsquo;t handle: a line that fits and is wrong. That&rsquo;s why the last step is always a person looking at every changed page.</p>
 
 <h2 id="pack">The starter pack</h2>
 <p><a href="%PACK%"><b>Open the Drive folder</b></a>. Everything is view-only. Make your own copies.</p>
@@ -217,75 +232,19 @@ Do not add or delete pages.</pre>
 <li><b>Whole-deck edit not available to us yet:</b> the same account refused the prompt that pointed at the messaging sheet. Gemini answered that it could only edit the currently active slide. Google said the rollout could take longer than 15 days. Until it reaches you, paste the lines into the prompt, one slide at a time.</li>
 </ul>
 <p>We will keep updating this post as we test each part.</p>
+
+<h2 id="rules">Rules of thumb</h2>
+<ul>
+<li><b>Write each message once.</b> The sheet is the only place copy changes.</li>
+<li><b>Budget every slot.</b> Skip a line that runs over. Never shrink the type to make it fit.</li>
+<li><b>Look at every changed page.</b> A character count and a model are both estimates.</li>
+</ul>
 <p style="font-size:14px;color:var(--mute)">The screens in this post are mockups, not captures of Google&rsquo;s products. Google Slides, Google Sheets, Google Drive and Gemini are trademarks of Google LLC.</p>
 """
 
 for k, v in {"GEM_EDIT": GEM_EDIT, "LINKED": LINKED, "APPROVALS": APPROVALS, "AI_FN": AI_FN, "PRE": PRE, "PACK": PACK,
              "SHEET": SHEET, "T_ONE": T_ONE, "T_BLEED": T_BLEED, "T_BRIEF": T_BRIEF, "T_WP": T_WP, "T_BATTLE": T_BATTLE, "SKILLS": SKILLS}.items():
     BODY = BODY.replace(f"%{k}%", v)
-
-MD = f"""# Update Google Slides collateral from one messaging sheet with Gemini
-
-*Nov 9, 2026 · svgslid.es blog*
-
-Write the brief once in a sheet. Gemini writes each line to a recipe and a character limit, and a script puts it in every asset. Updated Nov 10, 2026.
-
-## TL;DR
-- Since Oct 30, 2026, Gemini in Google Slides can edit a whole presentation from one prompt, grounded in a Drive file ({GEM_EDIT}).
-- Point that prompt at a messaging sheet and one asset updates in one step.
-- For exact wording across many assets, tag text boxes with `slot:<key>` in alt text and use a script or an agent.
-- Gemini writes each line under a recipe, voice rules and a hard character limit. No approval column. Look at every changed page.
-- Starter pack (templates, sheet, prompts, script): {PACK}
-
-## What changed
-Slides could link charts and tables to Sheets, but not the text in a text box. Gemini's whole-deck editing takes one instruction, decides which slides it applies to, edits them in place as native text and shapes, and lists what it changed. Undo and version history work. Rollout began Oct 29, 2026 and may take longer than 15 days.
-
-## Page sizes
-- One-pager, solution brief, whitepaper: 8.5 x 11 in (US Letter) or 21 x 29.7 cm (A4).
-- Battlecard: 11 x 8.5 in landscape. Sales deck: Widescreen 16:9.
-- File › Page setup › Custom. Units: inches, centimetres, points, pixels. Set size before designing. One size per file.
-
-## Bleed
-Slides has no bleed setting. Add the bleed to every side of the canvas (Letter + 0.125 in = 8.75 x 11.25 in). Run colour blocks to the canvas edge, keep text 0.25 in inside the trim, draw trim and safe guides, delete them before export. Ask the printer for their bleed.
-
-## Layout patterns
-Six blocks: hero block, three up, proof strip, problem/answer, two columns with pull line, closing strip. Text boxes: fixed size with room to spare, one job per box, one style per role. Logos and icons as vectors (SVG to Slides).
-
-## Messaging sheet
-Columns: Key, Role, Source, Brief, Prompt, Line, Budget, Length, Fits, Used in. A person writes the Brief. The Prompt column joins the role's recipe, the voice and the row's budget from a Rules tab. The Line column is the Sheets AI function ({AI_FN}):
-
-    =AI(E2, D2)
-
-Rules tab: one recipe per role (eyebrow, headline, subhead, title, body, stat, label, cta, legal), the voice, "use only facts in the brief", "return the line only", and the budget as a hard character limit. There is no Draft or Approved line column (removed Nov 10, 2026). Needs a Google plan with Gemini. Nested AI functions are not supported. AI formulas written by script, import or API wait for a Generate and fill click. Only the Line column reaches an asset.
-
-## Linked tables and charts
-Copy in Sheets, paste in Slides, choose Link to spreadsheet. Tools › Linked objects › Update all. Updates are manual. Tables over 400 cells paste unlinked ({LINKED}). Updates override edits made in Slides.
-
-## Update one asset with Gemini
-Prompt in the Slides side panel, with the sheet referenced:
-
-    Update this presentation from the Line column of @Messaging sheet.
-    Each row's Used in column says which asset it belongs to.
-    Use the wording exactly. Do not rephrase, add or remove sentences.
-    Keep every layout, font, colour and image as it is.
-    Do not add or delete pages.
-
-Limits: Gemini chooses which slides change; one file per prompt; availability depends on rollout and plan.
-
-## Named slots and a script
-Right-click a text box › Alt text › Title: `slot:headline`. The key matches the sheet. The script attached to the starter sheet adds a Collateral menu: Sync all (copy, style, icons and UIs), Sync copy to assets, Apply style, Place icons and UIs, Dry run. Over-budget lines and lines not yet generated are skipped and flagged. Untagged boxes are never touched. Deck URLs on the Assets tab must be plain text, not link chips. Instruction files for Gemini, Claude and Codex follow one agent contract.
-
-## Rules, with approvals optional
-There is no per-line approval step. Review the Rules tab and the briefs, read the Line column, run Dry run, sync, look at every changed page. Trade-off: nobody signs each sentence. For sign-off, File › Approvals on the sheet ({APPROVALS}): lock for review; unlocking during an approval resets approvals; edits after approval leave it attached to the previous version. Approvals need an eligible work or school account.
-
-## Layout shift
-Slides does not shrink text to fit. Budget every slot, fix length in the sheet, skip over-budget lines, look at every changed page, update linked objects last.
-
-## Tested / not tested (Nov 10, 2026)
-Checked: templates keep page sizes and slot tags; budget formulas work; Dry run opened four decks and reported zero to three slots to change in each, no flags; Place icons and UIs swapped tagged icons and a mockup for library shapes and kept file IDs (mockup text sizing was fixed afterwards). Earlier: the AI function works after a Generate and fill click; a test account hit its monthly limit after five cells. On a Workspace account with Gemini, a single-slide prompt with three lines applied them word for word and kept fonts, sizes and slot tags; the whole-deck prompt was refused ("only able to edit the single currently active slide"). Not yet checked: the 82 new Line formulas (waiting for Generate and fill), and Sync all end to end. Part 2: https://svgslid.es/blog/messaging-workshop-brand-style-sheet-google-sheets
-
-The screens in the post are mockups. Google Slides, Google Sheets, Google Drive and Gemini are trademarks of Google LLC.
-"""
 
 POST = {
     "slug": "google-slides-collateral-messaging-sheet-gemini",
@@ -295,16 +254,16 @@ POST = {
     "jump": ("pack", "<b>Skip ahead:</b> the Drive starter pack with templates, the messaging sheet, prompts and the sync script"),
     "kicker": "Product marketing in Slides",
     "title": "Update Google Slides collateral from one messaging sheet with Gemini",
-    "h1": "Update Google Slides collateral from one messaging sheet with Gemini",
-    "dek": "Write the brief once in a sheet. Gemini writes each line to a recipe and a character limit, and a script puts it in every one-pager, brief, whitepaper and battlecard.",
+    "h1": "Collateral goes stale one file at a time. Update it from one sheet.",
+    "dek": "Write each message once in a sheet. Gemini writes the line to a recipe and a character limit, and a script puts it into every one-pager, brief, whitepaper and battlecard.",
     "desc": "Gemini in Google Slides can now edit a whole deck from one prompt. How to pair it with a messaging sheet, real page sizes, slot tags, copy rules and a free starter pack.",
     "hero": ("hero-collateral-gemini", "Mockup of a one-pager in Google Slides with the Gemini side panel showing an update prompt and a summary of changed text boxes"),
     "og": "og-collateral-gemini.png",
     "tldr": [
-        "Since Oct 30, 2026, <b>Gemini in Google Slides can edit a whole presentation from one prompt</b>, grounded in a Drive file.",
-        "Point that prompt at a <b>messaging sheet</b> and one asset updates in one step.",
+        "Collateral goes out of date because <b>every file holds its own copy of the message</b>. Keep the copy in one sheet and push it out.",
+        "Since Oct 30, 2026, <b>Gemini in Google Slides can edit a whole presentation from one prompt</b> that points at a Drive file. Point it at the <b>messaging sheet</b> to update one asset.",
         "For exact wording across many assets, <b>tag text boxes with a slot name</b> and use a script or an agent.",
-        "<b>Gemini writes each line</b> under a recipe, voice rules and a hard character limit. There is no approval column. Look at every changed page.",
+        "<b>Gemini writes each line</b> to a recipe, voice rules and a hard character limit. Nobody approves each line, so a person looks at every changed page.",
         "The <a href=\"#pack\">starter pack</a> has five templates, the sheet, prompts and the script.",
     ],
     "body": BODY,
@@ -314,5 +273,4 @@ POST = {
         ("Get approvals on files in Google Drive (Google Drive Help)", APPROVALS),
         ("Use the AI function in Google Sheets (Google Docs Editors Help)", AI_FN),
     ],
-    "md": MD,
 }

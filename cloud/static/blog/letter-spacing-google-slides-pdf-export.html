@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Letter spacing survives the PDF. Kerning does too.", "description": "We tested Google Slides letter spacing in PDF export across 10 Google Fonts and six sizes. Tracking and kerning both carry over exactly. Three things do change.", "datePublished": "2026-11-14", "dateModified": "2026-11-14", "image": "https://svgslid.es/static/blog/img/og-pdf-spacing.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/letter-spacing-google-slides-pdf-export"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Letter spacing survives the PDF. Kerning does too.", "description": "We tested Google Slides letter spacing in PDF export across 10 Google Fonts and six sizes. Tracking and kerning both carry over exactly. Three things do change.", "datePublished": "2026-11-14", "dateModified": "2026-12-05", "image": "https://svgslid.es/static/blog/img/og-pdf-spacing.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/letter-spacing-google-slides-pdf-export"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "Letter spacing survives the PDF. Kerning does too.", "item": "https://svgslid.es/blog/letter-spacing-google-slides-pdf-export"}]}</script>
   <!-- ld:end -->
 <style>
@@ -263,16 +263,23 @@ a{color:inherit}
     <p class="crumb" style="margin:0"><a href="/blog">Blog</a></p>
     <div class="kick"><span class="pchip">Google Slides</span>Tested</div>
     <h1>Letter spacing survives the PDF. Kerning does too.</h1>
-    <p class="dek">We set tracking on 10 Google Fonts at six sizes, exported to PDF and measured every letter.</p>
+    <p class="dek">PDF export is where type usually goes wrong, so we checked. We set tracking on 10 Google Fonts at six sizes, exported to PDF and measured every letter.</p>
     <p class="meta"><time datetime="2026-11-14">Nov 14, 2026</time> &middot; 3 min read &middot; Joe Gelman</p>
     
     
     <div class="herofig"><picture><source type="image/webp" srcset="/static/blog/img/hero-pdf-spacing.webp"><img src="/static/blog/img/hero-pdf-spacing.png" width="2400" height="1260" alt="The same Roboto slide with letter spacing +3, shown in the Slides editor and in the exported PDF" decoding="async"></picture></div>
-    <div class="tldr"><b class="h">TL;DR</b><ul><li>Letter spacing carries into the PDF exactly: +3 is +3.00 pt per letter, &minus;1.5 is &minus;1.50, in every font and size we tried.</li><li>Kerning is kept. Tight pairs like <b>AV</b> and <b>To</b> move by the same amount as every other pair.</li><li>The editor and the PDF line up within a pixel, line breaks included.</li><li>Watch three things: the unit is points (not relative to size), any spacing turns ligatures off, and Open Sans has no kerning at all.</li></ul></div>
+    <div class="tldr"><b class="h">TL;DR</b><ul><li>You can send tracked text as a PDF. Letter spacing carries over exactly: +3 is +3.00 pt per letter and &minus;1.5 is &minus;1.50, in every font and size we tried.</li><li>Kerning is kept. Tight pairs like <b>AV</b> and <b>To</b> move by the same amount as every other pair.</li><li>The editor and the PDF line up within a pixel, line breaks included.</li><li>Watch three things: the unit is points (not relative to size), any spacing turns ligatures off, and Open Sans has no kerning at all.</li></ul></div>
 
-<p>The first question after <a href="/blog/letter-spacing-google-slides">our letter spacing post</a> was the right one: does it hold up when you export to PDF, or does kerning go strange on some fonts? We ran the test.</p>
+<p>The safe assumption about any new type control is that it breaks on export. Most decks leave as PDFs, and a PDF is a second renderer with its own rules. So the first question after <a href="/blog/letter-spacing-google-slides">our letter spacing post</a> was the right one: does it hold up?</p>
+<p>Three things could go wrong, and each would show up differently:</p>
+<ul>
+<li><b>The spacing is rescaled.</b> +3 in the editor becomes something else in the PDF.</li>
+<li><b>Kerning is dropped.</b> Some renderers stop kerning once letters get extra space, so pairs like AV and To open up more than the rest.</li>
+<li><b>Lines rewrap.</b> A small difference in width moves a line break, and the PDF no longer matches the slide you checked.</li>
+</ul>
+<p>We tested all three. None of them happened.</p>
 
-<h2 id="answer">Short answer: it survives</h2>
+<h2 id="answer">The PDF matches the editor</h2>
 <p>Left is the Slides editor. Right is the PDF from the same deck. Same spacing, same line breaks, same letters in the same places.</p>
 <figure><a href="/static/blog/img/pdf-editor-side-by-side.png"><picture><source type="image/webp" srcset="/static/blog/img/pdf-editor-side-by-side.webp"><img src="/static/blog/img/pdf-editor-side-by-side.png" width="2366" height="633" alt="The Roboto +3 test slide in the Slides editor and in the exported PDF, side by side" loading="lazy" decoding="async"></picture></a><figcaption>Roboto, letter spacing +3. Editor left, PDF right.</figcaption></figure>
 
@@ -287,16 +294,16 @@ a{color:inherit}
 <figure><a href="/static/blog/img/pdf-ten-fonts.png"><picture><source type="image/webp" srcset="/static/blog/img/pdf-ten-fonts.webp"><img src="/static/blog/img/pdf-ten-fonts.png" width="1896" height="1186" alt="WAVY AVATAR set in ten Google Fonts at letter spacing +3, as rendered in the PDF" loading="lazy" decoding="async"></picture></a><figcaption>All ten fonts at +3, cropped from the PDF.</figcaption></figure>
 <p>The test PDF is <a href="/static/blog/files/letter-spacing-pdf-test.pdf">here</a> if you want to check our numbers.</p>
 
-<h2 id="tracking">Tracking: exact</h2>
+<h2 id="tracking">Tracking carries over exactly</h2>
 <p>Every letter in the +3 slides sits 3 pt further along than the one before it, compared with the 0 slide. Every letter at &minus;1.5 sits 1.5 pt closer. That held for all ten fonts and all six sizes.</p>
 <figure><a href="/static/blog/img/pdf-tracking-measured.png"><picture><source type="image/webp" srcset="/static/blog/img/pdf-tracking-measured.webp"><img src="/static/blog/img/pdf-tracking-measured.png" width="2096" height="1096" alt="Dot chart of the measured extra space per letter: all +3 dots on the 3 pt line and all -1.5 dots on the -1.5 pt line, across ten fonts and six sizes" loading="lazy" decoding="async"></picture></a><figcaption>Measured in the PDF. The spread is &plusmn;0.06 pt, which is rounding.</figcaption></figure>
 
-<h2 id="kerning">Kerning: kept</h2>
+<h2 id="kerning">Kerning is kept under the tracking</h2>
 <p>This was the real worry. Some renderers drop kerning once letters get extra space. Slides doesn&rsquo;t. Roboto pulls A and V 2.69 pt closer at 64 pt. With +3 applied, that pair moves by the same 3 pt as every other pair, so the kern is still there underneath.</p>
 <figure><a href="/static/blog/img/pdf-kerning-kept.png"><picture><source type="image/webp" srcset="/static/blog/img/pdf-kerning-kept.webp"><img src="/static/blog/img/pdf-kerning-kept.png" width="1546" height="698" alt="AV in Roboto at letter spacing 0 and +3, with the distance from A to V marked" loading="lazy" decoding="async"></picture></a><figcaption>The A-to-V distance grows by the tracking amount and nothing else.</figcaption></figure>
 <p>If kerning had been lost, AV would have jumped by more than 3 pt. It didn&rsquo;t, in any font.</p>
 
-<h2 id="match">Editor and PDF match</h2>
+<h2 id="match">Line breaks don&rsquo;t move</h2>
 <p>We laid a screenshot of the editor over a render of the PDF. Grey means both put ink in the same place.</p>
 <figure><a href="/static/blog/img/pdf-editor-overlay.png"><picture><source type="image/webp" srcset="/static/blog/img/pdf-editor-overlay.webp"><img src="/static/blog/img/pdf-editor-overlay.png" width="2086" height="1017" alt="Screenshot of the Slides editor in red overlaid on the PDF render in cyan; nearly all text is grey where they coincide" loading="lazy" decoding="async"></picture></a><figcaption>Editor in red, PDF in cyan. Almost all grey.</figcaption></figure>
 <p>Line breaks match too. At +3, the 11 pt line got too long for its box and wrapped. It wrapped after the same word in both.</p>
@@ -309,17 +316,21 @@ a{color:inherit}
 <p><b>3. If a font looks badly kerned, it might be Open Sans.</b> Open Sans showed zero kerning everywhere, at every setting, in the editor and the PDF. That&rsquo;s the font, not Slides: <a href="https://fonts.google.com/specimen/Open+Sans">Open Sans</a> as served by Google Fonts has no kerning data. AV and To look loose in it no matter what you set.</p>
 <figure><a href="/static/blog/img/pdf-open-sans-kerning.png"><picture><source type="image/webp" srcset="/static/blog/img/pdf-open-sans-kerning.webp"><img src="/static/blog/img/pdf-open-sans-kerning.png" width="1796" height="616" alt="AVATAR at 64 pt in Roboto with a negative AV kern, and in Open Sans with no kern" loading="lazy" decoding="async"></picture></a><figcaption>Roboto kerns AV. Open Sans doesn&rsquo;t.</figcaption></figure>
 
-<h2 id="use">What to do with it</h2>
+<h2 id="status">What we have tested</h2>
 <ul>
-<li>Use letter spacing in decks you send as PDFs. It holds.</li>
-<li>Set it per text style: small positive values for all-caps labels, small negative values for big headlines, 0 for body.</li>
-<li>Check line breaks after you add positive spacing. They move in the editor, and the PDF follows.</li>
-<li>For headlines with lots of A, V, W and T, choose a font that kerns. Swap Open Sans for Inter or Roboto.</li>
+<li><b>Tested, Nov 2026:</b> PDF export from Slides, 10 Google Fonts, six sizes, letter spacing 0, +3 and &minus;1.5, regular weight. Every letter position read from the PDF file. The <a href="/static/blog/files/letter-spacing-pdf-test.pdf">test PDF</a> is public.</li>
+<li><b>Not tested:</b> PowerPoint export, bold and italic weights, and Docs, which doesn&rsquo;t have the control yet.</li>
 </ul>
-<p>Not tested yet: PowerPoint export, bold and italic weights, and Docs, which doesn&rsquo;t have the control yet.</p>
+
+<h2 id="rules">Rules of thumb</h2>
+<ul>
+<li><b>Send tracked decks as PDFs without worry.</b> The spacing, the kerning and the line breaks all hold.</li>
+<li><b>Set spacing per text style.</b> The unit is points, so one value doesn&rsquo;t suit both a headline and a footnote.</li>
+<li><b>Pick a font that kerns for A, V, W and T headlines.</b> Swap Open Sans for Inter or Roboto.</li>
+</ul>
 
     <p class="byline-end">Joe Gelman is a copywriter and competitive strategist. He also builds <a href="/">SVG to Slides</a>. <a href="/about">About</a></p>
-    <section class="rel"><h2>Related posts</h2><a class="rc" href="/blog/letter-spacing-google-slides" style="--pc:#F4B400;--pci:#1C1E22;--pct:#8A5A00"><span class="pchip">Google Slides</span><b>Google Slides finally does letter spacing</b><span class="d">Nov 7, 2026</span></a><a class="rc" href="/blog/on-brand-charts-google-slides" style="--pc:#188038;--pci:#FFFFFF;--pct:#137333"><span class="pchip">Google Sheets</span><b>On-brand charts in Slides, from Sheets data to native shapes</b><span class="d">Oct 26, 2026</span></a><a class="rc" href="/blog/native-ui-mockups-google-slides" style="--pc:#F4B400;--pci:#1C1E22;--pct:#8A5A00"><span class="pchip">Google Slides</span><b>Product screenshots go stale. Native UI mockups don't.</b><span class="d">Nov 10, 2026</span></a></section>
+    <section class="rel"><h2>Related posts</h2><a class="rc" href="/blog/letter-spacing-google-slides" style="--pc:#F4B400;--pci:#1C1E22;--pct:#8A5A00"><span class="pchip">Google Slides</span><b>Google Slides finally does letter spacing. Most text shouldn&rsquo;t use it.</b><span class="d">Nov 7, 2026</span></a><a class="rc" href="/blog/on-brand-charts-google-slides" style="--pc:#188038;--pci:#FFFFFF;--pct:#137333"><span class="pchip">Google Sheets</span><b>Sheets keeps adding chart types. None of them look like your brand.</b><span class="d">Oct 26, 2026</span></a><a class="rc" href="/blog/native-ui-mockups-google-slides" style="--pc:#F4B400;--pci:#1C1E22;--pct:#8A5A00"><span class="pchip">Google Slides</span><b>Product screenshots go stale. Native UI mockups don't.</b><span class="d">Nov 10, 2026</span></a></section>
     <section class="sources"><h2>Sources</h2><ul><li><a href="https://svgslid.es/static/blog/files/letter-spacing-pdf-test.pdf">Test deck exported to PDF (30 slides, 10 fonts × 0 / +3 / −1.5)</a></li><li><a href="https://fonts.google.com/specimen/Open+Sans">Open Sans on Google Fonts</a></li><li><a href="https://support.google.com/docs/answer/1663349">Change how paragraphs &amp; fonts look (Google Docs Editors Help)</a></li></ul></section>
   </article>
 </main>

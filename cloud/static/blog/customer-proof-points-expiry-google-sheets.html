@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Customer proof points expire. Track them.", "description": "A Google Sheets proof library for customer logos, quotes and case studies, with permission scope and expiry dates, plus a Workspace Studio flow that warns you before a proof point expires.", "datePublished": "2026-09-09", "dateModified": "2026-09-09", "image": "https://svgslid.es/static/blog/img/og-proof.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/customer-proof-points-expiry-google-sheets"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Customer proof points expire. Track them.", "description": "A Google Sheets proof library for customer logos, quotes and case studies, with permission scope and expiry dates, plus a Workspace Studio flow that warns you before a proof point expires.", "datePublished": "2026-09-09", "dateModified": "2026-12-05", "image": "https://svgslid.es/static/blog/img/og-proof.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/customer-proof-points-expiry-google-sheets"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "Customer proof points expire. Track them.", "item": "https://svgslid.es/blog/customer-proof-points-expiry-google-sheets"}]}</script>
   <!-- ld:end -->
 <style>
@@ -272,9 +272,14 @@ a{color:inherit}
 
 <h2 id="risk">The logo strip nobody re-checked</h2>
 <p>A customer agreed to a logo on the website two years ago. Their champion left. The logo is still on the homepage, in four decks and on a printed one-pager. Nobody knows whether the permission covered print.</p>
-<p>Proof points are borrowed. Treat them like anything else with a licence: record the terms, and track the end date.</p>
+<p>Proof points are borrowed. Treat them like anything else with a licence: record the terms, and track the end date. Borrowed proof goes wrong in three ways:</p>
+<ul>
+<li><b>The permission ends</b> and nobody notices.</li>
+<li><b>The scope was narrower than the use.</b> Approved for the website, printed on a one-pager.</li>
+<li><b>Nobody can list the files</b> that carry it, so a withdrawn quote stays in some of them.</li>
+</ul>
 
-<h2 id="sheet">The proof library</h2>
+<h2 id="sheet">Write down the terms, not just the logo</h2>
 <figure><a href="/static/blog/img/proof-columns.png"><picture><source type="image/webp" srcset="/static/blog/img/proof-columns.webp"><img src="/static/blog/img/proof-columns.png" width="2400" height="882" alt="Mockup of a Proof tab with Claim, Customer, Scope, Approved by, Source, Expires, Days left and Used in columns" loading="lazy" decoding="async"></picture></a><figcaption>One row per proof point. Mockup.</figcaption></figure>
 <ul>
 <li><b>Claim:</b> the exact words you use. &ldquo;Cut file transfer tickets by 60%.&rdquo;</li>
@@ -298,22 +303,30 @@ a{color:inherit}
 <p>On September 2, Google added <a href="https://workspaceupdates.googleblog.com/2026/09/automate-drive-gmail-and-google-chat-actions-with-new-steps-in-Workspace-Studio.html">four new Studio steps</a>: Move Drive file, Copy Drive file, Send a Chat reply and Reply to email. Move Drive file lets the same flow move an expired logo file from your shared assets folder to a Retired folder, so nobody drops it into a new deck.</p>
 <p>One constraint to plan around: <a href="https://support.google.com/workspace-studio/answer/16444479">Google&rsquo;s getting-started guide</a> says flows fail on files in shared drives or shared folders, and on spreadsheets that use IMPORTRANGE. Keep the sheet the flow reads private to the flow owner.</p>
 
-<h2 id="assets">On the page</h2>
+<h2 id="assets">Make every use findable</h2>
 <figure><a href="/static/blog/img/proof-on-asset.png"><picture><source type="image/webp" srcset="/static/blog/img/proof-on-asset.webp"><img src="/static/blog/img/proof-on-asset.png" width="2400" height="734" alt="One-pager logo strip with five customer logos; one logo outlined in red with a note that permission expired" loading="lazy" decoding="async"></picture></a><figcaption>An expired logo, caught before the next print run.</figcaption></figure>
 <ul>
 <li><b>Logos as vectors.</b> A customer logo pasted as a PNG goes soft in print and can&rsquo;t be recoloured for a one-colour strip. <a href="/guides/svg-logos-icons-google-slides">Add the logo to Google Slides as an SVG</a> and <a href="/guides/recolor-svg-in-google-slides">recolour it</a> to match the strip.</li>
 <li><b>Tag each logo</b> in its alt text title with the proof row key, such as <code>proof:acme-logo</code>. Then a search, by hand or by script, finds every use.</li>
 <li><b>Quotes keep their attribution</b> exactly as approved: name, title, company.</li>
 </ul>
+<p>Back to the three failures. Days left and the weekly flow catch an ending permission. The Scope column stops a web-only quote reaching print. Used in and the alt-text tag list every file that carries it.</p>
 
 <h2 id="status">What we have tested</h2>
 <ul>
 <li><b>Checked in Sheets:</b> the Days left formula.</li>
 <li><b>Not yet built by us:</b> the Studio flow above. Starter and step names follow Google&rsquo;s help pages; your Studio may label them slightly differently.</li>
 </ul>
+
+<h2 id="rules">Rules of thumb</h2>
+<ul>
+<li><b>Record the scope.</b> Web, print and events are different permissions.</li>
+<li><b>Date every proof point.</b> No end date means a one-year review date.</li>
+<li><b>List every use.</b> When a quote ends, the Used in column says which files to open.</li>
+</ul>
 <p style="font-size:14px;color:var(--mute)">The screens in this post are mockups, not captures of Google&rsquo;s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.</p>
     <p class="byline-end">Joe Gelman is a copywriter and competitive strategist. He also builds <a href="/">SVG to Slides</a>. <a href="/about">About</a></p>
-    <section class="rel"><h2>Related posts</h2><a class="rc" href="/blog/workspace-studio-shared-files-messaging-flow" style="--pc:#E8710A;--pci:#1C1E22;--pct:#B4500A"><span class="pchip">Workspace Studio</span><b>Workspace Studio won't run on shared files. Design around it.</b><span class="d">Oct 13, 2026</span></a><a class="rc" href="/blog/competitor-matrix-google-sheets-gemini-citations" style="--pc:#188038;--pci:#FFFFFF;--pct:#137333"><span class="pchip">Google Sheets</span><b>A competitor matrix where every cell cites its source</b><span class="d">Oct 29, 2026</span></a><a class="rc" href="/blog/google-slides-collateral-messaging-sheet-gemini" style="--pc:#F4B400;--pci:#1C1E22;--pct:#8A5A00"><span class="pchip">Google Slides</span><b>Update Google Slides collateral from one messaging sheet with Gemini</b><span class="d">Nov 9, 2026, updated Nov 10</span></a></section>
+    <section class="rel"><h2>Related posts</h2><a class="rc" href="/blog/workspace-studio-shared-files-messaging-flow" style="--pc:#E8710A;--pci:#1C1E22;--pct:#B4500A"><span class="pchip">Workspace Studio</span><b>Workspace Studio won't run on shared files. Design around it.</b><span class="d">Oct 13, 2026</span></a><a class="rc" href="/blog/competitor-matrix-google-sheets-gemini-citations" style="--pc:#188038;--pci:#FFFFFF;--pct:#137333"><span class="pchip">Google Sheets</span><b>An uncited &ldquo;Yes&rdquo; is worse than a blank. Make every cell cite its source.</b><span class="d">Oct 29, 2026</span></a><a class="rc" href="/blog/google-slides-collateral-messaging-sheet-gemini" style="--pc:#F4B400;--pci:#1C1E22;--pct:#8A5A00"><span class="pchip">Google Slides</span><b>Collateral goes stale one file at a time. Update it from one sheet.</b><span class="d">Nov 9, 2026, updated Nov 10</span></a></section>
     <section class="sources"><h2>Sources</h2><ul><li><a href="https://workspaceupdates.googleblog.com/2026/09/automate-drive-gmail-and-google-chat-actions-with-new-steps-in-Workspace-Studio.html">Automate Drive, Gmail, and Google Chat actions with new steps in Workspace Studio (Google Workspace Updates, Sep 2, 2026)</a></li><li><a href="https://support.google.com/workspace-studio/answer/16444479">Get started with Google Workspace Studio (Workspace Studio Help)</a></li><li><a href="https://support.google.com/workspace-studio/answer/16765661">Guide to Starters &amp; Steps in Workspace Studio</a></li></ul></section>
   </article>
 </main>

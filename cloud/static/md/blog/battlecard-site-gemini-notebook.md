@@ -1,14 +1,17 @@
-# Turn competitive research into a battlecard site
+# A battlecard site takes one prompt. The sources take the work.
 
 *Nov 25, 2026 · svgslid.es blog*
 
 Gemini Notebook builds an interactive site from a notebook's sources when you type “make me a site.” The site is only as good as what you put in, so curate the sources first.
 
 ## TL;DR
+- A generated site is only as good as its sources. Curate the notebook before you type the prompt.
 - Since November 16, Gemini Notebook can turn a notebook’s sources into an interactive site. Type “make me a site” with a description, then open it in a new tab or share it.
 - It’s on the web for users 18 and over, Workspace included. Mobile comes later.
 - For product marketing, the obvious build is a battlecard. Load only checked material: confirmed matrix rows, approved messaging, current proof.
 - Google’s posts don’t cover citations, sharing permissions or whether a site updates. Check all three before sales gets the link.
+
+A battlecard used to take a week of design and a day of arguing about wording. Now the build takes one prompt, which moves all the real work to the step before it: deciding what the notebook is allowed to know.
 
 ## What it does
 
@@ -52,5 +55,11 @@ Ask for changes in the same chat until the structure is right. Then check the wo
 ## What we have tested
 
 - **Not yet tried by us:** interactive sites. Everything about the feature comes from Google’s posts, which give no usage limits.
+
+## Rules of thumb
+
+- **Load only what reps may say.** Confirmed rows, approved lines, current proof.
+- **Check every claim before you share.** Against the matrix, not against the site.
+- **Date the site and name its owner.** Rebuild it when the matrix changes.
 
 The screens in this post are mockups, not captures of Google’s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.

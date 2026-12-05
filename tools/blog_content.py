@@ -16,76 +16,96 @@ POSTS = [
         "slug": "letter-spacing-google-slides",
         "date": "2026-11-07",
         "date_h": "Nov 7, 2026",
-        "updated_h": "Nov 14, 2026",
+        "updated_h": "Dec 5, 2026",
         "read": "4 min read",
-        "jump": ("docs", "<b>Skip ahead:</b> the subtle Google slip-up that hints letter spacing is coming to Docs very soon"),
+        "jump": ("docs", "<b>Skip ahead:</b> the Google help-center change that points to letter spacing in Docs"),
         "kicker": "New in Slides",
         "title": "Letter Spacing in Google Slides: How to Use the New Tracking Control",
-        "h1": "Google Slides finally does letter spacing",
-        "dek": "Tracking has landed in Slides. Here's what it is, how to use it well, and why Docs looks next.",
-        "desc": "Google Slides now has letter spacing (tracking): a toolbar button and Format › Text › Letter spacing, with presets and custom values. How to use it well, plus clues it's coming to Docs.",
+        "h1": "Google Slides finally does letter spacing. Most text shouldn&rsquo;t use it.",
+        "dek": "Slides now has a letter spacing control: a toolbar button, four presets and custom values in points. Use it on capitals and big headlines. Leave everything else at 0.",
+        "desc": "Google Slides now has letter spacing (tracking): a toolbar button and Format › Text › Letter spacing, with presets and custom values. Where to use it, where not to, and why Docs looks next.",
         "hero": ("hero-letter-spacing", "Close-up of the new Letter spacing button in the Google Slides toolbar, with cursor and tooltip"),
         "og": "og-letter-spacing.png",
         "tldr": [
-            "Slides now has <b>letter spacing</b>, which type designers call <b>tracking</b>.",
-            "Find it in the toolbar (the <b>|A|</b> button next to line spacing) or <b>Format › Text › Letter spacing</b>.",
-            "Presets: <b>6, 3, 0, &minus;1.5</b>, plus <b>Custom spacing</b>.",
-            "Docs&rsquo; help center already documents it. The Docs editor doesn&rsquo;t show it yet.",
+            "Use letter spacing on <b>all caps</b> and <b>large headlines</b>. Leave body text at 0: fonts are already spaced for reading sizes.",
+            "Letter spacing is <b>tracking</b>: the same extra space after every letter in a selection. Kerning and leading are different controls.",
+            "It&rsquo;s the <b>|A|</b> button next to line spacing, and <b>Format › Text › Letter spacing</b>. Presets are 6, 3, 0 and &minus;1.5. Custom values are in points.",
+            "Google&rsquo;s Docs help center documented the same control by Oct 12, 2026. The Docs editor didn&rsquo;t have it when we checked on Nov 7.",
         ],
         "body": f"""
-<p><b>Hat tip:</b> <a href="{MERAKI}">Meraki Theory</a>, a presentation design agency, wrote about letter spacing in Google Slides first, on Oct 18. Their guide includes a workaround tool for accounts that don&rsquo;t have the control yet.</p>
-<h2 id="tracking">Tracking, not leading</h2>
-<p>Three spacing ideas get mixed up constantly, so let&rsquo;s pin them down.</p>
+<p>People asked for letter spacing in Slides for years, mostly to fix headlines that looked typed rather than set. Now it&rsquo;s here, and the most useful thing to know is where not to use it.</p>
+<p>Slides now has a letter spacing control in the toolbar and in the Format menu. <a href="{MERAKI}">Meraki Theory</a>, a presentation design agency, wrote about it first, on Oct 18, 2026. Their guide includes a workaround for accounts that don&rsquo;t have the control yet.</p>
+
+<h2 id="tracking">Letter spacing is tracking, not kerning or leading</h2>
+<p>Three spacing ideas get confused, and only one of them is new:</p>
 <ul>
-<li><b>Tracking</b> adds or removes the same space after every letter in a selection. This is the new control.</li>
-<li><b>Kerning</b> fixes the gap between one specific pair, like <i>AV</i>. The font handles it. Slides doesn&rsquo;t expose it.</li>
-<li><b>Leading</b> is the space between lines. In Slides that&rsquo;s the line spacing button right next door.</li>
+<li><b>Tracking</b> adds or removes the same space after every letter in a selection. This is the new control. Google calls it <i>letter spacing</i>.</li>
+<li><b>Kerning</b> adjusts the gap between one specific pair of letters, like <i>AV</i>. The font defines it. Slides doesn&rsquo;t expose it.</li>
+<li><b>Leading</b> is the space between lines. In Slides, that&rsquo;s the line spacing button next door.</li>
 </ul>
-{{fig:tracking-kerning-leading|Diagram comparing tracking, kerning and leading|Tracking is a run-wide setting. Kerning is per pair. Leading is vertical.}}
-<p>Google calls it <i>letter spacing</i>. Same thing. If a brand guide says &ldquo;track +50,&rdquo; this is the knob.</p>
+{{fig:tracking-kerning-leading|Diagram comparing tracking, kerning and leading|Tracking applies to a whole run. Kerning is per pair. Leading is vertical.}}
+<p>If a brand guide says &ldquo;track +50&rdquo;, this is the control it means. The units differ, though. See the next section.</p>
 
 <h2 id="where">Where it lives</h2>
-<p>Select text or a whole text box. The new button sits between line spacing and bullets.</p>
-{{fig:toolbar-letter-spacing|The Letter spacing button in the Google Slides toolbar with its tooltip|Toolbar: the |A| button, tooltip &ldquo;Letter spacing.&rdquo;}}
-<p>Prefer menus? It&rsquo;s also under <b>Format › Text › Letter spacing</b>, with the same presets.</p>
+<p>Select text, or click the edge of a text box to select all of it. The button sits between line spacing and bullets.</p>
+{{fig:toolbar-letter-spacing|The Letter spacing button in the Google Slides toolbar with its tooltip|Toolbar: the |A| button, tooltip &ldquo;Letter spacing&rdquo;.}}
+<p>The same presets are under <b>Format › Text › Letter spacing</b>.</p>
 {{fig:format-text-letter-spacing|Format menu, Text submenu, Letter spacing submenu showing 6, 3, 0, -1.5 and Custom spacing|Format › Text › Letter spacing.}}
 
-<h2 id="presets">The presets, decoded</h2>
-<p>Four presets cover most jobs. Positive opens text up. Negative pulls it in.</p>
-{{fig:letter-spacing-presets|Letter spacing menu with presets 6, 3, 0 and -1.5, each annotated with a use case|Our rule of thumb for each preset.}}
-<p><b>Custom spacing</b> takes any value, including decimals and negatives. The dialog shows no unit. It&rsquo;s points, so the same value looks bigger on small type.</p>
+<h2 id="presets">Values are points, so small type moves more</h2>
+<p>Positive values open text up. Negative values pull it in. The four presets cover most jobs:</p>
+{{fig:letter-spacing-presets|Letter spacing menu with presets 6, 3, 0 and -1.5, each annotated with a use case|What we use each preset for.}}
+<p><b>Custom spacing</b> takes any value, including decimals and negatives. The dialog shows no unit, but the value is in points. A fixed amount of space is a bigger share of a small letter than a large one, so +3 on 10 pt type is far more visible than +3 on 60 pt type. Brand guides usually give tracking in thousandths of an em, which scales with the type size. Convert per size instead of copying the number.</p>
+{{fig:custom-letter-spacing|Custom letter spacing dialog with a value of 4 entered|Custom spacing: type a value, click Apply.}}
 <p><b>Update, Nov 14:</b> letter spacing survives PDF export exactly, kerning included. <a href="/blog/letter-spacing-google-slides-pdf-export">We tested 10 fonts at six sizes</a>.</p>
-{{fig:custom-letter-spacing|Custom letter spacing dialog with a value of 4 entered|Custom spacing: type a value, hit Apply.}}
 
-<h2 id="tips">Use it like a designer</h2>
-<p><b>1. Open up all caps.</b> Capitals are designed to sit next to lowercase. Set alone, they feel cramped. A little air fixes it. This is the single best use of the feature.</p>
-{{fig:caps-0-vs-3|QUARTERLY REVIEW at 0 letter spacing versus +3|All caps at 0 vs. +3. The tracked version reads calmer and more deliberate.}}
-<p><b>2. Tighten big headlines, slightly.</b> Display sizes look loose at default spacing. A small negative value makes a headline feel set, not typed.</p>
-{{fig:headline-0-vs-neg|Revenue is up 42% at 0 letter spacing versus -1.5|A display headline at 0 vs. &minus;1.5. Subtle up close, obvious from the back of the room.}}
-<p><b>3. Leave body text at 0.</b> Fonts are spaced for reading sizes already. Tracking paragraphs only slows people down.</p>
-<p><b>4. The bigger the type, the tighter. The smaller, the looser.</b> That&rsquo;s the whole philosophy in one line.</p>
-<p><b>5. Watch the reflow.</b> Positive values widen every line. Recheck line breaks, and make sure text doesn&rsquo;t spill out of its box.</p>
-<p><b>6. Pick one value per role.</b> Eyebrows at +3, headlines at &minus;1.5, everything else at 0. Consistency is what reads as polish.</p>
-<p><b>7. Check it in Present mode.</b> Spacing that looks right at 50% zoom can look different full screen.</p>
+<h2 id="tips">Where it helps, and where it hurts</h2>
+<p><b>It helps all caps.</b> Capitals are designed to sit next to lowercase letters. Set on their own, they look cramped. A little space fixes it. This is the best use of the control.</p>
+{{fig:caps-0-vs-3|QUARTERLY REVIEW at 0 letter spacing versus +3|All caps at 0 and at +3. The tracked version reads calmer.}}
+<p><b>It helps big headlines, in the other direction.</b> Display sizes look loose at the default. A small negative value makes a headline look set rather than typed.</p>
+{{fig:headline-0-vs-neg|Revenue is up 42% at 0 letter spacing versus -1.5|A display headline at 0 and at &minus;1.5. Subtle up close, obvious from the back of the room.}}
+<p>The general rule: the bigger the type, the tighter. The smaller, the looser.</p>
+<p>It hurts in three places:</p>
+<ul>
+<li><b>Body text.</b> Fonts are already spaced for reading sizes. Tracked paragraphs read more slowly.</li>
+<li><b>Fitted text boxes.</b> Positive values widen every line. Text that fit at 0 can wrap differently or spill out of its box.</li>
+<li><b>Mixed values.</b> Three slightly different spacings on three slides look like mistakes. Pick one value per role.</li>
+</ul>
+<p>Check the result in Present mode. Spacing that looks right at 50% zoom can look different full screen.</p>
 
 <h2 id="how">Step by step</h2>
 <ol class="steps">
 <li>Select the text, or click the edge of a text box to select all of it.</li>
 <li>Click <b>Letter spacing</b> (<b>|A|</b>) in the toolbar, or go to <b>Format › Text › Letter spacing</b>.</li>
 <li>Pick <b>6</b>, <b>3</b>, <b>0</b> or <b>&minus;1.5</b>.</li>
-<li>Or choose <b>Custom spacing</b>, enter a value, and click <b>Apply</b>.</li>
+<li>Or choose <b>Custom spacing</b>, enter a value and click <b>Apply</b>.</li>
 <li>To reset, select the text and choose <b>0</b>.</li>
 </ol>
 
-<h2 id="docs">The slip-up that points to Docs</h2>
-<p><b>Clue 1: the Docs help center already explains it.</b> Google&rsquo;s Docs article <a href="{HELP}">Change how paragraphs &amp; fonts look</a> now has an &ldquo;Adjust letter spacing&rdquo; section. It covers text, text boxes and tables, with the same toolbar button and menu path as Slides.</p>
+<h2 id="docs">Docs is probably next</h2>
+<p>Four pieces of evidence, none of them an announcement:</p>
+<p><b>1. The Docs help center already explains it.</b> Google&rsquo;s Docs article <a href="{HELP}">Change how paragraphs &amp; fonts look</a> has an &ldquo;Adjust letter spacing&rdquo; section. It covers text, text boxes and tables, with the same toolbar button and menu path as Slides.</p>
 {{fig:docs-help-letter-spacing|Docs Editors Help article section titled Adjust letter spacing with steps|The new section in the Docs help article.}}
-<p><b>Clue 2: it&rsquo;s new.</b> The Wayback Machine shows the section missing on <a href="{WB_BEFORE}">Oct 5, 2026</a> and present by <a href="{WB_AFTER}">Oct 12, 2026</a>. Earlier captures in July, August and September don&rsquo;t have it either. (<a href="{WB_INDEX}">All captures</a>.)</p>
+<p><b>2. The section is new.</b> The Wayback Machine shows it missing on <a href="{WB_BEFORE}">Oct 5, 2026</a> and present on <a href="{WB_AFTER}">Oct 12, 2026</a>. July, August and September captures don&rsquo;t have it either. (<a href="{WB_INDEX}">All captures</a>.)</p>
 {{fig:wayback-oct5-vs-oct12|Two Wayback Machine snapshots of the help article: Oct 5 without letter spacing, Oct 12 with it|Same article, one week apart.}}
-<p><b>Clue 3: the editor isn&rsquo;t there yet.</b> As of today, <b>Format › Text</b> in Docs still stops at Size and Capitalization. Help articles often go up ahead of a staged rollout.</p>
-{{fig:docs-format-text-today|Google Docs Format, Text submenu without a Letter spacing option|Google Docs today: no letter spacing in the menu (checked Nov 7, 2026).}}
-<p><b>Clue 4: precedent.</b> When Google added custom line spacing in 2019, it <a href="{LINE_2019}">shipped to Docs and Slides together</a>. Shared text features tend to travel as a pair.</p>
-<p><b>Our read:</b> strong signal, not a promise. We haven&rsquo;t found a Workspace Updates announcement yet. We&rsquo;ll update this post when Docs gets the button.</p>
+<p><b>3. The editor doesn&rsquo;t have it yet.</b> On Nov 7, 2026, <b>Format › Text</b> in Docs still stopped at Size and Capitalization. Help articles often go up before a staged rollout reaches everyone.</p>
+{{fig:docs-format-text-today|Google Docs Format, Text submenu without a Letter spacing option|Google Docs on Nov 7, 2026: no letter spacing in the menu.}}
+<p><b>4. Precedent.</b> When Google added custom line spacing in 2019, it <a href="{LINE_2019}">shipped to Docs and Slides together</a>.</p>
+<p>That&rsquo;s a strong signal, not a promise. We haven&rsquo;t found a Workspace Updates announcement. We&rsquo;ll update this post when Docs gets the button.</p>
+
+<h2 id="status">What we have tested</h2>
+<ul>
+<li><b>In Slides, Nov 7, 2026:</b> the toolbar button, the menu path, the four presets and the custom dialog, as shown in the figures.</li>
+<li><b>In Docs, Nov 7, 2026:</b> the Format › Text menu, without the control.</li>
+<li><b>Nov 14, 2026:</b> <a href="/blog/letter-spacing-google-slides-pdf-export">PDF export</a>, 10 fonts at six sizes.</li>
+</ul>
+
+<h2 id="rules">Rules of thumb</h2>
+<ul>
+<li><b>Open up capitals.</b> +3 for eyebrows and labels set in all caps.</li>
+<li><b>Tighten display headlines.</b> &minus;1.5 at large sizes, never on body text.</li>
+<li><b>Set one value per role.</b> Then check line breaks in Present mode.</li>
+</ul>
 """,
         "sources": [
             ("How to Change Letter Spacing in Google Slides (Meraki Theory, Oct 18, 2026)", MERAKI),
@@ -94,48 +114,6 @@ POSTS = [
             ("Wayback Machine capture, Oct 12, 2026 (letter spacing present)", WB_AFTER),
             ("Better line spacing support for branding in Google Docs and Slides (Sept 2019)", LINE_2019),
         ],
-        "md": f"""# Google Slides finally does letter spacing
-
-*Nov 7, 2026 · svgslid.es blog*
-
-Tracking has landed in Google Slides. Here's what it is, how to use it well, and why Docs looks next.
-
-Hat tip: Meraki Theory, a presentation design agency, wrote about letter spacing in Google Slides first, on Oct 18, 2026 ({MERAKI}). Their guide includes a workaround tool for accounts without the control.
-
-## TL;DR
-- Slides now has **letter spacing**, which type designers call **tracking**.
-- Toolbar: the **|A|** button next to line spacing. Menu: **Format › Text › Letter spacing**.
-- Presets: **6, 3, 0, −1.5**, plus **Custom spacing** (any value, decimals and negatives allowed; no unit shown, but it's points).
-- Update, Nov 14: letter spacing survives PDF export exactly, kerning included. Test: https://svgslid.es/blog/letter-spacing-google-slides-pdf-export
-- The Docs help center documents it; the Docs editor doesn't show it yet (as of Nov 7, 2026).
-
-## Tracking vs. kerning vs. leading
-- Tracking: same space added/removed after every letter in a selection (the new control).
-- Kerning: space between one specific pair (e.g. AV); set by the font, not exposed in Slides.
-- Leading: space between lines; the line spacing button.
-
-## Tips
-1. Open up all-caps text and small labels (+3 to +6).
-2. Tighten large display headlines slightly (−1.5).
-3. Leave body text at 0.
-4. Bigger type → tighter; smaller type → looser.
-5. Positive values widen lines: recheck line breaks and text box overflow.
-6. One value per role (eyebrow, headline, body) for consistency.
-7. Check in Present mode.
-
-## Steps
-1. Select text or a whole text box.
-2. Click Letter spacing (|A|) in the toolbar, or Format › Text › Letter spacing.
-3. Pick 6, 3, 0 or −1.5. Or choose Custom spacing, enter a value, Apply.
-4. Reset by choosing 0.
-
-## The slip-up that points to Docs
-- Docs help article "Change how paragraphs & fonts look" ({HELP}) now has an "Adjust letter spacing" section (text, text boxes, tables; toolbar button and Format › Text › Letter spacing).
-- Wayback Machine: absent on Oct 5, 2026 ({WB_BEFORE}); present Oct 12, 2026 ({WB_AFTER}). Not in July–September captures.
-- Docs editor Format › Text menu has no Letter spacing yet (checked Nov 7, 2026).
-- Precedent: custom line spacing shipped to Docs and Slides together in Sept 2019 ({LINE_2019}).
-- No Workspace Updates announcement found yet. Strong signal, not a promise.
-""",
     },
 ]
 
@@ -160,6 +138,13 @@ for _p in POSTS:
     if _p["slug"] == "messaging-workshop-brand-style-sheet-google-sheets":
         _p.setdefault("order", 1)
 POSTS.sort(key=lambda p: (p["date"], p.get("order", 0)), reverse=True)
+
+# The four hand-built posts get the same generated markdown twin as the rest, so it can't drift from the HTML.
+from blog_workspace import _md as _auto_md
+for _p in POSTS:
+    if _p["slug"] in ("letter-spacing-google-slides", "letter-spacing-google-slides-pdf-export",
+                      "google-slides-collateral-messaging-sheet-gemini", "messaging-workshop-brand-style-sheet-google-sheets"):
+        _p["md"] = _auto_md(_p)
 
 
 # Search-result title and description, where the on-page ones run past what

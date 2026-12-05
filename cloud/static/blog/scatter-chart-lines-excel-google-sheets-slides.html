@@ -268,7 +268,9 @@ a{color:inherit}
     
     
     <div class="herofig"><picture><source type="image/webp" srcset="/static/blog/img/hero-scatter.webp"><img src="/static/blog/img/hero-scatter.png" width="2400" height="1260" alt="Scatter chart with straight lines and markers: one series in a solid brand colour, a comparison series dashed in grey" decoding="async"></picture></div>
-    <div class="tldr"><b class="h">TL;DR</b><ul><li>December 2: four new scatter types in Sheets, with <b>straight or smooth lines</b>, with or without markers. Marker-only scatter charts were already there.</li><li>Per series you can set dash type, colour, opacity, thickness and point size.</li><li>Excel scatter charts with lines used to arrive as markers only. All five types, and mixed styles per series, now carry over on import and export.</li><li>Draw lines only when the points have an order. Then link the chart into Slides, or redraw it as native shapes for a customer deck.</li></ul></div>
+    <div class="tldr"><b class="h">TL;DR</b><ul><li>A line on a scatter chart says the points come in order. Use one only when they do.</li><li>December 2: four new scatter types in Sheets, with <b>straight or smooth lines</b>, with or without markers. Marker-only scatter charts were already there.</li><li>Per series you can set dash type, colour, opacity, thickness and point size.</li><li>Excel scatter charts with lines used to arrive as markers only. All five types, and mixed styles per series, now carry over on import and export.</li><li>Draw lines only when the points have an order. Then link the chart into Slides, or redraw it as native shapes for a customer deck.</li></ul></div>
+
+<p>Lines on a scatter chart look like decoration. They&rsquo;re a claim: that your points come in order. Sheets can now draw them, and Excel files finally keep them.</p>
 
 <h2 id="what">What changed</h2>
 <p>Google <a href="https://workspaceupdates.googleblog.com/2026/12/create-and-import-scatter-charts-with-straight-and-smooth-lines-in-Google-Sheets.html">added four scatter chart types to Sheets</a>: smooth lines and markers, smooth lines only, straight lines and markers, straight lines only. The chart editor gained per-series styling for dash type, colour, opacity, thickness and point size.</p>
@@ -300,12 +302,19 @@ a{color:inherit}
 <ul>
 <li><b>Not yet tried by us:</b> the new scatter types or an Excel round trip. The details come from Google&rsquo;s announcement.</li>
 </ul>
+
+<h2 id="rules">Rules of thumb</h2>
+<ul>
+<li><b>Draw lines only when x has an order.</b> Time, size, price, dose.</li>
+<li><b>Use straight lines unless the data is continuous.</b> Smooth lines invent values between your points.</li>
+<li><b>Colour one series.</b> Grey and dash the rest.</li>
+</ul>
 <p style="font-size:14px;color:var(--mute)">The screens in this post are mockups, not captures of Google&rsquo;s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.</p>
     <div class="endcta">
       <p><b>Building decks with real design assets?</b> SVG to Slides drops SVG logos and icons into Google Slides as native, editable shapes &mdash; recolor any part, no PNG blur. Free forever. Every feature, no daily cap, no account, no Pro tier.</p>
       <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi?utm_source=svgslid.es&amp;utm_medium=web&amp;utm_campaign=blog-scatter-chart-lines-excel-google-sheets-slides&amp;utm_content=post-end" data-cta="post-end"><img src="/static/chrome-glyph.svg" alt="">Add to Chrome &mdash; free</a>
     </div>
-    <section class="rel"><h2>Related posts</h2><a class="rc" href="/blog/on-brand-charts-google-slides" style="--pc:#188038;--pci:#FFFFFF;--pct:#137333"><span class="pchip">Google Sheets</span><b>On-brand charts in Slides, from Sheets data to native shapes</b><span class="d">Oct 26, 2026</span></a><a class="rc" href="/blog/google-slides-mcp-server-ai-agents-shapes" style="--pc:#F4B400;--pci:#1C1E22;--pct:#8A5A00"><span class="pchip">Google Slides</span><b>Your AI agent can edit Slides now. Here's what it can draw.</b><span class="d">Dec 1, 2026</span></a><a class="rc" href="/blog/competitor-matrix-google-sheets-gemini-citations" style="--pc:#188038;--pci:#FFFFFF;--pct:#137333"><span class="pchip">Google Sheets</span><b>A competitor matrix where every cell cites its source</b><span class="d">Oct 29, 2026</span></a></section>
+    <section class="rel"><h2>Related posts</h2><a class="rc" href="/blog/on-brand-charts-google-slides" style="--pc:#188038;--pci:#FFFFFF;--pct:#137333"><span class="pchip">Google Sheets</span><b>Sheets keeps adding chart types. None of them look like your brand.</b><span class="d">Oct 26, 2026</span></a><a class="rc" href="/blog/google-slides-mcp-server-ai-agents-shapes" style="--pc:#F4B400;--pci:#1C1E22;--pct:#8A5A00"><span class="pchip">Google Slides</span><b>Your AI agent can edit Slides now. Here's what it can draw.</b><span class="d">Dec 1, 2026</span></a><a class="rc" href="/blog/competitor-matrix-google-sheets-gemini-citations" style="--pc:#188038;--pci:#FFFFFF;--pct:#137333"><span class="pchip">Google Sheets</span><b>An uncited &ldquo;Yes&rdquo; is worse than a blank. Make every cell cite its source.</b><span class="d">Oct 29, 2026</span></a></section>
     <section class="sources"><h2>Sources</h2><ul><li><a href="https://workspaceupdates.googleblog.com/2026/12/create-and-import-scatter-charts-with-straight-and-smooth-lines-in-Google-Sheets.html">Create and import scatter charts with straight and smooth lines in Google Sheets (Google Workspace Updates, Dec 2, 2026)</a></li><li><a href="https://support.google.com/docs/answer/9143294">Scatter charts (Google Docs Editors Help)</a></li><li><a href="https://workspaceupdates.googleblog.com/2026/07/create-and-import-scatter-charts-with-multiple-x-series-in-Google-Sheets.html">Create and import scatter charts with multiple x-series in Google Sheets (Google Workspace Updates, Jul 29, 2026)</a></li></ul></section>
   </article>
 </main>

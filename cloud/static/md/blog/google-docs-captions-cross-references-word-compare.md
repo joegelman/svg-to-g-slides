@@ -1,16 +1,17 @@
-# Number the figures. Compare the Word redline.
+# By draft three, “see Figure 2” points at the wrong figure.
 
 *Nov 25, 2026 · svgslid.es blog*
 
 Two Docs updates from mid-November fix the parts of brief writing that used to be manual: figure numbers that drift, and client edits that come back as .docx.
 
 ## TL;DR
+- Hand-typed figure numbers drift, and Word redlines used to need converting. Docs now handles both.
 - Docs now has inline captions that renumber themselves, cross-references whose text follows the caption, and a table of captions. All under Insert › Page elements, for every user.
 - Compare documents now takes Microsoft Word (.docx) files without converting them. Tools › Compare documents.
 - In a brief: caption every figure and table, and refer to them only by cross-reference.
 - When a client returns a .docx, compare it against your Doc and work through the differences as suggestions.
 
-## Figures that renumber themselves
+## Captions that renumber themselves
 
 A solution brief goes through five drafts. Somewhere around draft three, a new diagram goes in at the top and “see Figure 2” now points at the wrong thing.
 On November 18, Google added three features to Docs (https://workspaceupdates.googleblog.com/2026/11/add-inline-captions-cross-references-and-tables-of-captions-in-Google-Docs.html):
@@ -54,5 +55,11 @@ Docs could already open and edit Word files without converting them. Compare doc
 
 - **Not yet tried by us:** captions, cross-references or .docx compare. Menu paths and behaviour come from Google’s announcements.
 - **Availability, per Google:** captions are available to all Workspace customers and personal accounts. Word compare is on by default, with no admin setting.
+
+## Rules of thumb
+
+- **Caption with the claim.** “Transfers finish without an IT ticket”, not “Diagram”.
+- **Refer only by cross-reference.** Never type “Figure 3” by hand.
+- **Compare before you accept.** Every changed number goes back to the messaging sheet first.
 
 The screens in this post are mockups, not captures of Google’s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.

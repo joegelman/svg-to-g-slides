@@ -10,7 +10,9 @@ Workspace MCP servers are generally available, Slides included. An agent gets th
 - No request draws an arbitrary vector path. Icons, logos and custom diagrams come in as images, or not at all. That’s the job SVG to Slides does.
 - From February 1, 2027, Google requires AI agents to use the MCP servers or the CLI instead of calling Workspace REST APIs directly.
 
-## What went GA
+The pitch for AI agents in Slides is a finished deck from one prompt. What an agent can actually put on a slide is decided by a list of request types, and the list is shorter than the pitch.
+
+## What became generally available
 
 On November 24, Google made Workspace MCP servers and the Workspace CLI generally available (https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html). The MCP servers are Google-hosted and let cloud and web-based AI agents call ready-made tools in Gmail, Drive, Docs, Sheets, Slides, Calendar, Chat and Tasks. The CLI does the same for agents that run in a terminal.
 Admins get controls under Security › API Controls: which agents can connect, which actions need a person to confirm, and audit logs of what agents did.
@@ -68,5 +70,11 @@ Google’s post says AI agents “or similar access tools” must use the MCP se
 
 - **Checked:** the `update_presentation` schema as an MCP client receives it, from an agent session connected to Google Slides.
 - **Not yet run by us:** a drawing session through the MCP server.
+
+## Rules of thumb
+
+- **Give agents structure and words.** Layout, text, tables and preset shapes.
+- **Bring vectors in as shapes.** Icons and logos through SVG to Slides, not as pictures.
+- **Work on a copy, then diff.** Before an agent touches a deck someone will present.
 
 The screens in this post are mockups, not captures of Google’s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.

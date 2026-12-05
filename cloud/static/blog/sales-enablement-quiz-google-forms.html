@@ -34,8 +34,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Certify reps on the new message with a Forms quiz", "description": "Turn approved product messaging into a Google Forms quiz for sales enablement, with Gemini's new quiz generation or a short Apps Script that uses retired lines as wrong answers.", "datePublished": "2026-08-04", "dateModified": "2026-08-04", "image": "https://svgslid.es/static/blog/img/og-quiz.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/sales-enablement-quiz-google-forms"}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "Certify reps on the new message with a Forms quiz", "item": "https://svgslid.es/blog/sales-enablement-quiz-google-forms"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The deck changed. What reps say didn't.", "description": "Turn approved product messaging into a Google Forms quiz for sales enablement, with Gemini's new quiz generation or a short Apps Script that uses retired lines as wrong answers.", "datePublished": "2026-08-04", "dateModified": "2026-12-05", "image": "https://svgslid.es/static/blog/img/og-quiz.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/sales-enablement-quiz-google-forms"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "The deck changed. What reps say didn't.", "item": "https://svgslid.es/blog/sales-enablement-quiz-google-forms"}]}</script>
   <!-- ld:end -->
 <style>
 html{scroll-behavior:smooth}
@@ -262,17 +262,19 @@ a{color:inherit}
   <article class="post" style="--pc:#7248B9;--pci:#FFFFFF;--pct:#6A3FB0">
     <p class="crumb" style="margin:0"><a href="/blog">Blog</a></p>
     <div class="kick"><span class="pchip">Google Forms</span>Sales enablement</div>
-    <h1>Certify reps on the new message with a Forms quiz</h1>
+    <h1>The deck changed. What reps say didn't.</h1>
     <p class="dek">A launch isn't landed until the people selling it can say it. Build a short quiz from the messaging, score it in Sheets, and follow up with whoever missed.</p>
     <p class="meta"><time datetime="2026-08-04">Aug 4, 2026</time> &middot; 3 min read &middot; Joe Gelman</p>
     
     
     <div class="herofig"><picture><source type="image/webp" srcset="/static/blog/img/hero-quiz.webp"><img src="/static/blog/img/hero-quiz.png" width="2400" height="1260" alt="Google Forms quiz question asking which line leads the SSO story, with the approved line selected" decoding="async"></picture></div>
-    <div class="tldr"><b class="h">TL;DR</b><ul><li>Since July 30, <b>Help me create</b> in Google Forms can generate a quiz, with correct answers, from a prompt and files.</li><li>The best wrong answers are your own retired lines. They are plausible because you used to say them.</li><li>Score in Sheets, set a pass mark, and follow up one to one.</li><li>Keep it to ten questions. It checks recall of the message, not product knowledge.</li></ul></div>
+    <div class="tldr"><b class="h">TL;DR</b><ul><li>A launch isn&rsquo;t done until reps can say the new message. Ten questions show who can.</li><li>Since July 30, <b>Help me create</b> in Google Forms can generate a quiz, with correct answers, from a prompt and files.</li><li>The best wrong answers are your own retired lines. They are plausible because you used to say them.</li><li>Score in Sheets, set a pass mark, and follow up one to one.</li><li>Keep it to ten questions. It checks recall of the message, not product knowledge.</li></ul></div>
 
 <h2 id="why">A message nobody can repeat isn't launched</h2>
+<p>Enablement usually measures attendance: who came to the session, who opened the deck. Attendance doesn&rsquo;t tell you who can say the new message.</p>
 <p>Product marketing ships the new positioning, the deck, the one-pager. Two weeks later a rep describes the product the old way on a call. The assets changed. The words in people&rsquo;s mouths didn&rsquo;t.</p>
 <p>A ten-question quiz after the enablement session tells you who has the new message and who needs a second pass. Google Forms has done quizzes for years. What changed is how fast you can build one.</p>
+<p>A quiz fails in three ways. The wrong answers are so obviously wrong that everyone passes. The questions test details nobody needs to say. Or the results go on a leaderboard, and a check becomes a contest.</p>
 
 <h2 id="gemini">Route 1: let Gemini draft the quiz</h2>
 <p>On July 30, Google announced that <a href="https://workspaceupdates.googleblog.com/2026/07/use-gemini-in-google-forms-to-quickly-create-a-new-quiz.html">Help me create in Google Forms now generates quizzes</a>. You describe the quiz in a prompt and point it at files, including PDFs. Gemini drafts the questions, sets quiz settings and marks the correct answers.</p>
@@ -315,15 +317,23 @@ function shuffle(a) {
 <li><b>Follow up one to one.</b> A short call beats a public leaderboard.</li>
 <li><b>Re-run after a change.</b> When a line changes, it moves to a Retired column and becomes a wrong answer in the next quiz.</li>
 </ul>
+<p>Back to the three failures. Retired lines make wrong answers people actually pick. Ten questions, all about lines, keep the quiz on the message. One-to-one follow-up keeps it a check.</p>
 
 <h2 id="status">What we have tested</h2>
 <ul>
 <li><b>Not yet run by us:</b> the script above. It is written against the FormApp reference. Run it on a copy of your sheet first.</li>
 <li><b>Not yet tried by us:</b> quiz generation with Help me create. Our account did not have it when we wrote this.</li>
 </ul>
+
+<h2 id="rules">Rules of thumb</h2>
+<ul>
+<li><b>Use retired lines as wrong answers.</b> They&rsquo;re what reps will say if the new line didn&rsquo;t stick.</li>
+<li><b>Ask about lines, not details.</b> Ten questions, all on the message.</li>
+<li><b>Follow up one to one.</b> A miss is a conversation, not a ranking.</li>
+</ul>
 <p style="font-size:14px;color:var(--mute)">The screens in this post are mockups, not captures of Google&rsquo;s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.</p>
     <p class="byline-end">Joe Gelman is a copywriter and competitive strategist. He also builds <a href="/">SVG to Slides</a>. <a href="/about">About</a></p>
-    <section class="rel"><h2>Related posts</h2><a class="rc" href="/blog/messaging-workshop-brand-style-sheet-google-sheets" style="--pc:#7248B9;--pci:#FFFFFF;--pct:#6A3FB0"><span class="pchip">Google Forms</span><b>Run a messaging workshop in Google Forms and build a brand style sheet in Google Sheets</b><span class="d">Nov 9, 2026, updated Nov 10</span></a><a class="rc" href="/blog/gemini-skills-messaging-recipes" style="--pc:#3B5BDB;--pci:#FFFFFF;--pct:#3B5BDB"><span class="pchip">Gemini</span><b>Turn your messaging recipes into Gemini skills</b><span class="d">Oct 8, 2026</span></a><a class="rc" href="/blog/workspace-studio-shared-files-messaging-flow" style="--pc:#E8710A;--pci:#1C1E22;--pct:#B4500A"><span class="pchip">Workspace Studio</span><b>Workspace Studio won't run on shared files. Design around it.</b><span class="d">Oct 13, 2026</span></a></section>
+    <section class="rel"><h2>Related posts</h2><a class="rc" href="/blog/messaging-workshop-brand-style-sheet-google-sheets" style="--pc:#7248B9;--pci:#FFFFFF;--pct:#6A3FB0"><span class="pchip">Google Forms</span><b>The messaging sheet is the easy half. Write down what feeds it.</b><span class="d">Nov 9, 2026, updated Nov 10</span></a><a class="rc" href="/blog/gemini-skills-messaging-recipes" style="--pc:#3B5BDB;--pci:#FFFFFF;--pct:#3B5BDB"><span class="pchip">Gemini</span><b>Your copy rules live in a doc nobody opens. Make them skills.</b><span class="d">Oct 8, 2026</span></a><a class="rc" href="/blog/workspace-studio-shared-files-messaging-flow" style="--pc:#E8710A;--pci:#1C1E22;--pct:#B4500A"><span class="pchip">Workspace Studio</span><b>Workspace Studio won't run on shared files. Design around it.</b><span class="d">Oct 13, 2026</span></a></section>
     <section class="sources"><h2>Sources</h2><ul><li><a href="https://workspaceupdates.googleblog.com/2026/07/use-gemini-in-google-forms-to-quickly-create-a-new-quiz.html">Use Gemini in Google Forms to quickly create a new quiz (Google Workspace Updates, Jul 30, 2026)</a></li><li><a href="https://developers.google.com/apps-script/reference/forms">Forms Service reference (Google Apps Script)</a></li></ul></section>
   </article>
 </main>

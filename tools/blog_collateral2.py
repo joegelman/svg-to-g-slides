@@ -21,9 +21,16 @@ PAGE_PROD = "https://docs.google.com/presentation/d/1cG0kRn9CByAw4vw6dv9H9lJBDx8
 PART1 = "/blog/google-slides-collateral-messaging-sheet-gemini"
 
 BODY = """
+<p>A messaging sheet that pushes lines into every deck sounds like the whole job. It&rsquo;s the easy half. <a href="%PART1%">Part 1</a> built that sheet and showed how its lines reach Google Slides&trade; assets, and it quietly assumed the briefs were already written.</p>
+<p>They usually aren&rsquo;t. Upstream of the deck, three things go wrong:</p>
+<ul>
+<li><b>Briefs get invented per asset.</b> Each one-pager restates the product from scratch, because there is no agreed list of messages to take from.</li>
+<li><b>The brand lives in someone&rsquo;s head.</b> Fonts, colours and voice are known to two people. Everyone else guesses, and a script can&rsquo;t guess at all.</li>
+<li><b>Graphics are pasted pictures.</b> Icons and product screens go in as images, so they can&rsquo;t be recoloured or updated with the copy.</li>
+</ul>
+
 <h2 id="what">What part 2 adds</h2>
-<p><a href="%PART1%">Part 1</a> set up a messaging sheet and showed how to push its lines into Google Slides&trade; assets. It started with the briefs already written.</p>
-<p>This part covers what comes before and beside that sheet:</p>
+<p>This part covers what comes before and beside the messaging sheet:</p>
 <ul>
 <li><b>A workshop, run as a Google Form</b>, that collects the raw material for the messaging.</li>
 <li><b>A messaging architecture</b>: five levels of message, drafted from the workshop answers. It supplies the briefs for the Messages tab.</li>
@@ -34,7 +41,7 @@ BODY = """
 </ul>
 {fig:flow-workshop-to-assets|Flow diagram: workshop form, workshop tab, architecture, messages, assets, with the brand style sheet and its export block feeding fonts, sizes and colours by role|The messaging sheet carries the words. The style sheet carries how they look and sound.}
 
-<h2 id="workshop">The workshop, as a Google Form</h2>
+<h2 id="workshop">A workshop is a fixed list of questions, so run it as a form</h2>
 <p>A messaging workshop is a set of questions asked in a fixed order. A form does that well. People answer on their own time, the answers land in one row, and nobody has to take notes.</p>
 {fig:workshop-form|Mockup of a Google Form titled Messaging workshop, on section 3 of 11, Champion, with two answered text questions and a multiple choice question|One section of the workshop form. Mockup.}
 <p>The form has 38 questions in 11 sections:</p>
@@ -60,7 +67,7 @@ BODY = """
 </ul>
 <p>You can skip the form and type straight into Override. The example below was filled that way.</p>
 
-<h2 id="architecture">The messaging architecture</h2>
+<h2 id="architecture">Seventeen lines a person sets, and everything else follows</h2>
 <p>The workshop produces notes. The architecture turns them into a small set of lines, ordered the way a buyer meets them.</p>
 {fig:messaging-architecture-levels|Messaging architecture for SVG to Slides on five levels: lead message, then context, problem and promise, then three how-it-works steps, then benefits and proof, then secondary points|The five levels, filled in for SVG to Slides.}
 <ul>
@@ -89,7 +96,7 @@ BODY = """
 <li><b>Audiences:</b> variants of a line for a named reader, drafted by formula from the base line.</li>
 <li><b>Proof:</b> each claim, its evidence, where the evidence lives, and when it was last checked.</li>
 </ul>
-<h2 id="style">A style sheet for Workspace</h2>
+<h2 id="style">Write the brand down where a script can read it</h2>
 <p>Web pages keep their look in a style sheet. Collateral in Slides usually keeps it in someone&rsquo;s head. The brand style sheet is a Google Sheets file that writes it down in a form a script can read.</p>
 {fig:style-sheet-colors-type|Mockups of the Colors tab with tokens, hex values, roles and swatches, and the Type tab with roles, fonts, weights and point sizes for print and deck|The Colors and Type tabs for SVG to Slides. Mockup.}
 <ul>
@@ -103,7 +110,7 @@ BODY = """
 </ul>
 <p>Roles tie the two sheets together. The Messages tab says a slot is a headline. The Type tab says a headline is Overpass SemiBold at 34 points in ink. The <b>Apply style</b> menu item reads both and sets the font, size and colour on every tagged text box, without touching the words.</p>
 
-<h2 id="export">The export block</h2>
+<h2 id="export">One cell carries the whole brand</h2>
 <p>The <b>Export</b> tab joins every other tab into one cell of plain text, by formula. Change a hex value on the Colors tab and the block changes.</p>
 {fig:style-export-block|A dark code block listing colours, type, voice and personality rules for SVG to Slides, with arrows to three users: Gems, agents and a script|One cell holds the whole style sheet as text.}
 <p>That one cell is what you hand to anything that writes or reviews for the brand. An agent reads it before it drafts. A reviewer pastes it next to a deck. A Gem carries it permanently.</p>
@@ -167,6 +174,13 @@ BODY = """
 <li><b>Personality was the gap.</b> The copy rules were written down. The archetype and tone scores were not, so the sheet marks them as proposed until a workshop confirms them.</li>
 </ul>
 
+<h2 id="gaps">The three gaps, closed</h2>
+<ul>
+<li><b>Briefs get invented per asset.</b> Every brief now comes from one of 17 architecture lines, looked up by formula. Change the line and every brief that uses it changes.</li>
+<li><b>The brand lives in someone&rsquo;s head.</b> The style sheet writes it down by role, and Apply style sets fonts, sizes and colours from it on every tagged box.</li>
+<li><b>Graphics are pasted pictures.</b> Icons and mockups are native shapes in two library decks. Place icons and UIs swaps them into tagged slots, coloured from the style sheet.</li>
+</ul>
+
 <h2 id="tests">What happened when we ran it</h2>
 <p><i>Updated Nov 10, 2026.</i></p>
 <ul>
@@ -193,6 +207,13 @@ BODY = """
 <li><a href="%SKILLS%">Scripts</a> as separate files. These are also the first versions. The current script is the one attached to the example sheet.</li>
 </ul>
 <p>To set up: copy the example messaging sheet. The script comes with it. Reload, and the Collateral and Workshop menus appear. Point <code>STYLE_SHEET_URL</code>, <code>ICON_LIBRARY_URL</code> and <code>UI_LIBRARY_URL</code> in the script at your own copies. <b>Workshop &rsaquo; Build the form</b> creates the form and writes its links to the Workshop tab.</p>
+
+<h2 id="rules">Rules of thumb</h2>
+<ul>
+<li><b>Set the architecture by hand.</b> Seventeen lines are worth a person&rsquo;s time. Every brief downstream inherits them.</li>
+<li><b>Store the brand by role.</b> A headline, a body line and a label each get one font, size and colour.</li>
+<li><b>Keep graphics native.</b> A shape can be recoloured and replaced from a library. A pasted image can&rsquo;t.</li>
+</ul>
 <p style="font-size:14px;color:var(--mute)">The screens in this post are mockups, not captures of Google&rsquo;s products. Google Slides, Google Sheets, Google Forms, Google Drive and Gemini are trademarks of Google LLC.</p>
 """
 for k, v in {"PART1": PART1, "AI_FN": AI_FN, "PRE": PRE, "PACK": PACK, "SKILLS": SKILLS, "ARCH_SHEET": ARCH_SHEET, "STYLE_SHEET": STYLE_SHEET,
@@ -200,55 +221,6 @@ for k, v in {"PART1": PART1, "AI_FN": AI_FN, "PRE": PRE, "PACK": PACK, "SKILLS":
     BODY = BODY.replace(f"%{k}%", v)
 
 TITLE = "Run a messaging workshop in Google Forms and build a brand style sheet in Google Sheets"
-MD = f"""# {TITLE}
-
-*Nov 9, 2026 · svgslid.es blog · Part 2 of the collateral series (part 1: https://svgslid.es{PART1})*
-
-## TL;DR
-- A messaging workshop runs as a Google Form: 38 questions in 11 sections, built by script from a Workshop tab.
-- Answers feed a five-level messaging architecture (primary; context, problem, promise; how; benefits and proof; secondary). Drafts come from =AI(); a person sets each of the 17 lines.
-- The Messages tab takes each brief from the architecture and has Gemini write the line under a recipe per role and a character limit. No approval column. Adjunct tabs: Refinements, Audiences, Proof.
-- Icons and UI mockups live in two master library decks of native shapes; asset decks pull from them by tag.
-- Page recipes: twelve block formulas from seven live solution and product pages, filled in as two decks.
-- A brand style sheet holds Colors, Type, Layout, Logo, Imagery, Voice, Personality and Gems, and exports itself as one text cell for scripts, agents and Gems.
-- Worked example for SVG to Slides: {EXAMPLE}
-- Starter pack: {PACK}
-
-## Workshop sections
-Company and focus; market; champion; target organizations; buying scenarios; awareness (1 to 5); needs (must, important, nice); selling proposition (unique, relevant, believable); sweet spot; message raw material; personality and tone (twelve archetypes, four tone scales).
-
-Workshop tab columns: Latest response (newest form row, matched by question text), Override, Final. Everything downstream reads Final.
-
-## Architecture
-17 rows on five levels. Each row joins its workshop inputs into Source notes and drafts with the AI function ({AI_FN}):
-
-    =AI("Promise. Write this element of a B2B messaging hierarchy from the workshop notes. One or two sentences. Plain, specific, active voice.", E6)
-
-Example from our test: Gemini drafted "Convert SVG files into editable vector shapes directly inside Google Slides." The line we kept is "Editable SVGs in Google Slides."
-
-## Style sheet
-Type is set by role (eyebrow, headline, subhead, title, body, stat, label, cta, legal). The Messages tab gives each slot a role; the Apply style menu item sets font, size and colour on tagged text boxes. The Export tab joins all tabs into one cell of text.
-
-## Gems
-Message drafter, copy editor, image maker, image prep, asset checker. Paste the instructions into a Gem, then the export block. Availability depends on your Google plan.
-
-## Libraries and page recipes
-- Icon library ({LIB_ICON}): 85 Phosphor icons (MIT), one per slide, native shapes tagged lib:<name>, with a small white keyword label for Ctrl+F. UI library ({LIB_UI}): 13 mockups.
-- Asset slots are tagged icon:<key> and ui:<name>. Place icons and UIs swaps them for library shapes and keeps the deck's file ID. Add to library appends converted slides from svgslid.es/convert. The Icons tab has a searchable dropdown of library names.
-- Page recipes ({RECIPES}): hero, proof bar, problem, pillar trio, feature row, benefit list, feature grid, how it works, FAQ, closing CTA, fact columns, testimonial. Solution pages keep feature names out of headlines until a grid; product pages name the feature first and explain the mechanism. Filled in as a solution page deck ({PAGE_SOL}) and a product page deck ({PAGE_PROD}).
-
-## Test results (Nov 10, 2026)
-- AI formulas written by script, import or API show as text until you click Generate and fill. One click covers a selected range. The 82 Line formulas had not been generated when this was written.
-- Our first test account hit the monthly AI function limit after five cells.
-- Gemini in Slides, on a Workspace account: a single-slide prompt applied three lines word for word and kept fonts, sizes and slot tags. The whole-deck prompt was refused; the rollout had not reached the account.
-- Gemini in the Slides side panel wrote a 16-element SVG UI mockup to a palette-and-elements brief; it converted to native shapes plus two text boxes without edits.
-- Dry run opened four decks and reported zero to three slots to change in each. Place icons and UIs worked after two fixes to mockup text (box width, type scaled from box height).
-- Scripts ran on a sheet owned by the Workspace account that runs them. A personal account refused ("This app is blocked"); a sheet owned by another account showed an unverified-app warning. Link chips on the Assets tab break the script.
-- Not yet run end to end: Sync all with generated lines, Add to library.
-
-The screens in the post are mockups. Google Slides, Google Sheets, Google Forms, Google Drive and Gemini are trademarks of Google LLC.
-"""
-
 POST = {
     "slug": "messaging-workshop-brand-style-sheet-google-sheets",
     "date": "2026-11-09",
@@ -257,12 +229,13 @@ POST = {
     "jump": ("example", "<b>Skip ahead:</b> the worked example, with every sheet and template filled in for SVG to Slides"),
     "kicker": "Product marketing in Slides, part 2",
     "title": TITLE,
-    "h1": TITLE,
-    "dek": "A form collects the answers. One sheet turns them into messaging. A second sheet holds the brand's colours, type and voice in a form scripts and Gems can read.",
+    "h1": "The messaging sheet is the easy half. Write down what feeds it.",
+    "dek": "A form collects the workshop answers. One sheet turns them into 17 lines of messaging. A second sheet holds the brand's colours, type and voice in a form scripts and Gems can read.",
     "desc": "Run a messaging workshop as a Google Form, turn the answers into a five-level messaging architecture, and keep fonts, colours and voice in a brand style sheet in Google Sheets.",
     "hero": ("hero-messaging-architecture", "Messaging architecture for SVG to Slides on five levels, from the lead message down to secondary points"),
     "og": "og-messaging-architecture.png",
     "tldr": [
+        "Most messaging problems start <b>upstream of the deck</b>: briefs invented per asset, and a brand that lives in someone&rsquo;s head. Write both down in sheets.",
         "A <b>messaging workshop runs as a Google Form</b>: 38 questions in 11 sections, built by script from one tab.",
         "Answers feed a <b>five-level messaging architecture</b> of 17 lines. Those lines are the briefs Gemini writes every slot from.",
         "<b>Icons and UI mockups</b> live in two library decks of native shapes. Asset decks pull from them by tag.",
@@ -276,5 +249,4 @@ POST = {
         ("Use the AI function in Google Sheets (Google Docs Editors Help)", AI_FN),
         ("Edit entire presentations with Gemini in Google Slides (Google Workspace Updates, Oct 30, 2026)", GEM_EDIT),
     ],
-    "md": MD,
 }

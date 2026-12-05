@@ -5,12 +5,13 @@
 Studio flows fail on shared drives, shared folders and IMPORTRANGE. Messaging sheets are shared by definition. Here is the two-sheet pattern that works.
 
 ## TL;DR
+- Messaging sheets are shared by definition, and Studio flows fail on shared files. Point the flow at a private mirror instead.
 - Google’s Studio guide: flows fail on Shared Drives, shared folders and sheets with IMPORTRANGE. Files must be private to you.
 - Keep the team’s messaging sheet shared. Mirror it to a private sheet the flow owner owns, with a short script.
 - The flow watches the private sheet, asks Gemini what changed and which assets it touches, and posts to Chat.
 - October’s nested conditionals let one flow route headline changes and proof changes to different people.
 
-## The wall
+## The obvious flow fails on the first file
 
 The obvious product marketing flow: when the messaging sheet changes, tell the team what changed and which assets need updating. Workspace Studio has a starter for “when a sheet changes” and steps to ask Gemini and notify a Chat space. It should take five minutes.
 Then it fails. Google’s getting-started guide (https://support.google.com/workspace-studio/answer/16444479) lists the file restrictions: flows fail if you use Shared Drives, shared folders or spreadsheets with the IMPORTRANGE function, and files must be private to you. A messaging sheet that only one person can see isn’t a messaging sheet.
@@ -66,5 +67,11 @@ For the meeting side of the same idea, see logging objections per slide from Mee
 ## What we have tested
 
 - **Not yet run by us:** the mirror script and the flow together. The script is written against the Apps Script reference. Test on copies.
+
+## Rules of thumb
+
+- **Share the sheet people edit.** Keep the one the flow watches private.
+- **Copy values, not formulas.** IMPORTRANGE breaks the flow. A script that writes values doesn’t.
+- **Name the flow’s owner.** And write down what happens when they leave.
 
 The screens in this post are mockups, not captures of Google’s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.

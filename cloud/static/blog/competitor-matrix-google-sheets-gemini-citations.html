@@ -34,8 +34,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "A competitor matrix where every cell cites its source", "description": "Build a competitive analysis matrix in Google Sheets with Fill with Gemini's new cell-level web citations: one row per claim, a checked-on date, a staleness flag, and only cited, verified cells on the battlecard.", "datePublished": "2026-10-29", "dateModified": "2026-10-29", "image": "https://svgslid.es/static/blog/img/og-matrix.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/competitor-matrix-google-sheets-gemini-citations"}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "A competitor matrix where every cell cites its source", "item": "https://svgslid.es/blog/competitor-matrix-google-sheets-gemini-citations"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "An uncited &ldquo;Yes&rdquo; is worse than a blank. Make every cell cite its source.", "description": "Build a competitive analysis matrix in Google Sheets with Fill with Gemini's new cell-level web citations: one row per claim, a checked-on date, a staleness flag, and only cited, verified cells on the battlecard.", "datePublished": "2026-10-29", "dateModified": "2026-12-05", "image": "https://svgslid.es/static/blog/img/og-matrix.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/competitor-matrix-google-sheets-gemini-citations"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "An uncited &ldquo;Yes&rdquo; is worse than a blank. Make every cell cite its source.", "item": "https://svgslid.es/blog/competitor-matrix-google-sheets-gemini-citations"}]}</script>
   <!-- ld:end -->
 <style>
 html{scroll-behavior:smooth}
@@ -262,16 +262,17 @@ a{color:inherit}
   <article class="post" style="--pc:#188038;--pci:#FFFFFF;--pct:#137333">
     <p class="crumb" style="margin:0"><a href="/blog">Blog</a></p>
     <div class="kick"><span class="pchip">Google Sheets</span>Competitive intel</div>
-    <h1>A competitor matrix where every cell cites its source</h1>
+    <h1>An uncited &ldquo;Yes&rdquo; is worse than a blank. Make every cell cite its source.</h1>
     <p class="dek">AI-filled competitive research was unusable because nobody could check it. As of this week, Fill with Gemini attaches a web source to each cell. Build the matrix around that.</p>
     <p class="meta"><time datetime="2026-10-29">Oct 29, 2026</time> &middot; 3 min read &middot; Joe Gelman</p>
     
     
     <div class="herofig"><picture><source type="image/webp" srcset="/static/blog/img/hero-matrix.webp"><img src="/static/blog/img/hero-matrix.png" width="2400" height="1260" alt="Google Sheets competitor matrix with a cell selected and a popover listing the web sources Gemini used for that value" decoding="async"></picture></div>
-    <div class="tldr"><b class="h">TL;DR</b><ul><li>Since October 28, values generated with Fill with Gemini carry <b>web citations per cell</b> in Sheets on the web. Requests can cover up to 3,000 cells.</li><li>Lay the matrix out long: one row per competitor and claim. It sorts, filters and cites cleanly.</li><li>Add a Checked on date and a staleness flag. A citation tells you where to look, not that the claim is true.</li><li>Only cited cells that a person has opened and confirmed reach the battlecard.</li></ul></div>
+    <div class="tldr"><b class="h">TL;DR</b><ul><li>An AI-filled matrix is only usable if every cell can be checked. Since October 28, values generated with Fill with Gemini carry <b>web citations per cell</b> in Sheets on the web.</li><li>Lay the matrix out long: one row per competitor and claim. It sorts, filters and cites cleanly.</li><li>Add a Checked on date and a staleness flag. A citation tells you where to look, not that the claim is true.</li><li>Only cited cells that a person has opened and confirmed reach the battlecard.</li></ul></div>
 
-<h2 id="what">What changed on October 28</h2>
-<p>Competitive matrices go stale fast and are tedious to fill. AI could fill them, but an uncited &ldquo;Yes&rdquo; in a pricing column is worse than a blank: someone repeats it on a call.</p>
+<h2 id="what">An uncited answer is worse than no answer</h2>
+<p>A blank cell in a competitor matrix is honest: nobody knows yet. An AI-filled &ldquo;Yes&rdquo; with no source looks like knowledge, and someone repeats it on a call.</p>
+<p>A matrix misleads in three ways. The value is wrong and nobody can check it. The value came from a reseller or a forum instead of the vendor. Or the value was right a year ago, and the pricing page has changed since.</p>
 <p>On October 28, Google announced that <a href="https://workspaceupdates.googleblog.com/2026/10/fill-with-gemini-now-provides-cell-level-citations-for-web-sources-and-supports-larger-requests.html">Fill with Gemini now provides cell-level citations for web sources</a>. Each generated value gets its sources attached, and you can open them per cell in Sheets on the web. The same update lets one request cover far more cells: up to 3,000, according to coverage of the announcement.</p>
 <p>That turns the AI-filled matrix from a liability into a first draft you can audit.</p>
 
@@ -287,7 +288,7 @@ a{color:inherit}
 </ul>
 <p>Long format sorts by competitor, filters by capability, and pivots back into the wide view for a slide whenever you need it.</p>
 
-<h2 id="fill">Fill with Gemini</h2>
+<h2 id="fill">Fill it with Gemini, then open the sources</h2>
 <p>Select the empty Value cells and use Fill with Gemini, or write the <a href="https://support.google.com/docs/answer/15877199">AI function</a> directly:</p>
 <pre>=AI("Using the vendor's public pricing or documentation pages, does "&amp;A2&amp;" offer "&amp;B2&amp;"? Answer Yes, No, Partial or Unclear, then a short phrase of evidence.")</pre>
 <p>Open the citations on a few cells before you trust the rest. You are checking two things: that the source is the vendor&rsquo;s own page, not a reseller or a forum, and that it says what the cell says.</p>
@@ -299,6 +300,7 @@ a{color:inherit}
 <li><b>Recheck:</b> confirmed more than 90 days ago. Pricing pages change.</li>
 <li><b>Unclear</b> values are research tasks. Assign them.</li>
 </ul>
+<p>That handles all three: Not checked holds back a value nobody has verified, the citation review catches a weak source, and Recheck catches an old one.</p>
 
 <h2 id="card">From matrix to battlecard</h2>
 <figure><a href="/static/blog/img/matrix-to-battlecard.png"><picture><source type="image/webp" srcset="/static/blog/img/matrix-to-battlecard.webp"><img src="/static/blog/img/matrix-to-battlecard.png" width="2400" height="1032" alt="Matrix rows marked OK feeding a battlecard; each claim on the card has a numbered footnote that matches a source URL" loading="lazy" decoding="async"></picture></a><figcaption>Only confirmed rows reach the card, each with its footnote.</figcaption></figure>
@@ -310,9 +312,16 @@ a{color:inherit}
 <li><b>Checked in Sheets:</b> the staleness formula.</li>
 <li><b>Not yet checked by us:</b> cell-level citations. They were rolling out when we wrote this. We also don&rsquo;t know yet whether a script can read the citations, so the Source column is filled by hand.</li>
 </ul>
+
+<h2 id="rules">Rules of thumb</h2>
+<ul>
+<li><b>Cite every cell.</b> A value without a source never leaves the sheet.</li>
+<li><b>Date every check.</b> Pricing pages change. After 90 days, check again.</li>
+<li><b>Send only confirmed rows to the battlecard.</b> Each with a footnote to its source.</li>
+</ul>
 <p style="font-size:14px;color:var(--mute)">The screens in this post are mockups, not captures of Google&rsquo;s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.</p>
     <p class="byline-end">Joe Gelman is a copywriter and competitive strategist. He also builds <a href="/">SVG to Slides</a>. <a href="/about">About</a></p>
-    <section class="rel"><h2>Related posts</h2><a class="rc" href="/blog/google-slides-collateral-messaging-sheet-gemini" style="--pc:#F4B400;--pci:#1C1E22;--pct:#8A5A00"><span class="pchip">Google Slides</span><b>Update Google Slides collateral from one messaging sheet with Gemini</b><span class="d">Nov 9, 2026, updated Nov 10</span></a><a class="rc" href="/blog/customer-proof-points-expiry-google-sheets" style="--pc:#E8710A;--pci:#1C1E22;--pct:#B4500A"><span class="pchip">Workspace Studio</span><b>Customer proof points expire. Track them.</b><span class="d">Sep 9, 2026</span></a><a class="rc" href="/blog/on-brand-charts-google-slides" style="--pc:#188038;--pci:#FFFFFF;--pct:#137333"><span class="pchip">Google Sheets</span><b>On-brand charts in Slides, from Sheets data to native shapes</b><span class="d">Oct 26, 2026</span></a></section>
+    <section class="rel"><h2>Related posts</h2><a class="rc" href="/blog/google-slides-collateral-messaging-sheet-gemini" style="--pc:#F4B400;--pci:#1C1E22;--pct:#8A5A00"><span class="pchip">Google Slides</span><b>Collateral goes stale one file at a time. Update it from one sheet.</b><span class="d">Nov 9, 2026, updated Nov 10</span></a><a class="rc" href="/blog/customer-proof-points-expiry-google-sheets" style="--pc:#E8710A;--pci:#1C1E22;--pct:#B4500A"><span class="pchip">Workspace Studio</span><b>Customer proof points expire. Track them.</b><span class="d">Sep 9, 2026</span></a><a class="rc" href="/blog/on-brand-charts-google-slides" style="--pc:#188038;--pci:#FFFFFF;--pct:#137333"><span class="pchip">Google Sheets</span><b>Sheets keeps adding chart types. None of them look like your brand.</b><span class="d">Oct 26, 2026</span></a></section>
     <section class="sources"><h2>Sources</h2><ul><li><a href="https://workspaceupdates.googleblog.com/2026/10/fill-with-gemini-now-provides-cell-level-citations-for-web-sources-and-supports-larger-requests.html">Fill with Gemini now provides cell-level citations for web sources and supports larger requests (Google Workspace Updates, Oct 28, 2026)</a></li><li><a href="https://support.google.com/docs/answer/15877199">Use the AI function in Google Sheets (Google Docs Editors Help)</a></li></ul></section>
   </article>
 </main>
