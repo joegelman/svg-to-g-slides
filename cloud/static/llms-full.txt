@@ -538,6 +538,624 @@ Yes. Free forever. Every feature, no daily cap, no account, no Pro tier.
 
 ---
 
+# What the prospect gets after the demo call
+
+*Dec 10, 2026 · svgslid.es blog*
+
+Meet can now hand viewers the file you're presenting, fix their access mid-call, and make a short AI video recap afterwards. Decide what goes out before the call, not after.
+
+## TL;DR
+- November 19: while presenting a Doc, Sheet or Slides file in Meet, you can share its link once, always share file links, or update file access, from the presentation toolbar. Off by default.
+- Sharing the link doesn’t change Drive permissions. Update file access does.
+- December 3: with recording and Take notes for me on, Meet makes a short AI-narrated video recap, built with Vids. English meetings only at launch.
+- Present a customer copy, not the working deck. Check who can see the recording before an external call, because the recap follows its sharing.
+
+## The deck link, from the presentation toolbar
+
+Google added three controls (https://workspaceupdates.googleblog.com/2026/11/seamlessly-share-presented-file-links-with-viewers-in-Google-Meet.html) for presenting a Docs, Sheets or Slides file in Meet:
+
+- **Share file link:** posts the link to the meeting chat once and shows viewers a file chip in their presentation controls.
+- **Always share file links:** shows the chip for every file you present, in every meeting, until you turn it off.
+- **Update file access:** changes the file’s Drive permissions from inside Meet.
+
+It’s off by default. Open the presentation toolbar to choose. Google is explicit that sharing a link doesn’t change permissions. Someone without access sees a link they can’t open until you use Update file access.
+
+[Figure: The three options while presenting. Mockup.]
+
+## Present the customer copy
+
+The file you present is now the file they get. A working deck has speaker notes, hidden slides, open comments and the pricing slide you skipped. One click and the prospect has all of it.
+
+- Before the call, make a copy for the customer. Delete speaker notes, hidden slides and comments.
+- Present that copy. Name it so it’s obvious: “Relay for Northwind (customer copy)”.
+- When you update access, give view access. Not comment, not edit.
+- Leave **Always share file links** off if you ever present internal files in external meetings.
+
+## The video recap
+
+Google now makes short video recaps of meetings (https://workspaceupdates.googleblog.com/2026/12/catch-up-on-missed-meetings-with-video-recaps-in-Google-Meet.html) when recording and Take notes for me are both on. Built with Google Vids, a recap has an AI-narrated summary from the notes and recording. The details that matter for sales:
+
+- **Where it goes:** a link in the post-meeting email, the Calendar event, the Chat recap and the notes document. The file is saved in Drive.
+- **Who can see it:** it follows the recording’s retention and default sharing.
+- **Editing:** the meeting owner can trim clips and adjust scenes in Vids.
+- **Turning it off:** recaps are on by default when both features are on, and you can turn them off for one meeting.
+- **Limits:** English meetings only at launch. Vids has to be on for the organizer. Admin settings come in early 2027.
+
+For an external call, decide before you start. If the recording will be shared with the prospect, so will the recap. Watch it before it travels, and trim anything you wouldn’t say in a follow-up email.
+
+## The post-call pack
+
+[Figure: What goes out, and what stays in. Decided before the call.]
+
+The notes stay internal. They feed the objection log from finding the slides that draw objections (https://svgslid.es/blog/google-meet-notes-screenshots-slide-objections), which now gets the slide screenshot and, where it helps, a recap to watch.
+
+## What we have tested
+
+- **Not yet tried by us:** file links or video recaps. Both come from Google’s announcements.
+- **Video recaps, availability per Google:** Business and Enterprise Standard and Plus, Google AI Pro and Ultra, Frontline Plus, Google AI Pro for Education, AI Expanded Access and AI Ultra Access.
+
+The screens in this post are mockups, not captures of Google’s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.
+
+
+---
+
+# Scatter lines now survive the trip from Excel
+
+*Dec 9, 2026 · svgslid.es blog*
+
+Sheets added four scatter chart types with straight and smooth lines, plus styling per series. Excel files keep their lines on import. How to style them, and when to redraw one for a slide.
+
+## TL;DR
+- December 2: four new scatter types in Sheets, with straight or smooth lines, with or without markers. Marker-only scatter charts were already there.
+- Per series you can set dash type, colour, opacity, thickness and point size.
+- Excel scatter charts with lines used to arrive as markers only. All five types, and mixed styles per series, now carry over on import and export.
+- Draw lines only when the points have an order. Then link the chart into Slides, or redraw it as native shapes for a customer deck.
+
+## What changed
+
+Google added four scatter chart types to Sheets (https://workspaceupdates.googleblog.com/2026/12/create-and-import-scatter-charts-with-straight-and-smooth-lines-in-Google-Sheets.html): smooth lines and markers, smooth lines only, straight lines and markers, straight lines only. The chart editor gained per-series styling for dash type, colour, opacity, thickness and point size.
+The import fix matters as much. Before, an Excel scatter chart with lines lost them on the way into Sheets and kept only the markers. Now all five scatter types, and mixed styles across series, carry over on import and export. Rollout started November 12 for Rapid Release and November 26 for Scheduled Release, for every Workspace customer and personal account.
+
+[Figure: The five scatter types. The four with lines are new.]
+
+## A line says the points are in order
+
+A line between two points tells the reader they’re neighbours: one comes after the other in time, size, price or dose. If the x values have no order, the line invents one. Keep those charts as markers only.
+Smooth lines say more: that values exist between the points and follow the curve. If you measured at five file sizes, you know five points. Use straight lines unless the thing you measured really is continuous.
+
+## Style one series to make the point
+
+The same rule as on-brand bar charts (https://svgslid.es/blog/on-brand-charts-google-slides): grey for context, colour for the point.
+
+[Figure: Customize › Series. One series in colour, the rest in grey. Mockup.]
+
+- **The series that matters:** brand colour, solid, thicker, larger points.
+- **Comparisons:** grey, thinner, dashed.
+- **Background series:** lower opacity, or remove them.
+
+Double-click the chart, open **Customize**, then **Series**, and pick the series to style. Google’s scatter chart help page (https://support.google.com/docs/answer/9143294) covers the rest of the editor.
+
+## Coming from Excel
+
+If an analyst built the chart in Excel, upload the file and open it in Sheets. The lines and per-series styles should now arrive with it. Google’s post covers chart types and line styles. Check fonts and colours yourself.
+
+## Into the deck
+
+For an internal review, paste the chart into Slides as a linked chart and update it from **Tools › Linked objects** when the numbers change.
+For a customer deck, redraw it as native shapes so it takes your type and colours. Lines and curves need paths, so export the chart from a tool that writes SVG and bring it in with SVG to Slides. Add the labels as text boxes. The on-brand charts post (https://svgslid.es/blog/on-brand-charts-google-slides) walks through it, and an agent can’t do this step for you: the Slides MCP server has no request for a custom path (https://svgslid.es/blog/google-slides-mcp-server-ai-agents-shapes).
+
+## What we have tested
+
+- **Not yet tried by us:** the new scatter types or an Excel round trip. The details come from Google’s announcement.
+
+The screens in this post are mockups, not captures of Google’s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.
+
+
+---
+
+# Your AI agent can edit Slides now. Here's what it can draw.
+
+*Dec 1, 2026 · svgslid.es blog*
+
+Workspace MCP servers are generally available, Slides included. An agent gets the Slides API's building blocks: preset shapes, lines, text, tables, images from a URL. No request draws a custom vector path.
+
+## TL;DR
+- November 24: Workspace MCP servers and the Workspace CLI are generally available, for Gmail, Drive, Docs, Sheets, Slides, Calendar, Chat and Tasks.
+- The Slides server has four tools. update_presentation takes Slides API batchUpdate requests: preset shapes, lines, tables, text, images from a public URL, linked Sheets charts.
+- No request draws an arbitrary vector path. Icons, logos and custom diagrams come in as images, or not at all. That’s the job SVG to Slides does.
+- From February 1, 2027, Google requires AI agents to use the MCP servers or the CLI instead of calling Workspace REST APIs directly.
+
+## What went GA
+
+On November 24, Google made Workspace MCP servers and the Workspace CLI generally available (https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html). The MCP servers are Google-hosted and let cloud and web-based AI agents call ready-made tools in Gmail, Drive, Docs, Sheets, Slides, Calendar, Chat and Tasks. The CLI does the same for agents that run in a terminal.
+Admins get controls under Security › API Controls: which agents can connect, which actions need a person to confirm, and audit logs of what agents did.
+
+## The Slides toolset
+
+The Slides MCP server (https://developers.google.com/workspace/slides/api/guides/configure-mcp-server) has four tools: `read_presentation`, `read_slide_page`, `read_slide_page_thumbnail` and `update_presentation`. The last one does the drawing. The schema an agent receives describes it as updating a presentation with a set of batchUpdate requests, the same requests the Slides API (https://developers.google.com/workspace/slides/api/reference/rest/v1/presentations/request) takes. Here is one:
+
+    { "createShape": {
+        "shapeType": "ROUND_RECTANGLE",
+        "elementProperties": {
+          "pageObjectId": "slide_4",
+          "size": { "width": { "magnitude": 180, "unit": "PT" }, "height": { "magnitude": 70, "unit": "PT" } },
+          "transform": { "scaleX": 1, "scaleY": 1, "translateX": 40, "translateY": 140, "unit": "PT" } } } }
+
+The request list includes `createShape`, `createLine`, `createTable`, `insertText`, `createImage`, `createSheetsChart`, `updateShapeProperties`, `replaceAllText` and `duplicateObject`, among others.
+
+## What an agent can draw, and what it can't
+
+[Figure: Preset shapes on the left. Paths on the right. Mockup.]
+
+| An agent can | No request for |
+
+| Preset shapes: rectangles, rounded rectangles, ellipses and the rest of the shape list | A custom path: an icon, a logo, a hand-drawn curve |
+
+| Lines: straight, bent or curved, with arrowheads | Gradient fills: shape fills take a solid colour |
+
+| Text, bullets, tables, solid fills and outlines | Combining or cutting shapes |
+
+| Images, fetched from a public URL | Converting an image into shapes |
+
+| Linked Sheets charts |  |
+
+So an agent can lay out a flow, fill a table, write the copy and build a bar chart from rectangles (https://svgslid.es/blog/on-brand-charts-google-slides). It can’t put your logo on the slide as a shape, or redraw a product icon. It can place either as a picture, from a public URL.
+
+## Split the work
+
+Give the agent structure and words. Give vectors to a tool that converts them.
+
+    On slide 4, build a three-step flow: three rounded rectangles left to right, joined by straight lines with arrowheads. Labels from the Messages tab, keys step_1 to step_3. Leave the top-right 120 x 120 pt empty.
+
+Then drop the logo or icon into the empty space with SVG to Slides. It lands as native shapes you can recolour, like the UI mockups (https://svgslid.es/blog/native-ui-mockups-google-slides) built the same way. See how to insert an SVG into Google Slides (https://svgslid.es/guides/insert-svg-into-google-slides).
+
+## Before you point an agent at real decks
+
+- **Prompt injection.** Google’s Slides MCP guide warns that a presentation from an untrusted source can hide instructions that make an agent change, leak or delete data. Don’t connect an agent to decks you didn’t write.
+- **Review every action.** Admins can require confirmation for sensitive ones.
+- **Work on a copy, then diff.** The snapshot script from auditing Gemini’s whole-deck edits (https://svgslid.es/blog/audit-gemini-whole-deck-edits-google-slides) works the same on an agent’s changes.
+
+## The February 1 deadline
+
+Google’s post says AI agents “or similar access tools” must use the MCP servers or the CLI instead of calling Workspace REST APIs directly, with technical enforcement from February 1, 2027. It describes REST APIs as built for deterministic app calls. It doesn’t mention Apps Script. Scripts like the ones in Apps Script for GTM, part 2 (https://svgslid.es/blog/apps-script-for-gtm-part-2) aren’t agents, but read the new Workspace AI Tools Addendum if a model is making the calls.
+
+## What we have tested
+
+- **Checked:** the `update_presentation` schema as an MCP client receives it, from an agent session connected to Google Slides.
+- **Not yet run by us:** a drawing session through the MCP server.
+
+The screens in this post are mockups, not captures of Google’s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.
+
+
+---
+
+# Turn competitive research into a battlecard site
+
+*Nov 25, 2026 · svgslid.es blog*
+
+Gemini Notebook builds an interactive site from a notebook's sources when you type “make me a site.” The site is only as good as what you put in, so curate the sources first.
+
+## TL;DR
+- Since November 16, Gemini Notebook can turn a notebook’s sources into an interactive site. Type “make me a site” with a description, then open it in a new tab or share it.
+- It’s on the web for users 18 and over, Workspace included. Mobile comes later.
+- For product marketing, the obvious build is a battlecard. Load only checked material: confirmed matrix rows, approved messaging, current proof.
+- Google’s posts don’t cover citations, sharing permissions or whether a site updates. Check all three before sales gets the link.
+
+## What it does
+
+Google announced interactive sites in Gemini Notebook (https://blog.google/innovation-and-ai/products/gemini-notebook/interactive-sites) on November 16, and listed it for Workspace (https://workspaceupdates.googleblog.com/2026/11/transform-your-notes-and-research-into-dynamic-tools-with-Gemini-Notebook.html) on November 18. In the notebook chat, type “make me a site” and describe what you want. Google’s examples: visual explainers such as a timeline, dashboards such as quarterly sales performance, and project trackers. Then choose **Open in a new tab** to use it, or share it.
+A battlecard is the same kind of thing: a few sections, a filter, short answers that sit on top of longer sources.
+
+## The sources decide the site
+
+The site is built from what’s in the notebook. Unchecked material goes in, unchecked claims come out, looking finished.
+
+[Figure: Load what you’d let a rep say. Leave out the rest. Mockup.]
+
+- **Load:** matrix rows marked OK from the competitor matrix (https://svgslid.es/blog/competitor-matrix-google-sheets-gemini-citations), approved messaging, unexpired items from the proof library (https://svgslid.es/blog/customer-proof-points-expiry-google-sheets), competitor pages you’ve checked.
+- **Leave out:** raw call notes, rows nobody has checked, drafts, anything from a forum.
+
+Export the confirmed rows as their own file rather than adding the whole matrix. The Published tab from the canvas post (https://svgslid.es/blog/share-competitor-matrix-sheets-canvas-link) is already that list.
+
+## The prompt
+
+    make me a site: a battlecard for sales reps competing against Acme. One section per objection in the Objections source. For each: what the rep hears, our answer in one sentence, one proof point with the customer name, and the source it came from. Use only the sources in this notebook. Where a source doesn't support an answer, say so instead of writing one.
+
+Ask for changes in the same chat until the structure is right. Then check the words.
+
+## Before it reaches sales
+
+- **Every claim against the matrix.** Google’s posts don’t say whether a site cites its sources. Open each answer’s source yourself.
+- **Who can open the link.** The posts don’t describe sharing permissions. Share it, then open it from an account that isn’t in the notebook, and from one outside your organization.
+- **A build date on the page.** The posts don’t say whether a site changes when its sources do. Assume it doesn’t: rebuild after the matrix changes, and say when it was built.
+- **One owner.** Name who rebuilds it and when.
+
+## Site, canvas or deck
+
+| Use | When |
+
+| A published Sheets canvas | The data is rows in a sheet and should stay live or be republished on purpose |
+
+| A Notebook site | The material is mixed: docs, pages, exports, notes |
+
+| A deck | Someone is going to present it |
+
+## What we have tested
+
+- **Not yet tried by us:** interactive sites. Everything about the feature comes from Google’s posts, which give no usage limits.
+
+The screens in this post are mockups, not captures of Google’s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.
+
+
+---
+
+# Number the figures. Compare the Word redline.
+
+*Nov 25, 2026 · svgslid.es blog*
+
+Two Docs updates from mid-November fix the parts of brief writing that used to be manual: figure numbers that drift, and client edits that come back as .docx.
+
+## TL;DR
+- Docs now has inline captions that renumber themselves, cross-references whose text follows the caption, and a table of captions. All under Insert › Page elements, for every user.
+- Compare documents now takes Microsoft Word (.docx) files without converting them. Tools › Compare documents.
+- In a brief: caption every figure and table, and refer to them only by cross-reference.
+- When a client returns a .docx, compare it against your Doc and work through the differences as suggestions.
+
+## Figures that renumber themselves
+
+A solution brief goes through five drafts. Somewhere around draft three, a new diagram goes in at the top and “see Figure 2” now points at the wrong thing.
+On November 18, Google added three features to Docs (https://workspaceupdates.googleblog.com/2026/11/add-inline-captions-cross-references-and-tables-of-captions-in-Google-Docs.html):
+
+- **Inline captions:** numbered labels such as “Figure 1” or “Table 1”, or your own label. They renumber as captions are added, moved or removed.
+- **Cross-references:** links to a caption whose display text updates to match it, unlike a normal hyperlink.
+- **Table of captions:** a clickable list of every caption, like a table of contents.
+
+Insert a caption from **Insert › Page elements › Inline caption**. Once there’s at least one, the same menu has **Cross reference** and **Table of captions**. Google says the features carry over when you import from and export to Word.
+
+[Figure: Insert › Page elements. Mockup.]
+
+## Captions that make the argument
+
+Most captions name the object: “Figure 2: Architecture diagram.” A reader skimming the table of captions learns nothing. Name the claim instead:
+
+- “Figure 1: Each transfer waits on IT”
+- “Figure 2: Transfers finish without an IT ticket”
+- “Table 1: Before and after Relay”
+
+Read in order, the table of captions is now a summary of the brief. Write each caption from an approved line in the messaging sheet, so the brief says what the deck says. In the body, refer to figures only with cross-references.
+
+## The Word redline, without converting
+
+Docs could already open and edit Word files without converting them. Compare documents couldn’t: you had to convert the .docx first, and Drive filled up with duplicates. On November 16, Google added .docx support to Compare documents (https://workspaceupdates.googleblog.com/2026/11/review-edits-across-microsoft-word-docx-and-Google-Docs-files.html).
+
+[Figure: Compare your Doc against the client’s .docx. Mockup.]
+
+- Upload the client’s .docx to Drive.
+- Open your Doc, the version you sent, and go to **Tools › Compare documents**.
+- Pick the .docx and name who the differences come from.
+- Open the comparison and work through the differences as suggestions.
+
+## Review rules for client edits
+
+- **Accept wording, check facts.** A changed number or a new capability goes back to the messaging sheet before it goes in the brief.
+- **Reject added claims** nobody has approved, however reasonable they sound.
+- **Keep the cross-references.** A client edit that types “Figure 3” by hand breaks the next renumber. Replace it with a cross-reference.
+
+## What we have tested
+
+- **Not yet tried by us:** captions, cross-references or .docx compare. Menu paths and behaviour come from Google’s announcements.
+- **Availability, per Google:** captions are available to all Workspace customers and personal accounts. Word compare is on by default, with no admin setting.
+
+The screens in this post are mockups, not captures of Google’s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.
+
+
+---
+
+# Apps Script for GTM superpowers, part 2
+
+*Nov 23, 2026 · svgslid.es blog*
+
+Gemini in the Apps Script editor is now generally available. Describe the script, review it block by block, fix errors from the log. Then the four scripts part 1 promised: CRM data in, Chat updates out, Gemini to a character budget, a small web app.
+
+## TL;DR
+- The Gemini side panel in Apps Script is generally available, rolling out from November 12. It opens on new scripts, or from the Ask Gemini icon in the editor.
+- You describe the script, then accept or reject Gemini’s code block by block. Fix errors in the execution log explains a failure and offers a fix.
+- Write the prompt like a spec: where the data is, what happens per row, what must never happen.
+- Four scripts, with the prompt behind each: CRM pull, Chat post, Gemini drafting to a budget, a read-only web app.
+
+Part 1 (https://svgslid.es/blog/apps-script-for-gtm-part-1) gave you five scripts to paste. Part 2 starts from the other end. As of November 16, you can describe a script in plain language and have Gemini write it, inside the editor. That changes who can write scripts. It doesn’t change who is responsible for what a script does.
+
+## Gemini in the editor
+
+Google made the Gemini side panel in Apps Script generally available (https://workspaceupdates.googleblog.com/2026/11/customize-and-extend-workspace-with-apps-script.html) after a public beta. What it does, per the announcement:
+
+- **Writes from a description.** Gemini reads the files across your open Apps Script project. Keep chatting to add things like a time-based trigger.
+- **Proposes code in blocks.** You step through them in the editor and click **Accept** or **Reject** on each, or Accept all and Reject all, before saving.
+- **Fixes errors.** Click **Fix errors** in the execution log. Gemini explains the problem and offers a fix you can apply.
+
+It opens automatically on new scripts. Otherwise click the **Ask Gemini** icon at the top right of the editor. Open the editor from **Extensions › Apps Script** in Sheets, Docs or Slides, or at script.new.
+
+[Figure: Review each block before you accept it. Mockup.]
+
+Scripts still run with the permissions of whoever runs them, behind the usual OAuth consent screen. Admins control Gemini here with the existing Apps Script and generative AI settings. Availability: Business and Enterprise Standard and Plus, Google AI Pro and Ultra, Google AI Pro for Education and AI Expanded Access.
+
+## Write the prompt like a spec
+
+A vague prompt gets a script that works on Gemini’s imagined sheet. Name the real one. Every prompt below covers five things:
+
+- **Where the data is:** the tab, the columns, what each column holds.
+- **What happens per row,** and which rows to skip.
+- **What must never happen:** sending email, deleting rows, overwriting approved cells.
+- **Where secrets go:** Script properties, never the code.
+- **How it runs:** a menu item, a button, a trigger.
+
+## Review it like someone else wrote it
+
+Someone else did. Before you accept a block, check for:
+
+- A token or key typed into the code.
+- `send` where you asked for a draft.
+- Writes to a whole range when you meant one column.
+- A network call inside a loop over every row. One run stops at 6 minutes.
+
+If you don’t understand a block, reject it and ask again with a narrower prompt. Don’t accept it and hope.
+
+## Script 1: CRM data into Sheets
+
+Part 1 lived inside Google. UrlFetchApp (https://developers.google.com/apps-script/reference/url-fetch/url-fetch-app) lets a script call any web API. The prompt:
+
+    Pull open opportunities from our CRM into the Pipeline tab: account, stage, amount, close date, and the time of the pull. The API token is in Script properties as CRM_TOKEN. Clear old rows first. Never write outside columns A to E. Stop with a clear error if the API doesn't answer 200.
+
+What it should give you, more or less:
+
+    // Pulls open opportunities from your CRM into the Pipeline tab.
+    // Set CRM_TOKEN in Project Settings > Script properties. Never paste a token into code.
+    const CRM_URL = 'https://api.your-crm.example/v1/opportunities?status=open';
+    
+    function pullPipeline() {
+      const token = PropertiesService.getScriptProperties().getProperty('CRM_TOKEN');
+      const res = UrlFetchApp.fetch(CRM_URL, {
+        headers: { Authorization: 'Bearer ' + token },
+        muteHttpExceptions: true,
+      });
+      if (res.getResponseCode() !== 200) {
+        throw new Error('CRM answered ' + res.getResponseCode() + ': ' + res.getContentText().slice(0, 200));
+      }
+      // Map the fields to your CRM's response. This shape is an example.
+      const rows = JSON.parse(res.getContentText()).data
+        .map(o => [o.account, o.stage, o.amount, o.close_date, new Date()]);
+      const sh = SpreadsheetApp.getActive().getSheetByName('Pipeline');
+      if (sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, 5).clearContent();
+      if (rows.length) sh.getRange(2, 1, rows.length, 5).setValues(rows);
+    }
+
+Keep tokens in Script properties (https://developers.google.com/apps-script/guides/properties). Anyone with edit access to the script can read them, so the sheet should be shared with the people who should have the token, and no one else.
+
+## Script 2: launch updates in a Chat space
+
+A Chat space can take messages from an incoming webhook (https://developers.google.com/workspace/chat/quickstart/webhooks). Create one in the space, then:
+
+    Post every row on the Launch tab whose status (column D) is "Ready to announce" to our Chat space, one bullet per row with item, detail and owner. The webhook URL is in Script properties as CHAT_WEBHOOK. Do nothing if no rows are ready.
+
+    // Posts rows marked "Ready to announce" to a Google Chat space through an incoming webhook.
+    // Set CHAT_WEBHOOK in Script properties.
+    function postLaunchUpdate() {
+      const sh = SpreadsheetApp.getActive().getSheetByName('Launch');
+      const rows = sh.getDataRange().getValues().slice(1)
+        .filter(r => r[3] === 'Ready to announce');              // A item, B detail, C owner, D status
+      if (!rows.length) return;
+      const text = '*Launch update*\n' + rows.map(r => '• ' + r[0] + ': ' + r[1] + ' (' + r[2] + ')').join('\n');
+      UrlFetchApp.fetch(PropertiesService.getScriptProperties().getProperty('CHAT_WEBHOOK'), {
+        method: 'post',
+        contentType: 'application/json; charset=UTF-8',
+        payload: JSON.stringify({ text: text }),
+      });
+    }
+
+Run it from the menu, or ask Gemini to add a daily trigger. A webhook URL lets anyone who has it post to the space, so treat it like a password.
+
+## Script 3: Gemini drafts to a character budget
+
+This pairs with `FITS()` from part 1 and the budgets in localizing a one-pager (https://svgslid.es/blog/localize-one-pager-google-slides). The script asks the Gemini API (https://ai.google.dev/api/generate-content) for a shorter line and marks any draft that still runs over.
+
+    For each row on the Copy tab with an approved line (B) and no draft (D), ask the Gemini API to rewrite the line under the budget in C, keeping every fact and adding none. Write the result to D. If it's still over budget, prefix it with OVER and the length. Never touch columns A to C. The API key is in Script properties as GEMINI_KEY.
+
+    // Drafts a shorter version of each line, held to its character budget, with the Gemini API.
+    // Set GEMINI_KEY in Script properties. Copy tab: A key, B approved line, C budget, D draft.
+    const MODEL = 'paste-a-current-gemini-model-id';
+    
+    function draftToBudget() {
+      const sh = SpreadsheetApp.getActive().getSheetByName('Copy');
+      if (sh.getLastRow() < 2) return;
+      const data = sh.getRange(2, 1, sh.getLastRow() - 1, 4).getValues();
+      data.forEach((r, i) => {
+        if (!r[1] || r[3]) return;                                   // skip empty lines and existing drafts
+        const draft = ask('Rewrite this product marketing line in under ' + r[2] + ' characters. ' +
+          'Keep every fact. Add no claims. Plain words. Return only the line.\n\n' + r[1]);
+        sh.getRange(i + 2, 4).setValue(draft.length <= r[2] ? draft : 'OVER ' + draft.length + ': ' + draft);
+      });
+    }
+    
+    function ask(prompt) {
+      const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + MODEL + ':generateContent';
+      const res = UrlFetchApp.fetch(url, {
+        method: 'post',
+        contentType: 'application/json',
+        headers: { 'x-goog-api-key': PropertiesService.getScriptProperties().getProperty('GEMINI_KEY') },
+        payload: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
+      });
+      return JSON.parse(res.getContentText()).candidates[0].content.parts[0].text.trim();
+    }
+
+Set `MODEL` to a current model from Google’s model list. The draft column is for drafts. A person moves a line to Approved, and checks it against the facts first.
+
+## Script 4: a read-only messaging page
+
+A function named `doGet` turns a script into a web app (https://developers.google.com/apps-script/guides/web). This one shows approved lines to anyone in your organization, without giving them the sheet.
+
+    Make a web app that shows every row on the Messages tab whose status (column E) is Approved: key and line, as a simple table. Escape the text. Read-only. Execute as me, visible to anyone in our organization.
+
+    // A read-only page of approved messaging. Deploy > New deployment > Web app.
+    // Execute as: Me. Who has access: anyone in your organization.
+    const SHEET_ID = 'paste-your-sheet-id';
+    
+    function doGet() {
+      const rows = SpreadsheetApp.openById(SHEET_ID).getSheetByName('Messages')
+        .getDataRange().getDisplayValues()
+        .filter((r, i) => i > 0 && r[4] === 'Approved');               // A key, B line, E status
+      const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const html = '<h1>Approved messaging</h1><table>' +
+        rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>').join('') + '</table>';
+      return HtmlService.createHtmlOutput(html).setTitle('Approved messaging');
+    }
+
+Deploy it from **Deploy › New deployment › Web app**. “Execute as me” means visitors read the sheet with your access, so publish only what everyone may see.
+
+## What we have tested
+
+- **Checked:** all four scripts pass a JavaScript syntax check.
+- **Not yet run by us in Apps Script:** any of the four, or the Gemini side panel. The scripts are written against Google’s references, linked above. The CRM endpoint and response shape are placeholders. Run everything on copies first.
+
+The screens in this post are mockups, not captures of Google’s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace and Apps Script are trademarks of Google LLC.
+
+
+---
+
+# AI images spell correctly now. They're still pictures.
+
+*Nov 23, 2026 · svgslid.es blog*
+
+Google Pics moved to Nano Banana 2.1, with cleaner text in generated and edited images. Use it for the scene. Keep headlines, numbers and logos out of the picture.
+
+## TL;DR
+- On November 16, Google Pics moved to Nano Banana 2.1: more detail, edits that stay closer to the original, and cleaner, more accurate text in new and edited images.
+- It applies in the Pics app and when you edit images with Pics inside Docs and Slides.
+- Readable text in an image is still part of the image. Find and replace, translation, a font change and a rebrand all miss it.
+- Generate the scene without words. Put the headline, numbers and logo on top as text boxes and shapes.
+
+## What changed
+
+Google upgraded Google Pics to Nano Banana 2.1 (https://workspaceupdates.googleblog.com/2026/11/google-pics-upgrades-to-nano-banana-21-for-higher-quality-image-generation-and-editing.html) on November 16. Google lists four changes: more detailed images with more natural light, edits that stay closer to the original with fewer unrequested changes to backgrounds or brand elements, cleaner and more accurate typography in new images and when editing text inside existing ones, and speed comparable to the previous model.
+The upgrade also applies when you edit images with Pics inside Google Docs or Google Slides. There’s no setting to turn on.
+
+## Spelling was never the real problem
+
+While AI images misspelled words, nobody put a headline inside one. Now the text comes out clean, and it’s tempting to generate the whole slide as a picture: background, headline, stat, logo. It looks finished. It isn’t editable.
+
+[Figure: Left: the headline is pixels. Right: the headline is text. Mockup.]
+
+Text inside an image:
+
+- **Can’t be found.** Edit › Find and replace skips it, so a renamed product survives in every image deck.
+- **Can’t be translated** like the rest of the slide. See localizing a one-pager (https://svgslid.es/blog/localize-one-pager-google-slides).
+- **Ignores your type system.** A font change across the deck changes text boxes only.
+- **Gets soft at size.** An image has a fixed resolution. The SVG vs PNG comparison (https://svgslid.es/guides/svg-vs-png-google-slides) shows what that costs in print.
+- **Can’t be read by a screen reader** unless someone writes alt text, and keeps it current.
+
+Pics can now edit text inside an image more accurately. That helps fix one picture. It still means a new picture for every change, made by hand.
+
+## The split
+
+| In the generated image | On the slide, as text boxes and shapes |
+
+| Scenes, settings, textures | Headlines and body copy |
+
+| Illustrations without words | Numbers, stats, prices |
+
+| Backgrounds with room for text | Logos and icons |
+
+| Mood | Charts, UI, calls to action |
+
+The rule: if anyone might ask you to change it, it doesn’t go in the image.
+The right-hand column has a home already. Logos and icons go in as vectors with SVG to Slides: see how to add a logo as an editable shape (https://svgslid.es/guides/svg-logos-icons-google-slides). Charts go in as native shapes (https://svgslid.es/blog/on-brand-charts-google-slides). Product screens go in as native UI mockups (https://svgslid.es/blog/native-ui-mockups-google-slides).
+
+## Generate for the layout
+
+- Decide where the text goes before you generate. Top left, say, over two thirds of the width.
+- Prompt for the scene and the empty space: “No text, letters, numbers or logos. Keep the top left third plain and dark.”
+- Place the image and send it to the back.
+- Add the headline as a text box in your type styles. Add the logo with SVG to Slides.
+- Check contrast in Present mode, from across the room.
+
+## What we have tested
+
+- **Not yet tried by us:** Nano Banana 2.1 in Pics. The claims about it come from Google’s announcement.
+- Find and replace and font changes acting on text, not images, is standard Slides behaviour.
+
+Availability, per Google: Business and Enterprise Standard and Plus, Google AI Plus, Pro and Ultra, Google AI Pro for Education and AI Expanded Access.
+The screens in this post are mockups, not captures of Google’s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.
+
+
+---
+
+# Share the competitor matrix, not the spreadsheet
+
+*Nov 18, 2026 · svgslid.es blog*
+
+Sheets can now publish a canvas to its own link with its own audience. Keep the research sheet with three people and give the whole company a read-only view of what you've confirmed.
+
+## TL;DR
+- Since November 11, an editor can publish a Sheets canvas to a standalone link, separate from the spreadsheet URL, with its own audience. Scheduled Release domains start December 2.
+- Viewers get read-only access to the canvas. They don’t get the source spreadsheet.
+- Choose automatic republishing for a live view, or a static view of the data as it is now.
+- Build the canvas from confirmed rows only. The published view is for reading. The sheet is still where claims get checked.
+
+## The matrix has two audiences
+
+The competitor matrix (https://svgslid.es/blog/competitor-matrix-google-sheets-gemini-citations) has columns that only the research team should see: rows nobody has checked yet, the evidence phrases, who confirmed what and when. Sales and the rest of the company need the confirmed answers, filtered by competitor, without the working notes.
+Sheets canvas could already turn the data into an interactive view. But when Google launched canvas in August (https://workspaceupdates.googleblog.com/2026/08/use-google-sheets-canvas-to-visualize-data.html), it shared with the same settings as the spreadsheet. Anyone who could see the canvas could see the file.
+
+## What changed on November 11
+
+Google announced that you can now publish a Sheets canvas as a standalone link (https://workspaceupdates.googleblog.com/2026/11/publish-sheets-canvas-as-standalone-link.html):
+
+- The link is **separate from the spreadsheet URL** and has its own audience setting. You can publish to your whole organization while the file stays shared with a few people.
+- Viewers get **read-only** access to the canvas, not the source spreadsheet.
+- Only people with **edit access** can publish.
+- You choose **automatic republishing**, which updates when the sheet changes, or a **static view** of the data as it is now.
+- Publishing is in Sheets on the web. Rapid Release domains got it from November 11, Scheduled Release domains from December 2.
+
+[Figure: The file stays with the researchers. The published canvas goes to everyone. Mockup.]
+
+## Publish confirmed rows only
+
+Don’t point the canvas at the whole matrix. Add a tab that holds only rows a person has checked, and build the canvas from that:
+
+    =FILTER(Matrix!A2:F, Matrix!G2:G="OK")
+
+Column G is the Status column from the matrix post: OK, Recheck or Not checked. The Published tab updates on its own when someone confirms a row.
+Then ask Gemini for the canvas, and name the tab:
+
+    Create a competitor comparison from the Published tab only. One card per competitor. A filter by capability. Show the value, a short evidence phrase and the source URL on every card.
+
+Check the canvas against the tab before you publish. You’re putting company-wide eyes on it.
+
+## Live or static
+
+For the internal matrix, **automatic republishing** makes sense. When someone confirms a row, everyone sees it.
+For anything reps will repeat to a customer, publish a **static view** and republish on purpose. A rep who read a claim on Monday should find the same claim on Tuesday, unless you changed it and told them. Put the date in the canvas title so readers know what they’re looking at.
+
+## Publish it
+
+- Open the spreadsheet on the web and go to the canvas tab.
+- Click the publish icon in the canvas toolbar and choose **Publish canvas**.
+- Set the audience, for example everyone in your organization.
+- Choose automatic republishing or a static view.
+- Copy the link. From the same icon you can change the audience or stop publishing later.
+
+There’s no new admin setting. Publishing uses the existing publish-to-the-web capability, so if your organization blocks publishing files on the web, the option won’t work. Ask your admin.
+Logos on the cards print and scale better as vectors. Here’s how to add a logo to Google Slides as an editable shape (https://svgslid.es/guides/svg-logos-icons-google-slides) for the battlecard version.
+
+## What we have tested
+
+- **Not yet run by us:** the FILTER formula and the canvas prompt, and publishing itself. Publishing was still rolling out when we wrote this.
+- **Availability, per Google:** Business and Enterprise Standard and Plus, Google AI Pro and Ultra, Google AI Pro for Education and AI Expanded Access. Creating and editing canvases has per-user usage limits.
+
+The screens in this post are mockups, not captures of Google’s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.
+
+
+---
+
 # Letter spacing survives the PDF. Kerning does too.
 
 *Nov 14, 2026 · svgslid.es blog*
@@ -1372,6 +1990,7 @@ Related: if your proof points feed these skills, keep their permissions current 
 - **Not yet tried by us:** skills in Workspace. They had not reached our account when we wrote this.
 
 *Update, Oct 2026:* Google later said the skills rollout in Workspace was running slightly behind its original schedule. Check the announcement (https://workspaceupdates.googleblog.com/2026/09/skills-gemini-app-workspace.html) for current dates.
+*Update, Nov 2026:* skills in Workspace began rolling out on November 9. On November 16, Google added sharing for skills in the Gemini app (https://workspaceupdates.googleblog.com/2026/11/share-skills-add-files-from-Drive-Notebook-Photos-to-skills-Gemini-app.html), with View or Edit permissions, and files from Drive, Gemini Notebook and Google Photos inside a skill. A recipe skill can now carry the brand style sheet itself. If a skill includes Drive files, share those files too.
 The screens in this post are mockups, not captures of Google’s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.
 
 

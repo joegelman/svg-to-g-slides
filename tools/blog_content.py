@@ -178,6 +178,14 @@ _META = {
     "customer-proof-points-expiry-google-sheets": (None, "A Google Sheets proof library for customer logos, quotes and case studies, with permission scope, expiry dates and a flow that warns before one expires."),
     "google-meet-notes-screenshots-slide-objections": (None, "Google Meet's Take notes for me now embeds slide screenshots. Log sales call objections per slide in Google Sheets and find the slides that need work."),
     "sales-enablement-quiz-google-forms": (None, "Turn approved messaging into a Google Forms quiz for sales enablement, with Gemini quiz generation or an Apps Script that uses retired lines as wrong answers."),
+    "share-competitor-matrix-sheets-canvas-link": ("Share a Competitor Matrix With a Published Sheets Canvas", "Publish a Google Sheets canvas to its own read-only link and audience: the whole company sees confirmed competitor data, the source sheet stays private."),
+    "apps-script-for-gtm-part-2": ("Apps Script for GTM, Part 2: Gemini, APIs, Chat, Web Apps", "Write Apps Script with Gemini in the editor, review it block by block, then pull CRM data, post to Google Chat, draft copy to a budget and publish a web app."),
+    "ai-image-text-google-slides-editable": ("AI Image Text in Google Slides: Why It Still Isn't Editable", "Google Pics now renders clean text in AI images. Why headlines, numbers and logos still belong in Google Slides text boxes and shapes, not in the picture."),
+    "battlecard-site-gemini-notebook": ("Build a Battlecard Site with Gemini Notebook", "Use Gemini Notebook's interactive sites to turn checked competitive research into a battlecard for sales: which sources to load, the prompt, what to check."),
+    "google-docs-captions-cross-references-word-compare": ("Google Docs Captions, Cross-References and Word Compare", "Google Docs now numbers figures, keeps cross-references current and compares Word files without converting. How to use both on a solution brief."),
+    "google-slides-mcp-server-ai-agents-shapes": ("Google Slides MCP Server: What AI Agents Can Draw", "The Google Slides MCP server lets AI agents add preset shapes, lines, tables, text and images, not custom vector paths. Split the work with SVG to Slides."),
+    "scatter-chart-lines-excel-google-sheets-slides": ("Google Sheets Scatter Charts with Lines, From Excel to Slides", "Google Sheets adds scatter charts with straight and smooth lines and per-series styling; Excel import keeps the lines. When to use them, how to style them."),
+    "google-meet-demo-call-deck-link-video-recap": ("Google Meet Deck Links and Video Recaps After a Demo Call", "Google Meet now shares the link to the presented deck and makes AI video recaps. How to use both on sales calls without sending the wrong file."),
     "localize-one-pager-google-slides": (None, "A Sheets-first way to localize Google Slides one-pagers and decks: a budget per slot per language, AI translations held to it, and a fit check."),
 }
 META = {p["slug"]: (_META[p["slug"]][0] or p["title"], _META[p["slug"]][1]) for p in POSTS if p["slug"] in _META}
@@ -189,7 +197,8 @@ META = {p["slug"]: (_META[p["slug"]][0] or p["title"], _META[p["slug"]][1]) for 
 LANES = [
     ("design", "Google Slides design and vector graphics",
      "Graphics, type and layout inside Google Slides, and getting vector artwork in.",
-     ["letter-spacing-google-slides-pdf-export", "native-ui-mockups-google-slides", "on-brand-charts-google-slides", "letter-spacing-google-slides"]),
+     ["letter-spacing-google-slides-pdf-export", "native-ui-mockups-google-slides", "on-brand-charts-google-slides", "letter-spacing-google-slides",
+      "ai-image-text-google-slides-editable", "google-slides-mcp-server-ai-agents-shapes", "scatter-chart-lines-excel-google-sheets-slides"]),
     ("pmm", "Product marketing in Google Workspace",
      "Sheets, Slides, Forms and Gemini setups that keep messaging and collateral current.", None),
 ]

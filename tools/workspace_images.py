@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render figures for the ten Workspace-for-PMM posts (tools/blog_workspace.py).
+"""Render figures for the Workspace-for-PMM posts (tools/blog_workspace.py).
 
 Every figure is an HTML mockup screenshotted with headless Chrome. Each post's
 figures use its product colour (PRODUCTS in build_site.py) as the dominant accent.
@@ -8,6 +8,7 @@ They are illustrations, not captures of Google's UI.
 Usage: python3 tools/workspace_images.py [name ...]   (needs playwright, Chrome, Overpass + Roboto)
 """
 import sys
+import html as _html
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from PIL import Image
@@ -26,9 +27,10 @@ PC = {  # dominant colour, darker tone, light tint, ink on dominant
     "meet": ("#00897B", "#00695C", "#DDF2EF", "#FFFFFF"),
     "forms": ("#7248B9", "#56338F", "#EEE7F8", "#FFFFFF"),
     "appsscript": ("#1A73E8", "#1557B0", "#E8F0FE", "#FFFFFF"),
+    "docs": ("#4285F4", "#1B5FCC", "#E6EEFD", "#FFFFFF"),
 }
 LABEL = {"slides": "Google Slides", "sheets": "Google Sheets", "gemini": "Gemini", "studio": "Workspace Studio",
-         "meet": "Google Meet", "forms": "Google Forms", "appsscript": "Apps Script"}
+         "meet": "Google Meet", "forms": "Google Forms", "appsscript": "Apps Script", "docs": "Google Docs"}
 
 EXTRA = """
 .ico.d{background:#4285f4}.ico.f{background:#7248b9}.ico.m{background:#00897b}.ico.c{background:#188038}.ico.w{background:#e8710a}
@@ -618,6 +620,293 @@ def hero_appscript():
             f'.dots{{position:absolute;left:22px;top:18px;display:flex;gap:8px}}.dots i{{width:11px;height:11px;border-radius:50%;display:block}}</style>'
             f'<div style="position:relative"><div class="dots" style="z-index:2"><i style="background:#FF5F57"></i><i style="background:#FEBC2E"></i><i style="background:#28C840"></i></div>{code}</div>')
     return hero("appsscript", "Apps Script for GTM, part 1", f'<div style="zoom:.95">{card}</div>', foot="Five scripts to run this week")
+
+
+# ================================================================ Dec 2026 batch
+COMP = [("Acme", "SSO on Enterprise only", "acme.example/pricing"), ("Northwind", "No download limits", "northwind.example/docs"),
+        ("Globex", "Audit log 30 days", "globex.example/security")]
+
+
+def canvas_mock(w=560, pub=True):
+    cards = "".join(f"""<div style="background:#fff;border:1px solid #dadce0;border-radius:10px;padding:12px 14px;flex:1">
+<div class="h" style="font-size:15px">{n}</div><div style="font-size:11.5px;color:#5f6368;margin:6px 0 8px;line-height:1.4">{c}</div>
+<div style="font-size:10.5px;color:var(--pcd)">Source: {u}</div></div>""" for n, c, u in COMP)
+    bar = ('<div style="display:flex;align-items:center;gap:8px;padding:9px 14px;background:var(--pct);border-bottom:1px solid #dadce0;font-size:11.5px">'
+           '<span style="width:9px;height:9px;border-radius:50%;background:var(--pc)"></span><b style="font-weight:500">Published canvas</b>'
+           '<span style="color:#5f6368">&middot; View only &middot; Anyone at Relay</span></div>') if pub else ""
+    return f"""<div style="width:{w}px;background:#f8f9fa;border:1px solid #dadce0;border-radius:12px;overflow:hidden">{bar}
+<div style="padding:16px 16px 18px"><div class="h" style="font-size:20px">Competitor matrix</div>
+<div style="display:flex;gap:6px;margin:10px 0 14px">{''.join(f'<span class="pill" style="background:{"var(--pc);color:var(--pci)" if i == 0 else "#e8eaed;color:#3c4043"}">{t}</span>' for i, t in enumerate(["SSO", "Limits", "Audit", "Pricing"]))}</div>
+<div style="display:flex;gap:10px">{cards}</div></div></div>"""
+
+
+@fig("hero-canvas", "sheets")
+def hero_canvas():
+    return hero("sheets", "Share the matrix, not the spreadsheet", f'<div style="zoom:1.18">{canvas_mock()}</div>', foot="Publish a Sheets canvas to its own link")
+
+
+@fig("canvas-two-audiences", "sheets")
+def canvas_two():
+    rows = [["Acme", "SSO on all plans", "No", "Not checked"], ["Acme", "Download limits", "Yes", "OK"], ["Northwind", "Audit log", "90 days", "Recheck"]]
+    g = CI.grid(["Competitor", "Capability", "Value", "Status"], [80, 120, 60, 90], rows)
+    left = f"""<div style="width:430px"><div class="h" style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#5f6368">Spreadsheet link</div>
+<div class="b" style="font-size:12px;margin:6px 0 12px">Shared with 3 researchers. Every row, every status.</div>
+<div style="border:1px solid #dadce0;border-radius:8px;overflow:hidden;background:#fff">{g}</div>
+<div style="display:flex;gap:6px;margin-top:12px">{''.join(f'<div class="av" style="background:{c};width:26px;height:26px;font-size:10px">{n}</div>' for c, n in [("#188038", "PM"), ("#6b6f76", "CI"), ("#7248b9", "SE")])}</div></div>"""
+    right = f"""<div><div class="h" style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--pcd)">Published canvas link</div>
+<div class="b" style="font-size:12px;margin:6px 0 12px">Own audience: anyone at Relay. Read-only. Confirmed rows only.</div>{canvas_mock(470)}
+<div style="display:flex;gap:8px;margin-top:12px;font-size:12px"><span class="pill" style="background:var(--pc);color:var(--pci)">Static view</span><span class="pill" style="background:#e8eaed">Automatic republishing</span></div></div>"""
+    return f'<div class="dia"><div class="cap">One sheet, two audiences</div><div style="display:flex;gap:30px;align-items:center;margin-top:20px">{left}<div style="width:90px;text-align:center"><div class="arr"></div><div class="b" style="font-size:11px;color:#5f6368;margin-top:8px">Publish canvas</div></div>{right}</div></div>'
+
+
+# ---------------------------------------------------------------- Apps Script part 2
+AS_LINES = [("cm", "// Pull open opportunities into the Pipeline tab."), ("", "function pullPipeline() {"),
+            ("", "  const token = PropertiesService.getScriptProperties()"), ("", "    .getProperty('CRM_TOKEN');"),
+            ("new", "  const res = UrlFetchApp.fetch(CRM_URL, {"), ("new", "    headers: { Authorization: 'Bearer ' + token },"),
+            ("new", "    muteHttpExceptions: true,"), ("new", "  });"), ("", "  // ...write rows to Pipeline"), ("", "}")]
+
+
+def as_editor(side=True, w=1060):
+    code = "".join(f'<div style="padding:1px 14px;{"background:#e6f4ea;border-left:3px solid #188038" if c == "new" else "border-left:3px solid transparent"};{"color:#7f848e;font-style:italic" if c == "cm" else ""}"><span style="color:#9aa0a6;display:inline-block;width:24px">{i}</span>{t.replace(" ", "&nbsp;")}</div>' for i, (c, t) in enumerate(AS_LINES, 1))
+    acc = '<div style="display:flex;gap:8px;padding:8px 14px 8px 52px"><span class="gbtn p" style="background:#188038;border-color:#188038">Accept</span><span class="gbtn">Reject</span><span style="margin-left:auto;font-size:11.5px;color:#5f6368">Block 2 of 3 &middot; Accept all &middot; Reject all</span></div>'
+    panel = gside("Pull open opportunities from our CRM into the Pipeline tab: account, stage, amount, close date. Token in Script properties. Clear old rows first. Never write outside columns A to E.",
+                  "<b style='font-weight:500'>Here&rsquo;s a script in 3 blocks.</b> Block 2 calls the CRM with your token and stops with a clear error if it doesn&rsquo;t answer 200. Review each block in the editor.") if side else ""
+    files = '<div style="width:170px;border-right:1px solid #e3e5e8;padding:12px;font-size:12px;color:#444746;flex:none"><div style="font-weight:500;margin-bottom:8px">Files</div><div style="background:#e8f0fe;border-radius:4px;padding:4px 8px">Code.gs</div><div style="padding:4px 8px">Chat.gs</div><div style="padding:4px 8px">Web.html</div></div>'
+    top = f"""<div class="top"><div class="ico" style="background:var(--pc)"></div><div class="ttl">GTM scripts<small>Apps Script &middot; bound to Launch control panel</small></div><div class="sp"></div>
+<span class="gbtn">Run</span><span class="gbtn">Execution log</span><span class="gem on" style="display:flex;align-items:center;gap:6px;background:#d3e3fd;border:1px solid #a8c7fa;border-radius:16px;padding:4px 12px;font-weight:500"><span class="star"></span>Ask Gemini</span></div>"""
+    return f"""<div class="win" style="position:relative;width:{w}px">{top}<div class="work" style="background:#fff">{files}
+<div style="flex:1;font:12.5px/1.75 'Roboto Mono',monospace;padding:12px 0;color:#1c1e22">{code}{acc}</div>{panel}</div></div>"""
+
+
+@fig("hero-appscript-2", "appsscript")
+def hero_appscript2():
+    return hero("appsscript", "Apps Script for GTM, part 2", f'<div style="zoom:1.0">{as_editor(side=False, w=780)}</div>', foot="Prompt the script, review it block by block")
+
+
+@fig("as-side-panel", "appsscript")
+def as_panel():
+    return as_editor()
+
+
+# ---------------------------------------------------------------- Pics / text in images
+def photo_bg(w, h):
+    return (f'<div style="left:0;top:0;width:{w}px;height:{h}px;background:radial-gradient(circle at 75% 30%,#ffd56b 0 9%,transparent 10%),'
+            f'linear-gradient(160deg,#2b3a67 0%,#5b4b8a 45%,#e07a5f 100%)"></div>'
+            f'<div style="left:0;top:{h*0.62}px;width:{w}px;height:{h*0.38}px;background:linear-gradient(0deg,#1d2440,#33406b);clip-path:polygon(0 40%,18% 10%,34% 45%,52% 5%,70% 50%,86% 20%,100% 45%,100% 100%,0 100%)"></div>')
+
+
+def pics_slide(native=True, w=460, sel=True):
+    h = w * 9 / 16
+    txt = "Q3 launch: transfers 40% faster"
+    if native:
+        tb = f'<div class="h{" sel" if sel else ""}" style="left:{w*.07}px;top:{h*.12}px;width:{w*.62}px;font-size:{w/17:.0f}px;line-height:1.08;color:#fff">{txt}</div>'
+    else:
+        tb = f'<div style="left:{w*.07}px;top:{h*.12}px;width:{w*.62}px;font:800 {w/17:.0f}px/1.08 Overpass,sans-serif;color:#fff;filter:blur(.35px);opacity:.96">{txt}</div>'
+        if sel:
+            tb += '<div class="sel" style="left:2px;top:2px;right:2px;bottom:2px"></div>'
+    return f'<div class="pg" style="width:{w}px;height:{h}px">{photo_bg(w, h)}{tb}</div>'
+
+
+def find_box(term, res, ok):
+    return f'<div style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:12px"><div class="fld" style="width:210px">{term}<span style="color:{"#188038" if ok else "#b3261e"}">{res}</span></div><span style="color:#5f6368">Edit &rsaquo; Find</span></div>'
+
+
+@fig("hero-pics", "slides")
+def hero_pics():
+    card = f'<div style="display:flex;flex-direction:column;gap:10px">{pics_slide(True, 640)}<div class="b" style="font-size:13px;color:#1c1e22;background:#fff;border-radius:8px;padding:8px 12px;align-self:flex-start">Image: generated scene, no text &nbsp;+&nbsp; Text box: headline</div></div>'
+    return hero("slides", "AI images spell now. They&rsquo;re still pictures.", card, foot="Words on the slide, not in the image")
+
+
+@fig("pics-raster-vs-native", "slides")
+def pics_cmp():
+    return f"""<div class="dia"><div class="cap">Same slide, two builds</div><div style="display:flex;gap:40px;margin-top:18px">
+<div><div class="b" style="font-size:12px;margin-bottom:8px"><b>Headline inside the image</b>: one picture, nothing to select</div>{pics_slide(False, 470)}{find_box("40%", "0 of 0", False)}</div>
+<div><div class="b" style="font-size:12px;margin-bottom:8px"><b>Headline as a text box</b> over a text-free image</div>{pics_slide(True, 470)}{find_box("40%", "1 of 1", True)}</div></div></div>"""
+
+
+# ---------------------------------------------------------------- Notebook battlecard site
+def site_mock(w=600):
+    tabs = "".join(f'<span style="padding:6px 12px;border-radius:999px;{"background:var(--pc);color:#fff" if i == 0 else "background:#eef1f6"}">{t}</span>' for i, t in enumerate(["Price", "SSO", "Security", "Migration"]))
+    return f"""<div style="width:{w}px;background:#fff;border:1px solid #dadce0;border-radius:12px;overflow:hidden">
+<div style="display:flex;gap:6px;align-items:center;padding:8px 12px;background:#f1f3f4;border-bottom:1px solid #dadce0"><i style="width:9px;height:9px;border-radius:50%;background:#dadce0;display:block"></i><i style="width:9px;height:9px;border-radius:50%;background:#dadce0;display:block"></i><span style="margin-left:10px;background:#fff;border-radius:999px;padding:3px 12px;font-size:11px;color:#5f6368">Battlecard: Acme &middot; built Nov 25 from 6 sources</span></div>
+<div style="padding:18px 20px"><div class="h" style="font-size:22px">Competing with Acme</div><div style="display:flex;gap:6px;margin:12px 0 16px;font-size:12px">{tabs}</div>
+<div style="display:grid;grid-template-columns:110px 1fr;gap:8px 14px;font-size:12.5px;line-height:1.45">
+<b style="font-weight:500;color:#5f6368">They say</b><span>&ldquo;Acme is cheaper per seat.&rdquo;</span>
+<b style="font-weight:500;color:#5f6368">You say</b><span>Acme charges for SSO above its Enterprise plan. Relay includes it on every plan.</span>
+<b style="font-weight:500;color:#5f6368">Proof</b><span>Northwind cut file transfer tickets by 60% <span class="pill" style="background:var(--pct);color:var(--pcd)">expires Mar 2027</span></span>
+<b style="font-weight:500;color:#5f6368">Source</b><span style="color:var(--pcd)">Matrix row 14 &middot; acme.example/pricing, checked Nov 20</span></div></div></div>"""
+
+
+@fig("hero-notebook-site", "gemini")
+def hero_nb():
+    return hero("gemini", "Research in, battlecard site out", f'<div style="zoom:1.1">{site_mock()}</div>', foot="Gemini Notebook: &ldquo;make me a site&rdquo;")
+
+
+@fig("notebook-sources-to-site", "gemini")
+def nb_sources():
+    src = [(True, "Competitor matrix, Status = OK", "Sheets export"), (True, "Approved messaging", "Messages tab"), (True, "Proof library, not expired", "Sheets export"),
+           (True, "Acme pricing page", "checked Nov 20"), (False, "Raw call notes", "unverified"), (False, "Matrix rows: Not checked", "AI draft")]
+    rows = "".join(f'<div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #eef0f2;{"opacity:.55" if not ok else ""}"><span style="width:18px;height:18px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11px;background:{"var(--pc)" if ok else "#b3261e"}">{"&#10003;" if ok else "&times;"}</span><span style="flex:1">{t}<div style="font-size:11px;color:#5f6368">{d}</div></span></div>' for ok, t, d in src)
+    return f"""<div class="dia"><div class="cap">Curate the notebook, then build</div><div style="display:flex;gap:30px;align-items:center;margin-top:20px">
+<div style="width:330px;font-size:13px"><div class="h" style="font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#5f6368;margin-bottom:6px">Sources</div>{rows}</div>
+<div style="width:120px;text-align:center"><div class="arr"></div><div class="b" style="font-size:11px;color:#5f6368;margin-top:8px">&ldquo;make me a site&rdquo;</div></div>{site_mock(560)}</div></div>"""
+
+
+# ---------------------------------------------------------------- Docs
+def brief_doc(menu=False):
+    fig1 = '<div style="border:1px solid #dadce0;border-radius:6px;height:120px;margin:10px 0 4px;background:linear-gradient(90deg,#e6eefd 0 30%,#fff 30% 35%,#e6eefd 35% 65%,#fff 65% 70%,#e6eefd 70%);position:relative"></div>'
+    cap = '<div style="font-size:11.5px;color:#3c4043;text-align:center"><span style="background:var(--pct);border-radius:3px;padding:0 4px">Figure 2</span>: Transfers finish without an IT ticket</div>'
+    return f"""<div class="doc" style="width:600px"><h3>Relay solution brief: Northwind</h3>
+<p>Northwind&rsquo;s partners send 40 GB design files every week. Today each transfer needs an IT ticket (<span style="color:var(--pcd);text-decoration:underline;background:var(--pct);border-radius:3px;padding:0 3px">Figure 1</span>).</p>
+<h4>How Relay changes it</h4><p>Partners upload to an expiring link; IT sets the rules once. <span style="color:var(--pcd);text-decoration:underline;background:var(--pct);border-radius:3px;padding:0 3px">Figure 2</span> shows the new path, and <span style="color:var(--pcd);text-decoration:underline">Table 1</span> compares the two.</p>
+{fig1}{cap}
+<h4>Table of captions</h4><div style="font-size:12px;line-height:1.7;color:#3c4043">Figure 1: Each transfer waits on IT &middot;&middot;&middot; 1<br>Figure 2: Transfers finish without an IT ticket &middot;&middot;&middot; 2<br>Table 1: Before and after Relay &middot;&middot;&middot; 2</div></div>"""
+
+
+@fig("hero-docs-brief", "docs")
+def hero_docs():
+    return hero("docs", "Figures that renumber themselves", f'<div style="zoom:.95;background:#f0f4f9;padding:20px;border-radius:14px">{brief_doc()}</div>', foot="Captions, cross-references, Word compare")
+
+
+@fig("docs-captions", "docs")
+def docs_caps():
+    menu = """<div class="menu" style="left:300px;top:96px;width:230px"><div>Image <small>&rsaquo;</small></div><div>Table <small>&rsaquo;</small></div><div class="on">Page elements <small>&rsaquo;</small></div><div>Link</div></div>
+<div class="menu" style="left:530px;top:146px;width:250px"><div>Page break</div><div>Table of contents</div><hr><div class="on"><b style="font-weight:500">Inline caption</b></div><div>Cross reference</div><div>Table of captions</div></div>"""
+    inner = f'<div style="background:#f0f4f9;padding:26px;margin-top:10px;border-top:1px solid #e3e5e8">{brief_doc()}</div>{menu}'
+    return win("d", "Relay solution brief: Northwind", inner, menus=["File", "Edit", "View", "Insert", "Format", "Tools", "Extensions", "Help"], on="Insert", sub="Briefs &rsaquo; Northwind")
+
+
+@fig("docs-compare", "docs", 1000)
+def docs_compare():
+    dlg = """<div class="dlg" style="position:static;width:420px"><h4>Compare documents</h4><div class="b" style="font-size:12px;margin-bottom:4px">Select the comparison document</div>
+<div class="fld f">Relay brief - Northwind legal edits.docx<span style="color:#5f6368">My Drive</span></div>
+<div class="b" style="font-size:12px;margin:12px 0 4px">Attribute differences to</div><div class="fld">Northwind legal</div>
+<div style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:12px"><span class="cb">&#10003;</span>Include comments from the comparison document</div>
+<div class="btnrow" style="justify-content:flex-end;margin-top:16px"><span class="gbtn">Cancel</span><span class="gbtn p">Compare</span></div></div>"""
+    res = """<div class="doc" style="width:400px;padding:26px 30px"><div style="font-size:11px;color:#5f6368">Comparison of Relay solution brief and the .docx</div>
+<p style="margin-top:10px">Partners upload to an expiring link; <s style="color:#b3261e">IT sets the rules once</s> <span style="color:#188038;text-decoration:underline">IT approves the rules once a quarter</span>.</p>
+<div style="margin-top:12px;border-left:3px solid var(--pc);padding:6px 10px;font-size:11.5px;background:var(--pct)">Suggested edit by Northwind legal &middot; <b style="font-weight:500">Accept</b> &middot; Reject</div></div>"""
+    return f'<div class="dia" style="background:var(--pct)"><div class="cap">Client sends a .docx</div><div style="display:flex;gap:24px;align-items:center;margin-top:18px">{dlg}<div class="arr" style="min-width:40px;flex:none"></div>{res}</div></div>'
+
+
+# ---------------------------------------------------------------- MCP
+MCP_REQ = """{ "createShape": {
+    "shapeType": "ROUND_RECTANGLE",
+    "elementProperties": {
+      "pageObjectId": "slide_4",
+      "size": { "width":  { "magnitude": 180, "unit": "PT" },
+                "height": { "magnitude": 70,  "unit": "PT" } },
+      "transform": { "scaleX": 1, "scaleY": 1,
+                     "translateX": 40, "translateY": 140, "unit": "PT" } } } }"""
+
+
+@fig("hero-mcp", "slides")
+def hero_mcp():
+    code = _html.escape(MCP_REQ)
+    card = (f'<div style="background:#1C1E22;color:#E6E6E6;border-radius:16px;padding:22px 24px;font:13px/1.55 \'Roboto Mono\',monospace;white-space:pre">'
+            f'<div style="color:#7F848E;font-style:italic;margin-bottom:6px">// update_presentation &rarr; batchUpdate request</div>{code}</div>')
+    return hero("slides", "What an AI agent can draw on a slide", f'<div style="zoom:1.0">{card}</div>', foot="Workspace MCP servers are generally available")
+
+
+@fig("mcp-can-cant", "slides")
+def mcp_cc():
+    boxes = "".join(f'<div style="left:{20+i*150}px;top:40px;width:120px;height:52px;border-radius:12px;background:{"var(--pc)" if i == 1 else "#e3e5e8"};font:700 12px Verdana,\'DejaVu Sans\',sans-serif;display:grid;place-items:center">{t}</div>' for i, t in enumerate(["Upload", "Set expiry", "Share link"]))
+    arrows = "".join(f'<div style="left:{140+i*150}px;top:65px;width:30px;height:2px;background:#1c1e22"></div><div style="left:{164+i*150}px;top:60px;border-left:8px solid #1c1e22;border-top:6px solid transparent;border-bottom:6px solid transparent;width:0;height:0"></div>' for i in range(2))
+    bars = "".join(f'<div style="left:{20+i*46}px;top:{230-v}px;width:32px;height:{v}px;background:{"var(--pc)" if i == 3 else "#c4c7cc"}"></div>' for i, v in enumerate([40, 62, 55, 98]))
+    tbl = '<div style="left:250px;top:132px;width:200px;height:96px;border:1px solid #9aa0a6;background:repeating-linear-gradient(0deg,#fff 0 31px,#9aa0a6 31px 32px)"></div>'
+    can = f'<div class="pg" style="width:470px;height:265px">{boxes}{arrows}{bars}{tbl}<div style="left:20px;top:240px;font:11px Verdana,\'DejaVu Sans\',sans-serif;color:#5f6368">Preset shapes, lines with arrowheads, a table, text</div></div>'
+    icon = '<svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#1c1e22" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>'
+    logo = '<svg width="150" height="120" viewBox="0 0 60 48"><path d="M6 40 C14 6, 30 6, 30 24 S 46 42, 54 8" fill="none" stroke="var(--pc)" stroke-width="7" stroke-linecap="round"/></svg>'
+    cant = f'<div class="pg" style="width:470px;height:265px"><div style="left:60px;top:50px">{icon}</div><div style="left:250px;top:50px">{logo}</div><div style="left:20px;top:240px;font:11px Verdana,\'DejaVu Sans\',sans-serif;color:#5f6368">Icons, logos, custom curves: arbitrary vector paths</div></div>'
+    return f"""<div class="dia"><div class="cap">What the Slides MCP server can build</div><div style="display:flex;gap:40px;margin-top:18px">
+<div><div class="b" style="font-size:12px;margin-bottom:8px"><b>An agent can</b>: createShape (preset types), createLine, createTable, insertText</div>{can}</div>
+<div><div class="b" style="font-size:12px;margin-bottom:8px"><b>No request for</b>: a custom path. Bring these in with SVG to Slides</div>{cant}</div></div></div>"""
+
+
+# ---------------------------------------------------------------- Scatter
+PTS = [(1, 18), (2, 26), (3, 31), (4, 45), (5, 52), (6, 66)]
+PTS2 = [(1, 14), (2, 17), (3, 23), (4, 25), (5, 30), (6, 33)]
+
+
+def scatter_svg(w=300, h=190, line="straight", markers=True, styled=False, sw=2.2):
+    sx = lambda x: 30 + (x - 1) * (w - 50) / 5
+    sy = lambda y: h - 24 - y * (h - 44) / 70
+
+    def path(pts):
+        p = [(sx(x), sy(y)) for x, y in pts]
+        if line == "smooth":
+            d = f"M{p[0][0]:.1f},{p[0][1]:.1f}"
+            for i in range(1, len(p)):
+                x0, y0 = p[i - 1]; x1, y1 = p[i]; mx = (x0 + x1) / 2
+                d += f" C{mx:.1f},{y0:.1f} {mx:.1f},{y1:.1f} {x1:.1f},{y1:.1f}"
+            return d
+        return "M" + " L".join(f"{a:.1f},{b:.1f}" for a, b in p)
+    out = [f'<line x1="30" y1="{h-24}" x2="{w-10}" y2="{h-24}" stroke="#9aa0a6"/><line x1="30" y1="10" x2="30" y2="{h-24}" stroke="#9aa0a6"/>']
+    for k, pts in enumerate([PTS2, PTS] if styled else [PTS]):
+        main = k == 1 or not styled
+        col = "var(--pc)" if main else "#9aa0a6"
+        if line:
+            out.append(f'<path d="{path(pts)}" fill="none" stroke="{col}" stroke-width="{sw if main else 1.4}" {"" if main else "stroke-dasharray=\'5 4\'"}/>')
+        if markers:
+            out += [f'<circle cx="{sx(x):.1f}" cy="{sy(y):.1f}" r="{4.2 if main else 3}" fill="{col}"/>' for x, y in pts]
+    return f'<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}">{"".join(out)}</svg>'
+
+
+@fig("hero-scatter", "sheets")
+def hero_scatter():
+    card = f'<div style="background:#fff;border-radius:14px;padding:18px 20px;box-shadow:0 1px 3px rgba(60,64,67,.3)"><div class="h" style="font-size:18px;margin-bottom:6px">Transfer time by file size</div>{scatter_svg(620, 360, "straight", True, True, 3.5)}<div class="b" style="font-size:11px;color:#5f6368">Relay (solid) vs. email attachments (dashed)</div></div>'
+    return hero("sheets", "Scatter lines survive the trip from Excel", card, foot="Four new scatter subtypes, styled per series")
+
+
+@fig("scatter-subtypes", "sheets")
+def scatter_sub():
+    kinds = [(None, True, "Markers only", "already available"), ("straight", True, "Straight lines and markers", "new"), ("straight", False, "Straight lines", "new"),
+             ("smooth", True, "Smooth lines and markers", "new"), ("smooth", False, "Smooth lines", "new")]
+    cells = "".join(f'<div style="background:#fff;border:1px solid #dadce0;border-radius:10px;padding:10px"><div style="font-size:12px;font-weight:500">{t}</div><div style="font-size:11px;color:{"var(--pcd)" if n == "new" else "#5f6368"};margin-bottom:4px">{n}</div>{scatter_svg(178, 120, l, m)}</div>' for l, m, t, n in kinds)
+    return f'<div class="dia"><div class="cap">The five scatter types in Sheets</div><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px">{cells}</div></div>'
+
+
+@fig("scatter-series-style", "sheets")
+def scatter_style():
+    def row(label, val, sw=None):
+        v = f'<span style="display:inline-block;width:14px;height:14px;border-radius:3px;background:{sw};vertical-align:-2px;margin-right:6px"></span>{val}' if sw else val
+        return f'<div style="margin-top:10px"><div style="font-size:11px;color:#5f6368;margin-bottom:3px">{label}</div><div class="fld">{v}<span>&#9662;</span></div></div>'
+    panel = f"""<div style="width:300px;background:#fff;border-left:1px solid #e3e5e8;padding:14px 16px;font-size:12.5px"><div style="display:flex;gap:16px;border-bottom:1px solid #e3e5e8;padding-bottom:8px;margin-bottom:6px"><span style="color:#5f6368">Setup</span><span style="color:#0b57d0;font-weight:500">Customize</span></div>
+<div style="font-weight:500">Series &rsaquo; Relay</div>{row("Line color", "Relay green", "var(--pc)")}{row("Line thickness", "4px")}{row("Line dash type", "Solid")}{row("Line opacity", "100%")}{row("Point size", "7px")}</div>"""
+    chart = f'<div style="flex:1;display:grid;place-items:center;background:#f8f9fa">{scatter_svg(520, 320, "straight", True, True, 3.5)}</div>'
+    return f'<div class="win" style="position:relative">{CI.chrome("Transfer benchmarks", "g", CI.SMENUS, None, False, "Chart editor")}<div style="display:flex;margin-top:10px;border-top:1px solid #e3e5e8;height:400px">{chart}{panel}</div></div>'
+
+
+# ---------------------------------------------------------------- Meet after the call
+def meet_stage(menu=False, chip=False, w=900):
+    slide = f'<div style="width:560px;height:315px;background:#fff;border-radius:6px;position:relative;margin:0 auto"><div style="position:absolute;left:30px;top:26px;font:800 24px Overpass,sans-serif">Relay for Northwind</div><div style="position:absolute;left:30px;top:70px;width:260px;height:12px;background:#e3e5e8;border-radius:3px"></div><div style="position:absolute;left:30px;top:92px;width:200px;height:12px;background:#e3e5e8;border-radius:3px"></div><div style="position:absolute;right:30px;top:70px;width:200px;height:200px;border-radius:10px;background:var(--pct)"></div></div>'
+    m = """<div class="menu" style="left:300px;bottom:70px;width:300px"><div style="font-size:11px;color:#5f6368;padding-bottom:2px">Presenting: Relay for Northwind (customer copy)</div><hr>
+<div class="on"><b style="font-weight:500">Share file link</b><small>once</small></div><div>Always share file links<small>off</small></div><div>Update file access<small>&rsaquo;</small></div></div>""" if menu else ""
+    c = '<div style="position:absolute;right:24px;top:20px;background:#fff;border-radius:999px;padding:6px 12px 6px 8px;display:flex;gap:8px;align-items:center;font-size:12.5px"><span class="ico s" style="width:16px;height:20px;border-radius:3px"></span>Relay for Northwind (customer copy)<b style="color:#0b57d0;font-weight:500">Open</b></div>' if chip else ""
+    btns = "".join(f'<span style="width:40px;height:40px;border-radius:50%;background:{b};display:block"></span>' for b in ["#3c4043", "#3c4043", "var(--pc)", "#3c4043", "#ea4335"])
+    return f"""<div style="width:{w}px;height:470px;background:#202124;border-radius:14px;position:relative;overflow:hidden;padding-top:40px">{slide}{c}
+<div style="position:absolute;left:0;right:0;bottom:16px;display:flex;gap:12px;justify-content:center">{btns}</div>{m}</div>"""
+
+
+@fig("hero-meet-after", "meet")
+def hero_meet_after():
+    return hero("meet", "What the prospect gets after the call", f'<div style="zoom:.8">{meet_stage(chip=True)}</div>', foot="Deck links in Meet, video recaps after")
+
+
+@fig("meet-share-menu", "meet", 1000)
+def meet_menu():
+    return f'<div class="dia" style="background:var(--pct);display:flex;justify-content:center">{meet_stage(menu=True, w=880)}</div>'
+
+
+@fig("meet-after-pack", "meet")
+def meet_pack():
+    box = lambda h, p, hl=False: f'<div class="box" style="width:250px;{"border-color:var(--pc);border-width:2.5px" if hl else ""}"><h6>{h}</h6><p>{p}</p></div>'
+    return f"""<div class="dia"><div class="cap">The post-call pack, decided before the call</div><div style="display:flex;gap:16px;align-items:center;margin-top:22px">
+<div style="display:flex;flex-direction:column;gap:12px">{box("Deck link", "Customer copy, view access. Shared from the Meet toolbar while presenting.", True)}
+{box("Video recap", "Made from notes and recording. Follows the recording&rsquo;s sharing. Trim it in Vids before it travels.")}
+{box("Notes by Gemini", "Summary, actions and slide screenshots in a Doc.")}</div>
+<div class="arr" style="min-width:60px"></div><div style="display:flex;flex-direction:column;gap:12px">{box("Follow-up email", "Deck link, the trimmed recap if it helps, next steps. Drafted, then sent by a person.", True)}
+{box("Objection log", "Every objection, by slide, in Sheets. Fix the slides that keep drawing them.")}</div></div></div>"""
 
 
 # ================================================================ render

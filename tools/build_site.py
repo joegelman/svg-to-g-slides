@@ -537,6 +537,7 @@ PRODUCTS = {  # key: (label, chip bg, chip text, text colour on white)
     "meet": ("Google Meet", "#00897B", "#FFFFFF", "#00796B"),
     "forms": ("Google Forms", "#7248B9", "#FFFFFF", "#6A3FB0"),
     "appsscript": ("Apps Script", "#1A73E8", "#FFFFFF", "#1967D2"),
+    "docs": ("Google Docs", "#4285F4", "#FFFFFF", "#1B5FCC"),
 }
 BLOG_CSS += """
 .pchip{display:inline-block;font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 10px 2px;margin-right:10px;vertical-align:1px;background:var(--pc,#f9c80e);color:var(--pci,#1c1e22)}

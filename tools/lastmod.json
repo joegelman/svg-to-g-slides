@@ -231,13 +231,25 @@
   "48da9dbf9d981ecf",
   "2026-11-24"
  ],
+ "post:ai-image-text-google-slides-editable": [
+  "b4e4d1d7c6455f17",
+  "2026-11-23"
+ ],
  "post:apps-script-for-gtm-part-1": [
   "4f9faa023433f97d",
   "2026-11-14"
  ],
+ "post:apps-script-for-gtm-part-2": [
+  "458ebef176a98293",
+  "2026-11-23"
+ ],
  "post:audit-gemini-whole-deck-edits-google-slides": [
   "33d62744f28c0f2d",
   "2026-11-03"
+ ],
+ "post:battlecard-site-gemini-notebook": [
+  "6249039898824b98",
+  "2026-11-25"
  ],
  "post:competitor-matrix-google-sheets-gemini-citations": [
   "201abe53c2badd63",
@@ -248,8 +260,16 @@
   "2026-09-09"
  ],
  "post:gemini-skills-messaging-recipes": [
-  "7a1443b9251e57f4",
-  "2026-10-08"
+  "4c149f2f460659d9",
+  "2026-12-05"
+ ],
+ "post:google-docs-captions-cross-references-word-compare": [
+  "aad33abd56b58302",
+  "2026-11-25"
+ ],
+ "post:google-meet-demo-call-deck-link-video-recap": [
+  "9b68d1c75f9e144b",
+  "2026-12-10"
  ],
  "post:google-meet-notes-screenshots-slide-objections": [
   "e55d33f59f407eb9",
@@ -258,6 +278,10 @@
  "post:google-slides-collateral-messaging-sheet-gemini": [
   "69d41c8b019fca74",
   "2026-11-09"
+ ],
+ "post:google-slides-mcp-server-ai-agents-shapes": [
+  "d972d0d38965ba56",
+  "2026-12-01"
  ],
  "post:letter-spacing-google-slides": [
   "52c9c93ea5f99ae7",
@@ -287,6 +311,14 @@
   "f5379f82aa6119ea",
   "2026-08-04"
  ],
+ "post:scatter-chart-lines-excel-google-sheets-slides": [
+  "2d73fea5306d34a5",
+  "2026-12-09"
+ ],
+ "post:share-competitor-matrix-sheets-canvas-link": [
+  "53457efaea539d88",
+  "2026-11-18"
+ ],
  "post:workspace-studio-shared-files-messaging-flow": [
   "04f680783fcfc8fa",
   "2026-10-13"
@@ -300,16 +332,28 @@
   "2026-11-20"
  ],
  "url:/blog": [
-  "d8a1c006c040c8c1",
-  "2026-11-14"
+  "4531918437da2602",
+  "2026-12-05"
+ ],
+ "url:/blog/ai-image-text-google-slides-editable": [
+  "31156dfe8ca3cad7",
+  "2026-11-23"
  ],
  "url:/blog/apps-script-for-gtm-part-1": [
   "2d2d1d9e8e583642",
   "2026-11-14"
  ],
+ "url:/blog/apps-script-for-gtm-part-2": [
+  "621622f1835deddd",
+  "2026-11-23"
+ ],
  "url:/blog/audit-gemini-whole-deck-edits-google-slides": [
   "69f13fe1ba809477",
   "2026-11-10"
+ ],
+ "url:/blog/battlecard-site-gemini-notebook": [
+  "5a333d635caa05cd",
+  "2026-11-25"
  ],
  "url:/blog/competitor-matrix-google-sheets-gemini-citations": [
   "c40737a35cda6feb",
@@ -320,8 +364,16 @@
   "2026-11-10"
  ],
  "url:/blog/gemini-skills-messaging-recipes": [
-  "8a738a3190990a61",
-  "2026-11-10"
+  "f887138b3d72cf6d",
+  "2026-12-05"
+ ],
+ "url:/blog/google-docs-captions-cross-references-word-compare": [
+  "e7bc99e22bc7aa13",
+  "2026-11-25"
+ ],
+ "url:/blog/google-meet-demo-call-deck-link-video-recap": [
+  "768b2446f058dd14",
+  "2026-12-10"
  ],
  "url:/blog/google-meet-notes-screenshots-slide-objections": [
   "f4f46b2bf2be547e",
@@ -330,6 +382,10 @@
  "url:/blog/google-slides-collateral-messaging-sheet-gemini": [
   "d3646942f03feace",
   "2026-11-10"
+ ],
+ "url:/blog/google-slides-mcp-server-ai-agents-shapes": [
+  "ba9234a6e3eda02b",
+  "2026-12-01"
  ],
  "url:/blog/letter-spacing-google-slides": [
   "16273d35eca603cc",
@@ -358,6 +414,14 @@
  "url:/blog/sales-enablement-quiz-google-forms": [
   "94392b0c36e5d1ec",
   "2026-11-10"
+ ],
+ "url:/blog/scatter-chart-lines-excel-google-sheets-slides": [
+  "a39637b916b81728",
+  "2026-12-09"
+ ],
+ "url:/blog/share-competitor-matrix-sheets-canvas-link": [
+  "a108a4af9dfb3bf8",
+  "2026-11-18"
  ],
  "url:/blog/workspace-studio-shared-files-messaging-flow": [
   "b3449ca6652b6446",
@@ -608,8 +672,8 @@
   "2026-11-10"
  ],
  "url:/guides": [
-  "2f19df67dc768b55",
-  "2026-11-25"
+  "d1be2e7103907b4d",
+  "2026-12-05"
  ],
  "url:/guides/combine-shapes-google-slides": [
   "aacc941ea6c33e6d",
