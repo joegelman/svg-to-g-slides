@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "By draft three, &ldquo;see Figure 2&rdquo; points at the wrong figure.", "description": "Google Docs now has inline captions, cross-references and tables of captions, and Compare documents accepts Word files. How to use both on a solution brief and a client's .docx redline.", "datePublished": "2026-11-25", "dateModified": "2026-12-05", "image": "https://svgslid.es/static/blog/img/og-docs-brief.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/google-docs-captions-cross-references-word-compare"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "By draft three, &ldquo;see Figure 2&rdquo; points at the wrong figure.", "description": "Google Docs now has inline captions, cross-references and tables of captions, and Compare documents accepts Word files. How to use both on a solution brief and a client's .docx redline.", "datePublished": "2026-11-25", "dateModified": "2026-12-06", "image": "https://svgslid.es/static/blog/img/og-docs-brief.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/google-docs-captions-cross-references-word-compare"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "By draft three, &ldquo;see Figure 2&rdquo; points at the wrong figure.", "item": "https://svgslid.es/blog/google-docs-captions-cross-references-word-compare"}]}</script>
   <!-- ld:end -->
 <style>
@@ -263,35 +263,37 @@ a{color:inherit}
     <p class="crumb" style="margin:0"><a href="/blog">Blog</a></p>
     <div class="kick"><span class="pchip">Google Docs</span>Briefs and reviews</div>
     <h1>By draft three, &ldquo;see Figure 2&rdquo; points at the wrong figure.</h1>
-    <p class="dek">Two Docs updates from mid-November fix the parts of brief writing that used to be manual: figure numbers that drift, and client edits that come back as .docx.</p>
+    <p class="dek">Two Docs updates from mid-November take over the parts of brief writing that used to be done by hand: figure numbers that drift between drafts, and client edits that come back as .docx files.</p>
     <p class="meta"><time datetime="2026-11-25">Nov 25, 2026</time> &middot; 3 min read &middot; Joe Gelman</p>
     
     
     <div class="herofig"><picture><source type="image/webp" srcset="/static/blog/img/hero-docs-brief.webp"><img src="/static/blog/img/hero-docs-brief.png" width="2400" height="1260" alt="Google Docs solution brief with numbered figure captions, cross-references in the text and a table of captions" decoding="async"></picture></div>
-    <div class="tldr"><b class="h">TL;DR</b><ul><li>Hand-typed figure numbers drift, and Word redlines used to need converting. Docs now handles both.</li><li>Docs now has <b>inline captions</b> that renumber themselves, <b>cross-references</b> whose text follows the caption, and a <b>table of captions</b>. All under Insert &rsaquo; Page elements, for every user.</li><li><b>Compare documents</b> now takes Microsoft Word (.docx) files without converting them. Tools &rsaquo; Compare documents.</li><li>In a brief: caption every figure and table, and refer to them only by cross-reference.</li><li>When a client returns a .docx, compare it against your Doc and work through the differences as suggestions.</li></ul></div>
+    <div class="tldr"><b class="h">TL;DR</b><ul><li>Hand-typed figure numbers drift, and Word redlines used to need converting before you could compare them. Docs now handles both.</li><li>Docs has <b>inline captions</b> that renumber themselves, <b>cross-references</b> whose text follows the caption, and a <b>table of captions</b>, all under Insert &rsaquo; Page elements and available to every user.</li><li><b>Compare documents</b> now takes Microsoft Word (.docx) files without converting them, from Tools &rsaquo; Compare documents.</li><li>In a brief, caption every figure and table, and refer to them only by cross-reference.</li><li>When a client returns a .docx, compare it against your Doc and work through the differences as suggestions.</li></ul></div>
 
-<h2 id="captions">Captions that renumber themselves</h2>
-<p>A solution brief goes through five drafts. Somewhere around draft three, a new diagram goes in at the top and &ldquo;see Figure 2&rdquo; now points at the wrong thing.</p>
-<p>On November 18, Google <a href="https://workspaceupdates.googleblog.com/2026/11/add-inline-captions-cross-references-and-tables-of-captions-in-Google-Docs.html">added three features to Docs</a>:</p>
+<p>A solution brief goes through five drafts. Somewhere around draft three, a new diagram goes in at the top, every figure after it moves down one, and &ldquo;see Figure 2&rdquo; now points at the wrong thing. Nobody notices until the customer does.</p>
+<p>Then the brief comes back from the customer&rsquo;s legal team as a Word file, and somebody has to work out what they changed. Both problems were manual in Docs until mid-November.</p>
+
+<h2 id="captions">Captions that renumber</h2>
+<p>On November 18, Google <a href="https://workspaceupdates.googleblog.com/2026/11/add-inline-captions-cross-references-and-tables-of-captions-in-Google-Docs.html">added three features to Docs</a> that fix the first problem. They work together, so it&rsquo;s worth knowing what each one does:</p>
 <ul>
-<li><b>Inline captions:</b> numbered labels such as &ldquo;Figure 1&rdquo; or &ldquo;Table 1&rdquo;, or your own label. They renumber as captions are added, moved or removed.</li>
-<li><b>Cross-references:</b> links to a caption whose display text updates to match it, unlike a normal hyperlink.</li>
-<li><b>Table of captions:</b> a clickable list of every caption, like a table of contents.</li>
+<li>An <i>inline caption</i> is a numbered label such as &ldquo;Figure 1&rdquo; or &ldquo;Table 1&rdquo;, or a label of your own. Captions renumber themselves as others are added, moved or removed.</li>
+<li>A <i>cross-reference</i> is a link to a caption whose display text updates to match it. A normal hyperlink keeps whatever text you typed.</li>
+<li>A <i>table of captions</i> is a clickable list of every caption, the way a table of contents lists headings.</li>
 </ul>
-<p>Insert a caption from <b>Insert &rsaquo; Page elements &rsaquo; Inline caption</b>. Once there&rsquo;s at least one, the same menu has <b>Cross reference</b> and <b>Table of captions</b>. Google says the features carry over when you import from and export to Word.</p>
+<p>You insert a caption from <b>Insert &rsaquo; Page elements &rsaquo; Inline caption</b>. Once the document has at least one, the same menu offers <b>Cross reference</b> and <b>Table of captions</b>. Google says all three carry over when you import from Word or export to it.</p>
 <figure><a href="/static/blog/img/docs-captions.png"><picture><source type="image/webp" srcset="/static/blog/img/docs-captions.webp"><img src="/static/blog/img/docs-captions.png" width="2400" height="1480" alt="Google Docs with the Insert menu open at Page elements, showing Inline caption, Cross reference and Table of captions, over a brief with captioned figures" loading="lazy" decoding="async"></picture></a><figcaption>Insert &rsaquo; Page elements. Mockup.</figcaption></figure>
 
-<h2 id="brief">Captions that make the argument</h2>
-<p>Most captions name the object: &ldquo;Figure 2: Architecture diagram.&rdquo; A reader skimming the table of captions learns nothing. Name the claim instead:</p>
+<h2 id="brief">Captions that argue</h2>
+<p>Numbering is the mechanical half. The more useful half is what the captions say. Most captions name the object, like &ldquo;Figure 2: Architecture diagram&rdquo;, and a reader skimming the table of captions learns nothing from them. Name the claim instead:</p>
 <ul>
 <li>&ldquo;Figure 1: Each transfer waits on IT&rdquo;</li>
 <li>&ldquo;Figure 2: Transfers finish without an IT ticket&rdquo;</li>
 <li>&ldquo;Table 1: Before and after Relay&rdquo;</li>
 </ul>
-<p>Read in order, the table of captions is now a summary of the brief. Write each caption from an approved line in the messaging sheet, so the brief says what the deck says. In the body, refer to figures only with cross-references.</p>
+<p>Read in order, a table of captions written this way is a summary of the brief. Write each caption from an approved line in the messaging sheet, so the brief says what the deck says. Then, in the body, refer to figures only with cross-references, so the numbers can never drift again.</p>
 
-<h2 id="compare">The Word redline, without converting</h2>
-<p>Docs could already open and edit Word files without converting them. Compare documents couldn&rsquo;t: you had to convert the .docx first, and Drive filled up with duplicates. On November 16, Google <a href="https://workspaceupdates.googleblog.com/2026/11/review-edits-across-microsoft-word-docx-and-Google-Docs-files.html">added .docx support to Compare documents</a>.</p>
+<h2 id="compare">Word redlines without converting</h2>
+<p>The second problem was stranger. Docs could already open and edit Word files without converting them, but Compare documents couldn&rsquo;t read them. You had to convert the .docx first, and Drive slowly filled up with duplicates. On November 16, Google <a href="https://workspaceupdates.googleblog.com/2026/11/review-edits-across-microsoft-word-docx-and-Google-Docs-files.html">added .docx support to Compare documents</a>, so the client&rsquo;s file can be compared as it arrives.</p>
 <figure><a href="/static/blog/img/docs-compare.png"><picture><source type="image/webp" srcset="/static/blog/img/docs-compare.webp"><img src="/static/blog/img/docs-compare.png" width="2000" height="884" alt="Compare documents dialog with a .docx from a client&#x27;s legal team selected and differences attributed to them, producing a comparison with a suggested edit" loading="lazy" decoding="async"></picture></a><figcaption>Compare your Doc against the client&rsquo;s .docx. Mockup.</figcaption></figure>
 <ol class="steps">
 <li>Upload the client&rsquo;s .docx to Drive.</li>
@@ -300,20 +302,15 @@ a{color:inherit}
 <li>Open the comparison and work through the differences as suggestions.</li>
 </ol>
 
-<h2 id="review">Review rules for client edits</h2>
-<ul>
-<li><b>Accept wording, check facts.</b> A changed number or a new capability goes back to the messaging sheet before it goes in the brief.</li>
-<li><b>Reject added claims</b> nobody has approved, however reasonable they sound.</li>
-<li><b>Keep the cross-references.</b> A client edit that types &ldquo;Figure 3&rdquo; by hand breaks the next renumber. Replace it with a cross-reference.</li>
-</ul>
+<h2 id="review">Reviewing client edits</h2>
+<p>The comparison shows you what changed. Deciding what to accept is still your job, and a few rules make it quick. Accept wording freely, but check facts: a changed number or a new capability goes back to the messaging sheet before it goes into the brief. Reject added claims nobody has approved, however reasonable they sound.</p>
+<p>And watch the cross-references. A client who types &ldquo;Figure 3&rdquo; by hand has put back exactly the problem captions solved, and the next renumber will break it. Replace it with a cross-reference before you accept the change.</p>
 
 <h2 id="status">What we have tested</h2>
-<ul>
-<li><b>Not yet tried by us:</b> captions, cross-references or .docx compare. Menu paths and behaviour come from Google&rsquo;s announcements.</li>
-<li><b>Availability, per Google:</b> captions are available to all Workspace customers and personal accounts. Word compare is on by default, with no admin setting.</li>
-</ul>
+<p>We haven&rsquo;t tried captions, cross-references or .docx compare yet. The menu paths and behaviour above come from Google&rsquo;s announcements. Per Google, captions are available to all Workspace customers and personal accounts, and Word compare is on by default, with no admin setting.</p>
 
 <h2 id="rules">Rules of thumb</h2>
+<p>Both features remove a manual step, which only helps if nobody puts the manual step back:</p>
 <ul>
 <li><b>Caption with the claim.</b> &ldquo;Transfers finish without an IT ticket&rdquo;, not &ldquo;Diagram&rdquo;.</li>
 <li><b>Refer only by cross-reference.</b> Never type &ldquo;Figure 3&rdquo; by hand.</li>

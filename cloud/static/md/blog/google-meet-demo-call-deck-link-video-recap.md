@@ -2,62 +2,54 @@
 
 *Dec 10, 2026 · svgslid.es blog*
 
-Meet can now hand viewers the file you're presenting, fix their access mid-call, and make a short AI video recap afterwards. Decide what goes out before the call, not after.
+Meet can now hand the file you're presenting to everyone watching, fix their access mid-call, and make a short AI video recap afterwards. What you present, and where the recording goes, are now decisions you make before the call.
 
 ## TL;DR
-- The file you present is now the file they can get. Present a customer copy.
-- November 19: while presenting a Doc, Sheet or Slides file in Meet, you can share its link once, always share file links, or update file access, from the presentation toolbar. Off by default.
-- Sharing the link doesn’t change Drive permissions. Update file access does.
-- December 3: with recording and Take notes for me on, Meet makes a short AI-narrated video recap, built with Vids. English meetings only at launch.
-- Present a customer copy, not the working deck. Check who can see the recording before an external call, because the recap follows its sharing.
+- The file you present in Meet is now a file the room can open. Present a customer copy, never the working deck.
+- Since November 19, the presentation toolbar can share the file’s link once, always share file links, or update file access. It’s off by default, and sharing a link doesn’t change Drive permissions. Only Update file access does.
+- Since December 3, a meeting recorded with Take notes for me on gets a short AI-narrated video recap, built with Vids. It covers English meetings only at launch.
+- The recap follows the recording’s sharing, so check who can see the recording before an external call.
 
-The riskiest file on a sales call isn’t the follow-up you send afterwards. It’s the one on screen, and Meet can now hand it to everyone watching.
+Think about the deck you presented on your last demo call. It was probably the working copy, with speaker notes, a hidden slide or two, open comment threads and the pricing slide you skipped. That was fine while the file only existed on your screen.
+It isn’t fine any more. The riskiest file on a sales call used to be the follow-up you sent afterwards. Now it’s the one you present, because Meet can hand it to everyone watching.
 
-## The deck link, from the presentation toolbar
+## Deck links from the toolbar
 
-Google added three controls (https://workspaceupdates.googleblog.com/2026/11/seamlessly-share-presented-file-links-with-viewers-in-Google-Meet.html) for presenting a Docs, Sheets or Slides file in Meet:
+Google added three controls (https://workspaceupdates.googleblog.com/2026/11/seamlessly-share-presented-file-links-with-viewers-in-Google-Meet.html) to the presentation toolbar for when you present a Docs, Sheets or Slides file in Meet:
 
-- **Share file link:** posts the link to the meeting chat once and shows viewers a file chip in their presentation controls.
-- **Always share file links:** shows the chip for every file you present, in every meeting, until you turn it off.
-- **Update file access:** changes the file’s Drive permissions from inside Meet.
+- **Share file link** posts the link to the meeting chat once and shows viewers a file chip in their presentation controls.
+- **Always share file links** does the same for every file you present, in every meeting, until you turn it off.
+- **Update file access** changes the file’s Drive permissions without leaving Meet.
 
-It’s off by default. Open the presentation toolbar to choose. Google is explicit that sharing a link doesn’t change permissions. Someone without access sees a link they can’t open until you use Update file access.
+All of this is off by default, and the difference between the first two controls and the third is the one to remember. Sharing a link doesn’t change who can open the file. Google is explicit about that, so a viewer without access sees a link they can’t open until you use Update file access. The link is the address. Update file access is what lets them in.
 
 [Figure: The three options while presenting. Mockup.]
 
 ## Present the customer copy
 
-The file you present is now the file they get. A working deck has speaker notes, hidden slides, open comments and the pricing slide you skipped. One click and the prospect has all of it.
+This changes what you should put on screen. A working deck carries speaker notes, hidden slides, open comments and the pricing slide you skipped, and one click now puts all of it in the prospect’s hands. So before the call, make a copy for the customer and delete the speaker notes, hidden slides and comments from it. Present that copy, and name it so nobody can mistake it for the original: “Relay for Northwind (customer copy)”.
+When you do update access, give view access, not comment or edit. And if you ever present internal files in external meetings, leave **Always share file links** off. It applies to every meeting, and it can’t tell an internal meeting from an external one.
 
-- Before the call, make a copy for the customer. Delete speaker notes, hidden slides and comments.
-- Present that copy. Name it so it’s obvious: “Relay for Northwind (customer copy)”.
-- When you update access, give view access. Not comment, not edit.
-- Leave **Always share file links** off if you ever present internal files in external meetings.
+## Video recaps
 
-## The video recap
-
-Google now makes short video recaps of meetings (https://workspaceupdates.googleblog.com/2026/12/catch-up-on-missed-meetings-with-video-recaps-in-Google-Meet.html) when recording and Take notes for me are both on. Built with Google Vids, a recap has an AI-narrated summary from the notes and recording. The details that matter for sales:
-
-- **Where it goes:** a link in the post-meeting email, the Calendar event, the Chat recap and the notes document. The file is saved in Drive.
-- **Who can see it:** it follows the recording’s retention and default sharing.
-- **Editing:** the meeting owner can trim clips and adjust scenes in Vids.
-- **Turning it off:** recaps are on by default when both features are on, and you can turn them off for one meeting.
-- **Limits:** English meetings only at launch. Vids has to be on for the organizer. Admin settings come in early 2027.
-
-For an external call, decide before you start. If the recording will be shared with the prospect, so will the recap. Watch it before it travels, and trim anything you wouldn’t say in a follow-up email.
+The second change is newer. When a meeting is recorded and Take notes for me is on, Google now makes a short video recap (https://workspaceupdates.googleblog.com/2026/12/catch-up-on-missed-meetings-with-video-recaps-in-Google-Meet.html): an AI-narrated summary, built with Google Vids from the notes and the recording. A link to it appears in the post-meeting email, the Calendar event, the Chat recap and the notes document, and the file itself is saved in Drive.
+For sales, the detail that matters is sharing. A recap follows the recording’s retention and default sharing, which means anyone who can see the recording can see the recap. The meeting owner can trim clips and adjust scenes in Vids before anyone else opens it. Recaps are on by default whenever both features are on, and you can turn them off for a single meeting.
+There are limits at launch. Recaps only cover meetings in English, Vids has to be on for the organizer, and admin settings for the feature don’t arrive until early 2027.
+So for an external call, decide before you start. If the recording will be shared with the prospect, the recap will be too. Watch it before it travels, and trim anything you wouldn’t put in a follow-up email.
 
 ## The post-call pack
 
 [Figure: What goes out, and what stays in. Decided before the call.]
 
-The notes stay internal. They feed the objection log from finding the slides that draw objections (https://svgslid.es/blog/google-meet-notes-screenshots-slide-objections), which now gets the slide screenshot and, where it helps, a recap to watch.
+Put together, a call now produces three things, and only two of them should leave the company. The deck link goes out with the follow-up, and so does the trimmed recap if it helps. The notes stay internal, where they feed the objection log from finding the slides that draw objections (https://svgslid.es/blog/google-meet-notes-screenshots-slide-objections). That log now gets the slide screenshot and, where it helps, a recap to watch.
 
 ## What we have tested
 
-- **Not yet tried by us:** file links or video recaps. Both come from Google’s announcements.
-- **Video recaps, availability per Google:** Business and Enterprise Standard and Plus, Google AI Pro and Ultra, Frontline Plus, Google AI Pro for Education, AI Expanded Access and AI Ultra Access.
+We haven’t tried file links or video recaps yet. Everything above about both features comes from Google’s announcements. Per Google, video recaps are available on Business and Enterprise Standard and Plus, Google AI Pro and Ultra, Frontline Plus, Google AI Pro for Education, AI Expanded Access and AI Ultra Access.
 
 ## Rules of thumb
+
+The short version: present a file you’d be happy to send, and know where the recording goes before the call starts.
 
 - **Present the customer copy.** Never the working deck.
 - **Give view access only.** Not comment, not edit.

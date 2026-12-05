@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Every deck has a slide that loses the room. Find it.", "description": "Google Meet's Take notes for me now embeds screenshots of presented slides. Use them to log sales call objections per slide in Google Sheets and find which slides of a sales deck need work.", "datePublished": "2026-08-12", "dateModified": "2026-12-05", "image": "https://svgslid.es/static/blog/img/og-meet.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/google-meet-notes-screenshots-slide-objections"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Every deck has a slide that loses the room. Find it.", "description": "Google Meet's Take notes for me now embeds screenshots of presented slides. Use them to log sales call objections per slide in Google Sheets and find which slides of a sales deck need work.", "datePublished": "2026-08-12", "dateModified": "2026-12-06", "image": "https://svgslid.es/static/blog/img/og-meet.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/google-meet-notes-screenshots-slide-objections"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "Every deck has a slide that loses the room. Find it.", "item": "https://svgslid.es/blog/google-meet-notes-screenshots-slide-objections"}]}</script>
   <!-- ld:end -->
 <style>
@@ -263,54 +263,45 @@ a{color:inherit}
     <p class="crumb" style="margin:0"><a href="/blog">Blog</a></p>
     <div class="kick"><span class="pchip">Google Meet</span>Deck feedback</div>
     <h1>Every deck has a slide that loses the room. Find it.</h1>
-    <p class="dek">Meet notes now capture the slide on screen. Log each objection against that slide and the weak spots in your deck show up in a week.</p>
+    <p class="dek">Meet notes now capture the slide on screen. Log each objection against that slide, and the weak spots in your deck show up within a week.</p>
     <p class="meta"><time datetime="2026-08-12">Aug 12, 2026</time> &middot; 3 min read &middot; Joe Gelman</p>
     
     
     <div class="herofig"><picture><source type="image/webp" srcset="/static/blog/img/hero-meet.webp"><img src="/static/blog/img/hero-meet.png" width="2400" height="1260" alt="Meet notes document with an embedded slide screenshot and two objections logged next to it" decoding="async"></picture></div>
-    <div class="tldr"><b class="h">TL;DR</b><ul><li>Objections tend to cluster on a few slides. Call notes rarely say which ones.</li><li>Since August 3, Meet&rsquo;s <b>Take notes for me</b> can embed screenshots of presented content, such as slides, in the notes doc.</li><li>That ties what was said to the slide on screen. Log each objection with the slide it came up on.</li><li>A simple Objections tab plus COUNTIFS shows which slides draw pushback.</li><li>Presenters are notified and can turn capture off. Tell prospects notes are being taken.</li></ul></div>
+    <div class="tldr"><b class="h">TL;DR</b><ul><li>Objections tend to cluster on a few slides, and call notes rarely say which ones.</li><li>Since August 3, Meet&rsquo;s <b>Take notes for me</b> can embed screenshots of presented content, such as slides, in the notes doc.</li><li>That ties what was said to the slide on screen, so you can log each objection with the slide it came up on.</li><li>A simple Objections tab plus COUNTIFS shows which slides draw pushback.</li><li>Presenters are notified and can turn capture off. Tell prospects notes are being taken.</li></ul></div>
 
-<h2 id="gap">Call notes lose the slide</h2>
-<p>The usual way to find a weak slide is to ask the reps. Reps remember the call, not the slide.</p>
-<p>Call notes say &ldquo;pricing concern&rdquo; or &ldquo;asked about SSO.&rdquo; They rarely say which slide was up. So when product marketing asks which part of the deck isn&rsquo;t working, the answer is a guess.</p>
-<p>On August 3, Google <a href="https://workspaceupdates.googleblog.com/2026/08/visual-screenshots-now-included-in-Google-Meet-meeting-notes.html">started including screenshots of presented content in Meet&rsquo;s meeting notes</a>. When you present during a call with <b>Take notes for me</b> on, Gemini can capture slides, charts and diagrams into the notes document, next to the summary. Now the notes know which slide was on screen.</p>
+<p>Every sales deck has a slide that loses the room. The usual way to find it is to ask the reps, and the reps will tell you about the call: the prospect who pushed back on price, the one who didn&rsquo;t believe the security story. What they rarely remember is which slide was up at the time.</p>
+
+<h2 id="gap">Notes without slides</h2>
+<p>Call notes have the same gap. They say &ldquo;pricing concern&rdquo; or &ldquo;asked about SSO&rdquo;, and almost never which slide prompted it. So when product marketing asks which part of the deck isn&rsquo;t working, the honest answer is a guess.</p>
+<p>That changed on August 3, when Google <a href="https://workspaceupdates.googleblog.com/2026/08/visual-screenshots-now-included-in-Google-Meet-meeting-notes.html">started including screenshots of presented content in Meet&rsquo;s meeting notes</a>. If you present during a call with <b>Take notes for me</b> on, Gemini can capture slides, charts and diagrams into the notes document, next to the summary. For the first time, the notes know which slide was on screen.</p>
 <figure><a href="/static/blog/img/meet-notes-doc.png"><picture><source type="image/webp" srcset="/static/blog/img/meet-notes-doc.webp"><img src="/static/blog/img/meet-notes-doc.png" width="2400" height="1576" alt="Mockup of a Google Docs meeting notes document with a captured slide image, summary bullets and an objection highlighted" loading="lazy" decoding="async"></picture></a><figcaption>Meeting notes with a captured slide. Mockup.</figcaption></figure>
 
 <h2 id="setup">Before the call</h2>
-<ul>
-<li><b>Present from Slides inside Meet.</b> Screenshots cover presented content.</li>
-<li><b>Number your slides</b> and give each a short title in the speaker notes or on the slide. A screenshot is easier to log when the slide says &ldquo;7 &middot; Pricing.&rdquo;</li>
-<li><b>Tell the prospect notes are being taken.</b> Meet notifies the presenter that Gemini may capture screenshots, and the feature can be turned off from the notes panel. Admins can also require consent before notes start.</li>
-</ul>
+<p>A little preparation makes the screenshots much easier to use. Present from Slides inside Meet, since the screenshots cover presented content. Number your slides and give each a short title, on the slide or in the speaker notes, because a screenshot is far quicker to log when the slide says &ldquo;7 &middot; Pricing&rdquo;.</p>
+<p>And tell the prospect that notes are being taken. Meet notifies the presenter that Gemini may capture screenshots, and the feature can be turned off from the notes panel. Admins can also require consent before notes start.</p>
 
-<h2 id="log">After the call: one row per objection</h2>
-<p>Open the notes doc. For each objection, add a row to an Objections tab in your deck-feedback sheet.</p>
+<h2 id="log">After the call</h2>
+<p>Once the call is over, open the notes doc and add one row per objection to an Objections tab in your deck-feedback sheet.</p>
 <figure><a href="/static/blog/img/objection-tab.png"><picture><source type="image/webp" srcset="/static/blog/img/objection-tab.webp"><img src="/static/blog/img/objection-tab.png" width="2400" height="882" alt="Mockup of an Objections tab with Date, Deal, Slide, Objection, Category and Quote columns" loading="lazy" decoding="async"></picture></a><figcaption>One row per objection, keyed to the slide. Mockup.</figcaption></figure>
-<ul>
-<li><b>Slide:</b> the number and title from the screenshot.</li>
-<li><b>Objection:</b> one plain sentence. &ldquo;Thinks SSO costs extra.&rdquo;</li>
-<li><b>Category:</b> a short fixed list: price, security, fit, proof, competitor, timing.</li>
-<li><b>Quote:</b> the prospect&rsquo;s words, if the notes have them.</li>
-</ul>
-<p>Gemini in the Docs side panel can draft this for you from the notes. Ask for a table with those columns, then check each row against the notes before you paste it.</p>
+<p>Each row needs four things. The slide, by the number and title from the screenshot. The objection, in one plain sentence, like &ldquo;Thinks SSO costs extra&rdquo;. A category from a short fixed list: price, security, fit, proof, competitor, timing. And, if the notes have them, the prospect&rsquo;s own words.</p>
+<p>Gemini in the Docs side panel can draft these rows for you from the notes. Ask for a table with those columns, then check each row against the notes before you paste it in.</p>
 
-<h2 id="heat">Ten calls are enough to see the pattern</h2>
-<p>On a Summary tab, list the slides and count:</p>
+<h2 id="heat">Finding the pattern</h2>
+<p>The log is only useful once you count it. On a Summary tab, list the slides and count the objections against each one:</p>
 <pre>=COUNTIFS(Objections!C:C, A2)</pre>
 <p>Add a colour scale to the count column and you have a heat map of the deck. After ten calls the pattern is usually obvious: one or two slides draw most of the pushback.</p>
 <figure><a href="/static/blog/img/objection-heatmap.png"><picture><source type="image/webp" srcset="/static/blog/img/objection-heatmap.webp"><img src="/static/blog/img/objection-heatmap.png" width="2400" height="1282" alt="Grid of twelve slide thumbnails with objection counts; slide 7 Pricing has the most and is shaded darkest" loading="lazy" decoding="async"></picture></a><figcaption>Objections per slide after ten calls. Illustrative numbers.</figcaption></figure>
-<p>Read the hot slides with the quotes next to them. Often the fix is a missing proof point or an unclear line, not a missing feature. Those are product marketing fixes.</p>
+<p>Then read the hot slides with the quotes next to them. More often than you&rsquo;d expect, the fix is a missing proof point or an unclear line rather than a missing feature, which makes it a product marketing fix.</p>
 
 <h2 id="later">Automating the log</h2>
-<p>Workspace Studio has a starter that runs when a meeting transcript is ready, and steps that can ask Gemini and add rows to a sheet. That could write the Objections tab for you. Google&rsquo;s <a href="https://support.google.com/workspace-studio/answer/16765661">starter guide</a> notes that this starter fires on the transcript, not on Gemini&rsquo;s notes, so whether a flow sees the slide screenshots is something to test. We haven&rsquo;t yet.</p>
+<p>Logging by hand works, but it&rsquo;s the kind of job that gets skipped in a busy week. Workspace Studio has a starter that runs when a meeting transcript is ready, and steps that can ask Gemini and add rows to a sheet, so in principle a flow could write the Objections tab for you. There&rsquo;s a catch. Google&rsquo;s <a href="https://support.google.com/workspace-studio/answer/16765661">starter guide</a> notes that this starter fires on the transcript, not on Gemini&rsquo;s notes, so whether a flow can see the slide screenshots is something to test. We haven&rsquo;t yet.</p>
 
 <h2 id="status">What we have tested</h2>
-<ul>
-<li><b>Checked in Sheets:</b> the COUNTIFS summary formula.</li>
-<li><b>Not yet checked by us:</b> screenshot capture itself. It was rolling out when we wrote this; availability depends on your Workspace edition and admin settings.</li>
-</ul>
+<p>We&rsquo;ve checked the COUNTIFS summary formula in Sheets. We haven&rsquo;t checked screenshot capture itself, which was rolling out when we wrote this. Its availability depends on your Workspace edition and admin settings.</p>
 
 <h2 id="rules">Rules of thumb</h2>
+<p>A screenshot turns an anecdote into a data point, as long as it gets logged:</p>
 <ul>
 <li><b>Log the slide with the objection.</b> A complaint without a slide number can&rsquo;t be fixed.</li>
 <li><b>Count by slide, read by quote.</b> The count finds the slide. The quotes say what&rsquo;s wrong with it.</li>

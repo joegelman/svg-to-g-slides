@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Customer proof points expire. Track them.", "description": "A Google Sheets proof library for customer logos, quotes and case studies, with permission scope and expiry dates, plus a Workspace Studio flow that warns you before a proof point expires.", "datePublished": "2026-09-09", "dateModified": "2026-12-05", "image": "https://svgslid.es/static/blog/img/og-proof.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/customer-proof-points-expiry-google-sheets"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Customer proof points expire. Track them.", "description": "A Google Sheets proof library for customer logos, quotes and case studies, with permission scope and expiry dates, plus a Workspace Studio flow that warns you before a proof point expires.", "datePublished": "2026-09-09", "dateModified": "2026-12-06", "image": "https://svgslid.es/static/blog/img/og-proof.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/customer-proof-points-expiry-google-sheets"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "Customer proof points expire. Track them.", "item": "https://svgslid.es/blog/customer-proof-points-expiry-google-sheets"}]}</script>
   <!-- ld:end -->
 <style>
@@ -263,62 +263,54 @@ a{color:inherit}
     <p class="crumb" style="margin:0"><a href="/blog">Blog</a></p>
     <div class="kick"><span class="pchip">Workspace Studio</span>Proof library</div>
     <h1>Customer proof points expire. Track them.</h1>
-    <p class="dek">Logos, quotes and case studies come with permission, and permission has an end date. Keep a proof library in Sheets and get warned before a quote goes stale.</p>
-    <p class="meta"><time datetime="2026-09-09">Sep 9, 2026</time> &middot; 3 min read &middot; Joe Gelman</p>
+    <p class="dek">Logos, quotes and case studies come with permission, and permission has an end date. A proof library in Sheets records the terms of each one and warns you before a quote goes stale.</p>
+    <p class="meta"><time datetime="2026-09-09">Sep 9, 2026</time> &middot; 4 min read &middot; Joe Gelman</p>
     
     
     <div class="herofig"><picture><source type="image/webp" srcset="/static/blog/img/hero-proof.webp"><img src="/static/blog/img/hero-proof.png" width="2400" height="1260" alt="Proof library sheet with permission scope and days-left columns; one customer quote flagged as expiring in 12 days" decoding="async"></picture></div>
-    <div class="tldr"><b class="h">TL;DR</b><ul><li>Every customer logo and quote you use was approved by someone, for some use, until some date. Write all three down.</li><li>One row per proof point: claim, customer, scope, source of approval, expiry, days left, used in.</li><li>A Workspace Studio flow can check the sheet weekly and post what is about to expire to Chat.</li><li>September&rsquo;s new Studio steps (Move Drive file, Copy Drive file) can also move retired assets out of the way.</li></ul></div>
+    <div class="tldr"><b class="h">TL;DR</b><ul><li>Every customer logo and quote you use was approved by someone, for some use, until some date. Write all three down.</li><li>Keep one row per proof point: the claim, the customer, the scope, the source of approval, the expiry, the days left and where it&rsquo;s used.</li><li>A Workspace Studio flow can check the sheet weekly and post whatever is about to expire to Chat.</li><li>September&rsquo;s new Studio steps (Move Drive file, Copy Drive file) can also move retired assets out of the way.</li></ul></div>
 
-<h2 id="risk">The logo strip nobody re-checked</h2>
-<p>A customer agreed to a logo on the website two years ago. Their champion left. The logo is still on the homepage, in four decks and on a printed one-pager. Nobody knows whether the permission covered print.</p>
-<p>Proof points are borrowed. Treat them like anything else with a licence: record the terms, and track the end date. Borrowed proof goes wrong in three ways:</p>
+<p>A customer agreed to a logo on the website two years ago. Since then their champion has left, and the logo is still on the homepage, in four decks and on a printed one-pager. Nobody knows whether the permission ever covered print.</p>
+<p>None of that is unusual. Proof points are borrowed, and most teams treat them as if they were owned.</p>
+
+<h2 id="risk">Borrowed proof</h2>
+<p>The fix is to treat a logo or a quote like anything else with a licence: record the terms, and track the end date. It helps to know exactly what you&rsquo;re guarding against, because borrowed proof goes wrong in three ways:</p>
 <ul>
-<li><b>The permission ends</b> and nobody notices.</li>
-<li><b>The scope was narrower than the use.</b> Approved for the website, printed on a one-pager.</li>
-<li><b>Nobody can list the files</b> that carry it, so a withdrawn quote stays in some of them.</li>
+<li>The permission ends, and nobody notices.</li>
+<li>The scope was narrower than the use. It was approved for the website and printed on a one-pager.</li>
+<li>Nobody can list the files that carry it, so a withdrawn quote stays in some of them.</li>
 </ul>
 
-<h2 id="sheet">Write down the terms, not just the logo</h2>
+<h2 id="sheet">The proof library</h2>
+<p>A <i>proof library</i>, as we use the term, is one sheet with one row per proof point, and each column answers a question you&rsquo;ll eventually be asked.</p>
 <figure><a href="/static/blog/img/proof-columns.png"><picture><source type="image/webp" srcset="/static/blog/img/proof-columns.webp"><img src="/static/blog/img/proof-columns.png" width="2400" height="882" alt="Mockup of a Proof tab with Claim, Customer, Scope, Approved by, Source, Expires, Days left and Used in columns" loading="lazy" decoding="async"></picture></a><figcaption>One row per proof point. Mockup.</figcaption></figure>
-<ul>
-<li><b>Claim:</b> the exact words you use. &ldquo;Cut file transfer tickets by 60%.&rdquo;</li>
-<li><b>Customer</b> and <b>contact</b> who approved it.</li>
-<li><b>Scope:</b> logo, name only, quote, case study, website, print, events. A dropdown keeps it consistent.</li>
-<li><b>Source:</b> a link to the approval: an email, a signed form, a comment in a doc.</li>
-<li><b>Expires:</b> the date the permission ends, or a review date if it has none. One year is a sensible default.</li>
-<li><b>Days left:</b> <code>=IF(G2="","No date",G2-TODAY())</code>, with red under 30 and amber under 90.</li>
-<li><b>Used in:</b> every asset that carries it.</li>
-</ul>
-<p>The <b>Used in</b> column is what makes expiry cheap to handle. When a quote ends, you already know which files to open.</p>
+<p>The row starts with the claim, in the exact words you use, like &ldquo;Cut file transfer tickets by 60%.&rdquo;, followed by the customer and the contact who approved it. The Scope column says what the approval covers: logo, name only, quote, case study, website, print, events. A dropdown keeps those values consistent. The Source column links to the approval itself, whether that&rsquo;s an email, a signed form or a comment in a doc.</p>
+<p>Then come the dates. Expires holds the date the permission ends, or a review date if it has none, and one year is a sensible default. Days left counts down to it:</p>
+<pre>=IF(G2="","No date",G2-TODAY())</pre>
+<p>Colour it red under 30 days and amber under 90. The last column, Used in, lists every asset that carries the proof point, and it&rsquo;s the one that makes expiry cheap to handle. When a quote ends, you already know which files to open.</p>
 
-<h2 id="flow">Get warned before it expires</h2>
-<p>Workspace Studio builds flows from starters and steps, without code. A weekly flow with two steps is enough here:</p>
+<h2 id="flow">A warning before it expires</h2>
+<p>A sheet only helps if someone looks at it, so the next step is having it look at you. Workspace Studio builds flows from starters and steps, without code, and a weekly flow with two steps is enough here:</p>
 <figure><a href="/static/blog/img/proof-flow.png"><picture><source type="image/webp" srcset="/static/blog/img/proof-flow.webp"><img src="/static/blog/img/proof-flow.png" width="2400" height="1242" alt="Workspace Studio flow: on a schedule every Monday, read rows from the Proof sheet, ask Gemini to list rows with fewer than 30 days left, notify the proof owner in Chat" loading="lazy" decoding="async"></picture></a><figcaption>A weekly check, built from a starter and three steps. Mockup.</figcaption></figure>
 <ol class="steps">
-<li><b>Starter:</b> on a schedule, every Monday morning.</li>
-<li><b>Step:</b> ask Gemini, with the Proof sheet as its source, to list rows with fewer than 30 days left, with the claim, customer and Used in.</li>
-<li><b>Step:</b> notify the proof owner in Chat.</li>
+<li>Starter: on a schedule, every Monday morning.</li>
+<li>Step: ask Gemini, with the Proof sheet as its source, to list rows with fewer than 30 days left, with the claim, customer and Used in.</li>
+<li>Step: notify the proof owner in Chat.</li>
 </ol>
-<p>On September 2, Google added <a href="https://workspaceupdates.googleblog.com/2026/09/automate-drive-gmail-and-google-chat-actions-with-new-steps-in-Workspace-Studio.html">four new Studio steps</a>: Move Drive file, Copy Drive file, Send a Chat reply and Reply to email. Move Drive file lets the same flow move an expired logo file from your shared assets folder to a Retired folder, so nobody drops it into a new deck.</p>
-<p>One constraint to plan around: <a href="https://support.google.com/workspace-studio/answer/16444479">Google&rsquo;s getting-started guide</a> says flows fail on files in shared drives or shared folders, and on spreadsheets that use IMPORTRANGE. Keep the sheet the flow reads private to the flow owner.</p>
+<p>On September 2, Google added <a href="https://workspaceupdates.googleblog.com/2026/09/automate-drive-gmail-and-google-chat-actions-with-new-steps-in-Workspace-Studio.html">four new Studio steps</a>: Move Drive file, Copy Drive file, Send a Chat reply and Reply to email. Move Drive file is the useful one here. It lets the same flow move an expired logo file from your shared assets folder to a Retired folder, so nobody drops it into a new deck.</p>
+<p>There&rsquo;s one constraint to plan around. <a href="https://support.google.com/workspace-studio/answer/16444479">Google&rsquo;s getting-started guide</a> says flows fail on files in shared drives or shared folders, and on spreadsheets that use IMPORTRANGE, so keep the sheet the flow reads private to the flow owner.</p>
 
-<h2 id="assets">Make every use findable</h2>
+<h2 id="assets">Making every use findable</h2>
 <figure><a href="/static/blog/img/proof-on-asset.png"><picture><source type="image/webp" srcset="/static/blog/img/proof-on-asset.webp"><img src="/static/blog/img/proof-on-asset.png" width="2400" height="734" alt="One-pager logo strip with five customer logos; one logo outlined in red with a note that permission expired" loading="lazy" decoding="async"></picture></a><figcaption>An expired logo, caught before the next print run.</figcaption></figure>
-<ul>
-<li><b>Logos as vectors.</b> A customer logo pasted as a PNG goes soft in print and can&rsquo;t be recoloured for a one-colour strip. <a href="/guides/svg-logos-icons-google-slides">Add the logo to Google Slides as an SVG</a> and <a href="/guides/recolor-svg-in-google-slides">recolour it</a> to match the strip.</li>
-<li><b>Tag each logo</b> in its alt text title with the proof row key, such as <code>proof:acme-logo</code>. Then a search, by hand or by script, finds every use.</li>
-<li><b>Quotes keep their attribution</b> exactly as approved: name, title, company.</li>
-</ul>
-<p>Back to the three failures. Days left and the weekly flow catch an ending permission. The Scope column stops a web-only quote reaching print. Used in and the alt-text tag list every file that carries it.</p>
+<p>The library tells you which files carry a proof point. The files themselves should make it easy to find. Start with logos as vectors: a customer logo pasted as a PNG goes soft in print and can&rsquo;t be recoloured for a one-colour strip, so <a href="/guides/svg-logos-icons-google-slides">add the logo to Google Slides as an SVG</a> and <a href="/guides/recolor-svg-in-google-slides">recolour it</a> to match the strip.</p>
+<p>Then tag each logo in its alt text title with the key of its row in the library, such as <code>proof:acme-logo</code>. A search, by hand or by script, will then find every use. Quotes need less: they keep their attribution exactly as approved, with name, title and company.</p>
+<p>That closes all three gaps from the start. Days left and the weekly flow catch an ending permission. The Scope column stops a web-only quote reaching print. And Used in, together with the alt text tag, lists every file that carries it.</p>
 
 <h2 id="status">What we have tested</h2>
-<ul>
-<li><b>Checked in Sheets:</b> the Days left formula.</li>
-<li><b>Not yet built by us:</b> the Studio flow above. Starter and step names follow Google&rsquo;s help pages; your Studio may label them slightly differently.</li>
-</ul>
+<p>We&rsquo;ve checked the Days left formula in Sheets. We haven&rsquo;t built the Studio flow above. Its starter and step names follow Google&rsquo;s help pages, and your Studio may label them slightly differently.</p>
 
 <h2 id="rules">Rules of thumb</h2>
+<p>A proof point is only as safe as the terms you wrote down for it:</p>
 <ul>
 <li><b>Record the scope.</b> Web, print and events are different permissions.</li>
 <li><b>Date every proof point.</b> No end date means a one-year review date.</li>

@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "An uncited &ldquo;Yes&rdquo; is worse than a blank. Make every cell cite its source.", "description": "Build a competitive analysis matrix in Google Sheets with Fill with Gemini's new cell-level web citations: one row per claim, a checked-on date, a staleness flag, and only cited, verified cells on the battlecard.", "datePublished": "2026-10-29", "dateModified": "2026-12-05", "image": "https://svgslid.es/static/blog/img/og-matrix.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/competitor-matrix-google-sheets-gemini-citations"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "An uncited &ldquo;Yes&rdquo; is worse than a blank. Make every cell cite its source.", "description": "Build a competitive analysis matrix in Google Sheets with Fill with Gemini's new cell-level web citations: one row per claim, a checked-on date, a staleness flag, and only cited, verified cells on the battlecard.", "datePublished": "2026-10-29", "dateModified": "2026-12-06", "image": "https://svgslid.es/static/blog/img/og-matrix.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/competitor-matrix-google-sheets-gemini-citations"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "An uncited &ldquo;Yes&rdquo; is worse than a blank. Make every cell cite its source.", "item": "https://svgslid.es/blog/competitor-matrix-google-sheets-gemini-citations"}]}</script>
   <!-- ld:end -->
 <style>
@@ -263,57 +263,47 @@ a{color:inherit}
     <p class="crumb" style="margin:0"><a href="/blog">Blog</a></p>
     <div class="kick"><span class="pchip">Google Sheets</span>Competitive intel</div>
     <h1>An uncited &ldquo;Yes&rdquo; is worse than a blank. Make every cell cite its source.</h1>
-    <p class="dek">AI-filled competitive research was unusable because nobody could check it. As of this week, Fill with Gemini attaches a web source to each cell. Build the matrix around that.</p>
-    <p class="meta"><time datetime="2026-10-29">Oct 29, 2026</time> &middot; 3 min read &middot; Joe Gelman</p>
+    <p class="dek">AI-filled competitive research was unusable because nobody could check it. As of this week, Fill with Gemini attaches a web source to each cell, which makes it possible to build a matrix you can audit.</p>
+    <p class="meta"><time datetime="2026-10-29">Oct 29, 2026</time> &middot; 4 min read &middot; Joe Gelman</p>
     
     
     <div class="herofig"><picture><source type="image/webp" srcset="/static/blog/img/hero-matrix.webp"><img src="/static/blog/img/hero-matrix.png" width="2400" height="1260" alt="Google Sheets competitor matrix with a cell selected and a popover listing the web sources Gemini used for that value" decoding="async"></picture></div>
-    <div class="tldr"><b class="h">TL;DR</b><ul><li>An AI-filled matrix is only usable if every cell can be checked. Since October 28, values generated with Fill with Gemini carry <b>web citations per cell</b> in Sheets on the web.</li><li>Lay the matrix out long: one row per competitor and claim. It sorts, filters and cites cleanly.</li><li>Add a Checked on date and a staleness flag. A citation tells you where to look, not that the claim is true.</li><li>Only cited cells that a person has opened and confirmed reach the battlecard.</li></ul></div>
+    <div class="tldr"><b class="h">TL;DR</b><ul><li>An AI-filled matrix is only usable if every cell can be checked. Since October 28, values generated with Fill with Gemini carry <b>web citations per cell</b> in Sheets on the web.</li><li>Lay the matrix out long, with one row per competitor and claim, so it sorts, filters and cites cleanly.</li><li>Add a Checked on date and a staleness flag, because a citation tells you where to look, not that the claim is true.</li><li>Only cited cells that a person has opened and confirmed reach the battlecard.</li></ul></div>
 
-<h2 id="what">An uncited answer is worse than no answer</h2>
-<p>A blank cell in a competitor matrix is honest: nobody knows yet. An AI-filled &ldquo;Yes&rdquo; with no source looks like knowledge, and someone repeats it on a call.</p>
-<p>A matrix misleads in three ways. The value is wrong and nobody can check it. The value came from a reseller or a forum instead of the vendor. Or the value was right a year ago, and the pricing page has changed since.</p>
-<p>On October 28, Google announced that <a href="https://workspaceupdates.googleblog.com/2026/10/fill-with-gemini-now-provides-cell-level-citations-for-web-sources-and-supports-larger-requests.html">Fill with Gemini now provides cell-level citations for web sources</a>. Each generated value gets its sources attached, and you can open them per cell in Sheets on the web. The same update lets one request cover far more cells: up to 3,000, according to coverage of the announcement.</p>
-<p>That turns the AI-filled matrix from a liability into a first draft you can audit.</p>
+<p>A blank cell in a competitor matrix is honest: nobody knows yet. An AI-filled &ldquo;Yes&rdquo; with no source is worse, because it looks like knowledge, and sooner or later someone repeats it on a call.</p>
 
-<h2 id="layout">Lay it out long, not wide</h2>
-<p>The classic matrix has competitors across the top and features down the side. It reads well and maintains badly. Use one row per competitor and claim instead.</p>
+<h2 id="what">An uncited answer</h2>
+<p>Competitive matrices go stale fast and are tedious to fill, which is exactly why AI filling them was so tempting. The trouble is how they mislead. A value can be wrong with nobody able to check it. It can come from a reseller or a forum instead of the vendor. Or it can have been right a year ago, before the pricing page changed.</p>
+<p>On October 28, Google announced that <a href="https://workspaceupdates.googleblog.com/2026/10/fill-with-gemini-now-provides-cell-level-citations-for-web-sources-and-supports-larger-requests.html">Fill with Gemini now provides cell-level citations for web sources</a>. Each generated value gets its sources attached, and you can open them per cell in Sheets on the web. The same update lets one request cover far more cells, up to 3,000 according to coverage of the announcement.</p>
+<p>Citations don&rsquo;t make the values right. What they do is turn the AI-filled matrix from a liability into a first draft you can audit, and the rest of this post is about building the matrix so the audit actually happens.</p>
+
+<h2 id="layout">Long, not wide</h2>
+<p>The classic matrix has competitors across the top and features down the side. It reads well and maintains badly, because there&rsquo;s nowhere to put the source, the date or the status of each answer. So lay it out long instead, with one row per competitor and claim.</p>
 <figure><a href="/static/blog/img/matrix-layout.png"><picture><source type="image/webp" srcset="/static/blog/img/matrix-layout.webp"><img src="/static/blog/img/matrix-layout.png" width="2400" height="882" alt="Mockup of a long-format competitor matrix: Competitor, Capability, Value, Evidence, Source, Checked on, Status columns, with one stale row flagged" loading="lazy" decoding="async"></picture></a><figcaption>One row per competitor and claim. Mockup.</figcaption></figure>
-<ul>
-<li><b>Competitor</b> and <b>Capability:</b> &ldquo;Acme&rdquo;, &ldquo;SSO on all plans&rdquo;.</li>
-<li><b>Value:</b> Yes, No, Partial, Unclear.</li>
-<li><b>Evidence:</b> one short phrase from the source.</li>
-<li><b>Source:</b> the URL you confirmed, pasted by hand during review.</li>
-<li><b>Checked on</b> and <b>Status:</b> who confirmed it, and when.</li>
-</ul>
-<p>Long format sorts by competitor, filters by capability, and pivots back into the wide view for a slide whenever you need it.</p>
+<p>Each row names a competitor and a capability, like &ldquo;Acme&rdquo; and &ldquo;SSO on all plans&rdquo;, and gives a value of Yes, No, Partial or Unclear. Next to the value sit the evidence, a short phrase from the source, and the source itself, as the URL you confirmed, pasted in by hand during review. The last two columns, Checked on and Status, record who confirmed the row and when.</p>
+<p>Long format sorts by competitor and filters by capability, and whenever a slide needs the classic grid, it pivots back into the wide view.</p>
 
-<h2 id="fill">Fill it with Gemini, then open the sources</h2>
-<p>Select the empty Value cells and use Fill with Gemini, or write the <a href="https://support.google.com/docs/answer/15877199">AI function</a> directly:</p>
+<h2 id="fill">Filling it</h2>
+<p>To fill the matrix, select the empty Value cells and use Fill with Gemini, or write the <a href="https://support.google.com/docs/answer/15877199">AI function</a> directly:</p>
 <pre>=AI("Using the vendor's public pricing or documentation pages, does "&amp;A2&amp;" offer "&amp;B2&amp;"? Answer Yes, No, Partial or Unclear, then a short phrase of evidence.")</pre>
-<p>Open the citations on a few cells before you trust the rest. You are checking two things: that the source is the vendor&rsquo;s own page, not a reseller or a forum, and that it says what the cell says.</p>
+<p>Before you trust the rest, open the citations on a few cells. You&rsquo;re checking two things: that the source is the vendor&rsquo;s own page rather than a reseller or a forum, and that it actually says what the cell says.</p>
 
-<h2 id="stale">Make staleness visible</h2>
+<h2 id="stale">Staleness, made visible</h2>
+<p>A checked value doesn&rsquo;t stay checked. Pricing pages change, so the Status column works it out from the Checked on date:</p>
 <pre>=IF(F2="","Not checked",IF(TODAY()-F2&gt;90,"Recheck","OK"))</pre>
-<ul>
-<li><b>Not checked:</b> AI value, nobody opened the source. Never leaves the sheet.</li>
-<li><b>Recheck:</b> confirmed more than 90 days ago. Pricing pages change.</li>
-<li><b>Unclear</b> values are research tasks. Assign them.</li>
-</ul>
-<p>That handles all three: Not checked holds back a value nobody has verified, the citation review catches a weak source, and Recheck catches an old one.</p>
+<p>Not checked means an AI value whose source nobody has opened, and those rows never leave the sheet. Recheck means a row confirmed more than 90 days ago. Unclear values aren&rsquo;t failures. They&rsquo;re research tasks, so assign them to someone.</p>
+<p>That handles all three ways a matrix misleads. Not checked holds back a value nobody has verified, the citation review catches a weak source, and Recheck catches an old one.</p>
 
 <h2 id="card">From matrix to battlecard</h2>
 <figure><a href="/static/blog/img/matrix-to-battlecard.png"><picture><source type="image/webp" srcset="/static/blog/img/matrix-to-battlecard.webp"><img src="/static/blog/img/matrix-to-battlecard.png" width="2400" height="1032" alt="Matrix rows marked OK feeding a battlecard; each claim on the card has a numbered footnote that matches a source URL" loading="lazy" decoding="async"></picture></a><figcaption>Only confirmed rows reach the card, each with its footnote.</figcaption></figure>
-<p>Filter the matrix to Status = OK for one competitor. Those rows, and only those, go on the battlecard, each with a numbered footnote to its source. Reps can open the source in front of a prospect, which is the point. Put the competitor&rsquo;s logo on the card as a vector so it prints cleanly: here is <a href="/guides/svg-logos-icons-google-slides">how to add a logo to Google Slides</a>.</p>
-<p>Customer proof on the same card has its own expiry dates. Track those in a <a href="/blog/customer-proof-points-expiry-google-sheets">proof library</a>. Charts that compare you with the competitor should match your brand: <a href="/blog/on-brand-charts-google-slides">draw them as native shapes</a>.</p>
+<p>The battlecard is the matrix, filtered. Filter to Status = OK for one competitor, and those rows, and only those, go on the card, each with a numbered footnote to its source. That way a rep can open the source in front of a prospect, which is the whole point. Put the competitor&rsquo;s logo on the card as a vector so it prints cleanly: here is <a href="/guides/svg-logos-icons-google-slides">how to add a logo to Google Slides</a>.</p>
+<p>Customer proof on the same card has its own expiry dates, which belong in a <a href="/blog/customer-proof-points-expiry-google-sheets">proof library</a>. And charts that compare you with the competitor should match your brand, so <a href="/blog/on-brand-charts-google-slides">draw them as native shapes</a>.</p>
 
 <h2 id="status">What we have tested</h2>
-<ul>
-<li><b>Checked in Sheets:</b> the staleness formula.</li>
-<li><b>Not yet checked by us:</b> cell-level citations. They were rolling out when we wrote this. We also don&rsquo;t know yet whether a script can read the citations, so the Source column is filled by hand.</li>
-</ul>
+<p>We&rsquo;ve checked the staleness formula in Sheets. We haven&rsquo;t checked cell-level citations, which were rolling out when we wrote this. We also don&rsquo;t know yet whether a script can read the citations, which is why the Source column is filled by hand.</p>
 
 <h2 id="rules">Rules of thumb</h2>
+<p>A citation is where checking starts, not where it ends:</p>
 <ul>
 <li><b>Cite every cell.</b> A value without a source never leaves the sheet.</li>
 <li><b>Date every check.</b> Pricing pages change. After 90 days, check again.</li>

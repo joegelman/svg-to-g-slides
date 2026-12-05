@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Product screenshots go stale. Native UI mockups don't.", "description": "Replace product screenshots in Google Slides decks and one-pagers with simplified UI mockups made of native shapes and live text: built in Figma, brought in as SVG with SVG to Slides, kept in a searchable library deck.", "datePublished": "2026-11-10", "dateModified": "2026-12-05", "image": "https://svgslid.es/static/blog/img/og-ui.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/native-ui-mockups-google-slides"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Product screenshots go stale. Native UI mockups don't.", "description": "Replace product screenshots in Google Slides decks and one-pagers with simplified UI mockups made of native shapes and live text: built in Figma, brought in as SVG with SVG to Slides, kept in a searchable library deck.", "datePublished": "2026-11-10", "dateModified": "2026-12-06", "image": "https://svgslid.es/static/blog/img/og-ui.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/native-ui-mockups-google-slides"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "Product screenshots go stale. Native UI mockups don't.", "item": "https://svgslid.es/blog/native-ui-mockups-google-slides"}]}</script>
   <!-- ld:end -->
 <style>
@@ -263,62 +263,54 @@ a{color:inherit}
     <p class="crumb" style="margin:0"><a href="/blog">Blog</a></p>
     <div class="kick"><span class="pchip">Google Slides</span>Product visuals</div>
     <h1>Product screenshots go stale. Native UI mockups don't.</h1>
-    <p class="dek">Every release breaks the screenshots in your decks. Build simplified product UI as native shapes and live text instead, kept in one library deck, and a renamed button is a find and replace.</p>
+    <p class="dek">Every release breaks the screenshots in your decks. Simplified product UI built from native shapes and live text, and kept in one library deck, turns a renamed button into a find and replace.</p>
     <p class="meta"><time datetime="2026-11-10">Nov 10, 2026</time> &middot; 4 min read &middot; Joe Gelman</p>
     
     
     <div class="herofig"><picture><source type="image/webp" srcset="/static/blog/img/hero-ui.webp"><img src="/static/blog/img/hero-ui.png" width="2400" height="1260" alt="Google Slides with a simplified product UI mockup built from native shapes; one button is selected and its label is a live text box" decoding="async"></picture></div>
-    <div class="tldr"><b class="h">TL;DR</b><ul><li>Screenshots go stale every release, blur in print, and can&rsquo;t be searched, recoloured or translated.</li><li>A <b>simplified UI mockup</b> shows the one thing the slide is about, in your brand colours, at any size.</li><li>Build components in Figma, export SVG, drop them into Slides with SVG to Slides. Shapes land native; labels go in as Slides text boxes.</li><li>Keep every component in one <b>library deck</b> with a searchable label, so anyone can copy the current version.</li></ul></div>
+    <div class="tldr"><b class="h">TL;DR</b><ul><li>Screenshots go stale every release, blur in print, and can&rsquo;t be searched, recoloured or translated.</li><li>A <b>simplified UI mockup</b> shows the one thing the slide is about, in your brand colours, at any size.</li><li>Build components in Figma, export SVG, and drop them into Slides with SVG to Slides. Shapes land native, and labels go in as Slides text boxes.</li><li>Keep every component in one <b>library deck</b> with a searchable label, so anyone can copy the current version.</li></ul></div>
+
+<p>A product screenshot is a picture of one build of your product, on one screen, at one size. It starts going stale the day it&rsquo;s taken.</p>
 
 <h2 id="stale">Why screenshots rot</h2>
-<p>A screenshot is a picture of one build of your product, on one screen, at one size. The next release renames a button and it&rsquo;s wrong. Printed on a one-pager, it&rsquo;s soft. Put in a German deck, the UI is still in English. And nobody can find which twelve decks use it.</p>
+<p>Consider what happens to a screenshot over a few months. The next release renames a button, and now it&rsquo;s wrong. Printed on a one-pager, it&rsquo;s soft. Dropped into a German deck, the UI is still in English. And when it finally needs replacing, nobody can find the twelve decks that use it.</p>
 <figure><a href="/static/blog/img/ui-screenshot-vs-native.png"><picture><source type="image/webp" srcset="/static/blog/img/ui-screenshot-vs-native.webp"><img src="/static/blog/img/ui-screenshot-vs-native.png" width="2400" height="1044" alt="Side by side: a product screenshot pasted as an image, blurry and showing an old Export label, and the same screen as a native mockup with crisp shapes and a live Share label" loading="lazy" decoding="async"></picture></a><figcaption>Left: a screenshot. Right: the same screen as native shapes and text.</figcaption></figure>
-<p>A simplified mockup fixes all four. It shows only what the slide is about, built from shapes and live text. It scales cleanly, takes your colours, translates like any text box, and a find and replace updates every label.</p>
+<p>A simplified mockup fixes most of that. It shows only what the slide is about, built from shapes and live text, so it scales cleanly, takes your colours and translates like any text box, and a find and replace updates every label.</p>
 
 <h2 id="simplify">Simplify first</h2>
-<p>A mockup is a diagram of the product, not a copy of it. For each slide, decide the one thing the viewer should see, and draw that.</p>
-<ul>
-<li><b>Keep:</b> the layout, the element being talked about, the labels that explain it.</li>
-<li><b>Drop:</b> real data, menus nobody looks at, avatars, timestamps, scroll bars.</li>
-<li><b>Grey everything</b> except the element the slide is about. Colour that one.</li>
-<li><b>Eight to twenty elements</b> per mockup. More, and it&rsquo;s a screenshot again.</li>
-</ul>
+<p>The word that matters there is &ldquo;simplified&rdquo;. A mockup is a diagram of the product, not a copy of it, so for each slide, decide the one thing the viewer should see, and draw only that.</p>
+<p>Keep the layout, the element being talked about, and the labels that explain it. Drop the real data, the menus nobody looks at, avatars, timestamps and scroll bars. Grey everything except the element the slide is about, and colour that one. As a rough guide, aim for eight to twenty elements per mockup. Beyond that, it&rsquo;s turning back into a screenshot.</p>
 
 <h2 id="build">Build in Figma, bring in as SVG</h2>
+<p>The components themselves are built once, in a design tool, and converted:</p>
 <ol class="steps">
-<li><b>Draw components in Figma:</b> button, input, toggle, card, nav bar, table row. Flat fills and strokes. No shadows, blurs or gradients.</li>
-<li><b>Keep text out of the SVG,</b> or delete it after export. Labels go in as Slides text boxes so they stay editable.</li>
-<li><b>Export each component as SVG.</b> Figma&rsquo;s <a href="https://help.figma.com/hc/en-us/articles/13402894554519">export settings</a> cover the options.</li>
-<li><b>Drop it into Slides with SVG to Slides.</b> Drag the file onto your Slides tab, click where it goes, press Cmd/Ctrl+V. Every path becomes a native shape. Step by step: <a href="/guides/insert-svg-into-google-slides">how to insert an SVG into Google Slides</a>.</li>
-<li><b>Add the labels</b> as text boxes in your type styles, on top of the shapes. Group them.</li>
+<li>Draw the components in Figma: button, input, toggle, card, nav bar, table row. Use flat fills and strokes, with no shadows, blurs or gradients.</li>
+<li>Keep text out of the SVG, or delete it after export. Labels go in as Slides text boxes so they stay editable.</li>
+<li>Export each component as SVG. Figma&rsquo;s <a href="https://help.figma.com/hc/en-us/articles/13402894554519">export settings</a> cover the options.</li>
+<li>Drop it into Slides with SVG to Slides: drag the file onto your Slides tab, click where it goes, and press Cmd/Ctrl+V. Every path becomes a native shape. Step by step: <a href="/guides/insert-svg-into-google-slides">how to insert an SVG into Google Slides</a>.</li>
+<li>Add the labels as text boxes in your type styles, on top of the shapes, and group them.</li>
 </ol>
-<p>Why flat: SVG to Slides converts paths, shapes, fills and strokes. Filters, clip paths, patterns and gradient transforms don&rsquo;t convert. <a href="/guides/does-google-slides-support-svg">What Google Slides supports from SVG</a> has the details.</p>
+<p>The reason for keeping everything flat is what converts. SVG to Slides converts paths, shapes, fills and strokes. Filters, clip paths, patterns and gradient transforms don&rsquo;t, as <a href="/guides/does-google-slides-support-svg">what Google Slides supports from SVG</a> explains in detail.</p>
 
 <h2 id="library">One library deck</h2>
-<p>Put every component on its own slide in a single deck: the UI library. Under each one, add a small text label in white or light grey with its name, like <code>ui:button-primary</code>. Nobody sees it in use, but <b>Ctrl+F</b> finds it.</p>
+<p>Mockups only stay current if there&rsquo;s one place to copy them from. Put every component on its own slide in a single deck, the UI library, and under each one add a small text label in white or light grey with its name, like <code>ui:button-primary</code>. Nobody sees the label in use, but <b>Ctrl+F</b> finds it.</p>
 <figure><a href="/static/blog/img/ui-library-deck.png"><picture><source type="image/webp" srcset="/static/blog/img/ui-library-deck.webp"><img src="/static/blog/img/ui-library-deck.png" width="2400" height="1166" alt="A library deck in Google Slides: filmstrip of UI components, one slide showing a primary button with its search label ui:button-primary highlighted" loading="lazy" decoding="async"></picture></a><figcaption>The UI library. Each slide holds one component and a searchable label. Mockup.</figcaption></figure>
-<ul>
-<li>When the product changes, update the component in the library. Note the date on the slide.</li>
-<li>To use one, copy it from the library. Don&rsquo;t copy from an old deck.</li>
-<li>The same deck holds your icons. Convert an open-licence set once, one icon per slide, each with its label. That answers &ldquo;where do I get <a href="/guides/svg-logos-icons-google-slides">icons for Google Slides</a>?&rdquo; for the whole team.</li>
-</ul>
+<p>The library works because of two habits. When the product changes, update the component in the library and note the date on its slide. And when you need a component, copy it from the library, never from an old deck. The same deck can hold your icons too. Convert an open-licence set once, one icon per slide, each with its label, and you&rsquo;ve answered &ldquo;where do I get <a href="/guides/svg-logos-icons-google-slides">icons for Google Slides</a>?&rdquo; for the whole team.</p>
 
-<h2 id="rename">A renamed button is a find and replace</h2>
+<h2 id="rename">A renamed button</h2>
 <figure><a href="/static/blog/img/ui-rename-flow.png"><picture><source type="image/webp" srcset="/static/blog/img/ui-rename-flow.webp"><img src="/static/blog/img/ui-rename-flow.png" width="2400" height="900" alt="Find and replace dialog in Google Slides replacing Export with Share across all slides, and three mockups updated" loading="lazy" decoding="async"></picture></a><figcaption>One rename, every mockup in the deck. Mockup.</figcaption></figure>
-<p>Labels are live text, so <b>Edit &rsaquo; Find and replace</b> updates every mockup in a deck at once. Colours are fills, so a rebrand is a recolour: <a href="/guides/recolor-svg-in-google-slides">change the colour of any shape or icon in Google Slides</a> with the fill picker. To swap one brand colour for another in every mockup at once, <a href="/guides/replace-color-google-slides">replace a colour throughout the deck</a>. And the same mockup works in Docs and Drawings, since it&rsquo;s native shapes.</p>
+<p>This is where native mockups pay for themselves. Labels are live text, so <b>Edit &rsaquo; Find and replace</b> updates every mockup in a deck at once. Colours are fills, so a rebrand is a recolour: <a href="/guides/recolor-svg-in-google-slides">change the colour of any shape or icon in Google Slides</a> with the fill picker, or, to swap one brand colour for another in every mockup at once, <a href="/guides/replace-color-google-slides">replace a colour throughout the deck</a>. And because a mockup is native shapes, the same one works in Docs and Drawings.</p>
 <p>That covers three of the four problems: a rename is a find and replace, the shapes stay sharp in print, and the labels translate like any text box. Finding every deck that uses a component is still manual. Tag mockups in their alt text, as in <a href="/blog/google-slides-collateral-messaging-sheet-gemini">part 1</a>, and a script can find and replace them.</p>
-<p>Logo designers build marks as vectors so one file works at every size. If you want to see that discipline up close, <a href="https://www.youtube.com/@WillPaterson">Will Paterson&rsquo;s logo design channel</a> walks through it. Your product visuals deserve the same treatment: one source, every size, no blur. That&rsquo;s the <a href="/guides/svg-vs-png-google-slides">SVG vs PNG</a> argument in practice.</p>
+<p>None of this is a new idea. Logo designers build marks as vectors so one file works at every size, and if you want to see that discipline up close, <a href="https://www.youtube.com/@WillPaterson">Will Paterson&rsquo;s logo design channel</a> walks through it. Product visuals deserve the same treatment: one source, every size, no blur. That&rsquo;s the <a href="/guides/svg-vs-png-google-slides">SVG vs PNG</a> argument in practice.</p>
 
 <h2 id="series">Where this fits</h2>
-<p>This is the visual side of the collateral system in <a href="/blog/google-slides-collateral-messaging-sheet-gemini">part 1</a> and <a href="/blog/messaging-workshop-brand-style-sheet-google-sheets">part 2</a>: copy comes from the messaging sheet, visuals come from the library. Charts follow the same rule: <a href="/blog/on-brand-charts-google-slides">draw them as native shapes</a>. And after any Gemini restyle, <a href="/blog/audit-gemini-whole-deck-edits-google-slides">diff the deck</a> to check the mockups weren&rsquo;t touched.</p>
+<p>This is the visual side of the collateral system in <a href="/blog/google-slides-collateral-messaging-sheet-gemini">part 1</a> and <a href="/blog/messaging-workshop-brand-style-sheet-google-sheets">part 2</a>: copy comes from the messaging sheet, and visuals come from the library. Charts follow the same rule, so <a href="/blog/on-brand-charts-google-slides">draw them as native shapes</a>. And after any Gemini restyle, <a href="/blog/audit-gemini-whole-deck-edits-google-slides">diff the deck</a> to check the mockups weren&rsquo;t touched.</p>
 
 <h2 id="status">What we have tested</h2>
-<ul>
-<li><b>Checked:</b> a 16-element UI mockup SVG converted to 12 native shapes and 2 text boxes with the SVG to Slides converter and our placement script, and the shapes recolour with the fill picker.</li>
-<li><b>Note:</b> the Chrome extension doesn&rsquo;t convert SVG text. Add labels as text boxes, as above.</li>
-</ul>
+<p>We converted a 16-element UI mockup SVG to 12 native shapes and 2 text boxes with the SVG to Slides converter and our placement script, and the shapes recolour with the fill picker. One note: the Chrome extension doesn&rsquo;t convert SVG text, so add labels as text boxes, as above.</p>
 
 <h2 id="rules">Rules of thumb</h2>
+<p>A mockup stays current when it&rsquo;s simple, native and copied from one place:</p>
 <ul>
 <li><b>Draw the one thing the slide is about.</b> Grey the rest.</li>
 <li><b>Keep labels as text boxes.</b> They rename, recolour and translate.</li>

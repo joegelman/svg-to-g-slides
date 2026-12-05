@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Translations don't break the copy. They break the layout.", "description": "A Sheets-first way to localize Google Slides one-pagers and decks: a budget per slot per language, AI-drafted translations held to that budget, and a fit check before anything lands on the page.", "datePublished": "2026-07-31", "dateModified": "2026-12-05", "image": "https://svgslid.es/static/blog/img/og-loc.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/localize-one-pager-google-slides"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Translations don't break the copy. They break the layout.", "description": "A Sheets-first way to localize Google Slides one-pagers and decks: a budget per slot per language, AI-drafted translations held to that budget, and a fit check before anything lands on the page.", "datePublished": "2026-07-31", "dateModified": "2026-12-06", "image": "https://svgslid.es/static/blog/img/og-loc.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/localize-one-pager-google-slides"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "Translations don't break the copy. They break the layout.", "item": "https://svgslid.es/blog/localize-one-pager-google-slides"}]}</script>
   <!-- ld:end -->
 <style>
@@ -263,76 +263,57 @@ a{color:inherit}
     <p class="crumb" style="margin:0"><a href="/blog">Blog</a></p>
     <div class="kick"><span class="pchip">Google Sheets</span>Localization</div>
     <h1>Translations don't break the copy. They break the layout.</h1>
-    <p class="dek">Translated lines run long, and the page gives way before the words do. Give every slot a budget per language, draft in Sheets, and catch the overflow before it reaches the page.</p>
-    <p class="meta"><time datetime="2026-07-31">Jul 31, 2026</time> &middot; 4 min read &middot; Joe Gelman</p>
+    <p class="dek">Translated lines run long, and the page gives way before the words do. The fix is to give every slot a budget per language, draft in Sheets, and catch the overflow there, before it reaches the page.</p>
+    <p class="meta"><time datetime="2026-07-31">Jul 31, 2026</time> &middot; 5 min read &middot; Joe Gelman</p>
     
     
     <div class="herofig"><picture><source type="image/webp" srcset="/static/blog/img/hero-loc.webp"><img src="/static/blog/img/hero-loc.png" width="2400" height="1260" alt="Three versions of the same one-pager in English, German and Japanese, with the German headline flagged as over budget" decoding="async"></picture></div>
-    <div class="tldr"><b class="h">TL;DR</b><ul><li>Translated copy breaks the layout before it breaks the meaning. German and French lines often run longer than English. Japanese is shorter in characters but wider per character.</li><li>Keep one row per slot in Sheets and one column per language, each with its own <b>character budget</b>.</li><li>Draft with the Sheets AI function. Fill with Gemini now works in 11 more languages. A native speaker approves.</li><li>Flag anything over budget in the sheet. Fix length there, never by shrinking type on the page.</li></ul></div>
+    <div class="tldr"><b class="h">TL;DR</b><ul><li>Translated copy breaks the layout before it breaks the meaning. German and French lines often run longer than English, and Japanese is shorter in characters but wider per character.</li><li>Keep one row per slot in Sheets and one column per language, each with its own <b>character budget</b>.</li><li>Draft with the Sheets AI function, which Fill with Gemini runs on and which now works in 11 more languages. A native speaker approves every line.</li><li>Flag anything over budget in the sheet, and fix the length there, never by shrinking type on the page.</li></ul></div>
 
-<h2 id="problem">The page breaks before the translation does</h2>
-<p>Localization gets planned as a language problem: find a translator, agree the terms. The first thing that actually breaks is the layout.</p>
-<p>A one-pager is built around its English copy. The headline box is sized for eight words. The three benefit columns are sized for two short lines each. Then the German version arrives, and three things happen:</p>
+<p>Localization usually gets planned as a language problem: find a translator, agree the terms, check the tone. All of that matters. But the first thing that actually breaks is the layout.</p>
+
+<h2 id="problem">Where it breaks</h2>
+<p>Consider a one-pager built around its English copy. The headline box is sized for eight words, and the three benefit columns are each sized for two short lines. Then the German version arrives, and three things happen:</p>
 <ul>
-<li><b>The headline wraps</b> into the subhead below it.</li>
-<li><b>The benefit columns go uneven:</b> one at two lines, the next at four.</li>
-<li><b>Someone shrinks the German type</b> to make it fit, and the German page no longer matches anything else in the brand.</li>
+<li>The headline wraps into the subhead below it.</li>
+<li>The benefit columns go uneven, one at two lines and the next at four.</li>
+<li>Someone shrinks the German type to make it fit, and the German page no longer matches anything else in the brand.</li>
 </ul>
-<p>You can fix it slide by slide, file by file, every launch. Or you can treat length as data and catch it before it reaches a page. The second way takes one sheet.</p>
+<p>You can fix this slide by slide and file by file, every launch, forever. Or you can treat length as data and catch it before it reaches a page. The second way takes one sheet.</p>
 
-<h2 id="sheet">One row per slot, one column per language</h2>
-<p>Every text box on the page is a slot with a key: <code>headline</code>, <code>subhead</code>, <code>benefit_1_title</code>. The sheet has one row per key. Each language gets a copy column and a budget column.</p>
+<h2 id="sheet">One row per slot</h2>
+<p>Start by giving every text box on the page a name. We call each box a <i>slot</i>, and its name a <i>key</i>: <code>headline</code>, <code>subhead</code>, <code>benefit_1_title</code>. The sheet then has one row per key, and each language gets two columns, one for the copy and one for its budget.</p>
 <figure><a href="/static/blog/img/loc-sheet.png"><picture><source type="image/webp" srcset="/static/blog/img/loc-sheet.webp"><img src="/static/blog/img/loc-sheet.png" width="2400" height="916" alt="Mockup of a localization sheet with Key, English, Budget, German, German budget, Fits columns and one German headline flagged over budget" loading="lazy" decoding="async"></picture></a><figcaption>One row per slot. The German headline is 11 characters over. Mockup.</figcaption></figure>
-<ul>
-<li><b>Key:</b> the slot name. It never changes between languages.</li>
-<li><b>Source line:</b> the approved English line.</li>
-<li><b>Budget per language:</b> the most characters that slot can hold in that language, at that size, in that font. Set it by filling the box until it looks full, then counting.</li>
-<li><b>Fits:</b> <code>=IF(LEN(D2)&lt;=E2,"OK","Over by "&amp;(LEN(D2)-E2))</code></li>
-</ul>
-<p>Budgets differ by language for two reasons. Some languages need more letters to say the same thing. And a character count is a stand-in for width: a Japanese character takes far more room than a Latin <i>i</i>. Measure each language in its own font.</p>
+<p>The key stays the same in every language, which is what lets anyone, or any script, find the same slot across files. Next to it sits the approved English line. A <i>budget</i>, in this context, is the most characters a slot can hold in a given language, at its size and in its font. The simplest way to set one is to fill the box until it looks full, then count. The last column checks each line against its budget:</p>
+<pre>=IF(LEN(D2)&lt;=E2,"OK","Over by "&amp;(LEN(D2)-E2))</pre>
+<p>Budgets differ by language for two reasons. Some languages simply need more letters to say the same thing. And a character count is only a stand-in for width: a Japanese character takes far more room than a Latin <i>i</i>. That&rsquo;s why each language gets measured in its own font rather than borrowing the English number.</p>
 
-<h2 id="draft">Draft the translation in the sheet</h2>
-<p>Google announced on July 7 that <a href="https://workspaceupdates.googleblog.com/2026/07/fill-with-gemini-in-sheets-now-available-in-11-additional-languages.html">Fill with Gemini in Sheets works in 11 more languages</a>. Fill with Gemini runs on the <a href="https://support.google.com/docs/answer/15877199">AI function</a>, so you can write the budget into the prompt:</p>
+<h2 id="draft">Drafting in the sheet</h2>
+<p>On July 7, Google announced that <a href="https://workspaceupdates.googleblog.com/2026/07/fill-with-gemini-in-sheets-now-available-in-11-additional-languages.html">Fill with Gemini in Sheets works in 11 more languages</a>. Fill with Gemini runs on the <a href="https://support.google.com/docs/answer/15877199">AI function</a>, which means you can call it directly and write the budget into the prompt itself:</p>
 <pre>=AI("Translate this product marketing line into German. Keep it under "&amp;E2&amp;" characters. Plain, specific, no exclamation marks.", B2)</pre>
-<p>Three rules keep this safe:</p>
-<ul>
-<li><b>A draft is a draft.</b> A native speaker who knows the product approves every line. Machine drafts miss product terms and register.</li>
-<li><b>Keep a glossary tab.</b> Product names, feature names and terms you never translate. Paste the relevant terms into the prompt.</li>
-<li><b>Keep draft and approved separate.</b> A formula can recalculate. An approved line must not. Paste approved lines as values.</li>
-</ul>
+<p>A machine draft is fast, but it&rsquo;s still a draft, and three habits keep it that way. First, a native speaker who knows the product approves every line, because machine drafts miss product terms and register. Second, keep a glossary tab of product names, feature names and terms you never translate, and paste the relevant ones into the prompt. Third, keep draft and approved lines in separate columns. A formula can recalculate at any time. An approved line must not, so paste approved lines as values.</p>
 
-<h2 id="fit">Catch overflow in the sheet, not on the page</h2>
+<h2 id="fit">Fixing overflow</h2>
 <figure><a href="/static/blog/img/loc-expansion.png"><picture><source type="image/webp" srcset="/static/blog/img/loc-expansion.webp"><img src="/static/blog/img/loc-expansion.png" width="2400" height="1004" alt="The same headline box filled with English, French, German and Japanese versions of one line, with bars comparing each line to its budget" loading="lazy" decoding="async"></picture></a><figcaption>One headline, four languages, one box. Budgets are set per language.</figcaption></figure>
-<p>When a line is over budget, shorten the line. Do not shrink the font for one language. A German headline set smaller than the English one breaks the type system you built for every other asset, and readers notice.</p>
-<p>Some fixes that work:</p>
-<ul>
-<li><b>Write a shorter source line.</b> If three languages run over, the English line is too long for the layout.</li>
-<li><b>Allow a two-line headline</b> in the layout, and budget for two lines in every language.</li>
-<li><b>Split long compounds</b> with your translator, or choose a shorter term from the glossary.</li>
-</ul>
-<p>That covers all three breaks. A wrapping headline and uneven columns show up as Over in the sheet before anything reaches the page, and nobody shrinks type because the line is fixed first.</p>
+<p>When a line comes back over budget, shorten the line. Don&rsquo;t shrink the font for one language. A German headline set smaller than the English one breaks the type system you built for every other asset, and readers notice.</p>
+<p>Shortening usually works in one of three ways. If three languages run over, the English line is too long for the layout, so write a shorter source line. If the headline genuinely needs the room, allow a two-line headline in the layout and budget for two lines in every language. And long German compounds can often be split with your translator, or replaced with a shorter term from the glossary.</p>
+<p>That covers all three breaks from the start of this post. A wrapping headline and uneven columns show up as Over in the sheet before anything reaches the page, and nobody shrinks the type, because the line is fixed first.</p>
 
-<h2 id="fonts">Your brand font may not cover every script</h2>
-<p>Your brand font may not cover every script. Overpass, our headline font, has no Japanese glyphs. Pick a fallback per language and record it in the sheet, so everyone uses the same one. Google Fonts has Noto families for most scripts. Re-measure budgets in the fallback font.</p>
-<p>Check letter spacing too. A tracked-out all-caps eyebrow in English can look wrong in a script with no capitals. Set tracking per language.</p>
+<h2 id="fonts">Fonts and spacing</h2>
+<p>Length isn&rsquo;t the only thing that changes between languages. Your brand font may not cover every script: Overpass, our own headline font, has no Japanese glyphs. Pick a fallback per language and record it in the sheet, so everyone uses the same one. Google Fonts has Noto families for most scripts. Then re-measure the budgets in the fallback font, since a new font means new widths.</p>
+<p>Check letter spacing too. A tracked-out all-caps eyebrow can look right in English and wrong in a script with no capitals, so set tracking per language.</p>
 
-<h2 id="pages">One file per language</h2>
-<ul>
-<li>Make a copy of the finished English file for each language. Keep page size, layout and slot names identical.</li>
-<li>Name files the same way: <code>One-pager - Relay - de-DE</code>.</li>
-<li>Paste approved lines slot by slot. If you tag text boxes with their key in the alt text title, a script can do this for every language at once.</li>
-<li>Look at every page after the copy lands. A count is an estimate; line breaks still surprise.</li>
-</ul>
-<p>Logos and icons should not change between languages. Keep them as vectors so one file serves every version: see <a href="/guides/svg-logos-icons-google-slides">how to add a logo to Google Slides as an editable SVG</a>.</p>
+<h2 id="pages">From sheet to files</h2>
+<p>With approved lines in the sheet, the files themselves are straightforward. Make a copy of the finished English file for each language, keeping page size, layout and slot names identical, and name every copy the same way, like <code>One-pager - Relay - de-DE</code>.</p>
+<p>Then paste the approved lines in slot by slot. If you tag each text box with its key in the alt text title, a script can do this for every language at once. Either way, look at every page after the copy lands. A character count is an estimate, and line breaks still surprise.</p>
+<p>Logos and icons shouldn&rsquo;t change between languages at all. Keep them as vectors so one file serves every version: see <a href="/guides/svg-logos-icons-google-slides">how to add a logo to Google Slides as an editable SVG</a>.</p>
 
 <h2 id="status">What we have tested</h2>
-<ul>
-<li><b>Checked in Sheets:</b> the LEN-based fit formula.</li>
-<li><b>Not checked by us:</b> translation quality from the AI function in each of the 11 new languages. Google&rsquo;s post lists them; treat every draft as a draft.</li>
-</ul>
+<p>We&rsquo;ve checked the LEN-based fit formula in Sheets. We haven&rsquo;t checked translation quality from the AI function in each of the 11 new languages. Google&rsquo;s post lists them, and every draft should be treated as a draft.</p>
 <p><i>Update, Nov 2026:</i> the slot-and-sync approach mentioned above is now written up in full in <a href="/blog/google-slides-collateral-messaging-sheet-gemini">Update Google Slides collateral from one messaging sheet with Gemini</a>.</p>
 
 <h2 id="rules">Rules of thumb</h2>
+<p>Length is a layout problem, so solve it where the layout&rsquo;s limits are written down:</p>
 <ul>
 <li><b>Budget per language.</b> Measure each slot in each language, in that language&rsquo;s font.</li>
 <li><b>Fix length in the sheet.</b> Shorten the line. Never shrink the type for one language.</li>

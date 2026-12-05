@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Gemini tells you what it changed. Check anyway.", "description": "Gemini in Google Slides can now edit a whole deck from one prompt. An Apps Script that snapshots every object (text, font, size, position, alt text tag) before and after, and diffs the two in Google Sheets.", "datePublished": "2026-11-03", "dateModified": "2026-12-05", "image": "https://svgslid.es/static/blog/img/og-audit.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/audit-gemini-whole-deck-edits-google-slides"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Gemini tells you what it changed. Check anyway.", "description": "Gemini in Google Slides can now edit a whole deck from one prompt. An Apps Script that snapshots every object (text, font, size, position, alt text tag) before and after, and diffs the two in Google Sheets.", "datePublished": "2026-11-03", "dateModified": "2026-12-06", "image": "https://svgslid.es/static/blog/img/og-audit.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/audit-gemini-whole-deck-edits-google-slides"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "Gemini tells you what it changed. Check anyway.", "item": "https://svgslid.es/blog/audit-gemini-whole-deck-edits-google-slides"}]}</script>
   <!-- ld:end -->
 <style>
@@ -263,29 +263,31 @@ a{color:inherit}
     <p class="crumb" style="margin:0"><a href="/blog">Blog</a></p>
     <div class="kick"><span class="pchip">Google Slides</span>Quality control</div>
     <h1>Gemini tells you what it changed. Check anyway.</h1>
-    <p class="dek">Gemini can now edit an entire presentation from one prompt. It tells you what it changed. Here is how to check, object by object, with a snapshot before and a diff after.</p>
-    <p class="meta"><time datetime="2026-11-03">Nov 3, 2026</time> &middot; 4 min read &middot; Joe Gelman</p>
+    <p class="dek">Gemini can now edit an entire presentation from one prompt, and it tells you what it changed. To check that list object by object, take a snapshot before the edit and diff it against one taken after.</p>
+    <p class="meta"><time datetime="2026-11-03">Nov 3, 2026</time> &middot; 5 min read &middot; Joe Gelman</p>
     
     
     <div class="herofig"><picture><source type="image/webp" srcset="/static/blog/img/hero-audit.webp"><img src="/static/blog/img/hero-audit.png" width="2400" height="1260" alt="Two snapshots of the same deck side by side with a diff sheet listing changed text, a changed font and a moved text box" decoding="async"></picture></div>
-    <div class="tldr"><b class="h">TL;DR</b><ul><li>A change list written by the thing that made the changes is a summary, not an audit. For approved copy, diff the deck object by object.</li><li>Since October 30, Gemini in Slides can <b>edit multiple slides or a whole deck</b> from one prompt, and it lists what it changed.</li><li>For collateral with approved copy, check the list against the deck: text, fonts, sizes, positions, new and deleted objects, alt text tags.</li><li>A short Apps Script snapshots every object to a sheet. Snapshot, run the prompt, snapshot again, diff.</li><li>Anything in the diff you didn&rsquo;t ask for gets undone.</li></ul></div>
+    <div class="tldr"><b class="h">TL;DR</b><ul><li>A change list written by the thing that made the changes is a summary, not an audit. For approved copy, diff the deck object by object.</li><li>Since October 30, Gemini in Slides can <b>edit multiple slides or a whole deck</b> from one prompt, and it lists what it changed.</li><li>For collateral with approved copy, check that list against the deck: text, fonts, sizes, positions, new and deleted objects, and alt text tags.</li><li>A short Apps Script snapshots every object to a sheet. Snapshot, run the prompt, snapshot again, then diff.</li><li>Anything in the diff you didn&rsquo;t ask for gets undone.</li></ul></div>
+
+<p>When a tool edits forty slides and then tells you what it did, the list you get is a summary written by the tool. Usually it&rsquo;s right. On a deck with approved wording and a print layout, &ldquo;usually&rdquo; isn&rsquo;t the standard.</p>
 
 <h2 id="what">One prompt, many slides</h2>
-<p>When a tool edits forty slides and tells you what it did, the list is a summary written by the tool. Usually it&rsquo;s right. On a deck with approved wording and a print layout, &ldquo;usually&rdquo; isn&rsquo;t the standard.</p>
-<p>On October 30, Google announced that <a href="https://workspaceupdates.googleblog.com/2026/10/edit-entire-presentations-with-gemini-in-Google-Slides.html">Gemini in Google Slides can edit multiple slides or an entire presentation at once</a>. You can refresh fonts, backgrounds and colour schemes across a deck, restyle it to match another file, or condense and expand slides. Gemini decides which slides need to change and lists the changes in the side panel.</p>
-<p>For a pitch draft, the list is enough. For a solution brief with approved wording, slot tags and a print layout, you want to know exactly which objects moved and which words changed. That takes a before and an after.</p>
+<p>On October 30, Google announced that <a href="https://workspaceupdates.googleblog.com/2026/10/edit-entire-presentations-with-gemini-in-Google-Slides.html">Gemini in Google Slides can edit multiple slides or an entire presentation at once</a>. You can refresh fonts, backgrounds and colour schemes across a deck, restyle it to match another file, or condense and expand slides. Gemini decides which slides need to change, and lists the changes in the side panel.</p>
+<p>For a pitch draft, that list is plenty. A solution brief is different. Its wording was approved line by line, its boxes carry slot tags that scripts depend on, and it goes to print. There you need to know exactly which objects moved and which words changed, and the only way to know is to record the deck before the edit and compare it with the deck after.</p>
 
 <h2 id="loop">Snapshot, edit, snapshot, diff</h2>
 <figure><a href="/static/blog/img/audit-flow.png"><picture><source type="image/webp" srcset="/static/blog/img/audit-flow.webp"><img src="/static/blog/img/audit-flow.png" width="2400" height="524" alt="Four steps: snapshot the deck to a sheet, run the Gemini prompt, snapshot again, diff the two snapshots" loading="lazy" decoding="async"></picture></a><figcaption>Snapshot, edit, snapshot, diff.</figcaption></figure>
+<p>The method is four steps, and only one of them involves Gemini:</p>
 <ol class="steps">
-<li><b>Snapshot.</b> Record every object on every slide.</li>
-<li><b>Edit.</b> Run your prompt in the Gemini side panel.</li>
-<li><b>Snapshot again.</b></li>
-<li><b>Diff.</b> List every object whose text, font, size or position changed, and every object added or deleted.</li>
+<li>Snapshot: record every object on every slide.</li>
+<li>Edit: run your prompt in the Gemini side panel.</li>
+<li>Snapshot again.</li>
+<li>Diff: list every object whose text, font, size or position changed, and every object added or deleted.</li>
 </ol>
 
 <h2 id="script">The script</h2>
-<p>Make a sheet with a tab called <b>Audit</b> and paste the deck URL into B1. Then <b>Extensions &rsaquo; Apps Script</b>, paste this, save and reload:</p>
+<p>A <i>snapshot</i>, here, is one row per object in a sheet: its slide, object ID, type, alt text tag, position and size, and, for shapes with text, the font, size and text. A <i>diff</i> compares the last two snapshots, matching objects by their ID. To set it up, make a sheet with a tab called <b>Audit</b> and paste the deck URL into B1. Then open <b>Extensions &rsaquo; Apps Script</b>, paste this, save and reload:</p>
 <pre>// Bound to a sheet. Put the deck URL in Audit!B1. Menu: Audit &gt; Snapshot / Diff last two.
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Audit')
@@ -326,31 +328,24 @@ function diff() {
   const sh = ss.getSheetByName('Diff') || ss.insertSheet('Diff');
   sh.clearContents().getRange(1, 1, out.length, out[0].length).setValues(out);
 }</pre>
-<p>The <b>Audit</b> menu appears in the sheet. Each snapshot gets its own tab. <b>Diff last two snapshots</b> writes a Diff tab.</p>
+<p>An <b>Audit</b> menu appears in the sheet. Each snapshot gets its own tab, and <b>Diff last two snapshots</b> writes the comparison to a Diff tab: one row per changed field, plus a row for every object that was deleted or is new.</p>
 <figure><a href="/static/blog/img/audit-diff-sheet.png"><picture><source type="image/webp" srcset="/static/blog/img/audit-diff-sheet.webp"><img src="/static/blog/img/audit-diff-sheet.png" width="2400" height="882" alt="Mockup of a Diff tab listing a changed text line, a font change, a moved text box and a new object, with slide numbers and alt text tags" loading="lazy" decoding="async"></picture></a><figcaption>A Diff tab after a restyle prompt. Mockup.</figcaption></figure>
 
-<h2 id="read">What to look for in the diff</h2>
-<ul>
-<li><b>Text:</b> compare each changed line with your approved copy. Paraphrase is the most common drift.</li>
-<li><b>Font and size:</b> a restyle prompt should change these. A copy prompt shouldn&rsquo;t.</li>
-<li><b>Left, top, width, height:</b> moved boxes cause layout shift. Check the page.</li>
-<li><b>New object / Deleted:</b> a deleted object loses its object ID and its alt text tag. If scripts find boxes by tag, re-tag the replacement.</li>
-<li><b>Tag:</b> the alt text title. If you tag boxes like <code>slot:headline</code>, the diff shows which slot changed.</li>
-</ul>
-<p>Two limits: the snapshot reads top-level objects, so shapes inside a group appear as one group; and it records the style of the text as a whole, shown as &ldquo;mixed&rdquo; when a box has more than one font or size.</p>
+<h2 id="read">Reading the diff</h2>
+<p>Each kind of change in the diff tells you something different. Changed text is where to start, because paraphrase is the most common drift, so compare every changed line with your approved copy. Font and size changes depend on the prompt: a restyle prompt should change them, and a copy prompt shouldn&rsquo;t. Changes to left, top, width or height mean a box moved, which causes layout shift, so look at the page.</p>
+<p>New and deleted objects need the most care. A deleted object loses its object ID and its alt text tag, so if your scripts find boxes by tag, the replacement has to be re-tagged. And the Tag column is the alt text title itself. If you tag boxes like <code>slot:headline</code>, the diff tells you which slot changed.</p>
+<p>The snapshot has two limits worth knowing. It reads top-level objects only, so the shapes inside a group appear as one group. And it records the style of the text as a whole, shown as &ldquo;mixed&rdquo; when a box has more than one font or size.</p>
 
-<h2 id="fix">When something changed that shouldn&rsquo;t have</h2>
-<p>Gemini&rsquo;s edits work like your own: undo and version history both apply. Undo straight away, or restore the version from before the prompt and rerun with a tighter instruction. &ldquo;Do not change any text&rdquo; and &ldquo;do not move or resize any object&rdquo; are worth stating outright.</p>
-<p>If your decks are localized, run the diff on every language version: a font change that fits English may break German. See <a href="/blog/localize-one-pager-google-slides">localizing a one-pager without breaking the layout</a>. If a skill drives the prompt, the diff is how you test it: see <a href="/blog/gemini-skills-messaging-recipes">Gemini skills for messaging recipes</a>.</p>
+<h2 id="fix">Undoing what you didn&rsquo;t ask for</h2>
+<p>When the diff shows a change you didn&rsquo;t want, the fix is ordinary. Gemini&rsquo;s edits behave like your own, so undo and version history both apply. Undo straight away, or restore the version from before the prompt and rerun it with a tighter instruction. &ldquo;Do not change any text&rdquo; and &ldquo;do not move or resize any object&rdquo; are both worth stating outright.</p>
+<p>If your decks are localized, run the diff on every language version, because a font change that fits English may break German. See <a href="/blog/localize-one-pager-google-slides">localizing a one-pager without breaking the layout</a>. And if a skill drives the prompt, the diff is how you test the skill: see <a href="/blog/gemini-skills-messaging-recipes">Gemini skills for messaging recipes</a>.</p>
 
 <h2 id="status">What we have tested</h2>
-<ul>
-<li><b>Not yet run by us against a Gemini edit:</b> whole-deck editing hadn&rsquo;t reached our account when we wrote this. Google said rollout could take longer than 15 days.</li>
-<li>The script is written against the <a href="https://developers.google.com/apps-script/reference/slides">SlidesApp reference</a>. Run it on copies.</li>
-</ul>
+<p>We haven&rsquo;t run the script against a Gemini edit, because whole-deck editing hadn&rsquo;t reached our account when we wrote this. Google said rollout could take longer than 15 days. The script is written against the <a href="https://developers.google.com/apps-script/reference/slides">SlidesApp reference</a>, so run it on copies.</p>
 <p><i>Update, Nov 2026:</i> part 1 of our collateral series puts this to work: <a href="/blog/google-slides-collateral-messaging-sheet-gemini">update Google Slides collateral from one messaging sheet with Gemini</a>.</p>
 
 <h2 id="rules">Rules of thumb</h2>
+<p>Gemini&rsquo;s change list tells you what to look at. The diff tells you what happened:</p>
 <ul>
 <li><b>Snapshot before every prompt.</b> You can&rsquo;t diff against a deck you didn&rsquo;t record.</li>
 <li><b>State what must not change.</b> &ldquo;Do not change any text.&rdquo; &ldquo;Do not move or resize any object.&rdquo;</li>

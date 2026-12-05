@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "A battlecard site takes one prompt. The sources take the work.", "description": "Use Gemini Notebook's new interactive sites to turn checked competitive research into a battlecard site for sales: which sources to load, the prompt, and what to check before reps see it.", "datePublished": "2026-11-25", "dateModified": "2026-12-05", "image": "https://svgslid.es/static/blog/img/og-notebook-site.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/battlecard-site-gemini-notebook"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "A battlecard site takes one prompt. The sources take the work.", "description": "Use Gemini Notebook's new interactive sites to turn checked competitive research into a battlecard site for sales: which sources to load, the prompt, and what to check before reps see it.", "datePublished": "2026-11-25", "dateModified": "2026-12-06", "image": "https://svgslid.es/static/blog/img/og-notebook-site.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/battlecard-site-gemini-notebook"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "A battlecard site takes one prompt. The sources take the work.", "item": "https://svgslid.es/blog/battlecard-site-gemini-notebook"}]}</script>
   <!-- ld:end -->
 <style>
@@ -263,52 +263,49 @@ a{color:inherit}
     <p class="crumb" style="margin:0"><a href="/blog">Blog</a></p>
     <div class="kick"><span class="pchip">Gemini</span>Competitive intel</div>
     <h1>A battlecard site takes one prompt. The sources take the work.</h1>
-    <p class="dek">Gemini Notebook builds an interactive site from a notebook's sources when you type “make me a site.” The site is only as good as what you put in, so curate the sources first.</p>
+    <p class="dek">Gemini Notebook now builds an interactive site from a notebook's sources when you type “make me a site.” That makes the build the easy part. The work is in choosing what the notebook gets to know.</p>
     <p class="meta"><time datetime="2026-11-25">Nov 25, 2026</time> &middot; 3 min read &middot; Joe Gelman</p>
     
     
     <div class="herofig"><picture><source type="image/webp" srcset="/static/blog/img/hero-notebook-site.webp"><img src="/static/blog/img/hero-notebook-site.png" width="2400" height="1260" alt="Interactive battlecard site for competing with Acme, with tabs per objection and a source line under each answer" decoding="async"></picture></div>
-    <div class="tldr"><b class="h">TL;DR</b><ul><li>A generated site is only as good as its sources. Curate the notebook before you type the prompt.</li><li>Since November 16, Gemini Notebook can turn a notebook&rsquo;s sources into an <b>interactive site</b>. Type &ldquo;make me a site&rdquo; with a description, then open it in a new tab or share it.</li><li>It&rsquo;s on the web for users 18 and over, Workspace included. Mobile comes later.</li><li>For product marketing, the obvious build is a battlecard. Load only checked material: confirmed matrix rows, approved messaging, current proof.</li><li>Google&rsquo;s posts don&rsquo;t cover citations, sharing permissions or whether a site updates. Check all three before sales gets the link.</li></ul></div>
+    <div class="tldr"><b class="h">TL;DR</b><ul><li>A generated site is only as good as its sources, so curate the notebook before you type the prompt.</li><li>Since November 16, Gemini Notebook can turn a notebook&rsquo;s sources into an <b>interactive site</b>. Type &ldquo;make me a site&rdquo; with a description, then open it in a new tab or share it.</li><li>It&rsquo;s on the web for users 18 and over, Workspace included. Mobile comes later.</li><li>For product marketing, the obvious build is a battlecard made only from checked material: confirmed matrix rows, approved messaging and current proof.</li><li>Google&rsquo;s posts don&rsquo;t cover citations, sharing permissions or whether a site updates, so check all three before sales gets the link.</li></ul></div>
 
-<p>A battlecard used to take a week of design and a day of arguing about wording. Now the build takes one prompt, which moves all the real work to the step before it: deciding what the notebook is allowed to know.</p>
+<p>A battlecard used to take a week of design and a day of arguing about wording. Gemini Notebook can now build one from a single prompt.</p>
+<p>That sounds like the work disappeared. It didn&rsquo;t. It moved. When the build takes one prompt, everything that matters happens in the step before it: deciding what the notebook is allowed to know.</p>
 
 <h2 id="what">What it does</h2>
-<p>Google <a href="https://blog.google/innovation-and-ai/products/gemini-notebook/interactive-sites">announced interactive sites in Gemini Notebook</a> on November 16, and <a href="https://workspaceupdates.googleblog.com/2026/11/transform-your-notes-and-research-into-dynamic-tools-with-Gemini-Notebook.html">listed it for Workspace</a> on November 18. In the notebook chat, type &ldquo;make me a site&rdquo; and describe what you want. Google&rsquo;s examples: visual explainers such as a timeline, dashboards such as quarterly sales performance, and project trackers. Then choose <b>Open in a new tab</b> to use it, or share it.</p>
-<p>A battlecard is the same kind of thing: a few sections, a filter, short answers that sit on top of longer sources.</p>
+<p>Google <a href="https://blog.google/innovation-and-ai/products/gemini-notebook/interactive-sites">announced interactive sites in Gemini Notebook</a> on November 16, and <a href="https://workspaceupdates.googleblog.com/2026/11/transform-your-notes-and-research-into-dynamic-tools-with-Gemini-Notebook.html">listed the feature for Workspace</a> on November 18. You type &ldquo;make me a site&rdquo; in the notebook chat and describe what you want, and Gemini builds it from the notebook&rsquo;s sources. Google&rsquo;s examples are visual explainers such as a timeline, dashboards such as quarterly sales performance, and project trackers. When it&rsquo;s done, choose <b>Open in a new tab</b> to use it, or share it.</p>
+<p>A battlecard is the same kind of object: a few sections, a filter, and short answers that sit on top of longer sources. That&rsquo;s why it&rsquo;s the obvious first build for a product marketer.</p>
 
 <h2 id="sources">The sources decide the site</h2>
-<p>The site is built from what&rsquo;s in the notebook. Unchecked material goes in, unchecked claims come out, looking finished.</p>
+<p>Here&rsquo;s the catch. The site is built from whatever is in the notebook, and it all comes out looking equally finished. Unchecked material goes in, and unchecked claims come out.</p>
 <figure><a href="/static/blog/img/notebook-sources-to-site.png"><picture><source type="image/webp" srcset="/static/blog/img/notebook-sources-to-site.webp"><img src="/static/blog/img/notebook-sources-to-site.png" width="2400" height="940" alt="Source list with checked items (confirmed matrix rows, approved messaging, current proof, a checked pricing page) and excluded items (raw call notes, unchecked matrix rows), feeding a battlecard site" loading="lazy" decoding="async"></picture></a><figcaption>Load what you&rsquo;d let a rep say. Leave out the rest. Mockup.</figcaption></figure>
-<ul>
-<li><b>Load:</b> matrix rows marked OK from the <a href="/blog/competitor-matrix-google-sheets-gemini-citations">competitor matrix</a>, approved messaging, unexpired items from the <a href="/blog/customer-proof-points-expiry-google-sheets">proof library</a>, competitor pages you&rsquo;ve checked.</li>
-<li><b>Leave out:</b> raw call notes, rows nobody has checked, drafts, anything from a forum.</li>
-</ul>
-<p>Export the confirmed rows as their own file rather than adding the whole matrix. The <a href="/blog/share-competitor-matrix-sheets-canvas-link">Published tab from the canvas post</a> is already that list.</p>
+<p>So curate first. Load the matrix rows marked OK from the <a href="/blog/competitor-matrix-google-sheets-gemini-citations">competitor matrix</a>, approved messaging, unexpired items from the <a href="/blog/customer-proof-points-expiry-google-sheets">proof library</a>, and competitor pages you&rsquo;ve checked yourself. Leave out raw call notes, rows nobody has checked, drafts, and anything from a forum.</p>
+<p>It also helps to export the confirmed rows as their own file rather than adding the whole matrix, so the notebook never sees the unchecked ones. If you followed the canvas post, its <a href="/blog/share-competitor-matrix-sheets-canvas-link">Published tab</a> is already that list.</p>
 
 <h2 id="prompt">The prompt</h2>
+<p>The prompt does two jobs. It describes the structure, and it tells Gemini what to do when the sources run out, which is the part most prompts leave unsaid:</p>
 <pre>make me a site: a battlecard for sales reps competing against Acme. One section per objection in the Objections source. For each: what the rep hears, our answer in one sentence, one proof point with the customer name, and the source it came from. Use only the sources in this notebook. Where a source doesn't support an answer, say so instead of writing one.</pre>
-<p>Ask for changes in the same chat until the structure is right. Then check the words.</p>
+<p>Ask for changes in the same chat until the structure is right. Only then check the words, line by line.</p>
 
 <h2 id="check">Before it reaches sales</h2>
-<ul>
-<li><b>Every claim against the matrix.</b> Google&rsquo;s posts don&rsquo;t say whether a site cites its sources. Open each answer&rsquo;s source yourself.</li>
-<li><b>Who can open the link.</b> The posts don&rsquo;t describe sharing permissions. Share it, then open it from an account that isn&rsquo;t in the notebook, and from one outside your organization.</li>
-<li><b>A build date on the page.</b> The posts don&rsquo;t say whether a site changes when its sources do. Assume it doesn&rsquo;t: rebuild after the matrix changes, and say when it was built.</li>
-<li><b>One owner.</b> Name who rebuilds it and when.</li>
-</ul>
+<p>Google&rsquo;s posts leave three questions open, and each one needs an answer before a rep opens the link.</p>
+<p>The first is citations. The posts don&rsquo;t say whether a site cites its sources, so check every claim against the matrix yourself, opening each answer&rsquo;s source as you go.</p>
+<p>The second is access. The posts don&rsquo;t describe sharing permissions either. Share the site, then open it from an account that isn&rsquo;t in the notebook, and again from one outside your organization, and see what each of them gets.</p>
+<p>The third is freshness. Nothing in the posts says whether a site changes when its sources do, so assume it doesn&rsquo;t. Rebuild it after the matrix changes, put the build date on the page, and name one person who owns the rebuild and decides when it happens.</p>
 
 <h2 id="which">Site, canvas or deck</h2>
+<p>A Notebook site isn&rsquo;t the only way to share this material, and it isn&rsquo;t always the best one. The deciding question is what shape the material is in:</p>
 <table class="t"><tr><th>Use</th><th>When</th></tr>
 <tr><td>A published Sheets canvas</td><td>The data is rows in a sheet and should stay live or be republished on purpose</td></tr>
 <tr><td>A Notebook site</td><td>The material is mixed: docs, pages, exports, notes</td></tr>
 <tr><td>A deck</td><td>Someone is going to present it</td></tr></table>
 
 <h2 id="status">What we have tested</h2>
-<ul>
-<li><b>Not yet tried by us:</b> interactive sites. Everything about the feature comes from Google&rsquo;s posts, which give no usage limits.</li>
-</ul>
+<p>We haven&rsquo;t tried interactive sites yet. Everything about the feature here comes from Google&rsquo;s posts, which give no usage limits.</p>
 
 <h2 id="rules">Rules of thumb</h2>
+<p>The prompt is the easy part. The rules are about what comes before and after it:</p>
 <ul>
 <li><b>Load only what reps may say.</b> Confirmed rows, approved lines, current proof.</li>
 <li><b>Check every claim before you share.</b> Against the matrix, not against the site.</li>

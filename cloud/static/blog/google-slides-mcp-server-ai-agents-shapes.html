@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Your AI agent can edit Slides now. Here's what it can draw.", "description": "Google's Workspace MCP servers are generally available. What the Google Slides MCP server lets an AI agent build (preset shapes, lines, tables, text, images), what it can't (custom vector paths), and how to split the work with SVG to Slides.", "datePublished": "2026-12-01", "dateModified": "2026-12-05", "image": "https://svgslid.es/static/blog/img/og-mcp.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/google-slides-mcp-server-ai-agents-shapes"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Your AI agent can edit Slides now. Here's what it can draw.", "description": "Google's Workspace MCP servers are generally available. What the Google Slides MCP server lets an AI agent build (preset shapes, lines, tables, text, images), what it can't (custom vector paths), and how to split the work with SVG to Slides.", "datePublished": "2026-12-01", "dateModified": "2026-12-06", "image": "https://svgslid.es/static/blog/img/og-mcp.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/google-slides-mcp-server-ai-agents-shapes"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "Your AI agent can edit Slides now. Here's what it can draw.", "item": "https://svgslid.es/blog/google-slides-mcp-server-ai-agents-shapes"}]}</script>
   <!-- ld:end -->
 <style>
@@ -263,30 +263,32 @@ a{color:inherit}
     <p class="crumb" style="margin:0"><a href="/blog">Blog</a></p>
     <div class="kick"><span class="pchip">Google Slides</span>AI agents</div>
     <h1>Your AI agent can edit Slides now. Here's what it can draw.</h1>
-    <p class="dek">Workspace MCP servers are generally available, Slides included. An agent gets the Slides API's building blocks: preset shapes, lines, text, tables, images from a URL. No request draws a custom vector path.</p>
-    <p class="meta"><time datetime="2026-12-01">Dec 1, 2026</time> &middot; 3 min read &middot; Joe Gelman</p>
+    <p class="dek">Workspace MCP servers are now generally available, Slides included. An agent connected to one gets the Slides API's building blocks: preset shapes, lines, text, tables and images from a URL. It gets no way to draw a custom vector path.</p>
+    <p class="meta"><time datetime="2026-12-01">Dec 1, 2026</time> &middot; 4 min read &middot; Joe Gelman</p>
     
     
     <div class="herofig"><picture><source type="image/webp" srcset="/static/blog/img/hero-mcp.webp"><img src="/static/blog/img/hero-mcp.png" width="2400" height="1260" alt="A createShape batchUpdate request, the kind an AI agent sends to the Google Slides MCP server" decoding="async"></picture></div>
-    <div class="tldr"><b class="h">TL;DR</b><ul><li>November 24: <b>Workspace MCP servers</b> and the <b>Workspace CLI</b> are generally available, for Gmail, Drive, Docs, Sheets, Slides, Calendar, Chat and Tasks.</li><li>The Slides server has four tools. <code>update_presentation</code> takes Slides API <b>batchUpdate</b> requests: preset shapes, lines, tables, text, images from a public URL, linked Sheets charts.</li><li>No request draws an arbitrary vector path. Icons, logos and custom diagrams come in as images, or not at all. That&rsquo;s the job SVG to Slides does.</li><li>From <b>February 1, 2027</b>, Google requires AI agents to use the MCP servers or the CLI instead of calling Workspace REST APIs directly.</li></ul></div>
+    <div class="tldr"><b class="h">TL;DR</b><ul><li>Since November 24, <b>Workspace MCP servers</b> and the <b>Workspace CLI</b> are generally available for Gmail, Drive, Docs, Sheets, Slides, Calendar, Chat and Tasks.</li><li>The Slides server has four tools. The one that draws, <code>update_presentation</code>, takes Slides API <b>batchUpdate</b> requests: preset shapes, lines, tables, text, images from a public URL and linked Sheets charts.</li><li>No request draws an arbitrary vector path, so icons, logos and custom diagrams arrive as images or not at all. That&rsquo;s the job SVG to Slides does.</li><li>From <b>February 1, 2027</b>, Google requires AI agents to use the MCP servers or the CLI instead of calling Workspace REST APIs directly.</li></ul></div>
 
-<p>The pitch for AI agents in Slides is a finished deck from one prompt. What an agent can actually put on a slide is decided by a list of request types, and the list is shorter than the pitch.</p>
+<p>The pitch for AI agents in Slides is a finished deck from one prompt. In practice, what an agent can put on a slide is decided by something much more mundane: a list of request types. The list is shorter than the pitch.</p>
+<p>This post walks through that list, what it means for the visuals in a typical deck, and how to split the work between an agent and a tool that can draw what it can&rsquo;t.</p>
 
 <h2 id="what">What became generally available</h2>
-<p>On November 24, Google <a href="https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html">made Workspace MCP servers and the Workspace CLI generally available</a>. The MCP servers are Google-hosted and let cloud and web-based AI agents call ready-made tools in Gmail, Drive, Docs, Sheets, Slides, Calendar, Chat and Tasks. The CLI does the same for agents that run in a terminal.</p>
-<p>Admins get controls under Security &rsaquo; API Controls: which agents can connect, which actions need a person to confirm, and audit logs of what agents did.</p>
+<p>On November 24, Google <a href="https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html">made Workspace MCP servers and the Workspace CLI generally available</a>. An <i>MCP server</i>, in this context, is a Google-hosted service that lets cloud and web-based AI agents call ready-made tools in Gmail, Drive, Docs, Sheets, Slides, Calendar, Chat and Tasks. The CLI does the same job for agents that run in a terminal.</p>
+<p>Admins get controls for all of this under Security &rsaquo; API Controls. They decide which agents can connect and which actions need a person to confirm, and they get audit logs of what agents did.</p>
 
 <h2 id="tools">The Slides toolset</h2>
-<p>The <a href="https://developers.google.com/workspace/slides/api/guides/configure-mcp-server">Slides MCP server</a> has four tools: <code>read_presentation</code>, <code>read_slide_page</code>, <code>read_slide_page_thumbnail</code> and <code>update_presentation</code>. The last one does the drawing. The schema an agent receives describes it as updating a presentation with a set of batchUpdate requests, the same <a href="https://developers.google.com/workspace/slides/api/reference/rest/v1/presentations/request">requests the Slides API</a> takes. Here is one:</p>
+<p>The <a href="https://developers.google.com/workspace/slides/api/guides/configure-mcp-server">Slides MCP server</a> exposes four tools: <code>read_presentation</code>, <code>read_slide_page</code>, <code>read_slide_page_thumbnail</code> and <code>update_presentation</code>. Three of them read. The fourth does all the drawing, and the schema an agent receives describes it as updating a presentation with a set of batchUpdate requests.</p>
+<p>A <i>batchUpdate request</i> is one instruction in the format the <a href="https://developers.google.com/workspace/slides/api/reference/rest/v1/presentations/request">Slides API</a> already uses: create this shape, insert this text, move that object. Because the tool takes the API&rsquo;s own requests, the request list is the agent&rsquo;s whole drawing vocabulary. Here is one request, a rounded rectangle on slide 4:</p>
 <pre>{ "createShape": {
     "shapeType": "ROUND_RECTANGLE",
     "elementProperties": {
       "pageObjectId": "slide_4",
       "size": { "width": { "magnitude": 180, "unit": "PT" }, "height": { "magnitude": 70, "unit": "PT" } },
       "transform": { "scaleX": 1, "scaleY": 1, "translateX": 40, "translateY": 140, "unit": "PT" } } } }</pre>
-<p>The request list includes <code>createShape</code>, <code>createLine</code>, <code>createTable</code>, <code>insertText</code>, <code>createImage</code>, <code>createSheetsChart</code>, <code>updateShapeProperties</code>, <code>replaceAllText</code> and <code>duplicateObject</code>, among others.</p>
+<p>The list includes <code>createShape</code>, <code>createLine</code>, <code>createTable</code>, <code>insertText</code>, <code>createImage</code>, <code>createSheetsChart</code>, <code>updateShapeProperties</code>, <code>replaceAllText</code> and <code>duplicateObject</code>, among others. Notice what <code>createShape</code> asks for: a shape type from a fixed list of presets. There&rsquo;s no field for the outline of a shape you drew yourself.</p>
 
-<h2 id="draw">What an agent can draw, and what it can't</h2>
+<h2 id="draw">What an agent can and can&rsquo;t draw</h2>
 <figure><a href="/static/blog/img/mcp-can-cant.png"><picture><source type="image/webp" srcset="/static/blog/img/mcp-can-cant.webp"><img src="/static/blog/img/mcp-can-cant.png" width="2400" height="926" alt="Left: a slide an agent can build from preset shapes, connector lines, a bar chart of rectangles and a table. Right: an icon and a logo curve, which need arbitrary vector paths no request provides" loading="lazy" decoding="async"></picture></a><figcaption>Preset shapes on the left. Paths on the right. Mockup.</figcaption></figure>
 <table class="t"><tr><th>An agent can</th><th>No request for</th></tr>
 <tr><td>Preset shapes: rectangles, rounded rectangles, ellipses and the rest of the shape list</td><td>A custom path: an icon, a logo, a hand-drawn curve</td></tr>
@@ -294,30 +296,26 @@ a{color:inherit}
 <tr><td>Text, bullets, tables, solid fills and outlines</td><td>Combining or cutting shapes</td></tr>
 <tr><td>Images, fetched from a public URL</td><td>Converting an image into shapes</td></tr>
 <tr><td>Linked Sheets charts</td><td></td></tr></table>
-<p>So an agent can lay out a flow, fill a table, write the copy and build <a href="/blog/on-brand-charts-google-slides">a bar chart from rectangles</a>. It can&rsquo;t put your logo on the slide as a shape, or redraw a product icon. It can place either as a picture, from a public URL.</p>
+<p>Put another way, an agent can lay out a flow, fill a table, write the copy and even build <a href="/blog/on-brand-charts-google-slides">a bar chart from rectangles</a>. What it can&rsquo;t do is put your logo on the slide as a shape, or redraw a product icon. It can place either one as a picture, fetched from a public URL, and that&rsquo;s where its part ends.</p>
 
-<h2 id="split">Split the work</h2>
-<p>Give the agent structure and words. Give vectors to a tool that converts them.</p>
+<h2 id="split">Splitting the work</h2>
+<p>The practical answer is to give the agent structure and words, and give vectors to a tool that converts them. A prompt like this one keeps the agent inside what it does well, and leaves room for the part it can&rsquo;t do:</p>
 <pre>On slide 4, build a three-step flow: three rounded rectangles left to right, joined by straight lines with arrowheads. Labels from the Messages tab, keys step_1 to step_3. Leave the top-right 120 x 120 pt empty.</pre>
-<p>Then drop the logo or icon into the empty space with SVG to Slides. It lands as native shapes you can recolour, like the <a href="/blog/native-ui-mockups-google-slides">UI mockups</a> built the same way. See <a href="/guides/insert-svg-into-google-slides">how to insert an SVG into Google Slides</a>.</p>
+<p>Then drop the logo or icon into that empty corner with SVG to Slides. It lands as native shapes you can recolour, like the <a href="/blog/native-ui-mockups-google-slides">UI mockups</a> built the same way. If you haven&rsquo;t done that before, see <a href="/guides/insert-svg-into-google-slides">how to insert an SVG into Google Slides</a>.</p>
 
-<h2 id="safety">Before you point an agent at real decks</h2>
-<ul>
-<li><b>Prompt injection.</b> Google&rsquo;s Slides MCP guide warns that a presentation from an untrusted source can hide instructions that make an agent change, leak or delete data. Don&rsquo;t connect an agent to decks you didn&rsquo;t write.</li>
-<li><b>Review every action.</b> Admins can require confirmation for sensitive ones.</li>
-<li><b>Work on a copy, then diff.</b> The snapshot script from <a href="/blog/audit-gemini-whole-deck-edits-google-slides">auditing Gemini&rsquo;s whole-deck edits</a> works the same on an agent&rsquo;s changes.</li>
-</ul>
+<h2 id="safety">Before an agent touches real decks</h2>
+<p>Google&rsquo;s Slides MCP guide is direct about the main risk, which is <i>prompt injection</i>: a presentation from an untrusted source can hide instructions that make an agent change, leak or delete data. The defence starts with not connecting an agent to decks you didn&rsquo;t write.</p>
+<p>Two habits cover most of the rest. Review every action the agent proposes, and know that admins can require confirmation for the sensitive ones. And work on a copy, then compare it with the original. The snapshot script from <a href="/blog/audit-gemini-whole-deck-edits-google-slides">auditing Gemini&rsquo;s whole-deck edits</a> works the same way on an agent&rsquo;s changes as it does on Gemini&rsquo;s.</p>
 
 <h2 id="feb">The February 1 deadline</h2>
-<p>Google&rsquo;s post says AI agents &ldquo;or similar access tools&rdquo; must use the MCP servers or the CLI instead of calling Workspace REST APIs directly, with technical enforcement from February 1, 2027. It describes REST APIs as built for deterministic app calls. It doesn&rsquo;t mention Apps Script. Scripts like the ones in <a href="/blog/apps-script-for-gtm-part-2">Apps Script for GTM, part 2</a> aren&rsquo;t agents, but read the new Workspace AI Tools Addendum if a model is making the calls.</p>
+<p>One more change in the same announcement matters to anyone building on Workspace. Google&rsquo;s post says AI agents &ldquo;or similar access tools&rdquo; must use the MCP servers or the CLI instead of calling Workspace REST APIs directly, with technical enforcement from February 1, 2027. It describes REST APIs as built for deterministic app calls.</p>
+<p>The post doesn&rsquo;t mention Apps Script, and scripts like the ones in <a href="/blog/apps-script-for-gtm-part-2">Apps Script for GTM, part 2</a> aren&rsquo;t agents. If a model is making the calls, though, read the new Workspace AI Tools Addendum before that date.</p>
 
 <h2 id="status">What we have tested</h2>
-<ul>
-<li><b>Checked:</b> the <code>update_presentation</code> schema as an MCP client receives it, from an agent session connected to Google Slides.</li>
-<li><b>Not yet run by us:</b> a drawing session through the MCP server.</li>
-</ul>
+<p>We checked the <code>update_presentation</code> schema as an MCP client receives it, from an agent session connected to Google Slides. We haven&rsquo;t yet run a drawing session through the MCP server.</p>
 
 <h2 id="rules">Rules of thumb</h2>
+<p>An agent&rsquo;s reach on a slide is the Slides API&rsquo;s request list, and no more. Plan around it:</p>
 <ul>
 <li><b>Give agents structure and words.</b> Layout, text, tables and preset shapes.</li>
 <li><b>Bring vectors in as shapes.</b> Icons and logos through SVG to Slides, not as pictures.</li>

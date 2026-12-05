@@ -24,8 +24,8 @@ ICON_DL = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="c
 c = G.code_html
 
 BODY = f"""
-<p>Launch work looks like strategy from the outside. From the inside, a lot of it is the same few moves on repeat: copy a deck, change the company name, paste a line from a sheet, draft the same email twenty times. None of that needs a developer. It needs a few short scripts.</p>
-<p>Apps Script is JavaScript that runs inside Google Workspace. It&rsquo;s already in your account and needs no server. Part 1 is five scripts a product marketer can run this week. The deck below walks through them, the post has the code to copy, and the cheat sheet puts all of it on two pages.</p>
+<p>From the outside, launch work looks like strategy. From the inside, a lot of it is the same few moves on repeat: copy a deck, change the company name, paste a line from a sheet, draft the same email twenty times. None of that needs a developer. It needs a few short scripts.</p>
+<p><i>Apps Script</i> is JavaScript that runs inside Google Workspace. It&rsquo;s already in your account and needs no server. This first part covers five scripts a product marketer can run this week. The deck below walks through them, the post has the code to copy, and the cheat sheet fits all of it on two pages.</p>
 
 <div class="deckembed"><div class="fr"><iframe src="{EMBED}" title="Apps Script for GTM, part 1: slides" allowfullscreen loading="lazy"></iframe></div></div>
 <div class="deckacts">
@@ -35,19 +35,20 @@ BODY = f"""
 <a href="{DECK}/present">Present full screen</a>
 </div>
 
-<h2 id="where">Where it lives</h2>
-<p>Open any Google Sheet and choose <b>Extensions &rsaquo; Apps Script</b>. That opens a script bound to the sheet: it can add menus to that sheet and react when someone edits it. Standalone scripts live at script.google.com and suit jobs that span many files. Everything here is bound to a sheet.</p>
+<h2 id="where">Where scripts live</h2>
+<p>Open any Google Sheet and choose <b>Extensions &rsaquo; Apps Script</b>. That opens a script <i>bound</i> to the sheet, which means it can add menus to that sheet and react when someone edits it. Standalone scripts live at script.google.com instead, and they suit jobs that span many files. Everything in this post is bound to a sheet.</p>
 
 <h2 id="risks">Three ways a script can hurt you</h2>
-<p>A script does exactly what it says, as many times as there are rows. That&rsquo;s the point, and it&rsquo;s also the risk:</p>
+<p>A script does exactly what it says, as many times as there are rows. That&rsquo;s the whole point, and it&rsquo;s also the risk. In practice it goes wrong in three ways:</p>
 <ul>
-<li><b>It sends when you meant to draft.</b> Twenty customers get an email with <code>{{{{Company}}}}</code> still in it.</li>
-<li><b>It overwrites when you meant to copy.</b> The template now says &ldquo;Acme&rdquo; on every slide.</li>
-<li><b>It runs with your access.</b> Anything you can open, it can change, for anyone who runs it as you.</li>
+<li>It sends when you meant to draft, and twenty customers get an email with <code>{{{{Company}}}}</code> still in it.</li>
+<li>It overwrites when you meant to copy, and the template now says &ldquo;Acme&rdquo; on every slide.</li>
+<li>It runs with your access. Anything you can open, it can change, for anyone who runs it as you.</li>
 </ul>
-<p>Every script below is built to avoid one of these, and the <a href="#safety">last section</a> comes back to them.</p>
+<p>Each script below is built to avoid one of these, and the <a href="#safety">last section</a> comes back to them.</p>
 
-<h2 id="menu">First script: a GTM menu</h2>
+<h2 id="menu">A GTM menu first</h2>
+<p>Start with a menu, so the other scripts have somewhere to live that isn&rsquo;t the editor:</p>
 {c("menu")}
 <ol class="steps">
 <li>Paste the code and click <b>Save</b>.</li>
@@ -56,47 +57,45 @@ BODY = f"""
 <li>Reload the sheet. The <b>GTM</b> menu appears next to Help.</li>
 </ol>
 
-<h2 id="fits">Superpower 1: a formula that checks copy length</h2>
-<p>A function marked <code>@customfunction</code> works in a cell like any built-in formula. This one compares a line with its character budget, so overflow shows up in the sheet before it reaches a slide. It&rsquo;s the check behind <a href="{S_LOC}">localizing a one-pager without breaking the layout</a>.</p>
+<h2 id="fits">1. A formula that checks copy length</h2>
+<p>A function marked <code>@customfunction</code> works in a cell like any built-in formula. This one compares a line with its character budget, so an overflow shows up in the sheet before it ever reaches a slide. It&rsquo;s the check behind <a href="{S_LOC}">localizing a one-pager without breaking the layout</a>.</p>
 {c("fits")}
-<p>In a cell: <code>=FITS(D2, E2)</code>. Google&rsquo;s <a href="{G.CUSTOM_FN}">custom functions guide</a> covers what they can and can&rsquo;t do.</p>
+<p>In a cell, that&rsquo;s <code>=FITS(D2, E2)</code>. Google&rsquo;s <a href="{G.CUSTOM_FN}">custom functions guide</a> covers what custom functions can and can&rsquo;t do.</p>
 
-<h2 id="decks">Superpower 2: one deck per account, from a template</h2>
-<p>Put tokens like <code>{{{{Company}}}}</code>, <code>{{{{Pain}}}}</code> and <code>{{{{Champion}}}}</code> on your template slides. Give the Accounts tab matching column headers. One run copies the template for every row and fills in the tokens.</p>
+<h2 id="decks">2. One deck per account</h2>
+<p>This is the script that saves the most hours. Put tokens like <code>{{{{Company}}}}</code>, <code>{{{{Pain}}}}</code> and <code>{{{{Champion}}}}</code> on your template slides, and give the Accounts tab column headers that match. One run then copies the template for every row and fills in the tokens.</p>
 {c("decks")}
-<p>Logos and icons on the template should be vectors so every copy stays sharp: here&rsquo;s <a href="/guides/svg-logos-icons-google-slides">how to add a logo to Google Slides as an editable shape</a>.</p>
+<p>Note that it copies first and edits the copy, which is the guard against the second risk. Logos and icons on the template should be vectors, so every copy stays sharp. Here&rsquo;s <a href="/guides/svg-logos-icons-google-slides">how to add a logo to Google Slides as an editable shape</a>.</p>
 
-<h2 id="drafts">Superpower 3: follow-ups as drafts, not sends</h2>
-<p>Rows marked Ready on a Follow-ups tab become Gmail drafts. Nothing is sent. A person reads every draft and clicks Send.</p>
+<h2 id="drafts">3. Follow-ups as drafts</h2>
+<p>Rows marked Ready on a Follow-ups tab become Gmail drafts. Nothing is sent: a person reads every draft and clicks Send, which is the guard against the first risk.</p>
 {c("drafts")}
 
-<h2 id="weekly">Superpower 4: run it every Monday</h2>
-<p>A time-driven trigger runs a function on a schedule, with the sheet closed. Run <code>installWeekly</code> once. The digest checks the Days left column of a <a href="{S_PROOF}">proof library</a> and emails you what expires within 30 days.</p>
+<h2 id="weekly">4. A Monday digest</h2>
+<p>A <i>time-driven trigger</i> runs a function on a schedule, even with the sheet closed. Run <code>installWeekly</code> once to set it up. From then on, the digest checks the Days left column of a <a href="{S_PROOF}">proof library</a> and emails you whatever expires within 30 days.</p>
 {c("weekly")}
 <p>Google&rsquo;s <a href="{G.TRIGGERS}">triggers guide</a> lists every kind of trigger.</p>
 
-<h2 id="stamp">Superpower 5: stamp every messaging change</h2>
-<p><code>onEdit</code> is a simple trigger: name a function that, and it runs on every edit, no setup. This one writes the time into column I whenever a row on the Messages tab changes.</p>
+<h2 id="stamp">5. A stamp on every messaging change</h2>
+<p><code>onEdit</code> is a <i>simple trigger</i>: name a function that, and it runs on every edit, with no setup. This one writes the time into column I whenever a row on the Messages tab changes.</p>
 {c("stamp")}
 
 <h2 id="debug">Test small</h2>
+<p>Before any of these touch real files, run them against something small:</p>
 {c("debug")}
 <p>Run the test function from the editor. <code>console.log</code> output shows in the execution log, and <b>View &rsaquo; Executions</b> lists every run.</p>
 
 <h2 id="safety">The three risks, handled</h2>
-<ul>
-<li><b>Sends instead of drafts.</b> <code>draftFollowUps()</code> only creates drafts. A person reads each one and clicks Send.</li>
-<li><b>Overwrites instead of copies.</b> <code>buildDecks()</code> copies the template first and fills in the copy. The template is never edited.</li>
-<li><b>Runs with your access.</b> Read the permission screen. It lists exactly what the script can touch, and a script runs as whoever runs it.</li>
-</ul>
-<p>Test on copies of real files. Quotas apply: one run stops at 6 minutes, and email has daily limits. See Google&rsquo;s <a href="{G.QUOTAS}">quotas page</a>.</p>
+<p>Back to the three ways a script can hurt you. Sending instead of drafting can&rsquo;t happen with <code>draftFollowUps()</code>, because it only creates drafts, and a person reads each one and clicks Send. Overwriting instead of copying can&rsquo;t happen with <code>buildDecks()</code> either: it copies the template first and fills in the copy, so the template is never edited.</p>
+<p>The third risk, running with your access, is the one code can&rsquo;t remove. A script runs as whoever runs it, so read the permission screen, which lists exactly what the script can touch.</p>
+<p>Test on copies of real files. Quotas also apply: one run stops at 6 minutes, and email has daily limits. Google&rsquo;s <a href="{G.QUOTAS}">quotas page</a> has the numbers.</p>
 
 <div class="cheat"><a href="{CHEAT}" download><img src="/static/blog/img/cheat-appscript-1.png" width="816" height="1056" alt="Page 1 of the Apps Script for GTM cheat sheet" loading="lazy"></a>
-<div><p><b>The cheat sheet.</b> Two pages: where scripts live, how to run them, all five superpowers with code, the safety checklist. Print it or keep it next to the editor.</p>
+<div><p><b>The cheat sheet.</b> Two pages: where scripts live, how to run them, all five superpowers with code, and the safety checklist. Print it, or keep it next to the editor.</p>
 <div class="deckacts" style="margin:0"><a class="pri" href="{CHEAT}" download>{ICON_DL}Download the PDF</a></div></div></div>
 
-<div class="tease"><h2 id="part2">Coming in part 2: talk to everything else</h2>
-<p>Part 1 stays inside your Google account. Part 2 reaches out:</p>
+<div class="tease"><h2 id="part2">Part 2: talk to everything else</h2>
+<p>Part 1 stays inside your Google account. Part 2 reaches out of it, in four directions:</p>
 <ul>
 <li><b>UrlFetchApp</b> to pull CRM and product data into Sheets.</li>
 <li>Launch updates posted to a Google Chat space.</li>
@@ -106,13 +105,12 @@ BODY = f"""
 <p><i>Update, Nov 2026:</i> <a href="{S_GTM2}">part 2 is out</a>, with all four.</p></div>
 
 <h2 id="status">What we have tested</h2>
-<ul>
-<li><b>Checked:</b> <code>FITS()</code> returns OK and Over by 9 for the two test lines above (run in JavaScript outside Apps Script). Every snippet passes a JavaScript syntax check.</li>
-<li><b>Not yet run by us in Apps Script:</b> the menu, deck, draft, trigger and onEdit scripts. They&rsquo;re written against Google&rsquo;s <a href="{G.REF}">Apps Script reference</a>. Run them on copies first.</li>
-</ul>
-<p>More builds on the same sheet: <a href="{P1}">update collateral from one messaging sheet</a>, <a href="{S_STUDIO}">Workspace Studio flows on shared files</a>, <a href="{S_AUDIT}">diffing Gemini&rsquo;s deck edits</a>.</p>
+<p>We&rsquo;ve checked that <code>FITS()</code> returns OK and Over by 9 for the two test lines above, running it in JavaScript outside Apps Script, and that every snippet passes a JavaScript syntax check.</p>
+<p>We haven&rsquo;t yet run the menu, deck, draft, trigger and onEdit scripts in Apps Script ourselves. They&rsquo;re written against Google&rsquo;s <a href="{G.REF}">Apps Script reference</a>, so run them on copies first.</p>
+<p>More builds on the same sheet: <a href="{P1}">update collateral from one messaging sheet</a>, <a href="{S_STUDIO}">Workspace Studio flows on shared files</a>, and <a href="{S_AUDIT}">diffing Gemini&rsquo;s deck edits</a>.</p>
 
 <h2 id="rules">Rules of thumb</h2>
+<p>A script repeats whatever you tell it, so make the safe version the only version:</p>
 <ul>
 <li><b>Draft, never send.</b> A person clicks Send on anything that leaves the company.</li>
 <li><b>Copy, never overwrite.</b> Templates and source files stay untouched.</li>
@@ -128,15 +126,15 @@ post(
     kicker="Apps Script for GTM, part 1",
     title="Google Apps Script for GTM: 5 Scripts Product Marketers Can Run This Week (Part 1)",
     h1="Launch work is the same five chores on repeat. Script them.",
-    dek="Five scripts that turn Sheets into a launch control panel: a copy-length formula, one deck per account, follow-up drafts, a Monday digest and a change log. Slides, code and a cheat sheet.",
+    dek="Five short scripts turn a sheet into a launch control panel: a copy-length formula, one deck per account, follow-up drafts, a Monday digest and a change log. Slides, code and a cheat sheet included.",
     desc="A practical Google Apps Script guide for product marketing and GTM teams: custom menus, a copy-length formula, personalised decks from a template, Gmail drafts from a sheet, time triggers and onEdit. Embedded slides, copyable code and a two-page cheat sheet.",
     hero=("hero-appscript-1", "Apps Script code that builds one Google Slides deck per account from a template"),
     og="og-appscript-1.png",
     tldr=[
-        "Most repeated launch chores need a short script, not a developer. Apps Script is JavaScript already inside Workspace: open a sheet, then <b>Extensions &rsaquo; Apps Script</b>.",
-        "Five scripts: <code>FITS()</code> for copy length, <code>buildDecks()</code>, <code>draftFollowUps()</code>, a Monday trigger, an <code>onEdit</code> change stamp.",
-        "A script can hurt you three ways: it sends, it overwrites, it runs with your access. Each script here is built against one of them.",
-        "Slides embedded below, plus a two-page cheat sheet. Part 2 connects scripts to outside APIs.",
+        "Most repeated launch chores need a short script, not a developer. Apps Script is JavaScript that already runs inside Workspace: open a sheet, then choose <b>Extensions &rsaquo; Apps Script</b>.",
+        "The five scripts are <code>FITS()</code> for copy length, <code>buildDecks()</code>, <code>draftFollowUps()</code>, a Monday trigger and an <code>onEdit</code> change stamp.",
+        "A script can hurt you in three ways: it sends, it overwrites, or it runs with your access. Each script here is built against one of them.",
+        "The slides are embedded below, with a two-page cheat sheet. Part 2 connects scripts to outside APIs.",
     ],
     body=BODY,
     sources=[("Apps Script reference (Google for Developers)", G.REF),

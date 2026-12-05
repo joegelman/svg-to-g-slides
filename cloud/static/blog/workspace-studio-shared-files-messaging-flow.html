@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Workspace Studio won't run on shared files. Design around it.", "description": "Google Workspace Studio flows fail on shared drives, shared folders and IMPORTRANGE. A two-sheet pattern for product marketing: a shared messaging sheet mirrored to a private sheet that a Studio flow watches, summarising changes into Google Chat.", "datePublished": "2026-10-13", "dateModified": "2026-12-05", "image": "https://svgslid.es/static/blog/img/og-studio.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/workspace-studio-shared-files-messaging-flow"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Workspace Studio won't run on shared files. Design around it.", "description": "Google Workspace Studio flows fail on shared drives, shared folders and IMPORTRANGE. A two-sheet pattern for product marketing: a shared messaging sheet mirrored to a private sheet that a Studio flow watches, summarising changes into Google Chat.", "datePublished": "2026-10-13", "dateModified": "2026-12-06", "image": "https://svgslid.es/static/blog/img/og-studio.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/workspace-studio-shared-files-messaging-flow"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "Workspace Studio won't run on shared files. Design around it.", "item": "https://svgslid.es/blog/workspace-studio-shared-files-messaging-flow"}]}</script>
   <!-- ld:end -->
 <style>
@@ -263,24 +263,23 @@ a{color:inherit}
     <p class="crumb" style="margin:0"><a href="/blog">Blog</a></p>
     <div class="kick"><span class="pchip">Workspace Studio</span>Automation</div>
     <h1>Workspace Studio won't run on shared files. Design around it.</h1>
-    <p class="dek">Studio flows fail on shared drives, shared folders and IMPORTRANGE. Messaging sheets are shared by definition. Here is the two-sheet pattern that works.</p>
-    <p class="meta"><time datetime="2026-10-13">Oct 13, 2026</time> &middot; 3 min read &middot; Joe Gelman</p>
+    <p class="dek">Studio flows fail on shared drives, shared folders and IMPORTRANGE, and messaging sheets are shared by definition. The way around it is two sheets: a shared one for people, and a private one for the flow.</p>
+    <p class="meta"><time datetime="2026-10-13">Oct 13, 2026</time> &middot; 4 min read &middot; Joe Gelman</p>
     
     
     <div class="herofig"><picture><source type="image/webp" srcset="/static/blog/img/hero-studio.webp"><img src="/static/blog/img/hero-studio.png" width="2400" height="1260" alt="Workspace Studio flow: when a sheet changes, ask Gemini to summarise the changed messaging lines, notify the launch space in Chat" decoding="async"></picture></div>
-    <div class="tldr"><b class="h">TL;DR</b><ul><li>Messaging sheets are shared by definition, and Studio flows fail on shared files. Point the flow at a private mirror instead.</li><li>Google&rsquo;s Studio guide: flows fail on Shared Drives, shared folders and sheets with IMPORTRANGE. Files must be private to you.</li><li>Keep the team&rsquo;s messaging sheet shared. Mirror it to a <b>private sheet</b> the flow owner owns, with a short script.</li><li>The flow watches the private sheet, asks Gemini what changed and which assets it touches, and posts to Chat.</li><li>October&rsquo;s nested conditionals let one flow route headline changes and proof changes to different people.</li></ul></div>
+    <div class="tldr"><b class="h">TL;DR</b><ul><li>Messaging sheets are shared by definition, and Studio flows fail on shared files, so point the flow at a private mirror instead.</li><li>Google&rsquo;s Studio guide says flows fail on Shared Drives, shared folders and sheets with IMPORTRANGE, and files must be private to you.</li><li>Keep the team&rsquo;s messaging sheet shared, and mirror it to a <b>private sheet</b> the flow owner owns, with a short script.</li><li>The flow watches the private sheet, asks Gemini what changed and which assets it touches, and posts to Chat.</li><li>October&rsquo;s nested conditionals let one flow route headline changes and proof changes to different people.</li></ul></div>
 
-<h2 id="wall">The obvious flow fails on the first file</h2>
-<p>The obvious product marketing flow: when the messaging sheet changes, tell the team what changed and which assets need updating. Workspace Studio has a starter for &ldquo;when a sheet changes&rdquo; and steps to ask Gemini and notify a Chat space. It should take five minutes.</p>
-<p>Then it fails. <a href="https://support.google.com/workspace-studio/answer/16444479">Google&rsquo;s getting-started guide</a> lists the file restrictions: flows fail if you use Shared Drives, shared folders or spreadsheets with the IMPORTRANGE function, and files must be private to you. A messaging sheet that only one person can see isn&rsquo;t a messaging sheet.</p>
+<p>Here&rsquo;s the flow every product marketing team wants. When the messaging sheet changes, tell the team what changed and which assets need updating. Workspace Studio has a starter for &ldquo;when a sheet changes&rdquo;, and steps to ask Gemini and notify a Chat space. On paper it&rsquo;s a five-minute build.</p>
 
-<h2 id="pattern">Two sheets: shared for people, private for the flow</h2>
+<h2 id="wall">Why it fails</h2>
+<p>In practice it fails on the first file. <a href="https://support.google.com/workspace-studio/answer/16444479">Google&rsquo;s getting-started guide</a> lists the restrictions: flows fail if you use Shared Drives, shared folders or spreadsheets with the IMPORTRANGE function, and files must be private to you.</p>
+<p>That rules out the one file the flow was meant to watch. A messaging sheet exists so a team can work on it together, and a messaging sheet that only one person can see isn&rsquo;t really a messaging sheet.</p>
+
+<h2 id="pattern">Two sheets</h2>
+<p>The way around it is to give people and the flow different files. The team keeps the shared sheet, and the flow watches a private copy that a short script keeps up to date.</p>
 <figure><a href="/static/blog/img/studio-two-zones.png"><picture><source type="image/webp" srcset="/static/blog/img/studio-two-zones.webp"><img src="/static/blog/img/studio-two-zones.png" width="2400" height="760" alt="Diagram: a shared messaging sheet edited by the team, a script copying it every 15 minutes into a private sheet owned by the flow owner, and a Studio flow watching the private sheet" loading="lazy" decoding="async"></picture></a><figcaption>People edit the shared sheet. The flow only ever touches the private copy.</figcaption></figure>
-<ul>
-<li><b>Shared sheet:</b> where the team writes and approves lines. Stays in your shared drive or folder.</li>
-<li><b>Private sheet:</b> owned by the flow owner, shared with nobody, in My Drive. Holds a copy of the Messages tab.</li>
-<li><b>Mirror script:</b> runs from the shared sheet and writes values into the private one. Values only, no IMPORTRANGE.</li>
-</ul>
+<p>The shared sheet is where the team writes and approves lines, and it stays in your shared drive or folder. The private sheet is owned by the flow owner, shared with nobody, and kept in My Drive, and it holds a copy of the Messages tab. Between them sits the <i>mirror script</i>, which runs from the shared sheet and writes values into the private one. It writes values only, with no IMPORTRANGE, because IMPORTRANGE is one of the things the flow can&rsquo;t handle.</p>
 <p>In the shared sheet, open <b>Extensions &rsaquo; Apps Script</b> and paste:</p>
 <pre>// In the SHARED messaging sheet. Copies the Messages tab into a private sheet that the Studio flow watches.
 const PRIVATE_ID = 'paste-the-private-sheet-id';
@@ -298,32 +297,28 @@ function mirrorMessages() {
 function installMirror() {
   ScriptApp.newTrigger('mirrorMessages').timeBased().everyMinutes(15).create();
 }</pre>
-<p>Run <code>installMirror</code> once, as the flow owner. The script runs with that person&rsquo;s access, so it can write to their private sheet.</p>
+<p>Run <code>installMirror</code> once, as the flow owner. The script runs with that person&rsquo;s access, which is what allows it to write to their private sheet.</p>
 
 <h2 id="flow">The flow</h2>
+<p>With the private sheet in place, the flow itself is the five-minute build it was supposed to be:</p>
 <ol class="steps">
-<li><b>Starter:</b> when a sheet changes. Pick the private sheet and, if you like, only the Approved line column.</li>
-<li><b>Step:</b> ask Gemini. &ldquo;List the messaging rows that changed. For each, give the key, the old and new line, and the assets in its Used in column.&rdquo;</li>
-<li><b>Step:</b> notify the launch space in Chat with Gemini&rsquo;s answer.</li>
+<li>Starter: when a sheet changes. Pick the private sheet and, if you like, only the Approved line column.</li>
+<li>Step: ask Gemini. &ldquo;List the messaging rows that changed. For each, give the key, the old and new line, and the assets in its Used in column.&rdquo;</li>
+<li>Step: notify the launch space in Chat with Gemini&rsquo;s answer.</li>
 </ol>
 <figure><a href="/static/blog/img/studio-chat-message.png"><picture><source type="image/webp" srcset="/static/blog/img/studio-chat-message.webp"><img src="/static/blog/img/studio-chat-message.png" width="2000" height="834" alt="Google Chat message from a flow: three approved lines changed, with keys, new wording and the assets each one appears in" loading="lazy" decoding="async"></picture></a><figcaption>What the launch space sees. Mockup.</figcaption></figure>
-<p>On October 9, Google added <a href="https://workspaceupdates.googleblog.com/2026/10/new-logic-and-search-steps-in-workspace-Studio-help-expand-automation-capabilities.html">nested conditionals and new search steps</a> to Studio. Use a condition to route by row type: headline and positioning changes to the PMM lead, proof changes to whoever owns the <a href="/blog/customer-proof-points-expiry-google-sheets">proof library</a>.</p>
+<p>On October 9, Google added <a href="https://workspaceupdates.googleblog.com/2026/10/new-logic-and-search-steps-in-workspace-Studio-help-expand-automation-capabilities.html">nested conditionals and new search steps</a> to Studio, which lets one flow route changes to the right person. Use a condition on row type: headline and positioning changes go to the PMM lead, and proof changes go to whoever owns the <a href="/blog/customer-proof-points-expiry-google-sheets">proof library</a>.</p>
 
 <h2 id="limits">Limits to plan for</h2>
-<ul>
-<li><b>Delay:</b> a 15-minute mirror plus the flow&rsquo;s own timing. Fine for messaging; wrong for anything urgent. The script only writes when the Messages tab actually changed, so the flow doesn&rsquo;t fire every 15 minutes.</li>
-<li><b>One owner:</b> the private sheet and the flow belong to one person. Document who, and what happens when they leave.</li>
-<li><b>Usage limits:</b> Studio has per-user limits that depend on your plan.</li>
-<li><b>Gems:</b> if an older flow uses an Ask a Gem step, it will stop working as Gems are phased out. See <a href="/blog/gemini-skills-messaging-recipes">turning your messaging recipes into Gemini skills</a>.</li>
-</ul>
+<p>The workaround has costs, and it&rsquo;s better to know them up front. The first is delay. A 15-minute mirror plus the flow&rsquo;s own timing is fine for messaging and wrong for anything urgent. The script does only write when the Messages tab has actually changed, though, so the flow doesn&rsquo;t fire every 15 minutes regardless.</p>
+<p>The second is ownership. The private sheet and the flow both belong to one person, so write down who that is, and what happens when they leave. Studio also has per-user usage limits that depend on your plan. And if an older flow uses an Ask a Gem step, it will stop working as Gems are phased out. See <a href="/blog/gemini-skills-messaging-recipes">turning your messaging recipes into Gemini skills</a> for what replaces it.</p>
 <p>For the meeting side of the same idea, see <a href="/blog/google-meet-notes-screenshots-slide-objections">logging objections per slide from Meet notes</a>.</p>
 
 <h2 id="status">What we have tested</h2>
-<ul>
-<li><b>Not yet run by us:</b> the mirror script and the flow together. The script is written against the Apps Script reference. Test on copies.</li>
-</ul>
+<p>We haven&rsquo;t run the mirror script and the flow together. The script is written against the Apps Script reference. Test on copies.</p>
 
 <h2 id="rules">Rules of thumb</h2>
+<p>The restriction is about files, so the fix is about files:</p>
 <ul>
 <li><b>Share the sheet people edit.</b> Keep the one the flow watches private.</li>
 <li><b>Copy values, not formulas.</b> IMPORTRANGE breaks the flow. A script that writes values doesn&rsquo;t.</li>

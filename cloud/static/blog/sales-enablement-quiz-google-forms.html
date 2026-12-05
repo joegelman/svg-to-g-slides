@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The deck changed. What reps say didn't.", "description": "Turn approved product messaging into a Google Forms quiz for sales enablement, with Gemini's new quiz generation or a short Apps Script that uses retired lines as wrong answers.", "datePublished": "2026-08-04", "dateModified": "2026-12-05", "image": "https://svgslid.es/static/blog/img/og-quiz.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/sales-enablement-quiz-google-forms"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The deck changed. What reps say didn't.", "description": "Turn approved product messaging into a Google Forms quiz for sales enablement, with Gemini's new quiz generation or a short Apps Script that uses retired lines as wrong answers.", "datePublished": "2026-08-04", "dateModified": "2026-12-06", "image": "https://svgslid.es/static/blog/img/og-quiz.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/sales-enablement-quiz-google-forms"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "The deck changed. What reps say didn't.", "item": "https://svgslid.es/blog/sales-enablement-quiz-google-forms"}]}</script>
   <!-- ld:end -->
 <style>
@@ -263,31 +263,32 @@ a{color:inherit}
     <p class="crumb" style="margin:0"><a href="/blog">Blog</a></p>
     <div class="kick"><span class="pchip">Google Forms</span>Sales enablement</div>
     <h1>The deck changed. What reps say didn't.</h1>
-    <p class="dek">A launch isn't landed until the people selling it can say it. Build a short quiz from the messaging, score it in Sheets, and follow up with whoever missed.</p>
-    <p class="meta"><time datetime="2026-08-04">Aug 4, 2026</time> &middot; 3 min read &middot; Joe Gelman</p>
+    <p class="dek">A launch isn't landed until the people selling it can say it. A short quiz built from the messaging, scored in Sheets, tells you who can, and who needs a second pass.</p>
+    <p class="meta"><time datetime="2026-08-04">Aug 4, 2026</time> &middot; 4 min read &middot; Joe Gelman</p>
     
     
     <div class="herofig"><picture><source type="image/webp" srcset="/static/blog/img/hero-quiz.webp"><img src="/static/blog/img/hero-quiz.png" width="2400" height="1260" alt="Google Forms quiz question asking which line leads the SSO story, with the approved line selected" decoding="async"></picture></div>
-    <div class="tldr"><b class="h">TL;DR</b><ul><li>A launch isn&rsquo;t done until reps can say the new message. Ten questions show who can.</li><li>Since July 30, <b>Help me create</b> in Google Forms can generate a quiz, with correct answers, from a prompt and files.</li><li>The best wrong answers are your own retired lines. They are plausible because you used to say them.</li><li>Score in Sheets, set a pass mark, and follow up one to one.</li><li>Keep it to ten questions. It checks recall of the message, not product knowledge.</li></ul></div>
+    <div class="tldr"><b class="h">TL;DR</b><ul><li>A launch isn&rsquo;t done until reps can say the new message, and ten questions show who can.</li><li>Since July 30, <b>Help me create</b> in Google Forms can generate a quiz, with correct answers, from a prompt and files.</li><li>The best wrong answers are your own retired lines. They&rsquo;re plausible because you used to say them.</li><li>Score in Sheets, set a pass mark, and follow up one to one.</li><li>Keep it to ten questions. It checks recall of the message, not product knowledge.</li></ul></div>
 
-<h2 id="why">A message nobody can repeat isn't launched</h2>
-<p>Enablement usually measures attendance: who came to the session, who opened the deck. Attendance doesn&rsquo;t tell you who can say the new message.</p>
-<p>Product marketing ships the new positioning, the deck, the one-pager. Two weeks later a rep describes the product the old way on a call. The assets changed. The words in people&rsquo;s mouths didn&rsquo;t.</p>
-<p>A ten-question quiz after the enablement session tells you who has the new message and who needs a second pass. Google Forms has done quizzes for years. What changed is how fast you can build one.</p>
-<p>A quiz fails in three ways. The wrong answers are so obviously wrong that everyone passes. The questions test details nobody needs to say. Or the results go on a leaderboard, and a check becomes a contest.</p>
+<p>Enablement usually measures attendance: who came to the session, who opened the deck. Attendance is easy to count. It just doesn&rsquo;t tell you who can say the new message.</p>
+<p>Here&rsquo;s how that plays out. Product marketing ships the new positioning, the deck and the one-pager. Two weeks later, a rep describes the product the old way on a call. The assets changed. The words in people&rsquo;s mouths didn&rsquo;t.</p>
 
-<h2 id="gemini">Route 1: let Gemini draft the quiz</h2>
-<p>On July 30, Google announced that <a href="https://workspaceupdates.googleblog.com/2026/07/use-gemini-in-google-forms-to-quickly-create-a-new-quiz.html">Help me create in Google Forms now generates quizzes</a>. You describe the quiz in a prompt and point it at files, including PDFs. Gemini drafts the questions, sets quiz settings and marks the correct answers.</p>
+<h2 id="why">Why a quiz</h2>
+<p>A ten-question quiz after the enablement session tells you who has the new message and who needs a second pass. Google Forms has done quizzes for years. What&rsquo;s changed is how fast you can build one.</p>
+<p>It&rsquo;s worth knowing how quizzes fail before building one, because there are three common ways. The wrong answers are so obviously wrong that everyone passes. The questions test details nobody needs to say. Or the results go on a leaderboard, and a check turns into a contest. Both routes below are designed around those three.</p>
+
+<h2 id="gemini">Route 1: let Gemini draft it</h2>
+<p>On July 30, Google announced that <a href="https://workspaceupdates.googleblog.com/2026/07/use-gemini-in-google-forms-to-quickly-create-a-new-quiz.html">Help me create in Google Forms now generates quizzes</a>. You describe the quiz in a prompt and point it at files, including PDFs, and Gemini drafts the questions, sets the quiz settings and marks the correct answers. A prompt that keeps it on the message looks like this:</p>
 <pre>Create a 10-question multiple choice quiz for account executives on our new SSO messaging.
 Use only the approved lines in the attached messaging doc as correct answers.
 Each question gets three wrong answers that sound plausible. Do not invent product facts.</pre>
-<p>Read every question before you send it. Gemini decides what to ask, and it may test a detail that doesn&rsquo;t matter. Delete those. Check every correct answer against the messaging doc word for word.</p>
-<p>Availability per Google&rsquo;s post: Business Standard and Plus, Enterprise Standard and Plus, Education Plus.</p>
+<p>Read every question before you send it. Gemini decides what to ask, which means it may test a detail that doesn&rsquo;t matter, so delete those. Then check every correct answer against the messaging doc, word for word.</p>
+<p>Per Google&rsquo;s post, quiz generation is available on Business Standard and Plus, Enterprise Standard and Plus, and Education Plus.</p>
 
 <h2 id="script">Route 2: build it from the messaging sheet</h2>
-<p>If your messages already live in a sheet, a script gives you exact control. The trick is the wrong answers. Generic distractors are easy to spot. Your <b>retired lines</b> are not: they are what the team said last quarter, and they are what a rep will say if the new message didn&rsquo;t stick.</p>
+<p>If your messages already live in a sheet, a script gives you exact control, and the place that control matters most is the wrong answers. Generic distractors are easy to spot. Your <i>retired lines</i>, the ones the team used before the new message, are not. They&rsquo;re what the team said last quarter, and they&rsquo;re exactly what a rep will say if the new message didn&rsquo;t stick.</p>
 <figure><a href="/static/blog/img/quiz-from-sheet.png"><picture><source type="image/webp" srcset="/static/blog/img/quiz-from-sheet.webp"><img src="/static/blog/img/quiz-from-sheet.png" width="2400" height="1126" alt="Diagram: sheet rows with Question, Approved line and three Retired lines become a multiple choice question with one correct answer" loading="lazy" decoding="async"></picture></a><figcaption>Approved line becomes the correct answer. Retired lines become the wrong ones.</figcaption></figure>
-<p>Add a Question column and up to three Retired columns to the Messages tab. Then, in the sheet, open <b>Extensions &rsaquo; Apps Script</b> and paste:</p>
+<p>To set this up, add a Question column and up to three Retired columns to the Messages tab. Then, in the sheet, open <b>Extensions &rsaquo; Apps Script</b> and paste:</p>
 <pre>function buildMessagingQuiz() {
   const sheet = SpreadsheetApp.getActive().getSheetByName('Messages');
   const rows = sheet.getDataRange().getValues().slice(1);   // Key, Question, Approved line, Retired 1, Retired 2, Retired 3
@@ -307,25 +308,20 @@ function shuffle(a) {
   for (let i = a.length - 1; i &gt; 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }</pre>
-<p>Run <code>buildMessagingQuiz</code>. It creates a quiz form, one question per row, with the approved line marked correct and the options shuffled, and sends responses to a new tab in the same spreadsheet. The <a href="https://developers.google.com/apps-script/reference/forms">FormApp reference</a> covers every call it uses.</p>
+<p>Run <code>buildMessagingQuiz</code>. It creates a quiz form with one question per row, marks the approved line as correct, shuffles the options so the right answer isn&rsquo;t always first, and sends responses to a new tab in the same spreadsheet. The <a href="https://developers.google.com/apps-script/reference/forms">FormApp reference</a> covers every call it uses.</p>
 
-<h2 id="score">Score it and follow up</h2>
+<h2 id="score">Scoring and follow-up</h2>
 <figure><a href="/static/blog/img/quiz-results.png"><picture><source type="image/webp" srcset="/static/blog/img/quiz-results.webp"><img src="/static/blog/img/quiz-results.png" width="2400" height="938" alt="Mockup of a Form responses tab with name, score and pass columns; two reps below the pass mark are highlighted" loading="lazy" decoding="async"></picture></a><figcaption>Responses land in the sheet with a score. Mockup.</figcaption></figure>
-<ul>
-<li><b>Pass mark:</b> 8 of 10 is a reasonable start. Add a column: <code>=IF(C2&gt;=8,"Pass","Follow up")</code>.</li>
-<li><b>Look at the misses by question,</b> not only by person. If half the team picks the same retired line, the message is the problem, not the reps.</li>
-<li><b>Follow up one to one.</b> A short call beats a public leaderboard.</li>
-<li><b>Re-run after a change.</b> When a line changes, it moves to a Retired column and becomes a wrong answer in the next quiz.</li>
-</ul>
-<p>Back to the three failures. Retired lines make wrong answers people actually pick. Ten questions, all about lines, keep the quiz on the message. One-to-one follow-up keeps it a check.</p>
+<p>Responses land in the sheet with a score, which leaves two decisions: where to set the bar, and what to do about the people below it. A pass mark of 8 out of 10 is a reasonable start, and one column applies it:</p>
+<pre>=IF(C2&gt;=8,"Pass","Follow up")</pre>
+<p>Look at the misses by question, not only by person. If half the team picks the same retired line, the message is the problem, not the reps. Then follow up one to one, because a short call teaches more than a public leaderboard. And re-run the quiz whenever a line changes: the old line moves to a Retired column and becomes a wrong answer in the next round.</p>
+<p>That handles the three failures. Retired lines make wrong answers that people actually pick. Ten questions, all about lines, keep the quiz on the message. And one-to-one follow-up keeps it a check rather than a contest.</p>
 
 <h2 id="status">What we have tested</h2>
-<ul>
-<li><b>Not yet run by us:</b> the script above. It is written against the FormApp reference. Run it on a copy of your sheet first.</li>
-<li><b>Not yet tried by us:</b> quiz generation with Help me create. Our account did not have it when we wrote this.</li>
-</ul>
+<p>We haven&rsquo;t run the script above. It&rsquo;s written against the FormApp reference, so run it on a copy of your sheet first. We also haven&rsquo;t tried quiz generation with Help me create, which hadn&rsquo;t reached our account when we wrote this.</p>
 
 <h2 id="rules">Rules of thumb</h2>
+<p>A quiz is only as useful as its wrong answers and what you do with the results:</p>
 <ul>
 <li><b>Use retired lines as wrong answers.</b> They&rsquo;re what reps will say if the new line didn&rsquo;t stick.</li>
 <li><b>Ask about lines, not details.</b> Ten questions, all on the message.</li>

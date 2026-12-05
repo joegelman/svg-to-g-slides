@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The whole company needs the matrix. Almost nobody should have the spreadsheet.", "description": "Publish a Google Sheets canvas to a standalone, read-only link with its own audience: share a competitor matrix with the whole company while the source spreadsheet stays with the research team.", "datePublished": "2026-11-18", "dateModified": "2026-12-05", "image": "https://svgslid.es/static/blog/img/og-canvas.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/share-competitor-matrix-sheets-canvas-link"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The whole company needs the matrix. Almost nobody should have the spreadsheet.", "description": "Publish a Google Sheets canvas to a standalone, read-only link with its own audience: share a competitor matrix with the whole company while the source spreadsheet stays with the research team.", "datePublished": "2026-11-18", "dateModified": "2026-12-06", "image": "https://svgslid.es/static/blog/img/og-canvas.png", "author": {"@type": "Person", "name": "Joe Gelman"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "mainEntityOfPage": "https://svgslid.es/blog/share-competitor-matrix-sheets-canvas-link"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "The whole company needs the matrix. Almost nobody should have the spreadsheet.", "item": "https://svgslid.es/blog/share-competitor-matrix-sheets-canvas-link"}]}</script>
   <!-- ld:end -->
 <style>
@@ -263,43 +263,38 @@ a{color:inherit}
     <p class="crumb" style="margin:0"><a href="/blog">Blog</a></p>
     <div class="kick"><span class="pchip">Google Sheets</span>Competitive intel</div>
     <h1>The whole company needs the matrix. Almost nobody should have the spreadsheet.</h1>
-    <p class="dek">Sheets can now publish a canvas to its own link with its own audience. Keep the research sheet with three people and give the whole company a read-only view of what you've confirmed.</p>
-    <p class="meta"><time datetime="2026-11-18">Nov 18, 2026</time> &middot; 3 min read &middot; Joe Gelman</p>
+    <p class="dek">Sheets can now publish a canvas to its own link, with its own audience. That lets the research sheet stay with the three people who maintain it, while the whole company gets a read-only view of what they've confirmed.</p>
+    <p class="meta"><time datetime="2026-11-18">Nov 18, 2026</time> &middot; 4 min read &middot; Joe Gelman</p>
     
     
     <div class="herofig"><picture><source type="image/webp" srcset="/static/blog/img/hero-canvas.webp"><img src="/static/blog/img/hero-canvas.png" width="2400" height="1260" alt="A published Sheets canvas showing a competitor matrix as cards, marked view only for anyone at the company" decoding="async"></picture></div>
-    <div class="tldr"><b class="h">TL;DR</b><ul><li>Most of a competitor matrix is working notes. Publish the confirmed view and keep the sheet with the researchers.</li><li>Since November 11, an editor can publish a Sheets canvas to a <b>standalone link</b>, separate from the spreadsheet URL, with <b>its own audience</b>. Scheduled Release domains start December 2.</li><li>Viewers get read-only access to the canvas. They don&rsquo;t get the source spreadsheet.</li><li>Choose <b>automatic republishing</b> for a live view, or a <b>static view</b> of the data as it is now.</li><li>Build the canvas from confirmed rows only. The published view is for reading. The sheet is still where claims get checked.</li></ul></div>
+    <div class="tldr"><b class="h">TL;DR</b><ul><li>Most of a competitor matrix is working notes. Publish the confirmed view and keep the sheet with the researchers.</li><li>Since November 11, an editor can publish a Sheets canvas to a <b>standalone link</b>, separate from the spreadsheet URL, with <b>its own audience</b>. Scheduled Release domains start December 2.</li><li>Viewers get read-only access to the canvas and never see the source spreadsheet.</li><li>You choose <b>automatic republishing</b> for a live view, or a <b>static view</b> of the data as it is now.</li><li>Build the canvas from confirmed rows only. The published view is for reading, and the sheet is still where claims get checked.</li></ul></div>
 
-<h2 id="problem">The matrix has two audiences</h2>
-<p>The <a href="/blog/competitor-matrix-google-sheets-gemini-citations">competitor matrix</a> has columns that only the research team should see: rows nobody has checked yet, the evidence phrases, who confirmed what and when. Sales and the rest of the company need the confirmed answers, filtered by competitor, without the working notes.</p>
-<p>Sharing the file with all of them goes wrong in three ways. Unchecked rows get quoted on calls. The working columns, evidence and internal notes travel with the file. And anyone given edit access can change a cell.</p>
-<p>Sheets canvas could already turn the data into an interactive view. But when Google <a href="https://workspaceupdates.googleblog.com/2026/08/use-google-sheets-canvas-to-visualize-data.html">launched canvas in August</a>, it shared with the same settings as the spreadsheet. Anyone who could see the canvas could see the file.</p>
+<p>A competitor matrix has two audiences, and they want different things from it. The research team needs everything: rows nobody has checked yet, the evidence phrases, who confirmed what and when. Sales and the rest of the company need only the confirmed answers, filtered by competitor, without the working notes.</p>
+<p>Until now there was one file, so you had to pick one audience.</p>
+
+<h2 id="problem">One file, two audiences</h2>
+<p>Sharing the <a href="/blog/competitor-matrix-google-sheets-gemini-citations">competitor matrix</a> with everyone goes wrong in three ways. Unchecked rows get quoted on calls. The working columns, evidence and internal notes travel with the file. And anyone given edit access can change a cell.</p>
+<p>A <i>Sheets canvas</i>, an interactive view built on top of a spreadsheet&rsquo;s data, looked like the answer. But when Google <a href="https://workspaceupdates.googleblog.com/2026/08/use-google-sheets-canvas-to-visualize-data.html">launched canvas in August</a>, it shared with the same settings as the spreadsheet, which means anyone who could see the canvas could see the file.</p>
 
 <h2 id="what">What changed on November 11</h2>
-<p>Google announced that you can now <a href="https://workspaceupdates.googleblog.com/2026/11/publish-sheets-canvas-as-standalone-link.html">publish a Sheets canvas as a standalone link</a>:</p>
-<ul>
-<li>The link is <b>separate from the spreadsheet URL</b> and has its own audience setting. You can publish to your whole organization while the file stays shared with a few people.</li>
-<li>Viewers get <b>read-only</b> access to the canvas, not the source spreadsheet.</li>
-<li>Only people with <b>edit access</b> can publish.</li>
-<li>You choose <b>automatic republishing</b>, which updates when the sheet changes, or a <b>static view</b> of the data as it is now.</li>
-<li>Publishing is in Sheets on the web. Rapid Release domains got it from November 11, Scheduled Release domains from December 2.</li>
-</ul>
+<p>Google has now made it possible to <a href="https://workspaceupdates.googleblog.com/2026/11/publish-sheets-canvas-as-standalone-link.html">publish a Sheets canvas as a standalone link</a>, and that separates the two audiences. The link is separate from the spreadsheet URL and has its own audience setting, so you can publish to your whole organization while the file stays shared with a few people. Viewers get read-only access to the canvas, not to the source spreadsheet, and only people with edit access can publish.</p>
+<p>When you publish, you also choose how the view updates. <i>Automatic republishing</i> updates the canvas whenever the sheet changes. A <i>static view</i> shows the data as it is at the moment you publish. Publishing happens in Sheets on the web. Rapid Release domains got it from November 11, and Scheduled Release domains from December 2.</p>
 <figure><a href="/static/blog/img/canvas-two-audiences.png"><picture><source type="image/webp" srcset="/static/blog/img/canvas-two-audiences.webp"><img src="/static/blog/img/canvas-two-audiences.png" width="2400" height="1018" alt="Diagram: a spreadsheet shared with three researchers showing every row and status, and a published canvas link open to the whole company showing confirmed competitor cards, with Static view and Automatic republishing options" loading="lazy" decoding="async"></picture></a><figcaption>The file stays with the researchers. The published canvas goes to everyone. Mockup.</figcaption></figure>
 
-<h2 id="confirmed">Publish confirmed rows only</h2>
-<p>Don&rsquo;t point the canvas at the whole matrix. Add a tab that holds only rows a person has checked, and build the canvas from that:</p>
+<h2 id="confirmed">Confirmed rows only</h2>
+<p>A separate link solves the access problem but not the quality one, because a canvas pointed at the whole matrix will happily publish rows nobody has checked. So don&rsquo;t point it there. Add a tab that holds only the rows a person has confirmed, and build the canvas from that:</p>
 <pre>=FILTER(Matrix!A2:F, Matrix!G2:G="OK")</pre>
-<p>Column G is the Status column from the matrix post: OK, Recheck or Not checked. The Published tab updates on its own when someone confirms a row.</p>
-<p>Then ask Gemini for the canvas, and name the tab:</p>
+<p>Column G is the Status column from the matrix post, which reads OK, Recheck or Not checked. Because the tab is a formula, it updates on its own when someone confirms a row. Then ask Gemini for the canvas, and name the tab in the prompt:</p>
 <pre>Create a competitor comparison from the Published tab only. One card per competitor. A filter by capability. Show the value, a short evidence phrase and the source URL on every card.</pre>
-<p>Check the canvas against the tab before you publish. You&rsquo;re putting company-wide eyes on it.</p>
+<p>Check the canvas against the tab before you publish it. You&rsquo;re about to put company-wide eyes on it.</p>
 
-<h2 id="live">Publish live for the team, static for reps</h2>
-<p>For the internal matrix, <b>automatic republishing</b> makes sense. When someone confirms a row, everyone sees it.</p>
-<p>For anything reps will repeat to a customer, publish a <b>static view</b> and republish on purpose. A rep who read a claim on Monday should find the same claim on Tuesday, unless you changed it and told them. Put the date in the canvas title so readers know what they&rsquo;re looking at.</p>
-<p>That handles the three risks. Unchecked rows never reach the Published tab. The working columns stay in the file. And viewers of a published canvas can&rsquo;t edit anything.</p>
+<h2 id="live">Live or static</h2>
+<p>For the internal matrix, automatic republishing makes sense: when someone confirms a row, everyone sees it.</p>
+<p>Anything reps will repeat to a customer is different. There, publish a static view and republish on purpose. A rep who read a claim on Monday should find the same claim on Tuesday, unless you changed it and told them. Put the date in the canvas title, so readers know which version they&rsquo;re looking at.</p>
+<p>Back to the three ways sharing went wrong. Unchecked rows never reach the Published tab, so they never reach the canvas. The working columns stay in the file. And viewers of a published canvas can&rsquo;t edit anything.</p>
 
-<h2 id="how">Publish it</h2>
+<h2 id="how">Publishing it</h2>
 <ol class="steps">
 <li>Open the spreadsheet on the web and go to the canvas tab.</li>
 <li>Click the publish icon in the canvas toolbar and choose <b>Publish canvas</b>.</li>
@@ -307,16 +302,14 @@ a{color:inherit}
 <li>Choose automatic republishing or a static view.</li>
 <li>Copy the link. From the same icon you can change the audience or stop publishing later.</li>
 </ol>
-<p>There&rsquo;s no new admin setting. Publishing uses the existing publish-to-the-web capability, so if your organization blocks publishing files on the web, the option won&rsquo;t work. Ask your admin.</p>
-<p>Logos on the cards print and scale better as vectors. Here&rsquo;s <a href="/guides/svg-logos-icons-google-slides">how to add a logo to Google Slides as an editable shape</a> for the battlecard version.</p>
+<p>There&rsquo;s no new admin setting. Publishing uses the existing publish-to-the-web capability, so if your organization blocks publishing files on the web, the option won&rsquo;t work and you&rsquo;ll need to ask your admin.</p>
+<p>One last detail for the battlecard version: logos on the cards print and scale better as vectors. Here&rsquo;s <a href="/guides/svg-logos-icons-google-slides">how to add a logo to Google Slides as an editable shape</a>.</p>
 
 <h2 id="status">What we have tested</h2>
-<ul>
-<li><b>Not yet run by us:</b> the FILTER formula and the canvas prompt, and publishing itself. Publishing was still rolling out when we wrote this.</li>
-<li><b>Availability, per Google:</b> Business and Enterprise Standard and Plus, Google AI Pro and Ultra, Google AI Pro for Education and AI Expanded Access. Creating and editing canvases has per-user usage limits.</li>
-</ul>
+<p>We haven&rsquo;t yet run the FILTER formula or the canvas prompt, and we haven&rsquo;t published a canvas ourselves. Publishing was still rolling out when we wrote this. Per Google, it&rsquo;s available on Business and Enterprise Standard and Plus, Google AI Pro and Ultra, Google AI Pro for Education and AI Expanded Access, and creating and editing canvases has per-user usage limits.</p>
 
 <h2 id="rules">Rules of thumb</h2>
+<p>The published link is a view for readers. Keep it that way:</p>
 <ul>
 <li><b>Publish the view, not the file.</b> The spreadsheet stays with the people who check it.</li>
 <li><b>Filter to confirmed rows.</b> A row nobody has checked never reaches the canvas.</li>

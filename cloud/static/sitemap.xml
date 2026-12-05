@@ -3,7 +3,7 @@
   <url><loc>https://svgslid.es/</loc><lastmod>2026-12-05</lastmod><priority>1.0</priority></url>
   <url><loc>https://svgslid.es/convert</loc><lastmod>2026-11-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://svgslid.es/google-slides-addon</loc><lastmod>2026-11-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://svgslid.es/guides</loc><lastmod>2026-12-05</lastmod><priority>0.9</priority></url>
+  <url><loc>https://svgslid.es/guides</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
   <url><loc>https://svgslid.es/guides/svg-vs-png-google-slides</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://svgslid.es/guides/insert-svg-into-google-slides</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://svgslid.es/guides/does-google-slides-support-svg</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
@@ -72,30 +72,30 @@
   <url><loc>https://svgslid.es/docs/release-notes/1-3-0</loc><lastmod>2026-11-24</lastmod><priority>0.6</priority></url>
   <url><loc>https://svgslid.es/docs/release-notes/1-2-0</loc><lastmod>2026-11-24</lastmod><priority>0.6</priority></url>
   <url><loc>https://svgslid.es/docs/release-notes/1-0</loc><lastmod>2026-11-24</lastmod><priority>0.6</priority></url>
-  <url><loc>https://svgslid.es/blog</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svgslid.es/blog</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://svgslid.es/blog/google-meet-demo-call-deck-link-video-recap</loc><lastmod>2026-12-10</lastmod><priority>0.7</priority></url>
   <url><loc>https://svgslid.es/blog/scatter-chart-lines-excel-google-sheets-slides</loc><lastmod>2026-12-09</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svgslid.es/blog/google-slides-mcp-server-ai-agents-shapes</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svgslid.es/blog/battlecard-site-gemini-notebook</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svgslid.es/blog/google-docs-captions-cross-references-word-compare</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svgslid.es/blog/apps-script-for-gtm-part-2</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svgslid.es/blog/ai-image-text-google-slides-editable</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svgslid.es/blog/share-competitor-matrix-sheets-canvas-link</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svgslid.es/blog/letter-spacing-google-slides-pdf-export</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svgslid.es/blog/apps-script-for-gtm-part-1</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svgslid.es/blog/native-ui-mockups-google-slides</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svgslid.es/blog/messaging-workshop-brand-style-sheet-google-sheets</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svgslid.es/blog/google-slides-collateral-messaging-sheet-gemini</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svgslid.es/blog/letter-spacing-google-slides</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svgslid.es/blog/audit-gemini-whole-deck-edits-google-slides</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svgslid.es/blog/competitor-matrix-google-sheets-gemini-citations</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svgslid.es/blog/on-brand-charts-google-slides</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svgslid.es/blog/workspace-studio-shared-files-messaging-flow</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svgslid.es/blog/gemini-skills-messaging-recipes</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svgslid.es/blog/customer-proof-points-expiry-google-sheets</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svgslid.es/blog/google-meet-notes-screenshots-slide-objections</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svgslid.es/blog/sales-enablement-quiz-google-forms</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
-  <url><loc>https://svgslid.es/blog/localize-one-pager-google-slides</loc><lastmod>2026-12-05</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svgslid.es/blog/google-slides-mcp-server-ai-agents-shapes</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svgslid.es/blog/battlecard-site-gemini-notebook</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svgslid.es/blog/google-docs-captions-cross-references-word-compare</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svgslid.es/blog/apps-script-for-gtm-part-2</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svgslid.es/blog/ai-image-text-google-slides-editable</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svgslid.es/blog/share-competitor-matrix-sheets-canvas-link</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svgslid.es/blog/letter-spacing-google-slides-pdf-export</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svgslid.es/blog/apps-script-for-gtm-part-1</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svgslid.es/blog/native-ui-mockups-google-slides</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svgslid.es/blog/messaging-workshop-brand-style-sheet-google-sheets</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svgslid.es/blog/google-slides-collateral-messaging-sheet-gemini</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svgslid.es/blog/letter-spacing-google-slides</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svgslid.es/blog/audit-gemini-whole-deck-edits-google-slides</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svgslid.es/blog/competitor-matrix-google-sheets-gemini-citations</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svgslid.es/blog/on-brand-charts-google-slides</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svgslid.es/blog/workspace-studio-shared-files-messaging-flow</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svgslid.es/blog/gemini-skills-messaging-recipes</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svgslid.es/blog/customer-proof-points-expiry-google-sheets</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svgslid.es/blog/google-meet-notes-screenshots-slide-objections</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svgslid.es/blog/sales-enablement-quiz-google-forms</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://svgslid.es/blog/localize-one-pager-google-slides</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
   <url><loc>https://svgslid.es/vector-editor</loc><lastmod>2026-11-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://svgslid.es/teachers</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
   <url><loc>https://svgslid.es/specs</loc><lastmod>2026-11-25</lastmod><priority>0.7</priority></url>
