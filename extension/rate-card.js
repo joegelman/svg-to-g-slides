@@ -22,16 +22,22 @@
     return n;
   }
 
-  // Five stars, decorative: grey outlines with blue fills that pop in one by
-  // one, and a small wave while the pointer is on "Rate it".
+  // Five stars: grey outlines with blue fills that pop in one by one, and a
+  // small wave while the pointer is on "Rate it". Once they have settled,
+  // hovering a star fills it and the ones before it and empties the rest.
+  // The row is a link to the reviews page, same as "Rate it"; the store
+  // doesn't take a preset rating, so every star goes to the same place.
   const STAR = 'M12 2.6l2.83 5.73 6.32.92-4.57 4.46 1.08 6.3L12 17.03l-5.66 2.98 1.08-6.3-4.57-4.46 6.32-.92z';
   function stars() {
     const NS = 'http://www.w3.org/2000/svg';
-    const row = el('div', { class: 'stars', 'aria-hidden': 'true' });
+    const row = el('a', { class: 'stars', href: REVIEWS, target: '_blank', rel: 'noopener',
+                          'aria-label': 'Rate SVG to Slides on the Chrome Web Store' });
+    setTimeout(() => row.classList.add('ready'), 1000);
     for (let i = 0; i < 5; i++) {
       const svg = document.createElementNS(NS, 'svg');
       svg.setAttribute('class', 's');
       svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('aria-hidden', 'true');
       svg.style.setProperty('--i', i);
       for (const cls of ['o', 'f']) {
         const p = document.createElementNS(NS, 'path');
@@ -63,8 +69,12 @@
            box-shadow: 0 1px 3px rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.15);
            animation: in .18s ease-out; }
       @keyframes in { from { opacity: 0; transform: translateY(8px); } }
-      .stars { display: flex; gap: 4px; margin: 0 0 12px; }
-      .s { width: 28px; height: 28px; overflow: visible; display: block; }
+      .stars { display: inline-flex; gap: 4px; margin: 0 0 12px; border-radius: 6px; outline-offset: 3px; }
+      .stars:focus-visible { outline: 2px solid #0b57d0; }
+      .s { width: 28px; height: 28px; overflow: visible; display: block; transition: transform .12s ease-out; }
+      .ready .s .f { animation: none; transition: opacity .12s ease-out, transform .12s ease-out; }
+      .ready .s:hover { transform: scale(1.12); }
+      .ready .s:hover ~ .s .f { opacity: 0; transform: scale(.5); }
       .s .o { fill: #e3e3e3; }
       .s .f { fill: #0b57d0; transform-box: fill-box; transform-origin: 50% 55%;
               animation: pop .46s cubic-bezier(.2,.9,.3,1.25) both;
@@ -75,7 +85,8 @@
       .c:has(.tonal:hover) .s { animation: wave .5s ease-in-out both; animation-delay: calc(var(--i) * 55ms); }
       @keyframes wave { 40% { transform: translateY(-3px) scale(1.08); } }
       @media (prefers-reduced-motion: reduce) {
-        .c, .s .f, .c:has(.tonal:hover) .s { animation: none; } }
+        .c, .s .f, .c:has(.tonal:hover) .s { animation: none; }
+        .s, .ready .s .f { transition: none; } .ready .s:hover { transform: none; } }
       .t { font: 500 18px/24px ${FONT}; margin: 0 24px 4px 0; }
       p { margin: 0 0 12px; color: #444746; }
       .row { display: flex; justify-content: flex-end; gap: 8px; }
@@ -93,11 +104,12 @@
     const later = el('div', { class: 'btn text', role: 'button' }, 'Not now');
     const rate = el('a', { class: 'btn tonal', href: REVIEWS, target: '_blank', rel: 'noopener' }, 'Rate it');
     const hello = el('a', { href: HELLO, target: '_blank', rel: 'noopener' }, 'How\u2019d you find us?');
+    const starRow = stars();
     const card = el('div', { class: 'c', role: 'dialog', 'aria-label': 'Rate SVG to Slides' },
       close,
       el('div', { class: 't' }, 'Loving SVG to Slides?'),
       el('p', {}, 'Drop us a rating or review. It means a lot.'),
-      stars(),
+      starRow,
       el('div', { class: 'row' }, later, rate),
       el('div', { class: 'also' }, hello, ' (let us know!)'));
     root.append(style, card);
@@ -107,7 +119,9 @@
     card.addEventListener('mousedown', (e) => { if (!e.target.closest('a')) e.preventDefault(); });
     const dismiss = () => host.remove();
     close.addEventListener('click', () => { save({ ...state, done: true }); dismiss(); });
-    rate.addEventListener('click', () => { save({ ...state, done: true }); setTimeout(dismiss, 0); });
+    for (const link of [rate, starRow]) {
+      link.addEventListener('click', () => { save({ ...state, done: true }); setTimeout(dismiss, 0); });
+    }
     later.addEventListener('click', () => { save({ ...state, n: 0, first: Date.now() }); dismiss(); });
     document.documentElement.appendChild(host);
   }
