@@ -526,6 +526,7 @@ async function directInsert(bundle, gen, x, y, copied) {
   removeGhost();
   if (ok) {
     console.log('[svg2slides] direct insert confirmed');
+    document.dispatchEvent(new CustomEvent('svg2slides:success'));
     return;
   }
   console.warn('[svg2slides] direct insert not confirmed — falling back to ⌘V');
@@ -628,6 +629,7 @@ function armPasteDetection(iframeEl) {
     setGlobalCursor('');
     removeInsertTooltip();
     pendingPasteCleanup = null;
+    if (actuallyPasted) document.dispatchEvent(new CustomEvent('svg2slides:success'));
   }
 
   document.addEventListener('paste', onPaste, true);

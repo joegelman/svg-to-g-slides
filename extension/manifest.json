@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "SVG to Slides",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Import, edit, combine and draw vector graphics natively in Google Slides™.",
   "icons": {
     "16": "icons/icon16.png",
@@ -29,7 +29,8 @@
         "geo-ops.js",
         "fontkit.js",
         "shape-tools.js",
-        "whats-new.js"
+        "whats-new.js",
+        "rate-card.js"
       ],
       "run_at": "document_idle"
     }
