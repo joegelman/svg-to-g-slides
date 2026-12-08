@@ -94,3 +94,7 @@
     track('cws_click', { cta_position: a.dataset.cta, cta_page: page, link_url: a.href });
   }, true);
 })();
+
+/* WebMCP: register read-only help tools for browser agents, only where the browser exposes the API. */
+(function(){ if(!document.modelContext||!document.modelContext.registerTool) return;
+  var s=document.createElement('script'); s.src='/static/webmcp.js'; s.defer=true; document.head.appendChild(s); })();

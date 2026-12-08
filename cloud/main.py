@@ -333,6 +333,12 @@ def llms_full():
     return FileResponse(STATIC / "llms-full.txt", media_type="text/plain; charset=utf-8")
 
 
+@app.get("/019c54a5503f61d27e29f3c9adfd99a1.txt", include_in_schema=False)
+def indexnow_key():
+    """IndexNow key file (Bing, Yandex and others): proves svgslid.es owns the key used to ping new URLs."""
+    return FileResponse(STATIC / "indexnow-key.txt", media_type="text/plain; charset=utf-8")
+
+
 @app.get("/favicon.ico", include_in_schema=False)
 def favicon():
     return FileResponse(STATIC / "favicon-32.png", media_type="image/png")
