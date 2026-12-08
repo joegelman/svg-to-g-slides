@@ -1,3 +1,9 @@
+# Icon library database, built from the pinned Iconify set packages (tools/icons/sets.lock.json).
+FROM python:3.12-slim AS iconsdb
+WORKDIR /b
+COPY tools/icons/ ./tools/icons/
+RUN python tools/icons/build_db.py --out /b/icons.db --cache /tmp/iconify
+
 FROM python:3.12-slim
 
 WORKDIR /app
@@ -15,6 +21,8 @@ COPY svg_to_slides.py    ./svg_to_slides.py
 COPY cloud/main.py       ./main.py
 COPY cloud/drive.py      ./drive.py
 COPY cloud/slides_clip.py ./slides_clip.py
+COPY cloud/icons.py      ./icons.py
+COPY --from=iconsdb /b/icons.db ./data/icons.db
 COPY cloud/static/       ./static/
 COPY cloud/private/      ./private/
 

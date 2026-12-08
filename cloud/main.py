@@ -46,6 +46,10 @@ app.add_middleware(
 app.add_middleware(GZipMiddleware, minimum_size=1024)
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
+# Icon library: /icons, /icons/<set>, /icons/<set>/<name>, /api/icons/*, icon sitemaps.
+from icons import router as icons_router  # noqa: E402
+app.include_router(icons_router)
+
 STATIC = Path("static")
 CANONICAL_HOST = "svgslid.es"
 

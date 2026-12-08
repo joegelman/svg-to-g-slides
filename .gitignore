@@ -27,3 +27,7 @@ addon/.clasp.json
 
 # Docs figure scratch output
 tools/docs_shots/out/
+
+# Icon library build output
+cloud/data/
+tools/icons/.cache/

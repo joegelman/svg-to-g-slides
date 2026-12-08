@@ -7,6 +7,7 @@ Disallow: /cleanup
 Disallow: /insert-svg-clip
 Disallow: /insert-svg-clip-at
 Disallow: /static/_lobby/
+Disallow: /static/_icons/
 
 User-agent: GPTBot
 Allow: /
@@ -54,3 +55,4 @@ User-agent: MistralAI-User
 Allow: /
 
 Sitemap: https://svgslid.es/sitemap.xml
+Sitemap: https://svgslid.es/sitemap-icons.xml

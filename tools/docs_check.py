@@ -25,6 +25,7 @@ for f in pages:
     for m in re.finditer(r'href="([^"]+)"', t):
         h=html.unescape(m.group(1))
         if h.startswith(('http','mailto:','data:')): continue
+        if h.split('?')[0].split('#')[0] == '/icons' or h.startswith('/icons/'): continue  # served by cloud/icons.py
         n+=1
         if h.startswith('#'):
             if h[1:] not in all_ids: print('BAD ANCHOR', f.relative_to(ST), h); bad+=1
