@@ -1,0 +1,240 @@
+// Icon library: search, filters, tray, and Copy for Slides.
+// Copy for Slides runs the extension's own converter in the page (vendor/svg-convert.js) and writes the
+// result to the clipboard in Google Slides' own drawing format, the same way the add-on dialog does.
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const track = (ev, p) => { try { window.gtag && gtag('event', ev, p); } catch (_) {} };
+  const SLIDE_W = 720, SLIDE_H = 405; // points, default 16:9 deck
+  const SIZES = { S: 36, M: 72, L: 144 };
+  const SWATCHES = ['#000000', '#6b6f76', '#0066FF', '#34a853', '#ea4335', '#FFC700'];
+  const LABELS = {
+    style: { outline: 'Outline', solid: 'Solid', duotone: 'Duotone', color: 'Colour' },
+    kind: { icon: 'Icons', brand: 'Logos', emoji: 'Emoji', flag: 'Flags' },
+    credit: { 0: 'No credit needed', 1: 'Credit required' },
+  };
+
+  // ---------------------------------------------------------------- converter + clipboard
+  let convReady = null;
+  function loadScript(src) {
+    return new Promise((ok, bad) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = bad; document.head.append(s); });
+  }
+  function loadConverter() {
+    if (!convReady) convReady = loadScript('/static/icons/vendor/svg-convert.js').then(() => loadScript('/static/icons/vendor/geo-ops.js'));
+    return convReady;
+  }
+  function svgFor(ic, color) {
+    const [l, t, w, h] = ic.vb;
+    const body = color ? ic.body.replaceAll('currentColor', color) : ic.body;
+    return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="${l} ${t} ${w} ${h}">${body}</svg>`;
+  }
+  // Must run inside the click that asked for it: browsers only allow a clipboard write during a user gesture.
+  function writeClipboard(data) {
+    const t = document.createElement('div');
+    t.contentEditable = 'true'; t.textContent = 'x';
+    t.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.append(t);
+    const onCopy = (e) => { e.preventDefault(); for (const [k, v] of Object.entries(data)) e.clipboardData.setData(k, v); };
+    t.addEventListener('copy', onCopy);
+    const r = document.createRange(); r.selectNodeContents(t);
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) {}
+    t.removeEventListener('copy', onCopy); t.remove(); sel.removeAllRanges();
+    return ok;
+  }
+  function copyForSlides(ic, color, size) {
+    if (!window.SVG2S_CONVERT) { toast('Getting the converter ready. Click Copy again in a moment.'); loadConverter(); return false; }
+    const s = SIZES[size] || SIZES.M;
+    const [, , w, h] = ic.vb;
+    const bw = w >= h ? s : s * w / h, bh = h >= w ? s : s * h / w;
+    let bundle;
+    try {
+      bundle = SVG2S_CONVERT.buildClipBundleAt([new TextEncoder().encode(svgFor(ic, color))], (SLIDE_W - bw) / 2, (SLIDE_H - bh) / 2, bw, bh);
+    } catch (e) { toast('This icon could not be converted. Download the SVG instead.'); return false; }
+    const ok = writeClipboard(bundle);
+    if (ok) {
+      const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+      toast(`Copied. Click your slide and press <kbd>${mac ? '⌘' : 'Ctrl'}</kbd>+<kbd>V</kbd>.` + (ic.credit ? ' Add the credit line too.' : ''), 5000);
+      track('icon_copy', { icon_set: ic.set, icon_name: ic.name });
+    } else toast('Your browser blocked the copy. Try again, or download the SVG.');
+    return ok;
+  }
+  async function copyText(text, msg) {
+    try { await navigator.clipboard.writeText(text); toast(msg); } catch (_) { writeClipboard({ 'text/plain': text }) && toast(msg); }
+  }
+  let toastT;
+  function toast(html, ms = 2600) {
+    let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.append(t); }
+    t.innerHTML = html; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, ms);
+  }
+
+  // ---------------------------------------------------------------- actions (tray and icon page)
+  function actions(host, ic) {
+    const recolor = !ic.palette && ic.body.includes('currentColor');
+    let color = '#000000', size = 'M';
+    host.innerHTML = `<div class="acts">
+      ${recolor ? `<div class="row"><span class="lbl">Colour</span>${SWATCHES.map((c) => `<button class="sw" style="background:${c}" data-c="${c}" aria-label="Colour ${c}" aria-pressed="${c === color}"></button>`).join('')}
+        <label class="sw pick" aria-label="Pick a colour"><input type="color" value="#000000"></label></div>` : ''}
+      <div class="row"><span class="lbl">Size</span><span class="seg">${Object.keys(SIZES).map((k) => `<button data-s="${k}" aria-pressed="${k === size}">${{ S: 'Small', M: 'Medium', L: 'Large' }[k]}</button>`).join('')}</span></div>
+      <button class="go" data-a="copy">Copy for Slides</button>
+      <p class="hint">Then click your slide and paste. It lands as editable shapes.</p>
+      <div class="sub"><button data-a="svg">Copy SVG</button><a data-a="dl" href="/icons/${encodeURIComponent(ic.set)}/${encodeURIComponent(ic.name)}.svg?download=1" rel="nofollow">Download SVG</a></div>
+    </div>`;
+    const preview = (c) => document.querySelectorAll(`[data-pv="${CSS.escape(ic.set + ':' + ic.name)}"] svg, .ipage[data-k="${CSS.escape(ic.set + ':' + ic.name)}"] .ipv svg`).forEach((s) => { s.style.color = c; });
+    host.addEventListener('click', (e) => {
+      const b = e.target.closest('button,a'); if (!b) return;
+      if (b.dataset.c) { color = b.dataset.c; host.querySelectorAll('.sw[data-c]').forEach((x) => x.setAttribute('aria-pressed', x === b)); preview(color); }
+      else if (b.dataset.s) { size = b.dataset.s; host.querySelectorAll('[data-s]').forEach((x) => x.setAttribute('aria-pressed', x === b)); }
+      else if (b.dataset.a === 'copy') copyForSlides(ic, recolor ? color : null, size);
+      else if (b.dataset.a === 'svg') { copyText(svgFor(ic, recolor ? color : null), 'SVG code copied.'); track('icon_copy_svg', { icon_set: ic.set, icon_name: ic.name }); }
+      else if (b.dataset.a === 'dl') { b.href = b.href.replace(/(&color=[0-9a-f]{6})?$/i, recolor ? '&color=' + color.slice(1) : ''); track('icon_download', { icon_set: ic.set, icon_name: ic.name }); }
+    });
+    const pick = host.querySelector('input[type=color]');
+    if (pick) pick.addEventListener('input', () => { color = pick.value; host.querySelectorAll('.sw[data-c]').forEach((x) => x.setAttribute('aria-pressed', false)); preview(color); });
+    loadConverter();
+  }
+
+  // ---------------------------------------------------------------- tray
+  const tray = $('#tray');
+  let trayKey = null, listUrl = null;
+  async function openTray(set, name, push = true) {
+    if (!tray) return;
+    const key = set + ':' + name;
+    trayKey = key;
+    document.querySelectorAll('.ic.on').forEach((x) => x.classList.remove('on'));
+    document.querySelector(`.ic[data-k="${CSS.escape(key)}"]`)?.classList.add('on');
+    if (push) { if (!location.pathname.match(/^\/icons\/[^/]+\/[^/]+$/)) listUrl = location.pathname + location.search; history.pushState({ tray: key }, '', `/icons/${set}/${name}`); }
+    tray.hidden = false;
+    tray.innerHTML = '<p class="src">Loading…</p>';
+    let ic;
+    try { ic = await (await fetch(`/api/icons/icon/${encodeURIComponent(set)}/${encodeURIComponent(name)}`)).json(); } catch (_) { tray.innerHTML = '<p>Could not load this icon.</p>'; return; }
+    if (trayKey !== key) return;
+    const [l, t, w, h] = ic.vb;
+    const pretty = name.replace(/[-_]+/g, ' ');
+    tray.innerHTML = `<button class="x" aria-label="Close">×</button>
+      <h2>${esc(pretty)}</h2>
+      <p class="src"><a href="/icons/${esc(set)}">${esc(ic.set_name)}</a> · ${ic.license_url ? `<a href="${esc(ic.license_url)}" rel="nofollow noopener" target="_blank">${esc(ic.license_title)}</a>` : esc(ic.license_title)}${ic.kind === 'brand' ? ' · logo' : ''}</p>
+      <div class="pv" data-pv="${esc(key)}"><svg viewBox="${l} ${t} ${w} ${h}" aria-hidden="true">${ic.body}</svg></div>
+      <div class="ta"></div>
+      <p class="credit${ic.credit ? ' req' : ''}"><span>${ic.credit ? 'Credit required' : 'Credit (optional)'}</span><code>${esc(ic.credit_line)}</code><button data-a="credit">Copy credit line</button></p>
+      ${ic.kind === 'brand' ? '<p class="hint">A logo or other mark: the licence covers the drawing, and the mark belongs to its owner.</p>' : ''}
+      <a class="more" href="/icons/${esc(set)}/${esc(name)}">Open icon page →</a>`;
+    actions(tray.querySelector('.ta'), ic);
+    tray.querySelector('.x').onclick = () => closeTray();
+    tray.querySelector('[data-a=credit]').onclick = () => { copyText(ic.credit_line, 'Credit line copied.'); track('icon_copy_credit', { icon_set: set }); };
+    tray.querySelector('.go')?.focus({ preventScroll: true });
+    track('icon_open', { icon_set: set, icon_name: name });
+  }
+  function closeTray(pop = false) {
+    if (!tray || tray.hidden) return;
+    tray.hidden = true; trayKey = null;
+    document.querySelectorAll('.ic.on').forEach((x) => x.classList.remove('on'));
+    if (!pop) history.pushState({}, '', listUrl || '/icons');
+  }
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeTray(); });
+  addEventListener('popstate', () => {
+    const m = location.pathname.match(/^\/icons\/([^/]+)\/([^/]+)$/);
+    if (m && $('#ib')) openTray(m[1], decodeURIComponent(m[2]), false); else closeTray(true);
+  });
+
+  // ---------------------------------------------------------------- browser
+  const ib = $('#ib');
+  if (ib) {
+    const fixed = JSON.parse(ib.dataset.state || '{}');
+    const P = new URLSearchParams(location.search);
+    const st = { q: P.get('q') || '', style: P.get('style') || '', kind: P.get('kind') || '', licence: P.get('licence') || '',
+      set: fixed.set || P.get('set') || '', collection: P.get('collection') || '', sort: P.get('sort') || '' };
+    const grid = $('#ib-grid'), more = $('#ib-more'), count = $('#ib-count'), filters = $('#ib-filters'), q = $('#ib-q');
+    q.value = st.q;
+    let page = 0, total = 0, busy = false, seq = 0, setNames = {};
+    fetch('/api/icons/sets').then((r) => r.json()).then((s) => { s.forEach((x) => { setNames[x.prefix] = x; }); }).catch(() => {});
+
+    const tile = (it) => {
+      const [l, t, w, h] = it.vb;
+      return `<a class="ic" href="/icons/${esc(it.set)}/${esc(it.name)}" data-k="${esc(it.set + ':' + it.name)}" title="${esc(it.name)} (${esc(it.set)})"><svg viewBox="${l} ${t} ${w} ${h}" aria-hidden="true">${it.body}</svg><span>${esc(it.name)}</span></a>`;
+    };
+    function syncUrl() {
+      if (trayKey) return;
+      const u = new URLSearchParams();
+      for (const k of ['q', 'style', 'kind', 'licence', 'collection', 'sort']) if (st[k]) u.set(k, st[k]);
+      if (st.set && !fixed.set) u.set('set', st.set);
+      const s = u.toString();
+      history.replaceState(history.state, '', location.pathname + (s ? '?' + s : ''));
+    }
+    function renderFilters(f) {
+      const chips = (key, vals) => vals.map(([v, label]) => {
+        const n = f ? (f[key === 'licence' ? 'credit' : key] || {})[key === 'licence' ? (v === 'credit' ? '1' : '0') : v] : null;
+        const on = st[key].split(',').includes(v);
+        return `<button class="chip" data-f="${key}" data-v="${v}" aria-pressed="${on}"${!on && n === 0 ? ' disabled' : ''}>${label}${n != null ? ` <small>${n.toLocaleString()}</small>` : ''}</button>`;
+      }).join('');
+      const setOpts = f && f.set ? Object.entries(f.set) : [];
+      const cols = f && f.collection ? Object.entries(f.collection) : [];
+      filters.innerHTML =
+        `<div class="fg"><b>Style</b>${chips('style', Object.entries(LABELS.style))}</div>` +
+        `<div class="fg"><b>Type</b>${chips('kind', Object.entries(LABELS.kind))}</div>` +
+        `<div class="fg"><b>Licence</b>${chips('licence', [['no-credit', 'No credit needed'], ['credit', 'Credit required']])}</div>` +
+        `<div class="fg">${fixed.set ? '' : `<select class="fsel" data-f="set" aria-label="Icon set"><option value="">All sets</option>${
+          (st.set && !setOpts.some(([k]) => k === st.set) ? [[st.set, null]] : []).concat(setOpts).map(([k, n]) => `<option value="${esc(k)}"${k === st.set ? ' selected' : ''}>${esc(setNames[k]?.name || k)}${n != null ? ` (${n.toLocaleString()})` : ''}</option>`).join('')}</select>`}
+          <select class="fsel" data-f="collection" aria-label="Collection"><option value="">All collections</option>${cols.map(([k, n]) => `<option value="${esc(k)}"${k === st.collection ? ' selected' : ''}>${esc(k)} (${n.toLocaleString()})</option>`).join('')}</select>
+          <select class="fsel" data-f="sort" aria-label="Sort"><option value="">Best match</option><option value="name"${st.sort === 'name' ? ' selected' : ''}>A to Z</option><option value="set"${st.sort === 'set' ? ' selected' : ''}>By set</option></select>
+          ${['style', 'kind', 'licence', 'collection', 'sort'].some((k) => st[k]) || (st.set && !fixed.set) ? '<button class="clear" data-f="clear">Clear filters</button>' : ''}</div>`;
+    }
+    async function load(reset) {
+      const my = ++seq;
+      if (reset) { page = 0; }
+      busy = true;
+      const u = new URLSearchParams({ q: st.q, style: st.style, kind: st.kind, licence: st.licence, set: st.set, collection: st.collection, sort: st.sort, page, facets: reset ? 1 : 0 });
+      let d;
+      try { d = await (await fetch('/api/icons/search?' + u)).json(); } catch (_) { busy = false; return; }
+      if (my !== seq) return;
+      busy = false;
+      if (reset) {
+        total = d.total; grid.innerHTML = '';
+        renderFilters(d.facets);
+        count.textContent = total ? `${total.toLocaleString()} icon${total === 1 ? '' : 's'}${st.q ? ` for “${st.q}”` : ''}` : '';
+        if (!total) grid.innerHTML = `<p class="ib-empty">No icons match${st.q ? ` “${esc(st.q)}”` : ''}. Try fewer words or clear a filter.</p>`;
+        if (st.q) track('icon_search', { search_term: st.q, results: total });
+      }
+      grid.insertAdjacentHTML('beforeend', d.items.map(tile).join(''));
+      if (trayKey) document.querySelector(`.ic[data-k="${CSS.escape(trayKey)}"]`)?.classList.add('on');
+      const shown = grid.querySelectorAll('.ic').length;
+      more.innerHTML = shown < total ? `<button type="button">Show more (${(total - shown).toLocaleString()} left)</button>` : '';
+    }
+    let qt;
+    q.addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(() => { st.q = q.value.trim(); syncUrl(); load(true); }, 220); });
+    filters.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-f]'); if (!b || b.tagName === 'SELECT') return;
+      if (b.dataset.f === 'clear') { for (const k of ['style', 'kind', 'licence', 'collection', 'sort']) st[k] = ''; if (!fixed.set) st.set = ''; }
+      else {
+        const k = b.dataset.f, v = b.dataset.v;
+        const cur = new Set(st[k].split(',').filter(Boolean));
+        if (k === 'licence') st[k] = cur.has(v) ? '' : v;
+        else { cur.has(v) ? cur.delete(v) : cur.add(v); st[k] = [...cur].join(','); }
+      }
+      syncUrl(); load(true);
+    });
+    filters.addEventListener('change', (e) => { const s = e.target.closest('select[data-f]'); if (!s) return; st[s.dataset.f] = s.value; syncUrl(); load(true); });
+    more.addEventListener('click', () => { if (!busy) { page++; load(false); } });
+    new IntersectionObserver((es) => { if (es[0].isIntersecting && !busy && more.querySelector('button') && page < 30) { page++; load(false); } }, { rootMargin: '600px' }).observe(more);
+    grid.addEventListener('click', (e) => {
+      const a = e.target.closest('.ic'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault(); const [s, n] = a.dataset.k.split(/:(.*)/); openTray(s, n);
+    });
+    // Server-rendered tiles are already in the grid; replace them with a live, filterable list.
+    load(true);
+    if (location.pathname.split('/').length === 4) { const [, , s, n] = location.pathname.split('/'); openTray(s, decodeURIComponent(n), false); }
+  }
+
+  // ---------------------------------------------------------------- icon page
+  const ip = $('.ipage');
+  if (ip) {
+    const [set, name] = ip.dataset.k.split(/:(.*)/);
+    fetch(`/api/icons/icon/${encodeURIComponent(set)}/${encodeURIComponent(name)}`).then((r) => r.json()).then((ic) => {
+      actions($('#ipactions'), ic);
+      const c = $('#credit');
+      if (c) { const b = document.createElement('button'); b.textContent = 'Copy credit line'; b.onclick = () => copyText(ic.credit_line, 'Credit line copied.'); c.after(b); c.parentElement.classList.toggle('req', ic.credit); }
+    });
+  }
+})();

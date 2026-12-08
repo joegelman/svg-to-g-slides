@@ -951,10 +951,10 @@ def main():
               f"# Documentation: {C.SITE}/docs",
               f"# Plain-text index for agents: {C.SITE}/llms.txt (every page also answers at <url>.md)",
               "User-agent: *", "Allow: /",
-              "Disallow: /cleanup", "Disallow: /insert-svg-clip", "Disallow: /insert-svg-clip-at", "Disallow: /static/_lobby/", ""]
+              "Disallow: /cleanup", "Disallow: /insert-svg-clip", "Disallow: /insert-svg-clip-at", "Disallow: /static/_lobby/", "Disallow: /static/_icons/", ""]
     for b in bots:
         robots += [f"User-agent: {b}", "Allow: /", ""]
-    robots += [f"Sitemap: {C.SITE}/sitemap.xml", ""]
+    robots += [f"Sitemap: {C.SITE}/sitemap.xml", f"Sitemap: {C.SITE}/sitemap-icons.xml", ""]
     (STATIC / "robots.txt").write_text("\n".join(robots))
 
     # 7. llms.txt / llms-full.txt

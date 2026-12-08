@@ -1,0 +1,8290 @@
+{
+ "material-symbols": {
+  "name": "Material Symbols",
+  "license": "Apache-2.0",
+  "total": 15816,
+  "palette": false,
+  "category": "Material",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9496110591178224,
+  "ms": 0.5966666666674427,
+  "worst": [
+   [
+    "badminton-outline",
+    0.9016712009327633,
+    0.30000000004656613,
+    ""
+   ],
+   [
+    "draft-orders",
+    0.9175112612612613,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "blender-outline-rounded",
+    0.9180363795748411,
+    0.2999999999301508,
+    ""
+   ]
+  ]
+ },
+ "material-symbols-light": {
+  "name": "Material Symbols Light",
+  "license": "Apache-2.0",
+  "total": 15881,
+  "palette": false,
+  "category": "Material",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9356565125842677,
+  "ms": 0.2699999999992239,
+  "worst": [
+   [
+    "computer-outline-sharp",
+    0.8010393466963622,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "checklist-rtl-rounded",
+    0.8336673346693386,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "mobile-theft-outline-rounded",
+    0.8570729319627998,
+    0.30000000004656613,
+    ""
+   ]
+  ]
+ },
+ "ic": {
+  "name": "Google Material Icons",
+  "license": "Apache-2.0",
+  "total": 10955,
+  "palette": false,
+  "category": "Material",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9479242844396721,
+  "ms": 0.3333333333333333,
+  "worst": [
+   [
+    "sharp-cabin",
+    0.8851978505129457,
+    0.8000000000465661,
+    ""
+   ],
+   [
+    "baseline-east",
+    0.8952057700466695,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "round-radio-button-unchecked",
+    0.8958652373660031,
+    0.5,
+    ""
+   ]
+  ]
+ },
+ "mdi": {
+  "name": "Material Design Icons",
+  "license": "Apache-2.0",
+  "total": 7447,
+  "palette": false,
+  "category": "Material",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9505315420027539,
+  "ms": 0.25333333333255725,
+  "worst": [
+   [
+    "printer-pos-alert-outline",
+    0.8932893289328933,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "tag-arrow-left-outline",
+    0.8971494607087828,
+    0.2000000000698492,
+    ""
+   ],
+   [
+    "arrow-bottom-left-thin-circle-outline",
+    0.9087858450274557,
+    0.09999999997671694,
+    ""
+   ]
+  ]
+ },
+ "mdi-light": {
+  "name": "Material Design Light",
+  "license": "Apache-2.0",
+  "total": 284,
+  "palette": false,
+  "category": "Material",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.8829985941267267,
+  "ms": 0.25333333333255725,
+  "worst": [
+   [
+    "format-underline",
+    0.7962962962962963,
+    0.2999999999301508,
+    ""
+   ],
+   [
+    "refresh",
+    0.8056351480420249,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "bullhorn",
+    0.8156216790648246,
+    0.2000000000698492,
+    ""
+   ]
+  ]
+ },
+ "line-md": {
+  "name": "Material Line Icons",
+  "license": "MIT",
+  "total": 1218,
+  "palette": false,
+  "category": "Material",
+  "n": 30,
+  "ok": 2,
+  "fail": 0,
+  "mean": 0.3372762040580086,
+  "ms": 22.369999999999223,
+  "worst": [
+   [
+    "volume-minus",
+    0.1408689110400602,
+    6.099999999976717,
+    ""
+   ],
+   [
+    "minus-circle",
+    0.14120524794307315,
+    7.199999999953434,
+    ""
+   ],
+   [
+    "menu-unfold-right",
+    0.15350269438029254,
+    4.199999999953434,
+    ""
+   ]
+  ]
+ },
+ "solar": {
+  "name": "Solar",
+  "license": "CC-BY-4.0",
+  "total": 10152,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9007157418650841,
+  "ms": 10.820000000003104,
+  "worst": [
+   [
+    "sad-square-linear",
+    0.8381281166091292,
+    36.59999999997672,
+    ""
+   ],
+   [
+    "4k-linear",
+    0.8426966292134831,
+    16.79999999993015,
+    ""
+   ],
+   [
+    "text-selection-linear",
+    0.8463777490297542,
+    26.70000000006985,
+    ""
+   ]
+  ]
+ },
+ "tabler": {
+  "name": "Tabler Icons",
+  "license": "MIT",
+  "total": 6898,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9300181336843747,
+  "ms": 41.53333333333333,
+  "worst": [
+   [
+    "coin-rupee",
+    0.8145139453019226,
+    16.300000000046566,
+    ""
+   ],
+   [
+    "box-model-2-off",
+    0.8807260155574762,
+    11.5,
+    ""
+   ],
+   [
+    "square-rounded-letter-z",
+    0.9009983361064892,
+    8.5,
+    ""
+   ]
+  ]
+ },
+ "iconoven": {
+  "name": "IconOven",
+  "license": "MIT",
+  "total": 18236,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.9160747532877304,
+  "ms": 13.966666666666667,
+  "worst": [
+   [
+    "store-minus-sharp",
+    0.7867442448773083,
+    1.8000000000465661,
+    ""
+   ],
+   [
+    "video-loop",
+    0.8440665701881331,
+    11.900000000023283,
+    ""
+   ],
+   [
+    "ghost",
+    0.8746584699453552,
+    16.5,
+    ""
+   ]
+  ]
+ },
+ "coolicons": {
+  "name": "coolicons",
+  "license": "MIT",
+  "total": 28770,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.938369053869939,
+  "ms": 11.556666666665114,
+  "worst": [
+   [
+    "letter-w-round",
+    0.8643473570658037,
+    5,
+    ""
+   ],
+   [
+    "chart-pyramid-sharp",
+    0.8792787286063569,
+    3,
+    ""
+   ],
+   [
+    "list-check-duocolor",
+    0.895385587863464,
+    2.8999999999068677,
+    ""
+   ]
+  ]
+ },
+ "iconaut": {
+  "name": "Iconaut",
+  "license": "MIT",
+  "total": 6888,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9563914748241553,
+  "ms": 9.856666666665115,
+  "worst": [
+   [
+    "list-x-duotone",
+    0.8998946259220232,
+    0.2999999999301508,
+    ""
+   ],
+   [
+    "chevron-right",
+    0.9027450980392157,
+    2.300000000046566,
+    ""
+   ],
+   [
+    "check-circle",
+    0.9150076569678407,
+    11.399999999906868,
+    ""
+   ]
+  ]
+ },
+ "boxicons": {
+  "name": "Boxicons",
+  "license": "MIT",
+  "total": 3768,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9482736229762069,
+  "ms": 0.13333333332945282,
+  "worst": [
+   [
+    "stopwatch",
+    0.9036106750392464,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "gallery-horizontal",
+    0.912665752171925,
+    0,
+    ""
+   ],
+   [
+    "text-height",
+    0.9195187165775401,
+    0.09999999997671694,
+    ""
+   ]
+  ]
+ },
+ "mingcute": {
+  "name": "MingCute Icon",
+  "license": "Apache-2.0",
+  "total": 4526,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.940688072236906,
+  "ms": 0.36666666666666664,
+  "worst": [
+   [
+    "git-compare-2-fill",
+    0.8631168107053248,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "blessing-line",
+    0.9038929440389294,
+    0.5999999999767169,
+    ""
+   ],
+   [
+    "triumphal-arch-line",
+    0.9044044044044044,
+    0.2999999999301508,
+    ""
+   ]
+  ]
+ },
+ "keyline-icons": {
+  "name": "Keyline Icons",
+  "license": "MIT",
+  "total": 19432,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9603999438710237,
+  "ms": 6.369999999999224,
+  "worst": [
+   [
+    "scan-zap-two-tone",
+    0.9002538991657599,
+    6.800000000046566,
+    ""
+   ],
+   [
+    "squares-unite-sharp",
+    0.9065448113207547,
+    1.8000000000465661,
+    ""
+   ],
+   [
+    "type-height-sharp",
+    0.9149258250075689,
+    2.099999999976717,
+    ""
+   ]
+  ]
+ },
+ "ri": {
+  "name": "Remix Icon",
+  "license": "Apache-2.0",
+  "total": 3188,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9459151115887203,
+  "ms": 0.1600000000015522,
+  "worst": [
+   [
+    "dribbble-fill",
+    0.9068767908309455,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "information-line",
+    0.9075067024128687,
+    0.2000000000698492,
+    ""
+   ],
+   [
+    "moon-clear-line",
+    0.9080627508208683,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "mynaui": {
+  "name": "Myna UI Icons",
+  "license": "MIT",
+  "total": 2622,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9389746797847247,
+  "ms": 6.876666666668219,
+  "worst": [
+   [
+    "grip-horizontal-solid",
+    0.864908503767492,
+    0.2999999999301508,
+    ""
+   ],
+   [
+    "check",
+    0.886039886039886,
+    3.400000000023283,
+    ""
+   ],
+   [
+    "link-two",
+    0.8971596474045054,
+    5.099999999976717,
+    ""
+   ]
+  ]
+ },
+ "andrsrxn": {
+  "name": "andrsrxn/icons",
+  "license": "MIT",
+  "total": 3317,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9729043601931533,
+  "ms": 21.27666666666822,
+  "worst": [
+   [
+    "cloud-sun-rain-wind",
+    0.9113320079522863,
+    16.70000000006985,
+    ""
+   ],
+   [
+    "draw-freehand",
+    0.9221486959906579,
+    20.300000000046566,
+    ""
+   ],
+   [
+    "topology",
+    0.9500393391030685,
+    17.5,
+    ""
+   ]
+  ]
+ },
+ "noviair-light": {
+  "name": "NoviAir Light",
+  "license": "CC-BY-4.0",
+  "total": 2001,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 27,
+  "fail": 0,
+  "mean": 0.8454783192235306,
+  "ms": 0.43666666666589055,
+  "worst": [
+   [
+    "cocktail-heart",
+    0.7780797101449275,
+    0.7999999999301508,
+    ""
+   ],
+   [
+    "bed-check",
+    0.7825688073394496,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "ambulance-clock",
+    0.787556904400607,
+    0.6999999999534339,
+    ""
+   ]
+  ]
+ },
+ "noviair": {
+  "name": "NoviAir",
+  "license": "CC-BY-4.0",
+  "total": 2001,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.8746690147506987,
+  "ms": 7.243333333334886,
+  "worst": [
+   [
+    "cookie-x",
+    0.8101807802093245,
+    8.5,
+    ""
+   ],
+   [
+    "clock-pause",
+    0.8224603914259087,
+    7.099999999976717,
+    ""
+   ],
+   [
+    "boxing-glove",
+    0.8296059637912673,
+    8.599999999976717,
+    ""
+   ]
+  ]
+ },
+ "griddy-icons": {
+  "name": "Griddy Icons",
+  "license": "MIT",
+  "total": 2010,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9379478291234693,
+  "ms": 0.2600000000015522,
+  "worst": [
+   [
+    "arrow-down",
+    0.846030042918455,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "weight",
+    0.8724202626641651,
+    0.30000000004656613,
+    ""
+   ],
+   [
+    "circle",
+    0.875691997986915,
+    0,
+    ""
+   ]
+  ]
+ },
+ "iconamoon": {
+  "name": "IconaMoon",
+  "license": "CC-BY-4.0",
+  "total": 1781,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 27,
+  "fail": 0,
+  "mean": 0.921579680701319,
+  "ms": 5.080000000000776,
+  "worst": [
+   [
+    "screen-full-thin",
+    0.7483636363636363,
+    6.900000000023283,
+    ""
+   ],
+   [
+    "delivery-fast-thin",
+    0.777199826614651,
+    1.5,
+    ""
+   ],
+   [
+    "dislike-thin",
+    0.7997231195200738,
+    0.9000000000232831,
+    ""
+   ]
+  ]
+ },
+ "iconoir": {
+  "name": "Iconoir",
+  "license": "MIT",
+  "total": 1671,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9121857280154525,
+  "ms": 12.353333333332557,
+  "worst": [
+   [
+    "copyright",
+    0.867528991971454,
+    10.099999999976717,
+    ""
+   ],
+   [
+    "emoji-look-up",
+    0.868668758404303,
+    21.099999999976717,
+    ""
+   ],
+   [
+    "fingerprint",
+    0.8726899383983573,
+    11,
+    ""
+   ]
+  ]
+ },
+ "lucide": {
+  "name": "Lucide",
+  "license": "ISC",
+  "total": 2181,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9372999697821967,
+  "ms": 93.15333333333255,
+  "worst": [
+   [
+    "grip",
+    0.8844393592677345,
+    1832.2999999999302,
+    ""
+   ],
+   [
+    "audio-waveform",
+    0.8930673642903859,
+    18.899999999906868,
+    ""
+   ],
+   [
+    "panel-top-dashed",
+    0.8979814511729405,
+    6,
+    ""
+   ]
+  ]
+ },
+ "lucide-extended": {
+  "name": "Lucide Extended",
+  "license": "ISC",
+  "total": 3108,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9765980575395585,
+  "ms": 11.95000000000388,
+  "worst": [
+   [
+    "vegan-filled",
+    0.947037484885127,
+    1.3999999999068677,
+    ""
+   ],
+   [
+    "panel-left-close-duotone",
+    0.9472702611054595,
+    10.300000000046566,
+    ""
+   ],
+   [
+    "square-stack-duotone",
+    0.9497615262321145,
+    17.900000000023283,
+    ""
+   ]
+  ]
+ },
+ "lucide-lab": {
+  "name": "Lucide Lab",
+  "license": "ISC",
+  "total": 373,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9353956659639232,
+  "ms": 22.79000000000233,
+  "worst": [
+   [
+    "bra-sports",
+    0.8888888888888888,
+    6.099999999976717,
+    ""
+   ],
+   [
+    "vest",
+    0.9048904890489049,
+    11,
+    ""
+   ],
+   [
+    "pound-sterling-square",
+    0.9052352551358516,
+    12.400000000023283,
+    ""
+   ]
+  ]
+ },
+ "uil": {
+  "name": "Unicons",
+  "license": "Apache-2.0",
+  "total": 1215,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9283530675542444,
+  "ms": 0.2633333333341094,
+  "worst": [
+   [
+    "border-bottom",
+    0.8900316455696202,
+    0.39999999990686774,
+    ""
+   ],
+   [
+    "border-left",
+    0.8958003169572107,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "ellipsis-v",
+    0.8969450101832994,
+    0.09999999997671694,
+    ""
+   ]
+  ]
+ },
+ "tdesign": {
+  "name": "TDesign Icons",
+  "license": "MIT",
+  "total": 2358,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9434629220552258,
+  "ms": 3.346666666667443,
+  "worst": [
+   [
+    "add",
+    0.8444444444444444,
+    0.5,
+    ""
+   ],
+   [
+    "mirror",
+    0.8761091028590207,
+    1.2999999999301508,
+    ""
+   ],
+   [
+    "move",
+    0.9,
+    2.5,
+    ""
+   ]
+  ]
+ },
+ "si": {
+  "name": "Sargam Icons",
+  "license": "MIT",
+  "total": 1299,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9443669176143786,
+  "ms": 6.9,
+  "worst": [
+   [
+    "zoom-out-line",
+    0.8437236731255265,
+    5.099999999976717,
+    ""
+   ],
+   [
+    "more-muted-vert-circle-line",
+    0.8573581115017579,
+    5.699999999953434,
+    ""
+   ],
+   [
+    "arrow-upward-circle-line",
+    0.8745372274784039,
+    7.400000000023283,
+    ""
+   ]
+  ]
+ },
+ "majesticons": {
+  "name": "Majesticons",
+  "license": "MIT",
+  "total": 760,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9407484784829353,
+  "ms": 20.956666666665114,
+  "worst": [
+   [
+    "search-text",
+    0.8768311488049345,
+    0.5999999999767169,
+    ""
+   ],
+   [
+    "divide",
+    0.88,
+    390.29999999993015,
+    ""
+   ],
+   [
+    "delete-bin-line",
+    0.8921974083264406,
+    7.700000000069849,
+    ""
+   ]
+  ]
+ },
+ "gg": {
+  "name": "css.gg",
+  "license": "MIT",
+  "total": 704,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9505296706897489,
+  "ms": 0.5000000000038806,
+  "worst": [
+   [
+    "info",
+    0.9050591327201051,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "presentation",
+    0.9153399039676523,
+    0.2000000000698492,
+    ""
+   ],
+   [
+    "search-found",
+    0.9162269129287599,
+    0.5,
+    ""
+   ]
+  ]
+ },
+ "flowbite": {
+  "name": "Flowbite Icons",
+  "license": "MIT",
+  "total": 751,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.9392339224222417,
+  "ms": 17.93666666666589,
+  "worst": [
+   [
+    "qr-code-outline",
+    0.7854299363057324,
+    20.70000000006985,
+    ""
+   ],
+   [
+    "cloud-meatball-outline",
+    0.8745519713261649,
+    18.20000000006985,
+    ""
+   ],
+   [
+    "wheat-exclamation-outline",
+    0.8842239185750637,
+    33.90000000002328,
+    ""
+   ]
+  ]
+ },
+ "vadivam": {
+  "name": "Vadivam",
+  "license": "MIT",
+  "total": 2070,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9366748314496223,
+  "ms": 13.103333333332557,
+  "worst": [
+   [
+    "corner-up-right",
+    0.9091348477525375,
+    7.400000000023283,
+    ""
+   ],
+   [
+    "text-quote",
+    0.9130959565479783,
+    4.200000000069849,
+    ""
+   ],
+   [
+    "keyboard-off",
+    0.9131548974943052,
+    22.70000000006985,
+    ""
+   ]
+  ]
+ },
+ "basil": {
+  "name": "Basil",
+  "license": "CC-BY-4.0",
+  "total": 493,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9225173780375876,
+  "ms": 0.3800000000007761,
+  "worst": [
+   [
+    "arrow-left-outline",
+    0.8316460442444694,
+    0.2000000000698492,
+    ""
+   ],
+   [
+    "collapse-solid",
+    0.8340807174887892,
+    0.5,
+    ""
+   ],
+   [
+    "plus-solid",
+    0.8469194312796209,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "pixelarticons": {
+  "name": "Pixelarticons",
+  "license": "MIT",
+  "total": 1036,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9294427560129186,
+  "ms": 0.22666666666433835,
+  "worst": [
+   [
+    "corner-down-left",
+    0.8930544593528019,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "section-minus",
+    0.894552723638181,
+    0.10000000009313226,
+    ""
+   ],
+   [
+    "letter-f-circle",
+    0.8963547334058759,
+    0.10000000009313226,
+    ""
+   ]
+  ]
+ },
+ "pixel": {
+  "name": "Pixel Icon",
+  "license": "CC-BY-4.0",
+  "total": 578,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9427729264889247,
+  "ms": 0.17666666666821887,
+  "worst": [
+   [
+    "disc",
+    0.8788363171355499,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "cart-add",
+    0.8836682705915653,
+    0,
+    ""
+   ],
+   [
+    "comment",
+    0.8838908112264514,
+    0.09999999997671694,
+    ""
+   ]
+  ]
+ },
+ "akar-icons": {
+  "name": "Akar Icons",
+  "license": "MIT",
+  "total": 454,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.954786892241689,
+  "ms": 7.919999999999224,
+  "worst": [
+   [
+    "text-align-left",
+    0.8912458918434419,
+    0.9000000000232831,
+    ""
+   ],
+   [
+    "oval",
+    0.9108910891089109,
+    2.199999999953434,
+    ""
+   ],
+   [
+    "triangle",
+    0.9198234645090106,
+    2,
+    ""
+   ]
+  ]
+ },
+ "proicons": {
+  "name": "ProIcons",
+  "license": "MIT",
+  "total": 544,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9145239429678578,
+  "ms": 8.340000000002329,
+  "worst": [
+   [
+    "text-align-center",
+    0.8554327808471455,
+    0.9000000000232831,
+    ""
+   ],
+   [
+    "arrow-down",
+    0.8662790697674418,
+    3.900000000023283,
+    ""
+   ],
+   [
+    "arrow-left",
+    0.8739989321943407,
+    3.199999999953434,
+    ""
+   ]
+  ]
+ },
+ "meteor-icons": {
+  "name": "Meteor Icons",
+  "license": "MIT",
+  "total": 409,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.9311580131656823,
+  "ms": 25.863333333334108,
+  "worst": [
+   [
+    "list",
+    0.7499235707734637,
+    1.1999999999534339,
+    ""
+   ],
+   [
+    "wave-lines",
+    0.8955277280858677,
+    2.700000000069849,
+    ""
+   ],
+   [
+    "ellipsis-vertical",
+    0.8996335504885994,
+    527.5999999999767,
+    ""
+   ]
+  ]
+ },
+ "prime": {
+  "name": "Prime Icons",
+  "license": "MIT",
+  "total": 313,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9095467811893143,
+  "ms": 0.2199999999992239,
+  "worst": [
+   [
+    "circle",
+    0.8375654977831519,
+    0.5,
+    ""
+   ],
+   [
+    "times-circle",
+    0.8386519534745005,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "arrow-circle-right",
+    0.8404004711425206,
+    0.30000000004656613,
+    ""
+   ]
+  ]
+ },
+ "circum": {
+  "name": "Circum Icons",
+  "license": "MPL-2.0",
+  "total": 288,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 26,
+  "fail": 0,
+  "mean": 0.853856223745123,
+  "ms": 0.25333333333255725,
+  "worst": [
+   [
+    "indent",
+    0.777988614800759,
+    0.2999999999301508,
+    ""
+   ],
+   [
+    "logout",
+    0.7840659340659341,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "view-board",
+    0.7874240800285817,
+    0.09999999997671694,
+    ""
+   ]
+  ]
+ },
+ "fe": {
+  "name": "Feather Icon",
+  "license": "MIT",
+  "total": 255,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9385481766887168,
+  "ms": 0.2100000000015522,
+  "worst": [
+   [
+    "brush",
+    0.8830043331728454,
+    0.2000000000698492,
+    ""
+   ],
+   [
+    "app-menu",
+    0.8919753086419753,
+    0.10000000009313226,
+    ""
+   ],
+   [
+    "smile-plus",
+    0.908615277293338,
+    0.30000000004656613,
+    ""
+   ]
+  ]
+ },
+ "eos-icons": {
+  "name": "EOS Icons",
+  "license": "MIT",
+  "total": 253,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9495028443294146,
+  "ms": 0.37333333333178115,
+  "worst": [
+   [
+    "service-instance-outlined",
+    0.8868144690781797,
+    0.30000000004656613,
+    ""
+   ],
+   [
+    "service-outlined",
+    0.9084024522178147,
+    0.39999999990686774,
+    ""
+   ],
+   [
+    "branch",
+    0.908641256910096,
+    0.30000000004656613,
+    ""
+   ]
+  ]
+ },
+ "bitcoin-icons": {
+  "name": "Bitcoin Icons",
+  "license": "MIT",
+  "total": 330,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 23,
+  "fail": 0,
+  "mean": 0.8671715270595567,
+  "ms": 76.41999999999534,
+  "worst": [
+   [
+    "node-0-connections-outline",
+    0.7373782108060231,
+    9.20000000006985,
+    ""
+   ],
+   [
+    "node-2-connections-outline",
+    0.7399594320486815,
+    424.5,
+    ""
+   ],
+   [
+    "node-3-connections-outline",
+    0.7406542056074766,
+    579.1999999999534,
+    ""
+   ]
+  ]
+ },
+ "humbleicons": {
+  "name": "Humbleicons",
+  "license": "MIT",
+  "total": 286,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9278770227356667,
+  "ms": 16.766666666666666,
+  "worst": [
+   [
+    "chevron-down",
+    0.8923371647509578,
+    0.8000000000465661,
+    ""
+   ],
+   [
+    "bell",
+    0.8963855421686747,
+    24.899999999906868,
+    ""
+   ],
+   [
+    "bell-off",
+    0.899883923389437,
+    39.90000000002328,
+    ""
+   ]
+  ]
+ },
+ "uim": {
+  "name": "Unicons Monochrome",
+  "license": "Apache-2.0",
+  "total": 298,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9666601551454022,
+  "ms": 0.32333333333566167,
+  "worst": [
+   [
+    "instagram",
+    0.8863757317722193,
+    0.39999999990686774,
+    ""
+   ],
+   [
+    "java-script",
+    0.904603068712475,
+    0.5,
+    ""
+   ],
+   [
+    "angle-double-left",
+    0.9238905495516211,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "uit": {
+  "name": "Unicons Thin Line",
+  "license": "Apache-2.0",
+  "total": 216,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.8706065777727182,
+  "ms": 0.26666666666666666,
+  "worst": [
+   [
+    "vector-square-alt",
+    0.753217259651779,
+    0.5,
+    ""
+   ],
+   [
+    "clock-three",
+    0.8029286150091519,
+    0.7999999999301508,
+    ""
+   ],
+   [
+    "left-indent-alt",
+    0.8140417457305503,
+    0.2999999999301508,
+    ""
+   ]
+  ]
+ },
+ "uis": {
+  "name": "Unicons Solid",
+  "license": "Apache-2.0",
+  "total": 190,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9572204183401846,
+  "ms": 0.32666666666821886,
+  "worst": [
+   [
+    "vector-square-alt",
+    0.8993945868945868,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "align-left-justify",
+    0.9193776520509194,
+    0.2999999999301508,
+    ""
+   ],
+   [
+    "analysis",
+    0.9233038348082596,
+    0.30000000004656613,
+    ""
+   ]
+  ]
+ },
+ "doodle-icons": {
+  "name": "Oreo Doodle Icons",
+  "license": "MIT",
+  "total": 204,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9158662545694766,
+  "ms": 14.996666666667442,
+  "worst": [
+   [
+    "ellipsis-vertical",
+    0.8678385416666666,
+    29.699999999953434,
+    ""
+   ],
+   [
+    "news",
+    0.8796522269676632,
+    14.699999999953434,
+    ""
+   ],
+   [
+    "notebook",
+    0.8818259385665529,
+    13.20000000006985,
+    ""
+   ]
+  ]
+ },
+ "mi": {
+  "name": "Mono Icons",
+  "license": "MIT",
+  "total": 180,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9338843826935934,
+  "ms": 0.32666666666821886,
+  "worst": [
+   [
+    "circle-help",
+    0.900203075137801,
+    0.39999999990686774,
+    ""
+   ],
+   [
+    "webcam",
+    0.9002370178840767,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "circle-check",
+    0.9002795899347623,
+    0.39999999990686774,
+    ""
+   ]
+  ]
+ },
+ "cuida": {
+  "name": "Cuida Icons",
+  "license": "Apache-2.0",
+  "total": 182,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9239372627648804,
+  "ms": 0.45666666666511446,
+  "worst": [
+   [
+    "paragraph-outline",
+    0.8783755926613069,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "weight-outline",
+    0.8904211703317182,
+    0.8000000000465661,
+    ""
+   ],
+   [
+    "alert-outline",
+    0.9024716098864396,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "weui": {
+  "name": "WeUI Icon",
+  "license": "MIT",
+  "total": 162,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 28,
+  "fail": 0,
+  "mean": 0.9074469027438117,
+  "ms": 0.18333333333333332,
+  "worst": [
+   [
+    "add2-outlined",
+    0.7759637188208617,
+    0.5999999999767169,
+    ""
+   ],
+   [
+    "info-outlined",
+    0.7964966512107161,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "more2-outlined",
+    0.8159703860391327,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "duo-icons": {
+  "name": "Duoicons",
+  "license": "MIT",
+  "total": 91,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9784690434885557,
+  "ms": 0.3199999999992239,
+  "worst": [
+   [
+    "smartwatch",
+    0.9462589073634204,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "app",
+    0.9492816091954023,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "computer-camera-off",
+    0.952157750121222,
+    0.2000000000698492,
+    ""
+   ]
+  ]
+ },
+ "svg-spinners": {
+  "name": "SVG Spinners",
+  "license": "MIT",
+  "total": 46,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 5,
+  "fail": 8,
+  "mean": 0.30785960259745715,
+  "ms": 0.5233333333317811,
+  "worst": [
+   [
+    "pulse",
+    0.0,
+    0.5,
+    "no shapes"
+   ],
+   [
+    "pulse-rings-2",
+    0.0,
+    0.5999999999767169,
+    "blank"
+   ],
+   [
+    "wifi",
+    0.0,
+    0.2999999999301508,
+    "no shapes"
+   ]
+  ]
+ },
+ "iconmind": {
+  "name": "IconMind",
+  "license": "MIT",
+  "total": 31722,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9610423525464903,
+  "ms": 38.239999999998446,
+  "worst": [
+   [
+    "arrow-down-outline-thin",
+    0.8815984213122842,
+    1.1999999999534339,
+    ""
+   ],
+   [
+    "write-ahead-log-outline-thin",
+    0.8867816091954023,
+    13.400000000023283,
+    ""
+   ],
+   [
+    "slowly-changing-dimension-outline-thin",
+    0.896381209260508,
+    52.59999999997672,
+    ""
+   ]
+  ]
+ },
+ "uix": {
+  "name": "UIX Icons Regular",
+  "license": "MIT",
+  "total": 23322,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9158256318363306,
+  "ms": 75.9866666666659,
+  "worst": [
+   [
+    "settings-alert",
+    0.8629629629629629,
+    61.20000000006985,
+    ""
+   ],
+   [
+    "mood-sunny",
+    0.8671079429735234,
+    10.199999999953434,
+    ""
+   ],
+   [
+    "points-expire",
+    0.8752591568762957,
+    327.69999999995343,
+    ""
+   ]
+  ]
+ },
+ "uix-sharp": {
+  "name": "UIX Icons Sharp",
+  "license": "MIT",
+  "total": 23322,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9177075199884538,
+  "ms": 5.369999999999224,
+  "worst": [
+   [
+    "auto-attendant",
+    0.85,
+    4.199999999953434,
+    ""
+   ],
+   [
+    "volume-medium",
+    0.8602771362586605,
+    1.900000000023283,
+    ""
+   ],
+   [
+    "contract-draft",
+    0.8772418058132344,
+    31.699999999953434,
+    ""
+   ]
+  ]
+ },
+ "uix-solid": {
+  "name": "UIX Icons Solid",
+  "license": "MIT",
+  "total": 23322,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9425625185369912,
+  "ms": 0.4166666666666667,
+  "worst": [
+   [
+    "allowlist",
+    0.8638516179952644,
+    0.5,
+    ""
+   ],
+   [
+    "breadcrumb-collapsed",
+    0.8798228969006958,
+    0.39999999990686774,
+    ""
+   ],
+   [
+    "bullet",
+    0.8965696465696466,
+    0.30000000004656613,
+    ""
+   ]
+  ]
+ },
+ "kineticons": {
+  "name": "Kineticons",
+  "license": "MIT",
+  "total": 8550,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 27,
+  "fail": 0,
+  "mean": 0.9189660310496123,
+  "ms": 16.419999999999224,
+  "worst": [
+   [
+    "bike-filled",
+    0.7459006724076914,
+    0.30000000004656613,
+    ""
+   ],
+   [
+    "margin-horizontal-filled",
+    0.7674884982894892,
+    0.2000000000698492,
+    ""
+   ],
+   [
+    "album-filled",
+    0.7953138815207781,
+    9.400000000023283,
+    ""
+   ]
+  ]
+ },
+ "withicons": {
+  "name": "with icons",
+  "license": "MIT",
+  "total": 7000,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.930820473383619,
+  "ms": 15.206666666661233,
+  "worst": [
+   [
+    "ungroup-engrave",
+    0.8346621905161561,
+    16.400000000023283,
+    ""
+   ],
+   [
+    "martini-blueprint",
+    0.8427906976744186,
+    18.79999999993015,
+    ""
+   ],
+   [
+    "pencil-ruler-sketch",
+    0.844475138121547,
+    116.59999999997672,
+    ""
+   ]
+  ]
+ },
+ "reicon": {
+  "name": "Reicon",
+  "license": "MIT",
+  "total": 6572,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9262943605780155,
+  "ms": 2.919999999999224,
+  "worst": [
+   [
+    "hashtag",
+    0.8568366909558508,
+    0.30000000004656613,
+    ""
+   ],
+   [
+    "circle-arrow-right2",
+    0.8576692768309535,
+    0.10000000009313226,
+    ""
+   ],
+   [
+    "home8",
+    0.8582412301777992,
+    5.5,
+    ""
+   ]
+  ]
+ },
+ "hugeicons": {
+  "name": "Huge Icons",
+  "license": "MIT",
+  "total": 6114,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.8984272803488966,
+  "ms": 25.03666666666589,
+  "worst": [
+   [
+    "news-01",
+    0.8514717796381313,
+    20.699999999953434,
+    ""
+   ],
+   [
+    "trending-up-down",
+    0.8563458856345886,
+    11.099999999976717,
+    ""
+   ],
+   [
+    "camera-automatically-01",
+    0.8642015706806283,
+    75.79999999993015,
+    ""
+   ]
+  ]
+ },
+ "lets-icons": {
+  "name": "Lets Icons",
+  "license": "CC-BY-4.0",
+  "total": 1528,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 27,
+  "fail": 0,
+  "mean": 0.8720838463791692,
+  "ms": 4.253333333332558,
+  "worst": [
+   [
+    "folder-file-duotone-line",
+    0.2631293402777778,
+    0.2999999999301508,
+    ""
+   ],
+   [
+    "copy-alt",
+    0.5087366630586052,
+    13.400000000023283,
+    ""
+   ],
+   [
+    "chield",
+    0.5667800935772012,
+    7.199999999953434,
+    ""
+   ]
+  ]
+ },
+ "streamline-ultimate": {
+  "name": "Ultimate free icons",
+  "license": "CC-BY-4.0",
+  "total": 1999,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9674328211479287,
+  "ms": 22.45,
+  "worst": [
+   [
+    "pen-draw-1",
+    0.8877032520325203,
+    7.400000000023283,
+    ""
+   ],
+   [
+    "tags-favorite",
+    0.8991811668372569,
+    15.5,
+    ""
+   ],
+   [
+    "user-signal-1",
+    0.9054666263968589,
+    13.100000000093132,
+    ""
+   ]
+  ]
+ },
+ "streamline-plump": {
+  "name": "Plump free icons",
+  "license": "CC-BY-4.0",
+  "total": 1499,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.947660274666081,
+  "ms": 9.919999999999224,
+  "worst": [
+   [
+    "warning-diamond",
+    0.8340716874748288,
+    29.400000000023283,
+    ""
+   ],
+   [
+    "ticket-1-remix",
+    0.8839137645107794,
+    0.5999999999767169,
+    ""
+   ],
+   [
+    "maximize-1",
+    0.8955382436260623,
+    64.40000000002328,
+    ""
+   ]
+  ]
+ },
+ "streamline-sharp": {
+  "name": "Sharp free icons",
+  "license": "CC-BY-4.0",
+  "total": 1500,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.939359549623306,
+  "ms": 2.280000000000776,
+  "worst": [
+   [
+    "petri-dish-lab-equipment",
+    0.8767593546172331,
+    8.5,
+    ""
+   ],
+   [
+    "like-1",
+    0.8898573692551506,
+    1.2999999999301508,
+    ""
+   ],
+   [
+    "watch-square-time",
+    0.9017808958445763,
+    0.8000000000465661,
+    ""
+   ]
+  ]
+ },
+ "kubai-line": {
+  "name": "Kubai Line",
+  "license": "MIT",
+  "total": 1438,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9199805334792865,
+  "ms": 12.716666666666667,
+  "worst": [
+   [
+    "messages",
+    0.8565928777670837,
+    6.100000000093132,
+    ""
+   ],
+   [
+    "parking-off",
+    0.860543018335684,
+    11.29999999993015,
+    ""
+   ],
+   [
+    "map-pin-off",
+    0.8734987990392313,
+    3.900000000023283,
+    ""
+   ]
+  ]
+ },
+ "kubai-duotone": {
+  "name": "Kubai Two-tone",
+  "license": "MIT",
+  "total": 802,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.9405755634746917,
+  "ms": 4.126666666668219,
+  "worst": [
+   [
+    "lifebuoy",
+    0.7402777777777778,
+    5.300000000046566,
+    ""
+   ],
+   [
+    "mail-plus",
+    0.8045937995021498,
+    6.5,
+    ""
+   ],
+   [
+    "camera-retro",
+    0.8050902480197377,
+    10.300000000046566,
+    ""
+   ]
+  ]
+ },
+ "mage": {
+  "name": "Mage Icons",
+  "license": "Apache-2.0",
+  "total": 1042,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.94330993166746,
+  "ms": 9.136666666669772,
+  "worst": [
+   [
+    "heart",
+    0.8917112299465241,
+    6.800000000046566,
+    ""
+   ],
+   [
+    "light-bulb",
+    0.8966292134831461,
+    38.79999999993015,
+    ""
+   ],
+   [
+    "notification-bell-question-mark",
+    0.9003397508493771,
+    28.29999999993015,
+    ""
+   ]
+  ]
+ },
+ "stash": {
+  "name": "Stash Icons",
+  "license": "MIT",
+  "total": 982,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9057403995344874,
+  "ms": 0.4733333333317811,
+  "worst": [
+   [
+    "outbox-light",
+    0.8011204481792717,
+    0.8999999999068677,
+    ""
+   ],
+   [
+    "corner-down-left-duotone",
+    0.8695856873822976,
+    0.30000000004656613,
+    ""
+   ],
+   [
+    "clock",
+    0.8721889055472264,
+    0,
+    ""
+   ]
+  ]
+ },
+ "lineicons": {
+  "name": "Lineicons",
+  "license": "MIT",
+  "total": 606,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9181489812534994,
+  "ms": 0.2400000000023283,
+  "worst": [
+   [
+    "meta-2",
+    0.8593004769475358,
+    0.5,
+    ""
+   ],
+   [
+    "emoji-smile",
+    0.8751000800640513,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "moon-half-right-5",
+    0.8791855203619909,
+    0.09999999997671694,
+    ""
+   ]
+  ]
+ },
+ "struq": {
+  "name": "Struq Icons",
+  "license": "MIT",
+  "total": 347,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 16,
+  "fail": 0,
+  "mean": 0.6612678336530358,
+  "ms": 11.159999999997671,
+  "worst": [
+   [
+    "zap-draw",
+    0.2066713319337532,
+    2.5,
+    ""
+   ],
+   [
+    "simplify-draw",
+    0.22900573137303762,
+    4.199999999953434,
+    ""
+   ],
+   [
+    "report-draw",
+    0.2610665019559399,
+    1.7999999999301508,
+    ""
+   ]
+  ]
+ },
+ "matita": {
+  "name": "Matita",
+  "license": "MIT",
+  "total": 440,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9057345767599119,
+  "ms": 19.1,
+  "worst": [
+   [
+    "arrow-up-from-line",
+    0.8655383168782322,
+    6,
+    ""
+   ],
+   [
+    "tau-capital",
+    0.869361452841242,
+    5.299999999930151,
+    ""
+   ],
+   [
+    "omega",
+    0.8785933575216299,
+    13.5,
+    ""
+   ]
+  ]
+ },
+ "icon-park-outline": {
+  "name": "IconPark Outline",
+  "license": "Apache-2.0",
+  "total": 2658,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9361322043442574,
+  "ms": 12.256666666665115,
+  "worst": [
+   [
+    "list",
+    0.8947557471264368,
+    2.699999999953434,
+    ""
+   ],
+   [
+    "healthy-recognition",
+    0.8994790070487282,
+    15,
+    ""
+   ],
+   [
+    "external-transmission",
+    0.9007826887661142,
+    10.5,
+    ""
+   ]
+  ]
+ },
+ "icon-park-solid": {
+  "name": "IconPark Solid",
+  "license": "Apache-2.0",
+  "total": 1947,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 23,
+  "fail": 0,
+  "mean": 0.8722223465302607,
+  "ms": 12.703333333332557,
+  "worst": [
+   [
+    "monitor-camera",
+    0.5630425347222222,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "vigo",
+    0.6090494791666666,
+    1.1000000000931323,
+    ""
+   ],
+   [
+    "baby",
+    0.6318359375,
+    0.30000000004656613,
+    ""
+   ]
+  ]
+ },
+ "icon-park-twotone": {
+  "name": "IconPark TwoTone",
+  "license": "Apache-2.0",
+  "total": 1944,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 6,
+  "fail": 0,
+  "mean": 0.6056966145833333,
+  "ms": 0.11333333333410943,
+  "worst": [
+   [
+    "people-minus",
+    0.3241102430555556,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "weightlifting",
+    0.3377821180555556,
+    0,
+    ""
+   ],
+   [
+    "turn-around",
+    0.3745659722222222,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "jam": {
+  "name": "Jam Icons",
+  "license": "MIT",
+  "total": 940,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9507715566250445,
+  "ms": 0.25333333333255725,
+  "worst": [
+   [
+    "deezer-square",
+    0.8851148851148851,
+    0.5,
+    ""
+   ],
+   [
+    "gift",
+    0.8873812754409769,
+    0.5,
+    ""
+   ],
+   [
+    "viadeo",
+    0.8944524495677233,
+    0.6999999999534339,
+    ""
+   ]
+  ]
+ },
+ "streamline-cyber": {
+  "name": "Cyber free icons",
+  "license": "CC-BY-4.0",
+  "total": 500,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9005360442522901,
+  "ms": 6.013333333334109,
+  "worst": [
+   [
+    "night-wind-2",
+    0.8304711580801409,
+    3.900000000023283,
+    ""
+   ],
+   [
+    "bubble-chat-double-text-1",
+    0.8306852035749752,
+    15,
+    ""
+   ],
+   [
+    "add-double",
+    0.8452708907254362,
+    9.099999999976717,
+    ""
+   ]
+  ]
+ },
+ "guidance": {
+  "name": "Guidance",
+  "license": "CC-BY-4.0",
+  "total": 360,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.932703861184038,
+  "ms": 9.813333333334109,
+  "worst": [
+   [
+    "shop",
+    0.7832550860719875,
+    6.400000000023283,
+    ""
+   ],
+   [
+    "radiation",
+    0.8234939759036145,
+    9.900000000023283,
+    ""
+   ],
+   [
+    "bell",
+    0.8384491114701131,
+    8.599999999976717,
+    ""
+   ]
+  ]
+ },
+ "carbon": {
+  "name": "Carbon",
+  "license": "Apache-2.0",
+  "total": 2644,
+  "palette": false,
+  "category": "UI 16px / 32px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9318858463797226,
+  "ms": 0.22333333333566163,
+  "worst": [
+   [
+    "ibm-sap-on-power",
+    0.8754688672168042,
+    0.39999999990686774,
+    ""
+   ],
+   [
+    "tool-kit",
+    0.8794958499846296,
+    0.5,
+    ""
+   ],
+   [
+    "hexagon-outline",
+    0.886811520970187,
+    0.09999999997671694,
+    ""
+   ]
+  ]
+ },
+ "ion": {
+  "name": "IonIcons",
+  "license": "MIT",
+  "total": 1357,
+  "palette": false,
+  "category": "UI 16px / 32px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9604529156972651,
+  "ms": 2.15,
+  "worst": [
+   [
+    "ios-information-outline",
+    0.8788310762651461,
+    0.30000000004656613,
+    ""
+   ],
+   [
+    "logo-apple-ar",
+    0.8877459749552773,
+    11,
+    ""
+   ],
+   [
+    "ios-star-outline",
+    0.8889432485322897,
+    0.30000000004656613,
+    ""
+   ]
+  ]
+ },
+ "famicons": {
+  "name": "Famicons",
+  "license": "MIT",
+  "total": 1342,
+  "palette": false,
+  "category": "UI 16px / 32px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9658371713316739,
+  "ms": 1.5933333333348856,
+  "worst": [
+   [
+    "play-skip-back-outline",
+    0.8885226251123763,
+    18.800000000046566,
+    ""
+   ],
+   [
+    "finger-print-sharp",
+    0.9121805328983144,
+    0.9000000000232831,
+    ""
+   ],
+   [
+    "help",
+    0.9247648902821317,
+    7.100000000093132,
+    ""
+   ]
+  ]
+ },
+ "ant-design": {
+  "name": "Ant Design Icons",
+  "license": "MIT",
+  "total": 848,
+  "palette": false,
+  "category": "UI 16px / 32px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9562895734568463,
+  "ms": 0.3433333333348855,
+  "worst": [
+   [
+    "qrcode-outlined",
+    0.8614540466392319,
+    0.2999999999301508,
+    ""
+   ],
+   [
+    "file-done-outlined",
+    0.9007751937984496,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "delete-outlined",
+    0.9034700315457413,
+    0.2000000000698492,
+    ""
+   ]
+  ]
+ },
+ "lsicon": {
+  "name": "Lsicon",
+  "license": "MIT",
+  "total": 716,
+  "palette": false,
+  "category": "UI 16px / 32px",
+  "n": 30,
+  "ok": 28,
+  "fail": 0,
+  "mean": 0.9093868619817236,
+  "ms": 3.7966666666674427,
+  "worst": [
+   [
+    "surface-left-outline",
+    0.3387729807890932,
+    7.300000000046566,
+    ""
+   ],
+   [
+    "to-bottom-outline",
+    0.712969786293294,
+    0.9000000000232831,
+    ""
+   ],
+   [
+    "database-outline",
+    0.8457446808510638,
+    18.70000000006985,
+    ""
+   ]
+  ]
+ },
+ "gravity-ui": {
+  "name": "Gravity UI Icons",
+  "license": "MIT",
+  "total": 816,
+  "palette": false,
+  "category": "UI 16px / 32px",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.947351083069763,
+  "ms": 0.9833333333333333,
+  "worst": [
+   [
+    "shapes-4",
+    0.6793499801823226,
+    5.300000000046566,
+    ""
+   ],
+   [
+    "chevrons-collapse-vertical-to-line",
+    0.9163131507905901,
+    0.7999999999301508,
+    ""
+   ],
+   [
+    "car",
+    0.9247608926673752,
+    0.39999999990686774,
+    ""
+   ]
+  ]
+ },
+ "cil": {
+  "name": "CoreUI Free",
+  "license": "CC-BY-4.0",
+  "total": 554,
+  "palette": false,
+  "category": "UI 16px / 32px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9240785224151158,
+  "ms": 0.17333333333178114,
+  "worst": [
+   [
+    "sitemap",
+    0.8627389533061736,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "arrow-right",
+    0.8651933701657458,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "brush-alt",
+    0.8872333220453776,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "at-icons": {
+  "name": "@icons",
+  "license": "MIT",
+  "total": 705,
+  "palette": false,
+  "category": "UI 16px / 32px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.95918522239567,
+  "ms": 0.22333333333178113,
+  "worst": [
+   [
+    "line-graph",
+    0.9069695084007467,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "dagger",
+    0.9191655801825294,
+    0.2000000000698492,
+    ""
+   ],
+   [
+    "arrow-down-to-line",
+    0.921002538071066,
+    0.09999999997671694,
+    ""
+   ]
+  ]
+ },
+ "ep": {
+  "name": "Element Plus",
+  "license": "MIT",
+  "total": 293,
+  "palette": false,
+  "category": "UI 16px / 32px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9241552948904043,
+  "ms": 0.22666666666821886,
+  "worst": [
+   [
+    "back",
+    0.8136363636363636,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "refresh",
+    0.8297952994692949,
+    0.10000000009313226,
+    ""
+   ],
+   [
+    "edit",
+    0.8585467540202502,
+    0.30000000004656613,
+    ""
+   ]
+  ]
+ },
+ "charm": {
+  "name": "Charm Icons",
+  "license": "MIT",
+  "total": 261,
+  "palette": false,
+  "category": "UI 16px / 32px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9542209296885417,
+  "ms": 5.876666666668219,
+  "worst": [
+   [
+    "atom",
+    0.9059304703476483,
+    7.5,
+    ""
+   ],
+   [
+    "person",
+    0.9106342088404868,
+    6,
+    ""
+   ],
+   [
+    "coffee",
+    0.9236686390532545,
+    4,
+    ""
+   ]
+  ]
+ },
+ "quill": {
+  "name": "Quill Icons",
+  "license": "MIT",
+  "total": 140,
+  "palette": false,
+  "category": "UI 16px / 32px",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.8920914558758489,
+  "ms": 37.819999999999226,
+  "worst": [
+   [
+    "moon",
+    0.7449774497744978,
+    6,
+    ""
+   ],
+   [
+    "cloudia",
+    0.8162463150999018,
+    14.400000000023283,
+    ""
+   ],
+   [
+    "folder-drafts",
+    0.8435409161091096,
+    5.200000000069849,
+    ""
+   ]
+  ]
+ },
+ "bytesize": {
+  "name": "Bytesize Icons",
+  "license": "MIT",
+  "total": 101,
+  "palette": false,
+  "category": "UI 16px / 32px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9100582126453197,
+  "ms": 17.430000000000778,
+  "worst": [
+   [
+    "pause",
+    0.8385269121813032,
+    1.2999999999301508,
+    ""
+   ],
+   [
+    "alert",
+    0.8504453820909517,
+    2.5,
+    ""
+   ],
+   [
+    "caret-right",
+    0.8588758592802265,
+    1.1000000000931323,
+    ""
+   ]
+  ]
+ },
+ "bi": {
+  "name": "Bootstrap Icons",
+  "license": "MIT",
+  "total": 2078,
+  "palette": false,
+  "category": "UI 16px / 32px",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.9675267182854839,
+  "ms": 0.5866666666658905,
+  "worst": [
+   [
+    "heartbreak",
+    0.7890044576523031,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "arrow-return-left",
+    0.8813760379596679,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "arrow-counterclockwise",
+    0.9034878165312948,
+    0.40000000002328306,
+    ""
+   ]
+  ]
+ },
+ "streamline-pixel": {
+  "name": "Pixel free icons",
+  "license": "CC-BY-4.0",
+  "total": 662,
+  "palette": false,
+  "category": "UI 16px / 32px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.987917370160787,
+  "ms": 0.3300000000007761,
+  "worst": [
+   [
+    "phone-scan-qr-code-1",
+    0.8513674197384067,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "non-gmo-fertilizer",
+    0.9085365853658537,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "content-files-open-book",
+    0.9384391662627242,
+    0.2000000000698492,
+    ""
+   ]
+  ]
+ },
+ "streamline-block": {
+  "name": "Streamline Block",
+  "license": "CC-BY-4.0",
+  "total": 300,
+  "palette": false,
+  "category": "UI 16px / 32px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9929887314792472,
+  "ms": 0.2,
+  "worst": [
+   [
+    "travel-accessibility",
+    0.9632850241545894,
+    0.2000000000698492,
+    ""
+   ],
+   [
+    "health-medicines",
+    0.9723055212559534,
+    0.2999999999301508,
+    ""
+   ],
+   [
+    "arrowheads-up-left-chevron-circle",
+    0.975512243878061,
+    0.09999999997671694,
+    ""
+   ]
+  ]
+ },
+ "rivet-icons": {
+  "name": "Rivet Icons",
+  "license": "BSD-3-Clause",
+  "total": 210,
+  "palette": false,
+  "category": "UI 16px / 32px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9820631883265732,
+  "ms": 0.1099999999976717,
+  "worst": [
+   [
+    "flag",
+    0.9398998330550918,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "check",
+    0.9458352298588985,
+    0,
+    ""
+   ],
+   [
+    "share",
+    0.9468428781204111,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "nimbus": {
+  "name": "Nimbus",
+  "license": "MIT",
+  "total": 140,
+  "palette": false,
+  "category": "UI 16px / 32px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9469974461129242,
+  "ms": 0.17666666666821887,
+  "worst": [
+   [
+    "browser",
+    0.8921224284997491,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "lightbulb",
+    0.9018264840182648,
+    0.30000000004656613,
+    ""
+   ],
+   [
+    "shot",
+    0.9082068311195446,
+    0.2000000000698492,
+    ""
+   ]
+  ]
+ },
+ "formkit": {
+  "name": "FormKit Icons",
+  "license": "MIT",
+  "total": 144,
+  "palette": false,
+  "category": "UI 16px / 32px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9640385477689339,
+  "ms": 0.43666666666977105,
+  "worst": [
+   [
+    "tether",
+    0.9020576131687242,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "search",
+    0.9034517258629314,
+    0.30000000004656613,
+    ""
+   ],
+   [
+    "down",
+    0.9075850043591979,
+    0.2000000000698492,
+    ""
+   ]
+  ]
+ },
+ "fluent": {
+  "name": "Fluent UI System Icons",
+  "license": "MIT",
+  "total": 20015,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.939411077146366,
+  "ms": 0.3,
+  "worst": [
+   [
+    "text-edit-style-32-light",
+    0.8249336870026526,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "line-horizontal-4-search-20-regular",
+    0.8749492488834755,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "mail-attach-20-regular",
+    0.8856275303643725,
+    0.2000000000698492,
+    ""
+   ]
+  ]
+ },
+ "ph": {
+  "name": "Phosphor",
+  "license": "MIT",
+  "total": 9072,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 28,
+  "fail": 0,
+  "mean": 0.9018828302533742,
+  "ms": 0.2699999999992239,
+  "worst": [
+   [
+    "not-superset-of-thin",
+    0.6919104991394148,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "hands-clapping-thin",
+    0.7228989037758831,
+    0.5,
+    ""
+   ],
+   [
+    "graphics-card-thin",
+    0.8011428571428572,
+    0.30000000004656613,
+    ""
+   ]
+  ]
+ },
+ "pullo": {
+  "name": "Pullo Icons",
+  "license": "MIT",
+  "total": 564,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.906094147239106,
+  "ms": 0.3900000000023283,
+  "worst": [
+   [
+    "page-break-thin",
+    0.751458576429405,
+    0.5999999999767169,
+    ""
+   ],
+   [
+    "sort-alphabetical-descending-light",
+    0.8046146293568974,
+    0.2000000000698492,
+    ""
+   ],
+   [
+    "wc-thin",
+    0.8064253761691744,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "energy-icons": {
+  "name": "Energy Icons",
+  "license": "MIT",
+  "total": 8252,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9028521006250031,
+  "ms": 0.22666666666821886,
+  "worst": [
+   [
+    "silo-20",
+    0.8211640211640212,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "chevron-right-48-bold",
+    0.8413530252501191,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "signature-20",
+    0.8517587939698492,
+    0.40000000002328306,
+    ""
+   ]
+  ]
+ },
+ "glyphs": {
+  "name": "Glyphs",
+  "license": "MIT",
+  "total": 3452,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 18,
+  "fail": 0,
+  "mean": 0.8045119340421255,
+  "ms": 16.269999999999225,
+  "worst": [
+   [
+    "sort-alpha-up",
+    0.5152198421645998,
+    9.300000000046566,
+    ""
+   ],
+   [
+    "scooter",
+    0.5229615745079662,
+    15.5,
+    ""
+   ],
+   [
+    "at-duo",
+    0.535183349851338,
+    10.599999999976717,
+    ""
+   ]
+  ]
+ },
+ "glyphs-poly": {
+  "name": "Glyphs Poly",
+  "license": "MIT",
+  "total": 863,
+  "palette": true,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.9621967471347413,
+  "ms": 12.283333333333333,
+  "worst": [
+   [
+    "sort-alpha-up",
+    0.791492329149233,
+    32.300000000046566,
+    ""
+   ],
+   [
+    "modulo",
+    0.8829816388051521,
+    9,
+    ""
+   ],
+   [
+    "activity",
+    0.898159509202454,
+    10,
+    ""
+   ]
+  ]
+ },
+ "teenyicons": {
+  "name": "Teenyicons",
+  "license": "MIT",
+  "total": 1200,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9640960770963891,
+  "ms": 0.4866666666658906,
+  "worst": [
+   [
+    "graphql-outline",
+    0.8635235732009926,
+    0.5,
+    ""
+   ],
+   [
+    "subscript-solid",
+    0.8755707762557078,
+    0.10000000009313226,
+    ""
+   ],
+   [
+    "text-outline",
+    0.8959341723136496,
+    0.40000000002328306,
+    ""
+   ]
+  ]
+ },
+ "clarity": {
+  "name": "Clarity",
+  "license": "MIT",
+  "total": 1103,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.9197823885779179,
+  "ms": 0.4766666666643384,
+  "worst": [
+   [
+    "plus-line",
+    0.7534626038781164,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "bar-chart-line",
+    0.8302583025830258,
+    0.6000000000931323,
+    ""
+   ],
+   [
+    "ruble-line",
+    0.856483262793382,
+    0.5,
+    ""
+   ]
+  ]
+ },
+ "streamline-freehand": {
+  "name": "Freehand free icons",
+  "license": "CC-BY-4.0",
+  "total": 1000,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.8765888415498733,
+  "ms": 0.9100000000015522,
+  "worst": [
+   [
+    "network-monitor-team-1",
+    0.8082595870206489,
+    0.5999999999767169,
+    ""
+   ],
+   [
+    "file-code-css",
+    0.8112773302646721,
+    0.6000000000931323,
+    ""
+   ],
+   [
+    "controls-sliders-vertical",
+    0.8172323759791122,
+    0.6000000000931323,
+    ""
+   ]
+  ]
+ },
+ "ix": {
+  "name": "Siemens Industrial Experience Icons",
+  "license": "MIT",
+  "total": 1490,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.940913434911707,
+  "ms": 0.19333333333488553,
+  "worst": [
+   [
+    "downtime",
+    0.894006309148265,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "draw-circle-arc",
+    0.8974755280783101,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "export-progress",
+    0.9045035268583831,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "octicon": {
+  "name": "Octicons",
+  "license": "MIT",
+  "total": 782,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9392436478726851,
+  "ms": 0.35333333333255723,
+  "worst": [
+   [
+    "diff-removed",
+    0.8614570361145704,
+    0.30000000004656613,
+    ""
+   ],
+   [
+    "list-ordered-24",
+    0.8786936236391913,
+    0.5,
+    ""
+   ],
+   [
+    "file-24",
+    0.8894915254237288,
+    0.5,
+    ""
+   ]
+  ]
+ },
+ "memory": {
+  "name": "Memory Icons",
+  "license": "Apache-2.0",
+  "total": 651,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9625593343961257,
+  "ms": 0.1199999999992239,
+  "worst": [
+   [
+    "chevron-right-circle",
+    0.8973188819167142,
+    0.10000000009313226,
+    ""
+   ],
+   [
+    "message-user",
+    0.9092531226102473,
+    0,
+    ""
+   ],
+   [
+    "box-light-up-right-circle",
+    0.9128761371588523,
+    0.09999999997671694,
+    ""
+   ]
+  ]
+ },
+ "system-uicons": {
+  "name": "System UIcons",
+  "license": "Unlicense",
+  "total": 430,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9119797773723366,
+  "ms": 6.646666666667443,
+  "worst": [
+   [
+    "arrow-right",
+    0.8329506314580941,
+    1.8000000000465661,
+    ""
+   ],
+   [
+    "link-horizontal",
+    0.8456325301204819,
+    4.900000000023283,
+    ""
+   ],
+   [
+    "scalpel",
+    0.8542031523642732,
+    3.599999999976717,
+    ""
+   ]
+  ]
+ },
+ "radix-icons": {
+  "name": "Radix Icons",
+  "license": "MIT",
+  "total": 332,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9286277433872241,
+  "ms": 0.3,
+  "worst": [
+   [
+    "info-circled",
+    0.8634288086342881,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "trash",
+    0.8760902255639098,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "letter-spacing",
+    0.8808567603748326,
+    0.2999999999301508,
+    ""
+   ]
+  ]
+ },
+ "zondicons": {
+  "name": "Zondicons",
+  "license": "MIT",
+  "total": 297,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9828890331532014,
+  "ms": 0.14000000000232832,
+  "worst": [
+   [
+    "bookmark-copy-2",
+    0.8862716231137284,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "reload",
+    0.9397810218978102,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "text-decoration",
+    0.940887707097566,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "uiw": {
+  "name": "uiw icons",
+  "license": "MIT",
+  "total": 214,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9717143633932683,
+  "ms": 0.3333333333333333,
+  "worst": [
+   [
+    "linux",
+    0.8658070678127985,
+    1.400000000023283,
+    ""
+   ],
+   [
+    "environment-o",
+    0.8818953323903819,
+    0.7000000000698492,
+    ""
+   ],
+   [
+    "weibo",
+    0.9213889558717145,
+    0.40000000002328306,
+    ""
+   ]
+  ]
+ },
+ "codex": {
+  "name": "CodeX Icons",
+  "license": "MIT",
+  "total": 222,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.93245611714505,
+  "ms": 25.146666666667443,
+  "worst": [
+   [
+    "pin",
+    0.9001692047377327,
+    21.70000000006985,
+    ""
+   ],
+   [
+    "shield",
+    0.9040178571428571,
+    25.29999999993015,
+    ""
+   ],
+   [
+    "phone",
+    0.9056277056277057,
+    40.09999999997672,
+    ""
+   ]
+  ]
+ },
+ "ei": {
+  "name": "Evil Icons",
+  "license": "MIT",
+  "total": 70,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 24,
+  "fail": 0,
+  "mean": 0.8583423332779224,
+  "ms": 0.23666666666589056,
+  "worst": [
+   [
+    "link",
+    0.770011273957159,
+    0.2999999999301508,
+    ""
+   ],
+   [
+    "plus",
+    0.7733698130414957,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "minus",
+    0.7829255596043727,
+    0.09999999997671694,
+    ""
+   ]
+  ]
+ },
+ "heroicons": {
+  "name": "HeroIcons",
+  "license": "MIT",
+  "total": 1288,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9444307191489519,
+  "ms": 7.353333333336438,
+  "worst": [
+   [
+    "arrows-right-left",
+    0.850909090909091,
+    36.90000000002328,
+    ""
+   ],
+   [
+    "bell-alert",
+    0.8744832769635476,
+    26.300000000046566,
+    ""
+   ],
+   [
+    "viewfinder-circle",
+    0.8808089500860585,
+    20.199999999953434,
+    ""
+   ]
+  ]
+ },
+ "sidekickicons": {
+  "name": "SidekickIcons",
+  "license": "MIT",
+  "total": 672,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9328103512989097,
+  "ms": 2.033333333333333,
+  "worst": [
+   [
+    "gender-male",
+    0.841501976284585,
+    5.799999999930151,
+    ""
+   ],
+   [
+    "dots-3x3-16-solid",
+    0.8817722681359045,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "arrow-path-single-clockwise-solid",
+    0.8854760860026327,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "garden": {
+  "name": "Garden SVG Icons",
+  "license": "Apache-2.0",
+  "total": 1491,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9549527028292633,
+  "ms": 0.9666666666666667,
+  "worst": [
+   [
+    "megaphone-stroke-16",
+    0.8581111613194758,
+    2.700000000069849,
+    ""
+   ],
+   [
+    "phone-stroke-20",
+    0.8868847447263833,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "arrow-left-sm-stroke-12",
+    0.9046495956873315,
+    0.09999999997671694,
+    ""
+   ]
+  ]
+ },
+ "pepicons-pop": {
+  "name": "Pepicons Pop!",
+  "license": "CC-BY-4.0",
+  "total": 1275,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 26,
+  "fail": 0,
+  "mean": 0.9417630371688623,
+  "ms": 0.8533333333325572,
+  "worst": [
+   [
+    "briefcase-circle-filled",
+    0.6497214484679665,
+    0.30000000004656613,
+    ""
+   ],
+   [
+    "studio-backdrop-circle-filled",
+    0.7168523676880223,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "lock-open-circle-filled",
+    0.7583855254001391,
+    0.30000000004656613,
+    ""
+   ]
+  ]
+ },
+ "pepicons-print": {
+  "name": "Pepicons Print",
+  "license": "CC-BY-4.0",
+  "total": 1275,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9588976947900053,
+  "ms": 0.8566666666651145,
+  "worst": [
+   [
+    "persons-off",
+    0.929551692589204,
+    1.8000000000465661,
+    ""
+   ],
+   [
+    "equal-circle",
+    0.9326775284352905,
+    0.30000000004656613,
+    ""
+   ],
+   [
+    "scissors-off",
+    0.9385281385281385,
+    0.5,
+    ""
+   ]
+  ]
+ },
+ "pepicons-pencil": {
+  "name": "Pepicons Pencil",
+  "license": "CC-BY-4.0",
+  "total": 1275,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.8766619204802116,
+  "ms": 0.38333333333333336,
+  "worst": [
+   [
+    "clipboard-circle",
+    0.7792140641158222,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "flag-straight",
+    0.8022190062711047,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "studio-light-front-circle-filled",
+    0.8074352548036758,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "f7": {
+  "name": "Framework7 Icons",
+  "license": "MIT",
+  "total": 1253,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9305066826583347,
+  "ms": 0.35333333333255723,
+  "worst": [
+   [
+    "heart-slash",
+    0.8622913505311077,
+    0.2000000000698492,
+    ""
+   ],
+   [
+    "arrow-up-arrow-down-square",
+    0.8788968824940048,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "arrow-up-down-square",
+    0.889050036258158,
+    0.30000000004656613,
+    ""
+   ]
+  ]
+ },
+ "pajamas": {
+  "name": "Gitlab SVGs",
+  "license": "MIT",
+  "total": 410,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9580992244407492,
+  "ms": 0.2866666666658906,
+  "worst": [
+   [
+    "chevron-lg-left",
+    0.8909090909090909,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "cloud-pod",
+    0.9076878276062901,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "time-out",
+    0.9079343823234014,
+    0.2999999999301508,
+    ""
+   ]
+  ]
+ },
+ "streamline": {
+  "name": "Streamline",
+  "license": "CC-BY-4.0",
+  "total": 3000,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9741703159480752,
+  "ms": 7.986666666665891,
+  "worst": [
+   [
+    "chat-bubble-oval-smiley-2-remix",
+    0.8998917748917749,
+    0.2000000000698492,
+    ""
+   ],
+   [
+    "burrito-fastfood",
+    0.9132809832707409,
+    40.90000000002328,
+    ""
+   ],
+   [
+    "entertainment-earpods-airpods-audio-earpods-music-earbuds-true-wireless",
+    0.933377308707124,
+    15.300000000046566,
+    ""
+   ]
+  ]
+ },
+ "streamline-flex": {
+  "name": "Flex free icons",
+  "license": "CC-BY-4.0",
+  "total": 1500,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9555695721137341,
+  "ms": 7.5433333333348855,
+  "worst": [
+   [
+    "warehouse-1",
+    0.8969555035128806,
+    38.40000000002328,
+    ""
+   ],
+   [
+    "toilet-man-woman-1",
+    0.8993536472760849,
+    35.90000000002328,
+    ""
+   ],
+   [
+    "controller-wireless",
+    0.9160997732426304,
+    23.599999999976717,
+    ""
+   ]
+  ]
+ },
+ "fa7-solid": {
+  "name": "Font Awesome Solid",
+  "license": "CC-BY-4.0",
+  "total": 2000,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9641100706004937,
+  "ms": 0.22333333333178113,
+  "worst": [
+   [
+    "naira-sign",
+    0.8759763313609468,
+    0.2000000000698492,
+    ""
+   ],
+   [
+    "bangladeshi-taka-sign",
+    0.9280112044817928,
+    0.2000000000698492,
+    ""
+   ],
+   [
+    "arrow-turn-down",
+    0.9397551546391752,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "fa7-regular": {
+  "name": "Font Awesome Regular",
+  "license": "CC-BY-4.0",
+  "total": 272,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9123541180810416,
+  "ms": 0.15666666666899498,
+  "worst": [
+   [
+    "font-awesome-flag",
+    0.8747052879757494,
+    0.2000000000698492,
+    ""
+   ],
+   [
+    "bar-chart",
+    0.8751572327044025,
+    0.2000000000698492,
+    ""
+   ],
+   [
+    "smile-wink",
+    0.8757668711656442,
+    0.09999999997671694,
+    ""
+   ]
+  ]
+ },
+ "picon": {
+  "name": "Pico-icon",
+  "license": "OFL-1.1",
+  "total": 824,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 29,
+  "fail": 1,
+  "mean": 0.9448051160795323,
+  "ms": 0.0900000000023283,
+  "worst": [
+   [
+    "false",
+    0.0,
+    0.2000000000698492,
+    "blank"
+   ],
+   [
+    "viking",
+    0.81152,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "plunger",
+    0.8546814781228746,
+    0,
+    ""
+   ]
+  ]
+ },
+ "ooui": {
+  "name": "OOUI",
+  "license": "MIT",
+  "total": 421,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 29,
+  "fail": 1,
+  "mean": 0.9365412108573938,
+  "ms": 0.1599999999976717,
+  "worst": [
+   [
+    "logo-media-wiki",
+    0.0,
+    0.9000000000232831,
+    "blank"
+   ],
+   [
+    "un-flag-ltr",
+    0.9035565523870555,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "network",
+    0.9306229019022753,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "oui": {
+  "name": "OpenSearch UI",
+  "license": "Apache-2.0",
+  "total": 437,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 29,
+  "fail": 1,
+  "mean": 0.9012444856249533,
+  "ms": 0.36333333333410944,
+  "worst": [
+   [
+    "submodule",
+    0.0,
+    0.40000000002328306,
+    "no shapes"
+   ],
+   [
+    "question-in-circle",
+    0.8333333333333334,
+    0.5,
+    ""
+   ],
+   [
+    "i-in-circle",
+    0.8398610233733418,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "nrk": {
+  "name": "NRK Core Icons",
+  "license": "CC-BY-4.0",
+  "total": 637,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9341539806597777,
+  "ms": 0.2133333333302289,
+  "worst": [
+   [
+    "arrows-contract-expressive",
+    0.8432558139534884,
+    0.5,
+    ""
+   ],
+   [
+    "arrow-left-long-expressive",
+    0.8495626822157435,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "arrows-contract",
+    0.8496168582375478,
+    0.09999999997671694,
+    ""
+   ]
+  ]
+ },
+ "dinkie-icons": {
+  "name": "Dinkie Icons",
+  "license": "MIT",
+  "total": 1198,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 21,
+  "fail": 0,
+  "mean": 0.8321924955854458,
+  "ms": 0.11333333333410943,
+  "worst": [
+   [
+    "pencil-small",
+    0.2530952380952381,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "alipay-small",
+    0.407196069107624,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "mic-small",
+    0.47013223894208844,
+    0.09999999997671694,
+    ""
+   ]
+  ]
+ },
+ "qlementine-icons": {
+  "name": "Qlementine Icons",
+  "license": "MIT",
+  "total": 921,
+  "palette": false,
+  "category": "UI Other / Mixed Grid",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9408234660197192,
+  "ms": 0.3466666666674428,
+  "worst": [
+   [
+    "pin-crossed-16",
+    0.8328433431331373,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "sort-alpha-desc-16",
+    0.8644148430066603,
+    0.2999999999301508,
+    ""
+   ],
+   [
+    "file-manager-16",
+    0.8861294583883752,
+    0.5999999999767169,
+    ""
+   ]
+  ]
+ },
+ "streamline-ultimate-color": {
+  "name": "Ultimate color icons",
+  "license": "CC-BY-4.0",
+  "total": 998,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9818315233615592,
+  "ms": 72.33999999999845,
+  "worst": [
+   [
+    "natural-disaster-earthquake",
+    0.9543401906673357,
+    1151.2000000000698,
+    ""
+   ],
+   [
+    "human-resources-businessman-clock",
+    0.9690466364011556,
+    19.5,
+    ""
+   ],
+   [
+    "pregnancy-ultrasound-baby",
+    0.9692911980003571,
+    28.600000000093132,
+    ""
+   ]
+  ]
+ },
+ "streamline-plump-color": {
+  "name": "Plump color icons",
+  "license": "CC-BY-4.0",
+  "total": 1000,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9792881525297872,
+  "ms": 17.583333333329453,
+  "worst": [
+   [
+    "focus-points",
+    0.9076923076923077,
+    15.099999999976717,
+    ""
+   ],
+   [
+    "charging-flat",
+    0.9353361945636623,
+    0.5,
+    ""
+   ],
+   [
+    "align-right-flat",
+    0.9545346346108069,
+    0.2000000000698492,
+    ""
+   ]
+  ]
+ },
+ "streamline-freehand-color": {
+  "name": "Freehand color icons",
+  "license": "CC-BY-4.0",
+  "total": 1000,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.8848341531919548,
+  "ms": 0.9600000000015522,
+  "worst": [
+   [
+    "vide-document-avi-1",
+    0.8132972555083108,
+    0.7999999999301508,
+    ""
+   ],
+   [
+    "video-edit-play",
+    0.8158702323542306,
+    0.6999999999534339,
+    ""
+   ],
+   [
+    "currency-euro-bubble",
+    0.8205741626794258,
+    0.5,
+    ""
+   ]
+  ]
+ },
+ "streamline-kameleon-color": {
+  "name": "Kameleon color icons",
+  "license": "CC-BY-4.0",
+  "total": 600,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9983470950736951,
+  "ms": 0.43333333333333335,
+  "worst": [
+   [
+    "pointer-duo",
+    0.9970756162094416,
+    0.5,
+    ""
+   ],
+   [
+    "headset-2-duo",
+    0.9972152603731551,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "woman-15-duo",
+    0.9972152603731551,
+    0.5999999999767169,
+    ""
+   ]
+  ]
+ },
+ "streamline-stickies-color": {
+  "name": "Stickies color icons",
+  "license": "CC-BY-4.0",
+  "total": 200,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9857763373450681,
+  "ms": 74.25666666666511,
+  "worst": [
+   [
+    "astrology-study-duo",
+    0.9756772790191813,
+    200.40000000002328,
+    ""
+   ],
+   [
+    "candy-cane",
+    0.9757494748902044,
+    11.300000000046566,
+    ""
+   ],
+   [
+    "baby-cart-quality",
+    0.9760971055088702,
+    238.10000000009313,
+    ""
+   ]
+  ]
+ },
+ "withicons-suite": {
+  "name": "with icons Suite",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9666284263569831,
+  "ms": 2.360000000005433,
+  "worst": [
+   [
+    "shower-head",
+    0.9112426035502958,
+    2.800000000046566,
+    ""
+   ],
+   [
+    "git-graph",
+    0.9211281070745698,
+    0.9000000000232831,
+    ""
+   ],
+   [
+    "arrow-up",
+    0.9243902439024391,
+    0.40000000002328306,
+    ""
+   ]
+  ]
+ },
+ "withicons-skeuo": {
+  "name": "with icons Skeuo",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9736069359042314,
+  "ms": 17.886666666669772,
+  "worst": [
+   [
+    "list-checks",
+    0.9425191948537041,
+    15.400000000023283,
+    ""
+   ],
+   [
+    "activity",
+    0.950814332247557,
+    8.5,
+    ""
+   ],
+   [
+    "locate-fixed",
+    0.9512652296157451,
+    21.699999999953434,
+    ""
+   ]
+  ]
+ },
+ "withicons-sticker": {
+  "name": "with icons Sticker",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9804377061996127,
+  "ms": 89.46999999999922,
+  "worst": [
+   [
+    "chevron-right",
+    0.9571382533032549,
+    37.40000000002328,
+    ""
+   ],
+   [
+    "workflow",
+    0.9741895519306215,
+    90.89999999990687,
+    ""
+   ],
+   [
+    "rewind",
+    0.9745238095238096,
+    88.89999999990687,
+    ""
+   ]
+  ]
+ },
+ "withicons-pastel": {
+  "name": "with icons Pastel",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9776408843984469,
+  "ms": 12.426666666668218,
+  "worst": [
+   [
+    "gavel",
+    0.9552398820691503,
+    6.099999999976717,
+    ""
+   ],
+   [
+    "hash",
+    0.9568619582664526,
+    17.399999999906868,
+    ""
+   ],
+   [
+    "cloud-upload",
+    0.9571005917159763,
+    16,
+    ""
+   ]
+  ]
+ },
+ "withicons-plush": {
+  "name": "with icons Plush",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9771096115315472,
+  "ms": 6.986666666669771,
+  "worst": [
+   [
+    "more-vertical",
+    0.9415049970605526,
+    1.1000000000931323,
+    ""
+   ],
+   [
+    "network",
+    0.9533476478625805,
+    1.099999999976717,
+    ""
+   ],
+   [
+    "person-standing",
+    0.9596686287333769,
+    3.199999999953434,
+    ""
+   ]
+  ]
+ },
+ "withicons-coquette": {
+  "name": "with icons Coquette",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 28,
+  "fail": 2,
+  "mean": 0.9060604646895626,
+  "ms": 1.0333333333333334,
+  "worst": [
+   [
+    "heater",
+    0.0,
+    1.400000000023283,
+    "blank"
+   ],
+   [
+    "christmas-candle",
+    0.0,
+    1.6999999999534339,
+    "blank"
+   ],
+   [
+    "swap",
+    0.9346200241254523,
+    0.9000000000232831,
+    ""
+   ]
+  ]
+ },
+ "withicons-anime": {
+  "name": "with icons Anime",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9730805392505595,
+  "ms": 0.6033333333364378,
+  "worst": [
+   [
+    "table-of-contents",
+    0.9202572347266881,
+    0.8000000000465661,
+    ""
+   ],
+   [
+    "rangoli-pattern",
+    0.9407193605683837,
+    1.2999999999301508,
+    ""
+   ],
+   [
+    "person-swimming",
+    0.9482562115340779,
+    0.6999999999534339,
+    ""
+   ]
+  ]
+ },
+ "withicons-gothic": {
+  "name": "with icons Gothic",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 29,
+  "fail": 1,
+  "mean": 0.9462820904332384,
+  "ms": 6.139999999998448,
+  "worst": [
+   [
+    "headset",
+    0.0,
+    1.599999999976717,
+    "blank"
+   ],
+   [
+    "party-popper",
+    0.9455696202531646,
+    2.200000000069849,
+    ""
+   ],
+   [
+    "percent",
+    0.9622748815165877,
+    8.699999999953434,
+    ""
+   ]
+  ]
+ },
+ "withicons-bauhaus": {
+  "name": "with icons Bauhaus",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.966379930686746,
+  "ms": 0.33666666666589057,
+  "worst": [
+   [
+    "person-running",
+    0.7879471479213664,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "atom",
+    0.8932355338223309,
+    0.9000000000232831,
+    ""
+   ],
+   [
+    "sparkler",
+    0.9291068082448469,
+    0.30000000004656613,
+    ""
+   ]
+  ]
+ },
+ "withicons-glass": {
+  "name": "with icons Glass",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9809589259827276,
+  "ms": 6.4033333333364375,
+  "worst": [
+   [
+    "battery-low",
+    0.9639613243480809,
+    7.099999999976717,
+    ""
+   ],
+   [
+    "a-large-small",
+    0.9659574468085106,
+    5.300000000046566,
+    ""
+   ],
+   [
+    "scissors",
+    0.9677538234752165,
+    7.599999999976717,
+    ""
+   ]
+  ]
+ },
+ "withicons-kawaii": {
+  "name": "with icons Kawaii",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9726908063709023,
+  "ms": 21.393333333334887,
+  "worst": [
+   [
+    "close",
+    0.9230174081237911,
+    1.2999999999301508,
+    ""
+   ],
+   [
+    "command",
+    0.925986173241155,
+    18.5,
+    ""
+   ],
+   [
+    "log-out",
+    0.9365565521767666,
+    6.300000000046566,
+    ""
+   ]
+  ]
+ },
+ "withicons-luxe": {
+  "name": "with icons Luxe",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.974812313288501,
+  "ms": 1.3633333333341093,
+  "worst": [
+   [
+    "rangoli-pattern",
+    0.9393686320360781,
+    1.7999999999301508,
+    ""
+   ],
+   [
+    "scan-barcode",
+    0.9417138680796638,
+    1.3000000000465661,
+    ""
+   ],
+   [
+    "more-vertical",
+    0.9483157199471598,
+    0.5999999999767169,
+    ""
+   ]
+  ]
+ },
+ "withicons-retro": {
+  "name": "with icons Retro",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9670073320422693,
+  "ms": 0.43333333333333335,
+  "worst": [
+   [
+    "variable",
+    0.9344806137258967,
+    0.30000000004656613,
+    ""
+   ],
+   [
+    "gulal",
+    0.9411764705882353,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "bath",
+    0.9421566749664815,
+    0.40000000002328306,
+    ""
+   ]
+  ]
+ },
+ "withicons-bento": {
+  "name": "with icons Bento",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9773972602739727,
+  "ms": 88.82333333333567,
+  "worst": [
+   [
+    "user-plus",
+    0.9769721303731695,
+    35.5,
+    ""
+   ],
+   [
+    "beer",
+    0.9770902220122816,
+    107.5,
+    ""
+   ],
+   [
+    "lock",
+    0.9772083136513935,
+    122,
+    ""
+   ]
+  ]
+ },
+ "withicons-brutal": {
+  "name": "with icons Brutal",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9814682005214552,
+  "ms": 30.873333333335662,
+  "worst": [
+   [
+    "rakhi",
+    0.9503658295432075,
+    22.70000000006985,
+    ""
+   ],
+   [
+    "sparkler",
+    0.9552238805970149,
+    37.5,
+    ""
+   ],
+   [
+    "love-scroll",
+    0.9595119245701609,
+    77.60000000009313,
+    ""
+   ]
+  ]
+ },
+ "withicons-chrome": {
+  "name": "with icons Chrome",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9653314010958859,
+  "ms": 5.906666666665115,
+  "worst": [
+   [
+    "case-sensitive",
+    0.9301280611098629,
+    1.2999999999301508,
+    ""
+   ],
+   [
+    "tablet",
+    0.9498102794066919,
+    0.5999999999767169,
+    ""
+   ],
+   [
+    "flame",
+    0.9503397804495557,
+    0.8999999999068677,
+    ""
+   ]
+  ]
+ },
+ "withicons-clay": {
+  "name": "with icons Clay",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 29,
+  "fail": 1,
+  "mean": 0.873922524279982,
+  "ms": 25.996666666667444,
+  "worst": [
+   [
+    "avatar-dino",
+    0.0,
+    32.70000000006985,
+    "blank"
+   ],
+   [
+    "heading-1",
+    0.8121245221190606,
+    12.099999999976717,
+    ""
+   ],
+   [
+    "list-tree",
+    0.8258329385757145,
+    26.599999999976717,
+    ""
+   ]
+  ]
+ },
+ "withicons-liquid": {
+  "name": "with icons Liquid",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9718403994160362,
+  "ms": 42.57666666666822,
+  "worst": [
+   [
+    "signal",
+    0.9237600173272688,
+    38.40000000002328,
+    ""
+   ],
+   [
+    "variable",
+    0.9487091222030981,
+    46,
+    ""
+   ],
+   [
+    "arrow-right",
+    0.9566908713692946,
+    19.300000000046566,
+    ""
+   ]
+  ]
+ },
+ "fluent-color": {
+  "name": "Fluent UI System Color Icons",
+  "license": "MIT",
+  "total": 890,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9735439702092077,
+  "ms": 0.6266666666682189,
+  "worst": [
+   [
+    "arrow-trending-lines-24",
+    0.9169120052338894,
+    0.30000000004656613,
+    ""
+   ],
+   [
+    "arrow-clockwise-dashes-settings-24",
+    0.926953981008035,
+    0.6999999999534339,
+    ""
+   ],
+   [
+    "weather-sunny-low-24",
+    0.942458587619878,
+    0.5,
+    ""
+   ]
+  ]
+ },
+ "streamline-color": {
+  "name": "Streamline color",
+  "license": "CC-BY-4.0",
+  "total": 2000,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9810771032700368,
+  "ms": 6.643333333334885,
+  "worst": [
+   [
+    "cellular-network-5g",
+    0.8981481481481481,
+    14.20000000006985,
+    ""
+   ],
+   [
+    "tiktok",
+    0.915694591728526,
+    5.300000000046566,
+    ""
+   ],
+   [
+    "arrow-curvy-up-down-2",
+    0.925,
+    6.199999999953434,
+    ""
+   ]
+  ]
+ },
+ "streamline-flex-color": {
+  "name": "Flex color icons",
+  "license": "CC-BY-4.0",
+  "total": 1000,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9771623975113571,
+  "ms": 13.966666666666667,
+  "worst": [
+   [
+    "subscription-cashflow",
+    0.9244306418219461,
+    12.900000000023283,
+    ""
+   ],
+   [
+    "small-caps",
+    0.9352211016291699,
+    22,
+    ""
+   ],
+   [
+    "scanner-bar-code-flat",
+    0.9460352422907489,
+    0.8000000000465661,
+    ""
+   ]
+  ]
+ },
+ "streamline-sharp-color": {
+  "name": "Sharp color icons",
+  "license": "CC-BY-4.0",
+  "total": 1000,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9800738675510238,
+  "ms": 1.0800000000007761,
+  "worst": [
+   [
+    "synchronize-disable",
+    0.8974469926438771,
+    3.700000000069849,
+    ""
+   ],
+   [
+    "bullet-list-flat",
+    0.9438717067583047,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "reset-clock-flat",
+    0.957680250783699,
+    0.40000000002328306,
+    ""
+   ]
+  ]
+ },
+ "streamline-cyber-color": {
+  "name": "Cyber color icons",
+  "license": "CC-BY-4.0",
+  "total": 500,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9882880767957032,
+  "ms": 4.953333333336437,
+  "worst": [
+   [
+    "bluetooth-searching",
+    0.9192844677137871,
+    3.400000000023283,
+    ""
+   ],
+   [
+    "compasses",
+    0.9612736660929432,
+    5.900000000023283,
+    ""
+   ],
+   [
+    "location-pin-direction-3",
+    0.9725237449118046,
+    6.699999999953434,
+    ""
+   ]
+  ]
+ },
+ "icon-park": {
+  "name": "IconPark",
+  "license": "Apache-2.0",
+  "total": 2658,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9562726670330087,
+  "ms": 16.97333333333178,
+  "worst": [
+   [
+    "click-to-fold",
+    0.8921337729627885,
+    2.699999999953434,
+    ""
+   ],
+   [
+    "dividing-line",
+    0.9122873345935728,
+    5.5,
+    ""
+   ],
+   [
+    "chart-histogram-one",
+    0.9159977064220184,
+    2.599999999976717,
+    ""
+   ]
+  ]
+ },
+ "marketeq": {
+  "name": "Marketeq",
+  "license": "MIT",
+  "total": 590,
+  "palette": true,
+  "category": "UI Multicolor",
+  "n": 30,
+  "ok": 27,
+  "fail": 0,
+  "mean": 0.8653006442305512,
+  "ms": 10.956666666665114,
+  "worst": [
+   [
+    "delete-alt-2",
+    0.6479217603911981,
+    7.299999999930151,
+    ""
+   ],
+   [
+    "bag-alt-1",
+    0.7734414597060314,
+    9.400000000023283,
+    ""
+   ],
+   [
+    "note-book",
+    0.7791433891992551,
+    6.599999999976717,
+    ""
+   ]
+  ]
+ },
+ "vscode-icons": {
+  "name": "VSCode Icons",
+  "license": "MIT",
+  "total": 1770,
+  "palette": true,
+  "category": "Programming",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.9508750478040635,
+  "ms": 0.6066666666651145,
+  "worst": [
+   [
+    "file-type-latino",
+    0.7545257060101376,
+    0.30000000004656613,
+    ""
+   ],
+   [
+    "file-type-light-mailing",
+    0.8625202176150566,
+    0.5,
+    ""
+   ],
+   [
+    "file-type-csv",
+    0.8888888888888888,
+    0.09999999997671694,
+    ""
+   ]
+  ]
+ },
+ "codicon": {
+  "name": "Codicons",
+  "license": "CC-BY-4.0",
+  "total": 661,
+  "palette": false,
+  "category": "Programming",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9419960871412079,
+  "ms": 0.21666666666666667,
+  "worst": [
+   [
+    "comment",
+    0.8695652173913043,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "tag",
+    0.8792772010765091,
+    0.2000000000698492,
+    ""
+   ],
+   [
+    "trash",
+    0.8940722553490004,
+    0.10000000009313226,
+    ""
+   ]
+  ]
+ },
+ "material-icon-theme": {
+  "name": "Material Icon Theme",
+  "license": "MIT",
+  "total": 911,
+  "palette": true,
+  "category": "Programming",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.972223117543301,
+  "ms": 2.5366666666658904,
+  "worst": [
+   [
+    "systemd",
+    0.9183727731986174,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "redux-selector",
+    0.9275545713381841,
+    67,
+    ""
+   ],
+   [
+    "lighthouse",
+    0.933177768349597,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "file-icons": {
+  "name": "File Icons",
+  "license": "ISC",
+  "total": 930,
+  "palette": false,
+  "category": "Programming",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9561680564782518,
+  "ms": 0.1900000000023283,
+  "worst": [
+   [
+    "graphite",
+    0.8135922330097087,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "saltstack",
+    0.8826053042121685,
+    0.39999999990686774,
+    ""
+   ],
+   [
+    "webgl",
+    0.8872924648786717,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "devicon": {
+  "name": "Devicon",
+  "license": "MIT",
+  "total": 1209,
+  "palette": true,
+  "category": "Programming",
+  "n": 30,
+  "ok": 28,
+  "fail": 0,
+  "mean": 0.9562939938978714,
+  "ms": 21.840000000002327,
+  "worst": [
+   [
+    "forgejo-wordmark",
+    0.726790450928382,
+    0.8000000000465661,
+    ""
+   ],
+   [
+    "googlecloud-wordmark",
+    0.779976717112922,
+    0.5999999999767169,
+    ""
+   ],
+   [
+    "stylus",
+    0.8515130190007038,
+    0.5999999999767169,
+    ""
+   ]
+  ]
+ },
+ "devicon-plain": {
+  "name": "Devicon Plain",
+  "license": "MIT",
+  "total": 864,
+  "palette": false,
+  "category": "Programming",
+  "n": 30,
+  "ok": 27,
+  "fail": 0,
+  "mean": 0.931362682663097,
+  "ms": 0.5966666666635623,
+  "worst": [
+   [
+    "huggingface-wordmark",
+    0.5678524374176548,
+    2.699999999953434,
+    ""
+   ],
+   [
+    "jamstack-wordmark",
+    0.6880825565912118,
+    0.5,
+    ""
+   ],
+   [
+    "mongodb-wordmark",
+    0.703016241299304,
+    1.1000000000931323,
+    ""
+   ]
+  ]
+ },
+ "catppuccin": {
+  "name": "Catppuccin Icons",
+  "license": "MIT",
+  "total": 656,
+  "palette": true,
+  "category": "Programming",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9540063017630867,
+  "ms": 27.780000000000776,
+  "worst": [
+   [
+    "folder-intellij-open",
+    0.8418410041841005,
+    11.900000000023283,
+    ""
+   ],
+   [
+    "vital",
+    0.8923875432525952,
+    18.70000000006985,
+    ""
+   ],
+   [
+    "nextflow",
+    0.9083255378858747,
+    33.699999999953434,
+    ""
+   ]
+  ]
+ },
+ "skill-icons": {
+  "name": "Skill Icons",
+  "license": "MIT",
+  "total": 400,
+  "palette": true,
+  "category": "Programming",
+  "n": 30,
+  "ok": 7,
+  "fail": 1,
+  "mean": 0.5615831566509303,
+  "ms": 7.783333333333333,
+  "worst": [
+   [
+    "scala-dark",
+    0.0,
+    0.40000000002328306,
+    "blank"
+   ],
+   [
+    "laravel-light",
+    0.18121647837498572,
+    0.5,
+    ""
+   ],
+   [
+    "postman",
+    0.2621971830985915,
+    1.3999999999068677,
+    ""
+   ]
+  ]
+ },
+ "gcp": {
+  "name": "Google Cloud Icons",
+  "license": "Apache-2.0",
+  "total": 214,
+  "palette": true,
+  "category": "Programming",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.933731263904074,
+  "ms": 0.3100000000015522,
+  "worst": [
+   [
+    "network-connectivity-center",
+    0.8784067085953878,
+    1.099999999976717,
+    ""
+   ],
+   [
+    "cloud-run-for-anthos",
+    0.8827018121911038,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "financial-services-marketplace",
+    0.8971558120362737,
+    0.30000000004656613,
+    ""
+   ]
+  ]
+ },
+ "k8s": {
+  "name": "Kubernetes Icons",
+  "license": "Apache-2.0",
+  "total": 38,
+  "palette": true,
+  "category": "Programming",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9898786428082119,
+  "ms": 1.8,
+  "worst": [
+   [
+    "clusterrole",
+    0.9895089610957307,
+    1.3000000000465661,
+    ""
+   ],
+   [
+    "rolebinding",
+    0.9896531623433401,
+    1.400000000023283,
+    ""
+   ],
+   [
+    "serviceaccount",
+    0.9896546699694011,
+    0.5999999999767169,
+    ""
+   ]
+  ]
+ },
+ "unjs": {
+  "name": "UnJS Logos",
+  "license": "Apache-2.0",
+  "total": 63,
+  "palette": true,
+  "category": "Programming",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.978831342754099,
+  "ms": 3.1633333333341094,
+  "worst": [
+   [
+    "scule",
+    0.9463215258855586,
+    0.5999999999767169,
+    ""
+   ],
+   [
+    "destr",
+    0.95135510771369,
+    0.8000000000465661,
+    ""
+   ],
+   [
+    "fontaine",
+    0.956338325247838,
+    25.5,
+    ""
+   ]
+  ]
+ },
+ "simple-icons": {
+  "name": "Simple Icons",
+  "license": "CC0-1.0",
+  "total": 3477,
+  "palette": false,
+  "category": "Logos",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.9484086410972713,
+  "ms": 0.22333333333566163,
+  "worst": [
+   [
+    "minetest",
+    0.04241219350563287,
+    0.7999999999301508,
+    ""
+   ],
+   [
+    "theplanetarysociety",
+    0.9210987726475746,
+    0,
+    ""
+   ],
+   [
+    "xcode",
+    0.9292472233648704,
+    0.5,
+    ""
+   ]
+  ]
+ },
+ "logos": {
+  "name": "SVG Logos",
+  "license": "CC0-1.0",
+  "total": 2093,
+  "palette": true,
+  "category": "Logos",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.9535170018371928,
+  "ms": 0.4766666666682189,
+  "worst": [
+   [
+    "sherlock",
+    0.7515598411798071,
+    1.2999999999301508,
+    ""
+   ],
+   [
+    "java",
+    0.8426647767540751,
+    0.2000000000698492,
+    ""
+   ],
+   [
+    "mapbox",
+    0.844675740592474,
+    0.5,
+    ""
+   ]
+  ]
+ },
+ "streamline-logos": {
+  "name": "Logos free icons",
+  "license": "CC-BY-4.0",
+  "total": 1362,
+  "palette": false,
+  "category": "Logos",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9373174885909517,
+  "ms": 17.196666666663564,
+  "worst": [
+   [
+    "atlassian-logo",
+    0.8373934226552984,
+    79.19999999995343,
+    ""
+   ],
+   [
+    "sina-weibo-logo",
+    0.8418421992145663,
+    331.60000000009313,
+    ""
+   ],
+   [
+    "medium-logo-3",
+    0.8662659654395192,
+    11.399999999906868,
+    ""
+   ]
+  ]
+ },
+ "cib": {
+  "name": "CoreUI Brands",
+  "license": "CC0-1.0",
+  "total": 830,
+  "palette": false,
+  "category": "Logos",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.9644151063407295,
+  "ms": 0.2899999999984478,
+  "worst": [
+   [
+    "react",
+    0.7707725947521866,
+    0.5999999999767169,
+    ""
+   ],
+   [
+    "magisk",
+    0.9043331457512662,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "viber",
+    0.9185585585585586,
+    0.40000000002328306,
+    ""
+   ]
+  ]
+ },
+ "fa7-brands": {
+  "name": "Font Awesome Brands",
+  "license": "CC-BY-4.0",
+  "total": 608,
+  "palette": false,
+  "category": "Logos",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9550558361881852,
+  "ms": 0.18333333333333332,
+  "worst": [
+   [
+    "apple-pay",
+    0.8405891980360065,
+    0.30000000004656613,
+    ""
+   ],
+   [
+    "weibo",
+    0.8957070094591317,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "leetcode",
+    0.9118786313750807,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "bxl": {
+  "name": "Boxicons Brands",
+  "license": "MIT",
+  "total": 295,
+  "palette": false,
+  "category": "Logos",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.9290825445816703,
+  "ms": 0.30666666666511444,
+  "worst": [
+   [
+    "three-js",
+    0.6154734411085451,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "google-pay",
+    0.8115456238361266,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "less",
+    0.8541009463722398,
+    0.30000000004656613,
+    ""
+   ]
+  ]
+ },
+ "nonicons": {
+  "name": "Nonicons",
+  "license": "MIT",
+  "total": 69,
+  "palette": false,
+  "category": "Logos",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9566426659466349,
+  "ms": 0.36666666666666664,
+  "worst": [
+   [
+    "loading-16",
+    0.903513371788149,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "snippet-16",
+    0.9090016366612111,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "variable-16",
+    0.926487747957993,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "thesvg": {
+  "name": "theSVG",
+  "license": "MIT",
+  "total": 3848,
+  "palette": false,
+  "category": "Logos",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9725842193864196,
+  "ms": 0.3699999999992239,
+  "worst": [
+   [
+    "filament",
+    0.8120054570259209,
+    1,
+    ""
+   ],
+   [
+    "treyarch",
+    0.8760921366163622,
+    1,
+    ""
+   ],
+   [
+    "debian",
+    0.8973623853211009,
+    0.9000000000232831,
+    ""
+   ]
+  ]
+ },
+ "thesvg-color": {
+  "name": "theSVG Color",
+  "license": "MIT",
+  "total": 5378,
+  "palette": true,
+  "category": "Logos",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9687619260155748,
+  "ms": 1.3433333333348856,
+  "worst": [
+   [
+    "webgl-light",
+    0.828316242143566,
+    0.5,
+    ""
+   ],
+   [
+    "whoop",
+    0.8400605449041373,
+    0.2000000000698492,
+    ""
+   ],
+   [
+    "anyscale",
+    0.9149742756566477,
+    0.09999999997671694,
+    ""
+   ]
+  ]
+ },
+ "selfhst": {
+  "name": "selfh.st/icons",
+  "license": "CC-BY-4.0",
+  "total": 7524,
+  "palette": true,
+  "category": "Logos",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.9704458496729971,
+  "ms": 0.8266666666682189,
+  "worst": [
+   [
+    "runson-dark",
+    0.7032730404823428,
+    0.7999999999301508,
+    ""
+   ],
+   [
+    "secureai-tools",
+    0.850613154960981,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "jsreport-light",
+    0.918884982420894,
+    0.2000000000698492,
+    ""
+   ]
+  ]
+ },
+ "token": {
+  "name": "Web3 Icons",
+  "license": "MIT",
+  "total": 1798,
+  "palette": false,
+  "category": "Logos",
+  "n": 30,
+  "ok": 24,
+  "fail": 0,
+  "mean": 0.8650841315241391,
+  "ms": 0.356666666668995,
+  "worst": [
+   [
+    "nfai",
+    0.5652522017614091,
+    1.3999999999068677,
+    ""
+   ],
+   [
+    "veur",
+    0.658008658008658,
+    0.5,
+    ""
+   ],
+   [
+    "grav",
+    0.6995809324253536,
+    0.9000000000232831,
+    ""
+   ]
+  ]
+ },
+ "token-branded": {
+  "name": "Web3 Icons Branded",
+  "license": "MIT",
+  "total": 4103,
+  "palette": true,
+  "category": "Logos",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.9593623635301263,
+  "ms": 8.926666666668218,
+  "worst": [
+   [
+    "dweb",
+    0.6026531901452937,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "saitama",
+    0.8567607726597325,
+    0.5,
+    ""
+   ],
+   [
+    "igu",
+    0.8783632286995515,
+    0.40000000002328306,
+    ""
+   ]
+  ]
+ },
+ "cryptocurrency": {
+  "name": "Cryptocurrency Icons",
+  "license": "CC0-1.0",
+  "total": 483,
+  "palette": false,
+  "category": "Logos",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9975748416813437,
+  "ms": 0.8733333333317811,
+  "worst": [
+   [
+    "soc",
+    0.9921752738654147,
+    0.2999999999301508,
+    ""
+   ],
+   [
+    "d",
+    0.9939917386406308,
+    12.900000000023283,
+    ""
+   ],
+   [
+    "npxs",
+    0.9959196996898971,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "cryptocurrency-color": {
+  "name": "Cryptocurrency Color Icons",
+  "license": "CC0-1.0",
+  "total": 483,
+  "palette": true,
+  "category": "Logos",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9977951699415522,
+  "ms": 0.29333333333100503,
+  "worst": [
+   [
+    "beam",
+    0.9966606372617226,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "dta",
+    0.9969376391982183,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "xvc",
+    0.996938065414057,
+    0.09999999997671694,
+    ""
+   ]
+  ]
+ },
+ "twemoji": {
+  "name": "Twitter Emoji",
+  "license": "CC-BY-4.0",
+  "total": 3988,
+  "palette": true,
+  "category": "Emoji",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9819276179824779,
+  "ms": 0.5633333333341094,
+  "worst": [
+   [
+    "man-biking-medium-light-skin-tone",
+    0.887887323943662,
+    0.5999999999767169,
+    ""
+   ],
+   [
+    "man-biking-light-skin-tone",
+    0.8886696730552424,
+    0.8000000000465661,
+    ""
+   ],
+   [
+    "men-wrestling-dark-skin-tone-medium-skin-tone",
+    0.9215414471860272,
+    1,
+    ""
+   ]
+  ]
+ },
+ "noto": {
+  "name": "Noto Emoji",
+  "license": "Apache-2.0",
+  "total": 3729,
+  "palette": true,
+  "category": "Emoji",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.9553564926401773,
+  "ms": 2.469999999999224,
+  "worst": [
+   [
+    "man-climbing-tone4",
+    0.46942800788954636,
+    8.699999999953434,
+    ""
+   ],
+   [
+    "women-wrestling-medium-light-skin-tone-light-skin-tone",
+    0.925,
+    2.5,
+    ""
+   ],
+   [
+    "person-in-manual-wheelchair-facing-right-dark-skin-tone",
+    0.926093916755603,
+    4.300000000046566,
+    ""
+   ]
+  ]
+ },
+ "xero-emoji": {
+  "name": "Xero Emoji",
+  "license": "CC-BY-4.0",
+  "total": 3958,
+  "palette": true,
+  "category": "Emoji",
+  "n": 30,
+  "ok": 27,
+  "fail": 3,
+  "mean": 0.8758290866708686,
+  "ms": 74.03333333333333,
+  "worst": [
+   [
+    "construction-worker-medium-skin-tone",
+    0.0,
+    42.199999999953434,
+    "blank"
+   ],
+   [
+    "woman-construction-worker-medium-light-skin-tone",
+    0.0,
+    38.70000000006985,
+    "blank"
+   ],
+   [
+    "woman-farmer",
+    0.0,
+    36.20000000006985,
+    "blank"
+   ]
+  ]
+ },
+ "fluent-emoji-flat": {
+  "name": "Fluent Emoji Flat",
+  "license": "MIT",
+  "total": 3145,
+  "palette": true,
+  "category": "Emoji",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9658220170293491,
+  "ms": 2.096666666667443,
+  "worst": [
+   [
+    "man-in-motorized-wheelchair-dark",
+    0.9176744186046512,
+    1.3000000000465661,
+    ""
+   ],
+   [
+    "woman-walking-facing-right-dark",
+    0.9188646788990825,
+    0.7999999999301508,
+    ""
+   ],
+   [
+    "woman-walking-dark",
+    0.9189576174112256,
+    1,
+    ""
+   ]
+  ]
+ },
+ "fluent-emoji-high-contrast": {
+  "name": "Fluent Emoji High Contrast",
+  "license": "MIT",
+  "total": 1595,
+  "palette": false,
+  "category": "Emoji",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.92954387919413,
+  "ms": 2.253333333332557,
+  "worst": [
+   [
+    "blowfish",
+    0.8312599681020734,
+    0.7000000000698492,
+    ""
+   ],
+   [
+    "goal-net",
+    0.8453715775749674,
+    0.2000000000698492,
+    ""
+   ],
+   [
+    "orange-book",
+    0.8737091222030982,
+    0.30000000004656613,
+    ""
+   ]
+  ]
+ },
+ "noto-v1": {
+  "name": "Noto Emoji (v1)",
+  "license": "Apache-2.0",
+  "total": 2162,
+  "palette": true,
+  "category": "Emoji",
+  "n": 30,
+  "ok": 25,
+  "fail": 0,
+  "mean": 0.8645440567811581,
+  "ms": 1.973333333331781,
+  "worst": [
+   [
+    "menorah",
+    0.1722508591065292,
+    9.100000000093132,
+    ""
+   ],
+   [
+    "hot-beverage",
+    0.23624358033749082,
+    19.900000000023283,
+    ""
+   ],
+   [
+    "crab",
+    0.3859004343468092,
+    2.700000000069849,
+    ""
+   ]
+  ]
+ },
+ "emojione": {
+  "name": "Emoji One (Colored)",
+  "license": "CC-BY-4.0",
+  "total": 1834,
+  "palette": true,
+  "category": "Emoji",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9738926523134318,
+  "ms": 3.0133333333341095,
+  "worst": [
+   [
+    "currency-exchange",
+    0.8853251318101933,
+    0.5,
+    ""
+   ],
+   [
+    "prayer-beads",
+    0.9021815622800844,
+    0.5,
+    ""
+   ],
+   [
+    "person-running",
+    0.9321375186846039,
+    0.5999999999767169,
+    ""
+   ]
+  ]
+ },
+ "emojione-monotone": {
+  "name": "Emoji One (Monotone)",
+  "license": "CC-BY-4.0",
+  "total": 1403,
+  "palette": false,
+  "category": "Emoji",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.9334649980731669,
+  "ms": 0.40999999999767167,
+  "worst": [
+   [
+    "cherry-blossom",
+    0.7849829351535836,
+    0.5,
+    ""
+   ],
+   [
+    "boar",
+    0.8114161849710982,
+    0.7000000000698492,
+    ""
+   ],
+   [
+    "crossed-fingers",
+    0.8396183552930486,
+    0.5,
+    ""
+   ]
+  ]
+ },
+ "fxemoji": {
+  "name": "Firefox OS Emoji",
+  "license": "Apache-2.0",
+  "total": 1034,
+  "palette": true,
+  "category": "Emoji",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9767807629318834,
+  "ms": 0.7933333333348855,
+  "worst": [
+   [
+    "horseracing",
+    0.9411764705882353,
+    3.199999999953434,
+    ""
+   ],
+   [
+    "regionalindicators",
+    0.9447424892703863,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "lowerleftpencil",
+    0.9449285465318926,
+    0.5,
+    ""
+   ]
+  ]
+ },
+ "streamline-emojis": {
+  "name": "Streamline Emojis",
+  "license": "CC-BY-4.0",
+  "total": 787,
+  "palette": true,
+  "category": "Emoji",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9628047128992175,
+  "ms": 139.36000000000155,
+  "worst": [
+   [
+    "musical-score",
+    0.8540905257239246,
+    57.10000000009313,
+    ""
+   ],
+   [
+    "confetti-ball",
+    0.9267158873393492,
+    83.70000000006985,
+    ""
+   ],
+   [
+    "anchor",
+    0.929278123854892,
+    310.5,
+    ""
+   ]
+  ]
+ },
+ "pinhead": {
+  "name": "Pinhead Map Icons",
+  "license": "CC0-1.0",
+  "total": 2938,
+  "palette": false,
+  "category": "Location",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9779116358063898,
+  "ms": 0.38333333333333336,
+  "worst": [
+   [
+    "campsite-above-water",
+    0.919344870210136,
+    0.6999999999534339,
+    ""
+   ],
+   [
+    "bent-tobacco-pipe",
+    0.9318780579601054,
+    0.10000000009313226,
+    ""
+   ],
+   [
+    "dot-with-rays-up",
+    0.9330943847072879,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "roentgen": {
+  "name": "R\u00f6ntgen",
+  "license": "CC-BY-4.0",
+  "total": 574,
+  "palette": false,
+  "category": "Location",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9539574898148687,
+  "ms": 0.35333333333255723,
+  "worst": [
+   [
+    "swimming-area",
+    0.9028704939919893,
+    0.5,
+    ""
+   ],
+   [
+    "toucan-crossing",
+    0.9114043355325165,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "lift-gate",
+    0.9123563218390804,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "maki": {
+  "name": "Maki",
+  "license": "CC0-1.0",
+  "total": 215,
+  "palette": false,
+  "category": "Location",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9700923728740302,
+  "ms": 0.22333333333178113,
+  "worst": [
+   [
+    "terminal",
+    0.9274950241683253,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "marker-stroked-11",
+    0.9343157894736842,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "wetland-11",
+    0.9361631016042781,
+    0.30000000004656613,
+    ""
+   ]
+  ]
+ },
+ "temaki": {
+  "name": "Temaki",
+  "license": "CC0-1.0",
+  "total": 557,
+  "palette": false,
+  "category": "Location",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.973910386321877,
+  "ms": 0.28000000000077613,
+  "worst": [
+   [
+    "snow-shoeing",
+    0.9257443082311734,
+    0.2999999999301508,
+    ""
+   ],
+   [
+    "railway-track-partial",
+    0.9260512324794586,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "freight-car",
+    0.9261329606707925,
+    0.5,
+    ""
+   ]
+  ]
+ },
+ "gis": {
+  "name": "Font-GIS",
+  "license": "CC-BY-4.0",
+  "total": 367,
+  "palette": false,
+  "category": "Location",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9545207146042088,
+  "ms": 0.44333333333488556,
+  "worst": [
+   [
+    "skeletonize",
+    0.8198198198198198,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "layer-edit",
+    0.8671849692257856,
+    0.2999999999301508,
+    ""
+   ],
+   [
+    "flag-o",
+    0.8763082778306375,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "map": {
+  "name": "Map Icons",
+  "license": "OFL-1.1",
+  "total": 167,
+  "palette": false,
+  "category": "Location",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9548554140840928,
+  "ms": 0.23666666666589056,
+  "worst": [
+   [
+    "surfing",
+    0.9051329055912007,
+    0.30000000004656613,
+    ""
+   ],
+   [
+    "unisex",
+    0.9125483018100468,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "inline-skating",
+    0.9161849710982659,
+    0.40000000002328306,
+    ""
+   ]
+  ]
+ },
+ "geo": {
+  "name": "GeoGlyphs",
+  "license": "MIT",
+  "total": 30,
+  "palette": false,
+  "category": "Location",
+  "n": 30,
+  "ok": 26,
+  "fail": 0,
+  "mean": 0.8819264879903655,
+  "ms": 0.6533333333325573,
+  "worst": [
+   [
+    "turf-envelope",
+    0.7227722772277227,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "turf-extent",
+    0.738905325443787,
+    0.5999999999767169,
+    ""
+   ],
+   [
+    "turf-line-slice",
+    0.7967332123411979,
+    1,
+    ""
+   ]
+  ]
+ },
+ "osmic": {
+  "name": "OSM Icons",
+  "license": "CC0-1.0",
+  "total": 169,
+  "palette": false,
+  "category": "Location",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.978148441488836,
+  "ms": 0.2199999999992239,
+  "worst": [
+   [
+    "mast-14",
+    0.9158154279675942,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "shintoist-14",
+    0.9367895758247852,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "news-14",
+    0.9402618657937807,
+    0.09999999997671694,
+    ""
+   ]
+  ]
+ },
+ "circle-flags": {
+  "name": "Circle Flags",
+  "license": "MIT",
+  "total": 445,
+  "palette": true,
+  "category": "Flags",
+  "n": 30,
+  "ok": 0,
+  "fail": 0,
+  "mean": 0.7782298900462963,
+  "ms": 0.2699999999992239,
+  "worst": [
+   [
+    "lang-en-ph",
+    0.7779947916666666,
+    0.30000000004656613,
+    ""
+   ],
+   [
+    "sm",
+    0.7782118055555556,
+    0.8000000000465661,
+    ""
+   ],
+   [
+    "py",
+    0.7782118055555556,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "flag": {
+  "name": "Flag Icons",
+  "license": "MIT",
+  "total": 542,
+  "palette": true,
+  "category": "Flags",
+  "n": 30,
+  "ok": 29,
+  "fail": 1,
+  "mean": 0.9606481481481481,
+  "ms": 64.57333333333177,
+  "worst": [
+   [
+    "af-1x1",
+    0.0,
+    313,
+    "blank"
+   ],
+   [
+    "gb-sct-1x1",
+    0.8194444444444444,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "bg-1x1",
+    1.0,
+    0.5,
+    ""
+   ]
+  ]
+ },
+ "tabler-flags": {
+  "name": "Tabler Flags",
+  "license": "MIT",
+  "total": 297,
+  "palette": true,
+  "category": "Flags",
+  "n": 30,
+  "ok": 29,
+  "fail": 1,
+  "mean": 0.9666666666666667,
+  "ms": 0.4033333333325572,
+  "worst": [
+   [
+    "kenya",
+    0.0,
+    0.40000000002328306,
+    "blank"
+   ],
+   [
+    "jordan",
+    1.0,
+    0.5,
+    ""
+   ],
+   [
+    "montserrat",
+    1.0,
+    1,
+    ""
+   ]
+  ]
+ },
+ "flagpack": {
+  "name": "Flagpack",
+  "license": "MIT",
+  "total": 254,
+  "palette": true,
+  "category": "Flags",
+  "n": 30,
+  "ok": 28,
+  "fail": 0,
+  "mean": 0.9496498007363985,
+  "ms": 1.5266666666643383,
+  "worst": [
+   [
+    "bi",
+    0.5634765625,
+    1.8999999999068677,
+    ""
+   ],
+   [
+    "mh",
+    0.7777777777777778,
+    0,
+    ""
+   ],
+   [
+    "bn",
+    0.8068576388888888,
+    1.5,
+    ""
+   ]
+  ]
+ },
+ "cif": {
+  "name": "CoreUI Flags",
+  "license": "CC0-1.0",
+  "total": 199,
+  "palette": true,
+  "category": "Flags",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9981562351614435,
+  "ms": 84.84000000000233,
+  "worst": [
+   [
+    "nz",
+    0.9509548611111112,
+    1.3999999999068677,
+    ""
+   ],
+   [
+    "np",
+    0.9937321937321937,
+    0.7000000000698492,
+    ""
+   ],
+   [
+    "it",
+    1.0,
+    0.2000000000698492,
+    ""
+   ]
+  ]
+ },
+ "withicons-halloween": {
+  "name": "with icons Halloween",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "Holiday / Seasonal",
+  "n": 30,
+  "ok": 17,
+  "fail": 0,
+  "mean": 0.7977828414351852,
+  "ms": 17.733333333333334,
+  "worst": [
+   [
+    "brain-circuit",
+    0.7067057291666666,
+    25.20000000006985,
+    ""
+   ],
+   [
+    "crayon",
+    0.7230902777777778,
+    15,
+    ""
+   ],
+   [
+    "baby-bottle",
+    0.7411024305555556,
+    27.300000000046566,
+    ""
+   ]
+  ]
+ },
+ "withicons-christmas": {
+  "name": "with icons Christmas",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "Holiday / Seasonal",
+  "n": 30,
+  "ok": 29,
+  "fail": 1,
+  "mean": 0.9308169178281213,
+  "ms": 32.679999999996895,
+  "worst": [
+   [
+    "sky-lantern",
+    0.0,
+    38.199999999953434,
+    "blank"
+   ],
+   [
+    "list",
+    0.9239561464893865,
+    25.099999999976717,
+    ""
+   ],
+   [
+    "holi-splash",
+    0.9254930606281958,
+    24.5,
+    ""
+   ]
+  ]
+ },
+ "withicons-lunar": {
+  "name": "with icons Cunar",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "Holiday / Seasonal",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.964100247544268,
+  "ms": 33.54000000000233,
+  "worst": [
+   [
+    "rangoli-pattern",
+    0.9144469525959368,
+    71.5,
+    ""
+   ],
+   [
+    "heading",
+    0.9361914257228315,
+    5,
+    ""
+   ],
+   [
+    "user-lock",
+    0.9380497131931166,
+    26.800000000046566,
+    ""
+   ]
+  ]
+ },
+ "withicons-rangoli": {
+  "name": "with icons Rangoli",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "Holiday / Seasonal",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9629704341589811,
+  "ms": 1.4666666666666666,
+  "worst": [
+   [
+    "pound-sterling",
+    0.9163862283199585,
+    0.30000000004656613,
+    ""
+   ],
+   [
+    "flag-off",
+    0.9450114559466778,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "recycle",
+    0.947267497603068,
+    0.40000000002328306,
+    ""
+   ]
+  ]
+ },
+ "withicons-utsav": {
+  "name": "with icons Utsav",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "Holiday / Seasonal",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9715071458785788,
+  "ms": 78.04666666666357,
+  "worst": [
+   [
+    "list-checks",
+    0.9424117085587019,
+    11.300000000046566,
+    ""
+   ],
+   [
+    "tornado",
+    0.9425505050505051,
+    21.5,
+    ""
+   ],
+   [
+    "cupid-bow",
+    0.9479329608938547,
+    24.599999999976717,
+    ""
+   ]
+  ]
+ },
+ "withicons-valentine": {
+  "name": "with icons Valentine",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "Holiday / Seasonal",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.979152591762547,
+  "ms": 32.91000000000155,
+  "worst": [
+   [
+    "chevrons-down",
+    0.9532811820947414,
+    29.699999999953434,
+    ""
+   ],
+   [
+    "recycle",
+    0.9549571020019065,
+    46.40000000002328,
+    ""
+   ],
+   [
+    "bitcoin",
+    0.9628165978085145,
+    45.199999999953434,
+    ""
+   ]
+  ]
+ },
+ "withicons-dock": {
+  "name": "with icons Dock",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "Apps",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9948949916025565,
+  "ms": 26.180000000000778,
+  "worst": [
+   [
+    "reply",
+    0.9946026642168121,
+    15.300000000046566,
+    ""
+   ],
+   [
+    "popcorn",
+    0.9946039035591274,
+    22,
+    ""
+   ],
+   [
+    "droplets",
+    0.9947181077046733,
+    29.70000000006985,
+    ""
+   ]
+  ]
+ },
+ "game-icons": {
+  "name": "Game Icons",
+  "license": "CC-BY-3.0",
+  "total": 4133,
+  "palette": false,
+  "category": "Thematic",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9247962681382803,
+  "ms": 0.2600000000015522,
+  "worst": [
+   [
+    "pendant-key",
+    0.8025862068965517,
+    0.10000000009313226,
+    ""
+   ],
+   [
+    "rope-coil",
+    0.831028522039758,
+    0.5,
+    ""
+   ],
+   [
+    "radial-balance",
+    0.8564516129032258,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "fad": {
+  "name": "FontAudio",
+  "license": "CC-BY-4.0",
+  "total": 155,
+  "palette": false,
+  "category": "Thematic",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.917851072392686,
+  "ms": 0.25333333333255725,
+  "worst": [
+   [
+    "microphone",
+    0.8614792646430098,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "logo-reason",
+    0.8666666666666667,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "repeat-one",
+    0.8678255165628075,
+    0.40000000002328306,
+    ""
+   ]
+  ]
+ },
+ "academicons": {
+  "name": "Academicons",
+  "license": "OFL-1.1",
+  "total": 158,
+  "palette": false,
+  "category": "Thematic",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.9543361524106381,
+  "ms": 0.2600000000015522,
+  "worst": [
+   [
+    "viaf",
+    0.7805249144161278,
+    0.39999999990686774,
+    ""
+   ],
+   [
+    "ads",
+    0.823206106870229,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "researchgate",
+    0.86549940310386,
+    0.30000000004656613,
+    ""
+   ]
+  ]
+ },
+ "wi": {
+  "name": "Weather Icons",
+  "license": "OFL-1.1",
+  "total": 219,
+  "palette": false,
+  "category": "Thematic",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.903175407851713,
+  "ms": 0.35,
+  "worst": [
+   [
+    "night-alt-showers",
+    0.8465765004226543,
+    1,
+    ""
+   ],
+   [
+    "night-alt-snow",
+    0.8476190476190476,
+    0.5,
+    ""
+   ],
+   [
+    "thunderstorm",
+    0.856936936936937,
+    0.2999999999301508,
+    ""
+   ]
+  ]
+ },
+ "medical-icon": {
+  "name": "Medical Icons",
+  "license": "MIT",
+  "total": 144,
+  "palette": false,
+  "category": "Thematic",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.961351972813448,
+  "ms": 0.31333333333022895,
+  "worst": [
+   [
+    "i-pharmacy",
+    0.8938103350369109,
+    0.2000000000698492,
+    ""
+   ],
+   [
+    "i-nutrition",
+    0.898936170212766,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "i-internal-medicine",
+    0.9166841113669667,
+    0.2999999999301508,
+    ""
+   ]
+  ]
+ },
+ "covid": {
+  "name": "Covid Icons",
+  "license": "CC-BY-4.0",
+  "total": 142,
+  "palette": false,
+  "category": "Thematic",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9610098265746428,
+  "ms": 22.696666666667443,
+  "worst": [
+   [
+    "graph-death-rate-stable",
+    0.8811313999283924,
+    16.5,
+    ""
+   ],
+   [
+    "mutation-stronger",
+    0.8892961876832844,
+    20.29999999993015,
+    ""
+   ],
+   [
+    "social-distancing-2",
+    0.9123798756359525,
+    19.300000000046566,
+    ""
+   ]
+  ]
+ },
+ "ginetex": {
+  "name": "Ginetex Care Symbols",
+  "license": "MIT",
+  "total": 50,
+  "palette": false,
+  "category": "Thematic",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.950546804807917,
+  "ms": 3.4566666666651145,
+  "worst": [
+   [
+    "dry-cleaning",
+    0.8252818035426731,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "professional-wet-cleaning",
+    0.8569265707797123,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "hot-iron",
+    0.9004291845493563,
+    0.40000000002328306,
+    ""
+   ]
+  ]
+ },
+ "esoteric": {
+  "name": "Esoteric Icons",
+  "license": "CC-BY-4.0",
+  "total": 64,
+  "palette": false,
+  "category": "Thematic",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9241222526685864,
+  "ms": 0.15333333333255722,
+  "worst": [
+   [
+    "sign-libra",
+    0.8574281150159745,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "angle-imum-coeli",
+    0.8743455497382199,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "aspect-conjunction",
+    0.8762838468720822,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "evicons": {
+  "name": "EVicons",
+  "license": "MIT",
+  "total": 92,
+  "palette": false,
+  "category": "Thematic",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9201751392814761,
+  "ms": 68.13333333333722,
+  "worst": [
+   [
+    "plug-schuko",
+    0.8900804289544236,
+    19.699999999953434,
+    ""
+   ],
+   [
+    "plug-mcs",
+    0.8936567164179104,
+    19.599999999976717,
+    ""
+   ],
+   [
+    "plug-and-charge",
+    0.8940467753366407,
+    10,
+    ""
+   ]
+  ]
+ },
+ "healthicons": {
+  "name": "Health Icons",
+  "license": "MIT",
+  "total": 2126,
+  "palette": false,
+  "category": "High Detail",
+  "n": 30,
+  "ok": 27,
+  "fail": 0,
+  "mean": 0.9135900375318823,
+  "ms": 1.7866666666658906,
+  "worst": [
+   [
+    "male-condom-outline",
+    0.746583850931677,
+    1,
+    ""
+   ],
+   [
+    "prostate-outline",
+    0.7781703965449549,
+    0.6999999999534339,
+    ""
+   ],
+   [
+    "cone-test-on-nets",
+    0.7809581199156372,
+    1,
+    ""
+   ]
+  ]
+ },
+ "streamline-memes": {
+  "name": "Memes",
+  "license": "CC-BY-4.0",
+  "total": 84,
+  "palette": false,
+  "category": "High Detail",
+  "n": 30,
+  "ok": 1,
+  "fail": 0,
+  "mean": 0.6812166543840772,
+  "ms": 37.11333333333411,
+  "worst": [
+   [
+    "derp-face-hand-drawn",
+    0.4901098901098901,
+    0.2999999999301508,
+    ""
+   ],
+   [
+    "nervous-pepe-frog-hand-drawn",
+    0.6122177954847278,
+    1.7000000000698492,
+    ""
+   ],
+   [
+    "angry-face-hand-drawn",
+    0.6138613861386139,
+    0.6000000000931323,
+    ""
+   ]
+  ]
+ },
+ "withicons-soft3d": {
+  "name": "with icons Soft 3D",
+  "license": "MIT",
+  "total": 1000,
+  "palette": true,
+  "category": "High Detail Multicolor",
+  "n": 30,
+  "ok": 28,
+  "fail": 2,
+  "mean": 0.8970221528190634,
+  "ms": 21.73666666666977,
+  "worst": [
+   [
+    "spider",
+    0.0,
+    23.800000000046566,
+    "blank"
+   ],
+   [
+    "avatar-man",
+    0.0,
+    10.800000000046566,
+    "blank"
+   ],
+   [
+    "avatar-person-wheelchair",
+    0.9092896174863389,
+    13.399999999906868,
+    ""
+   ]
+  ]
+ },
+ "meteocons": {
+  "name": "Meteocons",
+  "license": "MIT",
+  "total": 447,
+  "palette": true,
+  "category": "High Detail Multicolor",
+  "n": 30,
+  "ok": 8,
+  "fail": 0,
+  "mean": 0.6157588217473278,
+  "ms": 29.42666666666822,
+  "worst": [
+   [
+    "star",
+    0.07788296041308089,
+    204.19999999995343,
+    ""
+   ],
+   [
+    "extreme-day-rain",
+    0.22112894873122735,
+    38,
+    ""
+   ],
+   [
+    "extreme-night-sleet",
+    0.2894863178108497,
+    44.300000000046566,
+    ""
+   ]
+  ]
+ },
+ "iconito": {
+  "name": "Iconito Food",
+  "license": "MIT",
+  "total": 120,
+  "palette": true,
+  "category": "High Detail Multicolor",
+  "n": 30,
+  "ok": 29,
+  "fail": 1,
+  "mean": 0.9483004018528128,
+  "ms": 3.530000000000776,
+  "worst": [
+   [
+    "burger",
+    0.0,
+    1.7999999999301508,
+    "blank"
+   ],
+   [
+    "bacon",
+    0.9624367926799904,
+    0.5999999999767169,
+    ""
+   ],
+   [
+    "zucchini",
+    0.969005596211795,
+    0.40000000002328306,
+    ""
+   ]
+  ]
+ },
+ "la": {
+  "name": "Line Awesome",
+  "license": "Apache-2.0",
+  "total": 1544,
+  "palette": false,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9206649295204657,
+  "ms": 0.1799999999968956,
+  "worst": [
+   [
+    "meh",
+    0.8404220243982855,
+    0,
+    ""
+   ],
+   [
+    "facebook",
+    0.8458232608111738,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "keyboard",
+    0.8496548748921484,
+    0.2000000000698492,
+    ""
+   ]
+  ]
+ },
+ "eva": {
+  "name": "Eva Icons",
+  "license": "MIT",
+  "total": 490,
+  "palette": false,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9398544981058088,
+  "ms": 0.21333333333410945,
+  "worst": [
+   [
+    "toggle-left-outline",
+    0.8879330943847072,
+    0.7999999999301508,
+    ""
+   ],
+   [
+    "arrow-ios-back-fill",
+    0.8940560517400677,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "pause-circle-outline",
+    0.8946734878122179,
+    0.09999999997671694,
+    ""
+   ]
+  ]
+ },
+ "ci": {
+  "name": "coolicons v4",
+  "license": "CC-BY-4.0",
+  "total": 442,
+  "palette": false,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9415766962976627,
+  "ms": 15.923333333331781,
+  "worst": [
+   [
+    "slider-03",
+    0.8618978102189782,
+    3.3999999999068677,
+    ""
+   ],
+   [
+    "trash-full",
+    0.883495145631068,
+    20.599999999976717,
+    ""
+   ],
+   [
+    "user-square",
+    0.9008684600720186,
+    23.599999999976717,
+    ""
+   ]
+  ]
+ },
+ "flat-color-icons": {
+  "name": "Flat Color Icons",
+  "license": "MIT",
+  "total": 329,
+  "palette": true,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9682175823789564,
+  "ms": 0.5033333333364377,
+  "worst": [
+   [
+    "numerical-sorting-12",
+    0.9029817534490432,
+    0.2000000000698492,
+    ""
+   ],
+   [
+    "flow-chart",
+    0.9096114519427403,
+    1.7999999999301508,
+    ""
+   ],
+   [
+    "synchronize",
+    0.9209350292196631,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "foundation": {
+  "name": "Foundation",
+  "license": "MIT",
+  "total": 283,
+  "palette": false,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9610739077103706,
+  "ms": 0.31666666666666665,
+  "worst": [
+   [
+    "social-dribbble",
+    0.8502057613168724,
+    0.30000000004656613,
+    ""
+   ],
+   [
+    "play-circle",
+    0.9053323937044867,
+    0.2000000000698492,
+    ""
+   ],
+   [
+    "superscript",
+    0.923469387755102,
+    0.30000000004656613,
+    ""
+   ]
+  ]
+ },
+ "raphael": {
+  "name": "Raphael",
+  "license": "MIT",
+  "total": 266,
+  "palette": false,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9463922897269779,
+  "ms": 0.38333333333333336,
+  "worst": [
+   [
+    "usb",
+    0.8535120147874307,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "cloud2",
+    0.892271662763466,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "snow",
+    0.9055555555555556,
+    0.7000000000698492,
+    ""
+   ]
+  ]
+ },
+ "icons8": {
+  "name": "Icons8 Windows 10 Icons",
+  "license": "MIT",
+  "total": 234,
+  "palette": false,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.9166066644785408,
+  "ms": 0.9833333333333333,
+  "worst": [
+   [
+    "circle-thin",
+    0.7110799438990182,
+    0.10000000009313226,
+    ""
+   ],
+   [
+    "double-up",
+    0.8360655737704918,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "circle-notch",
+    0.8384317104696252,
+    0.40000000002328306,
+    ""
+   ]
+  ]
+ },
+ "iwwa": {
+  "name": "Innowatio Font",
+  "license": "Apache-2.0",
+  "total": 105,
+  "palette": false,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 16,
+  "fail": 0,
+  "mean": 0.8182259723647411,
+  "ms": 0.31666666666666665,
+  "worst": [
+   [
+    "bad",
+    0.5520833333333334,
+    0.10000000009313226,
+    ""
+   ],
+   [
+    "middling",
+    0.5583700440528634,
+    0.2999999999301508,
+    ""
+   ],
+   [
+    "confront",
+    0.6747737556561086,
+    1.3000000000465661,
+    ""
+   ]
+  ]
+ },
+ "heroicons-outline": {
+  "name": "HeroIcons v1 Outline",
+  "license": "MIT",
+  "total": 230,
+  "palette": false,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.920279604232323,
+  "ms": 19.01333333333411,
+  "worst": [
+   [
+    "arrows-up-down",
+    0.8480290456431535,
+    3,
+    ""
+   ],
+   [
+    "exclaimation-triangle",
+    0.8866343184825761,
+    4.099999999976717,
+    ""
+   ],
+   [
+    "chat-bubble-bottom-center-text",
+    0.8911305671869052,
+    13.5,
+    ""
+   ]
+  ]
+ },
+ "heroicons-solid": {
+  "name": "HeroIcons v1 Solid",
+  "license": "MIT",
+  "total": 230,
+  "palette": false,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9515300404869154,
+  "ms": 0.18333333333333332,
+  "worst": [
+   [
+    "qr-code",
+    0.851063829787234,
+    0.39999999990686774,
+    ""
+   ],
+   [
+    "arrow-uturn-right",
+    0.9054749649040711,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "zoom-in",
+    0.9120302942033207,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "bx": {
+  "name": "BoxIcons v2",
+  "license": "MIT",
+  "total": 814,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9437740116882912,
+  "ms": 0.21333333333410945,
+  "worst": [
+   [
+    "hive",
+    0.8772410358565738,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "arch",
+    0.8979289940828402,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "bxl-heroku",
+    0.8984004739336493,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "bxs": {
+  "name": "BoxIcons v2 Solid",
+  "license": "MIT",
+  "total": 665,
+  "palette": false,
+  "category": "UI 24px",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9660026314450562,
+  "ms": 0.12666666666433837,
+  "worst": [
+   [
+    "grid",
+    0.8919753086419753,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "arrow-to-left",
+    0.9351692484222605,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "tree",
+    0.9476245654692932,
+    0.09999999997671694,
+    ""
+   ]
+  ]
+ },
+ "fa6-solid": {
+  "name": "Font Awesome 6 Solid",
+  "license": "CC-BY-4.0",
+  "total": 1402,
+  "palette": false,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9849699555585057,
+  "ms": 0.1599999999976717,
+  "worst": [
+   [
+    "money-bill-transfer",
+    0.9307866091599918,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "stethoscope",
+    0.9458589405911618,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "person-running",
+    0.9550775071180007,
+    0.2000000000698492,
+    ""
+   ]
+  ]
+ },
+ "fa6-regular": {
+  "name": "Font Awesome 6 Regular",
+  "license": "CC-BY-4.0",
+  "total": 163,
+  "palette": false,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9819320299821565,
+  "ms": 0.3,
+  "worst": [
+   [
+    "chess-queen",
+    0.907537688442211,
+    4.100000000093132,
+    ""
+   ],
+   [
+    "heart",
+    0.9082905355832722,
+    0.2000000000698492,
+    ""
+   ],
+   [
+    "font-awesome",
+    0.925302087147565,
+    0.2000000000698492,
+    ""
+   ]
+  ]
+ },
+ "fa6-brands": {
+  "name": "Font Awesome 6 Brands",
+  "license": "CC-BY-4.0",
+  "total": 495,
+  "palette": false,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9561074790987945,
+  "ms": 0.32333333333566167,
+  "worst": [
+   [
+    "aws",
+    0.8502911956149366,
+    0.5,
+    ""
+   ],
+   [
+    "java",
+    0.8647866955892987,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "galactic-republic",
+    0.871343085106383,
+    0.5999999999767169,
+    ""
+   ]
+  ]
+ },
+ "fa-solid": {
+  "name": "Font Awesome 5 Solid",
+  "license": "CC-BY-4.0",
+  "total": 1001,
+  "palette": false,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9797916775786649,
+  "ms": 0.17000000000310442,
+  "worst": [
+   [
+    "hotdog",
+    0.9248780487804878,
+    0.30000000004656613,
+    ""
+   ],
+   [
+    "long-arrow-alt-up",
+    0.9400491400491401,
+    0,
+    ""
+   ],
+   [
+    "sign-language",
+    0.9612360577802158,
+    0.30000000004656613,
+    ""
+   ]
+  ]
+ },
+ "fa-regular": {
+  "name": "Font Awesome 5 Regular",
+  "license": "CC-BY-4.0",
+  "total": 151,
+  "palette": false,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9709461155168752,
+  "ms": 0.36666666666666664,
+  "worst": [
+   [
+    "star-half",
+    0.9119496855345912,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "grin-tears",
+    0.9245091401489506,
+    0.5,
+    ""
+   ],
+   [
+    "flushed",
+    0.9258198854763144,
+    0.40000000002328306,
+    ""
+   ]
+  ]
+ },
+ "fa-brands": {
+  "name": "Font Awesome 5 Brands",
+  "license": "CC-BY-4.0",
+  "total": 457,
+  "palette": false,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9551816619036206,
+  "ms": 0.2300000000007761,
+  "worst": [
+   [
+    "amazon-pay",
+    0.8574918566775245,
+    0.5999999999767169,
+    ""
+   ],
+   [
+    "battle-net",
+    0.8673513050919983,
+    0.5,
+    ""
+   ],
+   [
+    "bity",
+    0.8890015205271161,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "fa": {
+  "name": "Font Awesome 4",
+  "license": "OFL-1.1",
+  "total": 678,
+  "palette": false,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9851139278123865,
+  "ms": 0.17666666666821887,
+  "worst": [
+   [
+    "mars-stroke-h",
+    0.8948326055312955,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "check-square-o",
+    0.9495145631067962,
+    0.10000000009313226,
+    ""
+   ],
+   [
+    "podcast",
+    0.9607892739691374,
+    0.19999999995343387,
+    ""
+   ]
+  ]
+ },
+ "fluent-mdl2": {
+  "name": "Fluent UI MDL2",
+  "license": "MIT",
+  "total": 1735,
+  "palette": false,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9642040931604424,
+  "ms": 0.15333333333643775,
+  "worst": [
+   [
+    "processing-cancel",
+    0.9025641025641026,
+    0.30000000004656613,
+    ""
+   ],
+   [
+    "certified-database",
+    0.9075206908960057,
+    0.30000000004656613,
+    ""
+   ],
+   [
+    "line",
+    0.9115479115479116,
+    0.2000000000698492,
+    ""
+   ]
+  ]
+ },
+ "fontisto": {
+  "name": "Fontisto",
+  "license": "MIT",
+  "total": 615,
+  "palette": false,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9627016017806422,
+  "ms": 0.4199999999992239,
+  "worst": [
+   [
+    "jenkins",
+    0.8229111928533894,
+    1.599999999976717,
+    ""
+   ],
+   [
+    "pinterest",
+    0.879492600422833,
+    0.39999999990686774,
+    ""
+   ],
+   [
+    "lightnings",
+    0.9228410832907511,
+    0.7000000000698492,
+    ""
+   ]
+  ]
+ },
+ "subway": {
+  "name": "Subway Icon Set",
+  "license": "CC-BY-4.0",
+  "total": 306,
+  "palette": false,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9869919391041116,
+  "ms": 0.08666666666589057,
+  "worst": [
+   [
+    "brush",
+    0.9465267366316842,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "paragraph-3",
+    0.9489514933276848,
+    0.10000000009313226,
+    ""
+   ],
+   [
+    "reply",
+    0.9525876460767947,
+    0,
+    ""
+   ]
+  ]
+ },
+ "oi": {
+  "name": "Open Iconic",
+  "license": "MIT",
+  "total": 223,
+  "palette": false,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9909111335117604,
+  "ms": 0.1,
+  "worst": [
+   [
+    "bug",
+    0.9411545623836126,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "zoom-out",
+    0.950204081632653,
+    0.5,
+    ""
+   ],
+   [
+    "cart",
+    0.9659810126582279,
+    0.09999999997671694,
+    ""
+   ]
+  ]
+ },
+ "wpf": {
+  "name": "Icons8 Windows 8 Icons",
+  "license": "MIT",
+  "total": 200,
+  "palette": false,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 28,
+  "fail": 1,
+  "mean": 0.9066033258155434,
+  "ms": 0.2600000000015522,
+  "worst": [
+   [
+    "helicopter",
+    0.0,
+    0.40000000002328306,
+    ""
+   ],
+   [
+    "airplane-takeoff",
+    0.0003541076487252125,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "todo-list",
+    0.8391799544419134,
+    0.2999999999301508,
+    ""
+   ]
+  ]
+ },
+ "simple-line-icons": {
+  "name": "Simple line icons",
+  "license": "MIT",
+  "total": 189,
+  "palette": false,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9485001563738035,
+  "ms": 0.19666666666356225,
+  "worst": [
+   [
+    "game-controller",
+    0.8866090712742981,
+    0.19999999995343387,
+    ""
+   ],
+   [
+    "globe-alt",
+    0.8872120730738682,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "trophy",
+    0.8894148020654045,
+    0.2999999999301508,
+    ""
+   ]
+  ]
+ },
+ "el": {
+  "name": "Elusive Icons",
+  "license": "OFL-1.1",
+  "total": 304,
+  "palette": false,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9870301347223106,
+  "ms": 0.14333333333488554,
+  "worst": [
+   [
+    "livejournal",
+    0.8491816056118472,
+    0.39999999990686774,
+    ""
+   ],
+   [
+    "friendfeed",
+    0.935342732134176,
+    0.10000000009313226,
+    ""
+   ],
+   [
+    "guidedog",
+    0.9401020682245501,
+    0.09999999997671694,
+    ""
+   ]
+  ]
+ },
+ "vaadin": {
+  "name": "Vaadin Icons",
+  "license": "Apache-2.0",
+  "total": 636,
+  "palette": false,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 30,
+  "fail": 0,
+  "mean": 0.9829724761500235,
+  "ms": 0.1199999999992239,
+  "worst": [
+   [
+    "caret-square-up-o",
+    0.8811881188118812,
+    0.09999999997671694,
+    ""
+   ],
+   [
+    "signal",
+    0.9145328719723184,
+    0,
+    ""
+   ],
+   [
+    "volume-up",
+    0.9366370808678501,
+    0,
+    ""
+   ]
+  ]
+ },
+ "grommet-icons": {
+  "name": "Grommet Icons",
+  "license": "Apache-2.0",
+  "total": 636,
+  "palette": false,
+  "category": "Archive / Unmaintained",
+  "n": 30,
+  "ok": 29,
+  "fail": 0,
+  "mean": 0.9591728149937212,
+  "ms": 47.846666666667446,
+  "worst": [
+   [
+    "host",
+    0.7485852869846402,
+    6.099999999976717,
+    ""
+   ],
+   [
+    "emoji",
+    0.8554545454545455,
+    0.30000000004656613,
+    ""
+   ],
+   [
+    "apple-podcasts",
+    0.871435977190254,
+    9.699999999953434,
+    ""
+   ]
+  ]
+ }
+}
