@@ -22,7 +22,7 @@
     return n;
   }
 
-  // Five stars, decorative: grey outlines with gold fills that pop in one by
+  // Five stars, decorative: grey outlines with blue fills that pop in one by
   // one, and a small wave while the pointer is on "Rate it".
   const STAR = 'M12 2.6l2.83 5.73 6.32.92-4.57 4.46 1.08 6.3L12 17.03l-5.66 2.98 1.08-6.3-4.57-4.46 6.32-.92z';
   function stars() {
@@ -38,7 +38,7 @@
         p.setAttribute('class', cls);
         p.setAttribute('d', STAR);
         p.setAttribute('stroke-linejoin', 'round');
-        p.setAttribute('stroke', cls === 'f' ? '#fbbc04' : '#e3e3e3');
+        p.setAttribute('stroke', cls === 'f' ? '#0b57d0' : '#e3e3e3');
         p.setAttribute('stroke-width', '1.2');
         svg.append(p);
       }
@@ -63,10 +63,10 @@
            box-shadow: 0 1px 3px rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.15);
            animation: in .18s ease-out; }
       @keyframes in { from { opacity: 0; transform: translateY(8px); } }
-      .stars { display: flex; gap: 3px; margin: 0 0 10px; }
-      .s { width: 22px; height: 22px; overflow: visible; display: block; }
+      .stars { display: flex; gap: 4px; margin: 0 0 12px; }
+      .s { width: 28px; height: 28px; overflow: visible; display: block; }
       .s .o { fill: #e3e3e3; }
-      .s .f { fill: #fbbc04; transform-box: fill-box; transform-origin: 50% 55%;
+      .s .f { fill: #0b57d0; transform-box: fill-box; transform-origin: 50% 55%;
               animation: pop .46s cubic-bezier(.2,.9,.3,1.25) both;
               animation-delay: calc(.2s + var(--i) * 75ms); }
       @keyframes pop { 0% { opacity: 0; transform: scale(.2) rotate(-40deg); }
@@ -76,7 +76,7 @@
       @keyframes wave { 40% { transform: translateY(-3px) scale(1.08); } }
       @media (prefers-reduced-motion: reduce) {
         .c, .s .f, .c:has(.tonal:hover) .s { animation: none; } }
-      .t { font: 500 15px/20px ${FONT}; margin: 0 24px 6px 0; }
+      .t { font: 500 18px/24px ${FONT}; margin: 0 24px 4px 0; }
       p { margin: 0 0 12px; color: #444746; }
       .row { display: flex; justify-content: flex-end; gap: 8px; }
       .btn { font: 500 13px/1 ${FONT}; height: 32px; padding: 0 14px; border-radius: 16px;
@@ -88,18 +88,18 @@
            font-size: 18px; line-height: 1; }
       .x:hover { background: rgba(68,71,70,.08); }
       .also { font-size: 12px; line-height: 17px; margin: 10px 0 0; color: #444746; }
-      .also a { color: #0b57d0; }`;
+      .also a { color: #0b57d0; text-decoration: none; } .also a:hover { text-decoration: underline; }`;
     const close = el('div', { class: 'x', role: 'button', 'aria-label': "Close and don't ask again" }, '\u00d7');
     const later = el('div', { class: 'btn text', role: 'button' }, 'Not now');
     const rate = el('a', { class: 'btn tonal', href: REVIEWS, target: '_blank', rel: 'noopener' }, 'Rate it');
-    const hello = el('a', { href: HELLO, target: '_blank', rel: 'noopener' }, 'Tell us how you found it');
+    const hello = el('a', { href: HELLO, target: '_blank', rel: 'noopener' }, 'How\u2019d you find us?');
     const card = el('div', { class: 'c', role: 'dialog', 'aria-label': 'Rate SVG to Slides' },
       close,
+      el('div', { class: 't' }, 'Loving SVG to Slides?'),
+      el('p', {}, 'Drop us a rating or review. It means a lot.'),
       stars(),
-      el('div', { class: 't' }, 'Is SVG to Slides saving you time?'),
-      el('p', {}, 'A rating on the Chrome Web Store helps other people find it. It takes a minute.'),
       el('div', { class: 'row' }, later, rate),
-      el('div', { class: 'also' }, hello, ' (one optional question).'));
+      el('div', { class: 'also' }, hello, ' (let us know!)'));
     root.append(style, card);
     card.style.left = Math.max(12, r.left + 16) + 'px';
     card.style.bottom = Math.max(12, innerHeight - r.bottom + 16) + 'px';
