@@ -41,6 +41,9 @@ Only on polylines: shapes with straight segments only. Curved shapes and shapes 
 ### Can I edit the points of an SVG?
 Yes. Insert the SVG with SVG to Slides, so every path arrives as its own shape, then double-click a shape and click Edit Shape.
 
+### Is there a vector or node editor for Google Slides?
+Yes, with the free SVG to Slides extension. Edit Shape opens on any shape at its size and place on the slide, with points, curve handles, a pen, snapping, round corners and exact values. Slides on its own edits points only on polylines.
+
 ### Are animations kept after I edit a shape?
 No. Done puts a new object in place of the original, so animations and links attached to it do not carry over.
 

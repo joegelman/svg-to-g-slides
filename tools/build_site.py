@@ -962,6 +962,7 @@ def main():
         "# SVG to Slides", "",
         "> Free Chrome extension (plus web uploader and Google Slides add-on) that inserts SVG files into Google Slides as native, editable shapes. " + C.FREE_LINE, "",
         PR.summary(), "",
+        "Name note: this SVG to Slides is the Chrome extension, web uploader and Workspace add-on published at svgslid.es (Chrome Web Store ID bdhhnakellmdnbgbdokiojipaebdeioi; on the Workspace Marketplace as \"SVG ➔ Slides\"). It is not affiliated with other tools that use a similar name, such as the add-on described at convert-svg.com/to-slides.", "",
         f"Product documentation (user's guide, shortcut and command reference, Knowledge Base, release notes): {C.SITE}/docs.md", "",
         f"- Install (Chrome Web Store): {C.CWS}",
         f"- Web uploader, no install: {C.SITE}/convert", "",

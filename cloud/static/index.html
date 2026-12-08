@@ -166,14 +166,14 @@ a{color:inherit}
     <p class="proof"><span class="stars" aria-label="5 out of 5">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <b>5.0</b> <span class="badge"><img src="/static/cws.png" alt="">Chrome Web Store</span></p>
     <!-- reel:start --><style>.reel .sl{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .45s}.reel .sl.on{opacity:1}.reel .sl .lot{position:absolute;inset:0}.reel video{display:block;width:100%;height:100%;object-fit:cover}.rtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 0;padding:0;list-style:none;text-align:left}.rtabs button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:12px 2px 0;border-top:3px solid var(--rule,#e3e6ee);position:relative;font:400 14px/1.45 var(--body);color:var(--mute,#5f6368)}.rtabs button b{display:block;font:600 15px/1.3 var(--display);color:var(--ink,#1f1f1f);margin-bottom:2px}.rtabs button i{position:absolute;left:0;top:-3px;height:3px;width:0;background:#0b57d0}.rtabs button[aria-selected=true] b{color:#0b57d0}.rtabs button:focus-visible{outline:2px solid #0b57d0;outline-offset:4px}@media(max-width:640px){.rtabs{gap:8px}.rtabs button{font-size:12px}.rtabs button b{font-size:13px}}</style>
     <div class="shot reel" data-reel>
-      <div class="sl on" data-dur="7500"><div class="lot" data-lottie="/static/lottie/svgslides_drop.json"></div></div>
-      <div class="sl"><video data-src="/static/whats-new/edit-points.mp4" poster="/static/whats-new/edit-points.jpg" muted playsinline preload="none" aria-label="Double-clicking a palm tree in Google Slides and dragging its points and curve handles"></video></div>
-      <div class="sl"><video data-src="/static/whats-new/round-corners.mp4" poster="/static/whats-new/round-corners.jpg" muted playsinline preload="none" aria-label="Selecting three cards in Google Slides and rounding all twelve corners at once"></video></div>
+      <div class="sl on" data-dur="7500" id="reel-p0" role="tabpanel" aria-labelledby="reel-t0"><div class="lot" data-lottie="/static/lottie/svgslides_drop.json"></div></div>
+      <div class="sl" id="reel-p1" role="tabpanel" aria-labelledby="reel-t1"><video data-src="/static/whats-new/edit-points.mp4" poster="/static/whats-new/edit-points.jpg" muted playsinline preload="none" aria-label="Double-clicking a palm tree in Google Slides and dragging its points and curve handles"></video></div>
+      <div class="sl" id="reel-p2" role="tabpanel" aria-labelledby="reel-t2"><video data-src="/static/whats-new/round-corners.mp4" poster="/static/whats-new/round-corners.jpg" muted playsinline preload="none" aria-label="Selecting three cards in Google Slides and rounding all twelve corners at once"></video></div>
     </div>
     <ul class="rtabs" role="tablist" aria-label="What SVG to Slides does">
-      <li><button role="tab" aria-selected="true"><i></i><b>Drop in an SVG.</b>It lands as native shapes.</button></li>
-      <li><button role="tab" aria-selected="false"><i></i><b>Reshape any shape.</b>Drag its points and curves, on the slide.</button></li>
-      <li><button role="tab" aria-selected="false"><i></i><b>Round every corner.</b>Drag a handle or type 25. Done.</button></li>
+      <li role="presentation"><button role="tab" id="reel-t0" aria-controls="reel-p0" aria-selected="true" tabindex="0"><i></i><b>Drop in an SVG.</b>It lands as native shapes.</button></li>
+      <li role="presentation"><button role="tab" id="reel-t1" aria-controls="reel-p1" aria-selected="false" tabindex="-1"><i></i><b>Reshape any shape.</b>Drag its points and curves, on the slide.</button></li>
+      <li role="presentation"><button role="tab" id="reel-t2" aria-controls="reel-p2" aria-selected="false" tabindex="-1"><i></i><b>Round every corner.</b>Drag a handle or type 25. Done.</button></li>
     </ul>
     <script>
 (function(){
@@ -183,13 +183,13 @@ a{color:inherit}
   function bar(){ var i=tb[cur].querySelector('i'), v=sl[cur].querySelector('video');
     var f=v&&v.duration?v.currentTime/v.duration:Math.min(1,(performance.now()-t0)/dur); i.style.width=(f*100)+'%'; raf=requestAnimationFrame(bar); }
   function go(n,user){ clearTimeout(t); cancelAnimationFrame(raf);
-    tb.forEach(function(b,k){b.setAttribute('aria-selected',k===n);b.querySelector('i').style.width='0';});
+    tb.forEach(function(b,k){b.setAttribute('aria-selected',k===n);b.tabIndex=k===n?0:-1;b.querySelector('i').style.width='0';});
     sl.forEach(function(s,k){s.classList.toggle('on',k===n); var v=s.querySelector('video'); if(v&&k!==n){v.pause();}});
     cur=n; var s=sl[n], v=s.querySelector('video');
     if(v){ if(!v.src) v.src=v.dataset.src; v.currentTime=0; if(still) return; v.play().catch(function(){}); v.onended=function(){go((cur+1)%sl.length);}; }
     else { dur=+s.dataset.dur||6000; t0=performance.now(); if(!still) t=setTimeout(function(){go((cur+1)%sl.length);},dur); }
     if(!still) bar(); }
-  tb.forEach(function(b,k){b.addEventListener('click',function(){go(k,1);});});
+  tb.forEach(function(b,k){b.addEventListener('click',function(){go(k,1);});b.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(!d) return; e.preventDefault(); var n=(k+d+tb.length)%tb.length; go(n,1); tb[n].focus();});});
   if(still) return;
   new IntersectionObserver(function(es){ var e=es[0]; if(e.isIntersecting){ if(!r._s){r._s=1; go(0);} } }).observe(r);
   // warm the first clip while the Lottie plays

@@ -307,6 +307,9 @@ _Free forever. Every feature, no daily cap, no account, no Pro tier._
 ### Can I change the color of an SVG in Google Slides?
 Yes, once it's converted. SVG to Slides turns each path into a native shape, so you can recolour any element with the standard fill picker.
 
+### How do I change the colour of part of an icon in Google Slides?
+It depends on how the icon got there. A PNG or JPG is one flat picture, so only an image editor can change part of it. An SVG inserted with SVG to Slides arrives as one shape per path: click the part you want (double-click to reach inside a group) and change its fill.
+
 ### Can I edit the points of an SVG shape?
 Yes, with the Chrome extension. Double-click a converted shape and click Edit Shape to move its points and curve handles in place. Slides’ own Edit points works only on shapes with straight segments.
 
@@ -387,6 +390,9 @@ Only on polylines: shapes with straight segments only. Curved shapes and shapes 
 
 ### Can I edit the points of an SVG?
 Yes. Insert the SVG with SVG to Slides, so every path arrives as its own shape, then double-click a shape and click Edit Shape.
+
+### Is there a vector or node editor for Google Slides?
+Yes, with the free SVG to Slides extension. Edit Shape opens on any shape at its size and place on the slide, with points, curve handles, a pen, snapping, round corners and exact values. Slides on its own edits points only on polylines.
 
 ### Are animations kept after I edit a shape?
 No. Done puts a new object in place of the original, so animations and links attached to it do not carry over.
@@ -481,6 +487,9 @@ Inside Edit Shape the same buttons act on the shapes with selected points. Combi
 ### How do I merge shapes in Google Slides?
 Select them and use Union (Option+Shift+U). You get one shape covering everything the selected shapes covered.
 
+### Does Google Slides have Merge Shapes or Pathfinder?
+No. Slides has no built-in way to merge, subtract or intersect shapes, like PowerPoint’s Merge Shapes or Illustrator’s Pathfinder. Grouping moves shapes together but keeps their separate outlines. SVG to Slides adds Union, Subtract, Intersect and Exclude inside Slides, and the result is one native shape.
+
 ### How do I cut one shape out of another?
 Put the shape to cut on top, select both, and use Subtract (Option+Shift+S). The bottom shape keeps its outline, minus the shapes above it.
 
@@ -531,6 +540,245 @@ Yes. While the panel is open, the slide shows the new colour in every place the 
 
 ### Can I undo it?
 Yes. One Command+Z undoes the whole run, even across every slide.
+
+### Is it free?
+Yes. Free forever. Every feature, no daily cap, no account, no Pro tier.
+
+
+---
+
+# A layers panel for Google Slides™
+
+Google Slides has no built-in layers panel. Install SVG to Slides and press Option+1 (Alt+1 on Windows), or click Layers on the toolbar. Every object on the slide is listed, front first. Click a row to select it, drag rows to restack, double-click to rename, and click the eye to hide an object while you work.
+
+_Free forever. Every feature, no daily cap, no account, no Pro tier._
+
+- Install the Chrome extension: https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi
+- See every editing tool: https://svgslid.es/vector-editor
+
+## How to do it
+1. **Open the panel.** Press Option+1, or click Layers on the extension’s toolbar. It docks over the filmstrip and shows the slide you have open.
+2. **Select from the list.** Click a row to select the object, even inside a group. Shift-click adds to the selection.
+3. **Restack.** Drag a top-level row up or down.
+4. **Rename or hide.** Double-click a name to rename it. Click the eye to hide an object in your view so you can reach what is behind it.
+
+## What the panel shows
+- Groups fold open and closed. Selecting an object inside a group opens the groups around it.
+- Objects that belong to the theme’s layout or master are greyed and marked M. Theme objects.
+- An object smaller than 6 pixels on screen: a second click on its row zooms in and selects it.
+- On the slide, Command-click (Ctrl-click on Windows) selects the innermost object under the pointer, however deep it sits in groups.
+
+## What is kept, and where
+- Hiding applies only to your view of the editor. Other people still see the object, and it still appears in the slideshow and in exports. It lasts until you click the eye again or reload.
+- Layer names are kept on the computer you used. They are not saved in the presentation.
+The Layers panel reference
+
+## Questions
+
+### Does Google Slides have layers?
+Not as a panel. Every object has a place in the stacking order, which you change with Arrange > Order. SVG to Slides adds a Layers panel that lists every object on the slide.
+
+### How do I select an object that is behind another one?
+Open the Layers panel and click its row, or Command-click it on the slide to reach the innermost object under the pointer.
+
+### Does hiding an object hide it in the presentation?
+No. Hiding only affects your view while you work. The object stays in the slideshow and in exports.
+
+### Is it free?
+Yes. Free forever. Every feature, no daily cap, no account, no Pro tier.
+
+
+---
+
+# How to crop an image to any shape in Google Slides™
+
+For a shape from Slides’ menu, select the image, click the arrow next to Crop and pick the shape. For any other shape, install SVG to Slides, put the shape over the picture, select both, and press Option+Shift+K (Alt+Shift+K on Windows). The picture is cut to the shape.
+
+_Free forever. Every feature, no daily cap, no account, no Pro tier._
+
+- Install the Chrome extension: https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi
+- See every editing tool: https://svgslid.es/vector-editor
+
+## How to do it
+1. **Place the shape.** Put the shape over the picture where the picture should show through. Any shape works: one you drew with the pen, an imported SVG, a group, or outlined text.
+2. **Select both.** Click one, then Shift-click the other.
+3. **Mask.** Press Option+Shift+K, or click Mask image with shape in the Group section of the toolbar. It is one undo step.
+4. **Adjust the picture.** Double-click the result to move or resize the picture under its mask. Type a percentage, or click Fit to cover the mask.
+
+## What you get
+- A group of two objects: the picture cut to the shape, and the shape on top with no fill, so its stroke reads as an outline.
+- The picture is neither stretched nor re-cropped.
+- To change the outline later, select the masked picture inside the group and open Edit Shape. The picture holds still while the outline changes.
+Masking an image with a shape reference
+
+## Questions
+
+### Can Google Slides crop an image into a shape?
+Yes, with shapes from its own menu: select the image, click the arrow next to Crop and pick a shape. Custom shapes, logos and text need SVG to Slides.
+
+### Can I mask an image with text?
+Yes. Outline the text first (Option+Command+T), then use the letter shapes as the mask.
+
+### Can I move the picture after masking?
+Yes. Double-click the mask group, drag the picture, and press Enter.
+
+### Is it free?
+Yes. Free forever. Every feature, no daily cap, no account, no Pro tier.
+
+
+---
+
+# How to convert text to shapes in Google Slides™
+
+Install SVG to Slides, select the text box, and press Option+Command+T or click Outline text on the toolbar. The text becomes filled shapes in the form of its letters. Press the same keys on the outlines to put the text back.
+
+_Free forever. Every feature, no daily cap, no account, no Pro tier._
+
+- Install the Chrome extension: https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi
+- See every editing tool: https://svgslid.es/vector-editor
+
+## How to do it
+1. **Select the text.** Select the text box, or the shape that holds the text.
+2. **Outline it.** Press Option+Command+T, or click Outline text. A shape that held the text stays as it was, without the text.
+3. **Edit the letters.** Reshape them in Edit Shape, combine them, or use them to mask a picture.
+
+## Outline stroke
+- Option+Command+O turns a line or border into a filled shape in the stroke’s colour, as wide as the stroke was.
+- A shape with both a fill and a stroke becomes two shapes: the fill, and the outline that was its stroke.
+
+## Fonts and restoring
+- For a Google font the extension downloads the font from Google Fonts. For a font installed on your computer, Chrome asks for permission to read your fonts.
+- Text can be restored only on the computer that outlined it. The presentation does not hold the original text.
+Outlining strokes and text reference
+
+## Questions
+
+### Can Google Slides convert text to outlines?
+Not on its own. SVG to Slides adds Outline text, which turns text into editable letter shapes.
+
+### Can I get the text back?
+Yes, on the computer that outlined it: select the outlines and press Option+Command+T again.
+
+### Can I put a picture inside text?
+Yes. Outline the text, then mask the picture with the letter shapes. How to mask an image.
+
+### Is it free?
+Yes. Free forever. Every feature, no daily cap, no account, no Pro tier.
+
+
+---
+
+# How to round the corners of any shape in Google Slides™
+
+Install SVG to Slides. Select the shape, open Edit Shape, and drag the small circle inside a corner toward the middle, or type a radius in pixels in the pill under the shape and press Enter. Click Done.
+
+_Free forever. Every feature, no daily cap, no account, no Pro tier._
+
+- Install the Chrome extension: https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi
+- See every editing tool: https://svgslid.es/vector-editor
+
+## How to do it
+1. **Open Edit Shape.** Double-click the shape and click Edit Shape. Shapes with corners show a small circle inside each corner.
+2. **Round the corners.** Drag a circle toward the middle of the shape. The pill shows the radius. Hold Shift for steps of 10 pixels.
+3. **Or type a radius.** Type a value in the pill and press Enter.
+4. **Click Done.** The rounded shape takes the original’s place.
+
+## Which corners change
+
+| Selection in the editor | Corners that round |
+|---|---|
+| The whole shape, or nothing | Every corner of the shape. |
+| Several shapes | Every corner of every shape, together. |
+| One point or a few points | Those corners only. |
+
+## Questions
+
+### How do I round the corners of a shape in Google Slides?
+For a rounded rectangle, drag its yellow handle. For any other shape, one corner at a time or to an exact radius, use SVG to Slides: Edit Shape, then drag a corner circle or type a radius.
+
+### Can I round only one corner?
+Yes. Select that corner’s point in Edit Shape, then drag its circle or type the radius.
+
+### Can I give several shapes the same radius?
+Yes. Select them all, open Edit Shape, type the radius and press Enter.
+
+### Is it free?
+Yes. Free forever. Every feature, no daily cap, no account, no Pro tier.
+
+
+---
+
+# How to get Figma designs into Google Slides™ as editable shapes
+
+Install SVG to Slides. In Figma, right-click the frame or layer and choose Copy/Paste as > Copy as SVG. In Google Slides, click the slide and press Command+V (Ctrl+V on Windows). A preview appears; click to place it. Each path becomes a native Slides shape you can recolour and reshape.
+
+_Free forever. Every feature, no daily cap, no account, no Pro tier._
+
+- Install the Chrome extension: https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi
+- Online converter: https://svgslid.es/convert
+
+## How to do it
+1. **Copy as SVG in Figma.** Right-click the frame, group or layer, then Copy/Paste as > Copy as SVG.
+2. **Paste on the slide.** Click the slide in Google Slides and press Command+V. The same preview as a dropped file appears.
+3. **Click to place.** Click where it should go. Every path becomes its own shape.
+4. **Or export files.** Export frames as .svg files and drag them onto the slide: up to 25 at once.
+
+## What comes across
+- Paths, fills and strokes become native shapes. Since version 1.4.0, SVG gradients and opacity come across on import too.
+- A Figma frame’s clip and white background are skipped, so the artwork lands on its own. Tested on 20 SVG features.
+- Masks, filters and some other SVG features do not convert. See SVG feature support.
+
+## Questions
+
+### Can I paste from Figma into Google Slides?
+A normal paste gives a flat picture. With SVG to Slides installed, Copy as SVG in Figma and paste on the slide to get native, editable shapes.
+
+### Can I recolour the design after pasting?
+Yes. Every path is its own shape, so the Slides fill picker works on each one.
+
+### Does it upload my design?
+No. The extension converts inside the browser, and nothing is uploaded.
+
+### Is it free?
+Yes. Free forever. Every feature, no daily cap, no account, no Pro tier.
+
+
+---
+
+# How to add icons you can recolour in Google Slides™
+
+Install SVG to Slides. Download the icon as an .svg file and drag it onto the slide, or copy its SVG code and press Command+V (Ctrl+V on Windows) on the slide, then click to place it. Change its colour with the Slides fill picker.
+
+_Free forever. Every feature, no daily cap, no account, no Pro tier._
+
+- Install the Chrome extension: https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi
+- Online converter: https://svgslid.es/convert
+
+## How to do it
+1. **Get the SVG.** Download the .svg file, or copy the icon’s SVG code.
+2. **Put it on the slide.** Drag the files onto the slide (up to 25 at once), or click the slide and paste the code.
+3. **Click to place.** Each icon lands as native shapes, sized and placed where you click.
+4. **Recolour.** Select the icon and pick a fill colour. To change one colour on every slide, use Replace a colour.
+
+## Line icon sets
+- Since version 1.3.1, icon sets drawn with strokes, such as Lucide, Feather, Heroicons outline and Tabler, import as shapes. Their strokes become filled outline shapes.
+- An icon whose stroke is set to currentColor arrives black. Pick the colour you want after placing it.
+SVG feature support
+
+## A whole set at once
+- Upload a batch at svgslid.es/convert and get one slide per icon in Google Drive, ready to copy from.
+- Put icons you reuse in your theme layouts. SVG logos and icons in Slides themes.
+
+## Questions
+
+### How do I add icons to Google Slides that I can recolour?
+Insert them as SVG with SVG to Slides. Each icon becomes a native shape, and the fill picker recolours it.
+
+### Do Lucide or Heroicons work?
+Yes. Since version 1.3.1, stroke-drawn sets including Lucide, Feather, Heroicons outline and Tabler import as shapes.
+
+### Why did my icon come in black?
+Its stroke is set to currentColor, which has no colour outside a web page. Select it and pick a colour.
 
 ### Is it free?
 Yes. Free forever. Every feature, no daily cap, no account, no Pro tier.

@@ -324,8 +324,8 @@
   "2026-12-06"
  ],
  "url:/": [
-  "d5c2c07b83c4a2af",
-  "2026-12-05"
+  "5225b488cef4ac13",
+  "2026-12-07"
  ],
  "url:/about": [
   "91cdd2ae85d8d089",
@@ -336,96 +336,96 @@
   "2026-12-06"
  ],
  "url:/blog/ai-image-text-google-slides-editable": [
-  "17f59de1fc592325",
-  "2026-12-06"
+  "55197be8c598aa0c",
+  "2026-12-07"
  ],
  "url:/blog/apps-script-for-gtm-part-1": [
-  "b2cc15e74b00ab57",
-  "2026-12-06"
+  "d99329d0077faf8d",
+  "2026-12-07"
  ],
  "url:/blog/apps-script-for-gtm-part-2": [
-  "2de890ff0b267040",
-  "2026-12-06"
+  "1266a572edf6ca40",
+  "2026-12-07"
  ],
  "url:/blog/audit-gemini-whole-deck-edits-google-slides": [
-  "5f119f72d0a7c1f6",
-  "2026-12-06"
+  "98a032fdb7a76ed0",
+  "2026-12-07"
  ],
  "url:/blog/battlecard-site-gemini-notebook": [
-  "013a3edb767435f7",
-  "2026-12-06"
+  "c0170ebecd6c12c0",
+  "2026-12-07"
  ],
  "url:/blog/competitor-matrix-google-sheets-gemini-citations": [
-  "0cbc57ac458a130b",
-  "2026-12-06"
+  "275fcdfdfd1ca6e7",
+  "2026-12-07"
  ],
  "url:/blog/customer-proof-points-expiry-google-sheets": [
-  "329c30219588de65",
-  "2026-12-06"
+  "f354e5cf265e911a",
+  "2026-12-07"
  ],
  "url:/blog/gemini-skills-messaging-recipes": [
-  "38ae23382fdfd970",
-  "2026-12-06"
+  "8b80663c3eefd1ff",
+  "2026-12-07"
  ],
  "url:/blog/google-docs-captions-cross-references-word-compare": [
-  "acc084a29f335634",
-  "2026-12-06"
+  "37f26cf2bab2084a",
+  "2026-12-07"
  ],
  "url:/blog/google-meet-demo-call-deck-link-video-recap": [
   "7f95b75babbfc9e5",
   "2026-12-06"
  ],
  "url:/blog/google-meet-notes-screenshots-slide-objections": [
-  "51af377a3479a80e",
-  "2026-12-06"
+  "8c1b64812f603b11",
+  "2026-12-07"
  ],
  "url:/blog/google-slides-collateral-messaging-sheet-gemini": [
-  "6d352614436b82e9",
-  "2026-12-06"
+  "20970d1a5a59bf12",
+  "2026-12-07"
  ],
  "url:/blog/google-slides-mcp-server-ai-agents-shapes": [
-  "dc8197d299af9945",
-  "2026-12-06"
+  "d7018d5b8c5d356d",
+  "2026-12-07"
  ],
  "url:/blog/letter-spacing-google-slides": [
-  "02f7cf83d27f307a",
-  "2026-12-06"
+  "f4328db07be8a935",
+  "2026-12-07"
  ],
  "url:/blog/letter-spacing-google-slides-pdf-export": [
-  "39f7e4f774ac4958",
-  "2026-12-06"
+  "9e6d7aa3afa833f0",
+  "2026-12-07"
  ],
  "url:/blog/localize-one-pager-google-slides": [
-  "441368a75f5057f3",
-  "2026-12-06"
+  "de494707881b5a7a",
+  "2026-12-07"
  ],
  "url:/blog/messaging-workshop-brand-style-sheet-google-sheets": [
-  "ed9f5da4f175d744",
-  "2026-12-06"
+  "6c1c0618f668b252",
+  "2026-12-07"
  ],
  "url:/blog/native-ui-mockups-google-slides": [
-  "40c0ba5d970d339e",
-  "2026-12-06"
+  "b835a3f5404d4b30",
+  "2026-12-07"
  ],
  "url:/blog/on-brand-charts-google-slides": [
-  "29ba78c8674e2c85",
-  "2026-12-06"
+  "cb91a38b87458728",
+  "2026-12-07"
  ],
  "url:/blog/sales-enablement-quiz-google-forms": [
-  "2e96ee3f2f5c3b80",
-  "2026-12-06"
+  "3275bcc7acce7ea5",
+  "2026-12-07"
  ],
  "url:/blog/scatter-chart-lines-excel-google-sheets-slides": [
   "de87f1564a219161",
   "2026-12-06"
  ],
  "url:/blog/share-competitor-matrix-sheets-canvas-link": [
-  "57e6b51e9ce6e15e",
-  "2026-12-06"
+  "465b6a4210b6acca",
+  "2026-12-07"
  ],
  "url:/blog/workspace-studio-shared-files-messaging-flow": [
-  "5d5361cc5a964b8e",
-  "2026-12-06"
+  "b9c65053aeb867f7",
+  "2026-12-07"
  ],
  "url:/convert": [
   "45470f53c13ea1b4",
@@ -672,36 +672,60 @@
   "2026-11-10"
  ],
  "url:/guides": [
-  "7ece65c791e92444",
-  "2026-12-06"
+  "5da8a8d1ba111b86",
+  "2026-12-07"
  ],
  "url:/guides/combine-shapes-google-slides": [
-  "aacc941ea6c33e6d",
-  "2026-11-25"
+  "789090c3da1d7cf5",
+  "2026-12-07"
  ],
  "url:/guides/does-google-slides-support-svg": [
   "7ddec38f4abd384a",
   "2026-11-25"
  ],
  "url:/guides/edit-points-google-slides": [
-  "c8c6ba0880422740",
-  "2026-11-25"
+  "d1b710ec8a40f8f0",
+  "2026-12-07"
+ ],
+ "url:/guides/editable-icons-google-slides": [
+  "c7fbd5e0728cda4a",
+  "2026-12-07"
+ ],
+ "url:/guides/figma-to-google-slides": [
+  "a478b90acb077b1a",
+  "2026-12-07"
  ],
  "url:/guides/insert-svg-into-google-slides": [
   "2162825c48fdbdaa",
   "2026-11-25"
+ ],
+ "url:/guides/layers-panel-google-slides": [
+  "217871c75c721d25",
+  "2026-12-07"
+ ],
+ "url:/guides/mask-image-custom-shape-google-slides": [
+  "b888d7cfde6dabc2",
+  "2026-12-07"
+ ],
+ "url:/guides/outline-text-google-slides": [
+  "3a84e6eb71f947b8",
+  "2026-12-07"
  ],
  "url:/guides/pen-tool-google-slides": [
   "dfb12486c5251d42",
   "2026-11-25"
  ],
  "url:/guides/recolor-svg-in-google-slides": [
-  "e4b81b30ca4ac4de",
-  "2026-11-25"
+  "dadec535c74aa028",
+  "2026-12-07"
  ],
  "url:/guides/replace-color-google-slides": [
   "709b81cd42e3e265",
   "2026-11-25"
+ ],
+ "url:/guides/round-corners-google-slides": [
+  "ec3ed9bd15067c5f",
+  "2026-12-07"
  ],
  "url:/guides/svg-logos-icons-google-slides": [
   "f2eb6af9401d9581",

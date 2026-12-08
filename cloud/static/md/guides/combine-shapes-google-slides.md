@@ -33,6 +33,9 @@ Inside Edit Shape the same buttons act on the shapes with selected points. Combi
 ### How do I merge shapes in Google Slides?
 Select them and use Union (Option+Shift+U). You get one shape covering everything the selected shapes covered.
 
+### Does Google Slides have Merge Shapes or Pathfinder?
+No. Slides has no built-in way to merge, subtract or intersect shapes, like PowerPoint’s Merge Shapes or Illustrator’s Pathfinder. Grouping moves shapes together but keeps their separate outlines. SVG to Slides adds Union, Subtract, Intersect and Exclude inside Slides, and the result is one native shape.
+
 ### How do I cut one shape out of another?
 Put the shape to cut on top, select both, and use Subtract (Option+Shift+S). The bottom shape keeps its outline, minus the shapes above it.
 

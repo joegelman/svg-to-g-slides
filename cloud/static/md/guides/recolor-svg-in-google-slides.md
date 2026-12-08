@@ -18,6 +18,9 @@ _Free forever. Every feature, no daily cap, no account, no Pro tier._
 ### Can I change the color of an SVG in Google Slides?
 Yes, once it's converted. SVG to Slides turns each path into a native shape, so you can recolour any element with the standard fill picker.
 
+### How do I change the colour of part of an icon in Google Slides?
+It depends on how the icon got there. A PNG or JPG is one flat picture, so only an image editor can change part of it. An SVG inserted with SVG to Slides arrives as one shape per path: click the part you want (double-click to reach inside a group) and change its fill.
+
 ### Can I edit the points of an SVG shape?
 Yes, with the Chrome extension. Double-click a converted shape and click Edit Shape to move its points and curve handles in place. Slides’ own Edit points works only on shapes with straight segments.
 
