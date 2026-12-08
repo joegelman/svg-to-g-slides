@@ -1,6 +1,11 @@
 // ── Config ────────────────────────────────────────────────────────────────────
 var BACKEND_URL = 'https://svg-to-slides-jwxfsrfexq-uc.a.run.app';
 
+// The Chrome extension does the same job without the copy and paste. Links to
+// it carry utm_source=addon so the Web Store dashboard can count them
+// (svgslid.es/chrome passes the query string through to the store).
+var EXTENSION_URL = 'https://svgslid.es/chrome?utm_source=addon&utm_medium=';
+
 // ── Add-on lifecycle ──────────────────────────────────────────────────────────
 
 function onOpen(e) {
@@ -22,9 +27,21 @@ function onHomepage(e) {
     .setText('Insert SVGs')
     .setOnClickAction(CardService.newAction().setFunctionName('showInsertDialogFromCard'));
 
+  var extension = CardService.newCardSection()
+    .addWidget(CardService.newTextParagraph().setText(
+      '<b>Using Chrome?</b> The free SVG to Slides extension drops SVGs straight ' +
+      'onto the slide, with no copy and paste. It also edits points, combines ' +
+      'shapes, masks images and has a Layers panel.'))
+    .addWidget(CardService.newTextButton()
+      .setText('Get the Chrome extension')
+      .setOpenLink(CardService.newOpenLink()
+        .setUrl(EXTENSION_URL + 'sidebar')
+        .setOpenAs(CardService.OpenAs.FULL_SIZE)));
+
   return CardService.newCardBuilder()
     .setHeader(CardService.newCardHeader().setTitle('SVG Slides'))
     .addSection(CardService.newCardSection().addWidget(button))
+    .addSection(extension)
     .build();
 }
 
