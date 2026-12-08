@@ -27,3 +27,10 @@ chrome.runtime.onInstalled.addListener(({ reason, previousVersion }) => {
 chrome.runtime.onMessage.addListener((msg) => {
   if (msg && msg.dev === 'reload' && !chrome.runtime.getManifest().update_url) chrome.runtime.reload();
 });
+
+// Store installs only: when the extension is removed, Chrome opens a short page on
+// svgslid.es that asks one optional question about why. The address carries only the
+// version number. Unpacked (developer) copies have no update_url and skip this.
+if (chrome.runtime.getManifest().update_url && chrome.runtime.setUninstallURL) {
+  chrome.runtime.setUninstallURL('https://svgslid.es/uninstalled?v=' + encodeURIComponent(chrome.runtime.getManifest().version));
+}
