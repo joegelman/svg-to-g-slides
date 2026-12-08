@@ -7,8 +7,12 @@
 // computer; nothing is sent anywhere unless the person clicks a link.
 (() => {
   const FONT = "'Google Sans', Roboto, Arial, sans-serif";
-  const REVIEWS = 'https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi/reviews';
-  const HELLO = 'https://svgslid.es/hello';
+  // Fixed labels so the store dashboard and site analytics can tell these
+  // visits came from the card; /hello also records the extension version.
+  const TAG = 'utm_source=extension&utm_medium=rate_card';
+  const VERSION = encodeURIComponent(chrome.runtime.getManifest().version);
+  const REVIEWS = 'https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi/reviews?' + TAG;
+  const HELLO = 'https://svgslid.es/hello?v=' + VERSION + '&' + TAG;
   const NEED = 5, WAIT_MS = 3 * 24 * 3600 * 1000, MAX_ASKS = 2;
   const KEY = 'rateAsk';
   let shownThisPage = false;

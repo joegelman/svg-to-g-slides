@@ -5,7 +5,7 @@
 // it can't get in the way of Slides' paste target.
 (() => {
   const FONT = "'Google Sans', Roboto, Arial, sans-serif";
-  const URL_WHATS_NEW = 'https://svgslid.es/whats-new';
+  const URL_WHATS_NEW = 'https://svgslid.es/whats-new?utm_source=extension&utm_medium=whats_new_card';
 
   function el(tag, attrs = {}, ...kids) {
     const n = document.createElement(tag);
