@@ -227,6 +227,17 @@
     #insert-btn.green { background: #188038; }
     #insert-btn.green:hover:not(:disabled) { background: #137333; }
     #insert-btn:disabled, #cancel-btn:disabled { opacity: .5; cursor: default; }
+
+    /* Chrome extension pointer, left of the buttons. */
+    #ext-cta {
+      margin-right: auto;
+      align-self: center;
+      font-size: 12px;
+      line-height: 1.4;
+      color: #5f6368;
+    }
+    #ext-cta a { color: #1a73e8; text-decoration: none; }
+    #ext-cta a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -277,6 +288,7 @@
 </div>
 
 <div class="actions">
+  <span id="ext-cta">Using Chrome? <a href="https://svgslid.es/chrome?utm_source=addon&amp;utm_medium=dialog" target="_blank" rel="noopener">Get the free extension</a><br>and drag SVGs straight onto the slide.</span>
   <button id="cancel-btn">Cancel</button>
   <button id="insert-btn" disabled>Convert</button>
 </div>
