@@ -22,6 +22,31 @@
     return n;
   }
 
+  // Five stars, decorative: grey outlines with gold fills that pop in one by
+  // one, and a small wave while the pointer is on "Rate it".
+  const STAR = 'M12 2.6l2.83 5.73 6.32.92-4.57 4.46 1.08 6.3L12 17.03l-5.66 2.98 1.08-6.3-4.57-4.46 6.32-.92z';
+  function stars() {
+    const NS = 'http://www.w3.org/2000/svg';
+    const row = el('div', { class: 'stars', 'aria-hidden': 'true' });
+    for (let i = 0; i < 5; i++) {
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('class', 's');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.style.setProperty('--i', i);
+      for (const cls of ['o', 'f']) {
+        const p = document.createElementNS(NS, 'path');
+        p.setAttribute('class', cls);
+        p.setAttribute('d', STAR);
+        p.setAttribute('stroke-linejoin', 'round');
+        p.setAttribute('stroke', cls === 'f' ? '#fbbc04' : '#e3e3e3');
+        p.setAttribute('stroke-width', '1.2');
+        svg.append(p);
+      }
+      row.append(svg);
+    }
+    return row;
+  }
+
   function save(state) { chrome.storage.local.set({ [KEY]: state }); }
 
   function show(state) {
@@ -38,6 +63,19 @@
            box-shadow: 0 1px 3px rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.15);
            animation: in .18s ease-out; }
       @keyframes in { from { opacity: 0; transform: translateY(8px); } }
+      .stars { display: flex; gap: 3px; margin: 0 0 10px; }
+      .s { width: 22px; height: 22px; overflow: visible; display: block; }
+      .s .o { fill: #e3e3e3; }
+      .s .f { fill: #fbbc04; transform-box: fill-box; transform-origin: 50% 55%;
+              animation: pop .46s cubic-bezier(.2,.9,.3,1.25) both;
+              animation-delay: calc(.2s + var(--i) * 75ms); }
+      @keyframes pop { 0% { opacity: 0; transform: scale(.2) rotate(-40deg); }
+                       55% { opacity: 1; transform: scale(1.18) rotate(8deg); }
+                       100% { opacity: 1; transform: none; } }
+      .c:has(.tonal:hover) .s { animation: wave .5s ease-in-out both; animation-delay: calc(var(--i) * 55ms); }
+      @keyframes wave { 40% { transform: translateY(-3px) scale(1.08); } }
+      @media (prefers-reduced-motion: reduce) {
+        .c, .s .f, .c:has(.tonal:hover) .s { animation: none; } }
       .t { font: 500 15px/20px ${FONT}; margin: 0 24px 6px 0; }
       p { margin: 0 0 12px; color: #444746; }
       .row { display: flex; justify-content: flex-end; gap: 8px; }
@@ -51,12 +89,13 @@
       .x:hover { background: rgba(68,71,70,.08); }
       .also { font-size: 12px; line-height: 17px; margin: 10px 0 0; color: #444746; }
       .also a { color: #0b57d0; }`;
-    const close = el('div', { class: 'x', role: 'button', 'aria-label': "Close and don't ask again" }, '×');
+    const close = el('div', { class: 'x', role: 'button', 'aria-label': "Close and don't ask again" }, '\u00d7');
     const later = el('div', { class: 'btn text', role: 'button' }, 'Not now');
     const rate = el('a', { class: 'btn tonal', href: REVIEWS, target: '_blank', rel: 'noopener' }, 'Rate it');
     const hello = el('a', { href: HELLO, target: '_blank', rel: 'noopener' }, 'Tell us how you found it');
     const card = el('div', { class: 'c', role: 'dialog', 'aria-label': 'Rate SVG to Slides' },
       close,
+      stars(),
       el('div', { class: 't' }, 'Is SVG to Slides saving you time?'),
       el('p', {}, 'A rating on the Chrome Web Store helps other people find it. It takes a minute.'),
       el('div', { class: 'row' }, later, rate),
