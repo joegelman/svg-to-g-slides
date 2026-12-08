@@ -627,6 +627,49 @@ PAGES += [
 ]
 
 
+# Teams and IT (Dec 7, 2026). Admin steps from Google's Chrome Enterprise help:
+# support.google.com/chrome/a/answer/6306504 (force install) and 6177447 (add by ID).
+PAGES += [
+    {
+        "slug": "install-for-your-team",
+        "nav": "Install for your team or school",
+        "title": "Install SVG to Slides for a Whole Team or School | Google Admin",
+        "desc": "Google Workspace admins can install SVG to Slides for every user from the Admin console: force install or allow install by extension ID. Permissions, data handling and the facts IT asks for.",
+        "h1": "Install SVG to Slides&trade; for your team or school",
+        "lede": "A Google Workspace admin can put SVG to Slides in every user&rsquo;s Chrome at once from the Google Admin console, or let people install it themselves. It needs no account, sends no slide content anywhere, and is free for any number of users.",
+        "answer": "In the Google Admin console, go to Devices &gt; Chrome &gt; Apps &amp; extensions &gt; Users &amp; browsers. Pick the organizational unit, add the extension from the Chrome Web Store or by its ID, <code>bdhhnakellmdnbgbdokiojipaebdeioi</code>, set Installation policy to <b>Force install</b> (or <b>Allow install</b>), and click Save.",
+        "img_alt": "",
+        "lottie": "svgslides_install.json",
+        "howto": [
+            ("Open the Admin console.", "Sign in at admin.google.com with an administrator account, then go to Devices &gt; Chrome &gt; Apps &amp; extensions &gt; Users &amp; browsers."),
+            ("Choose who gets it.", "Select the organizational unit (a team, a department, the whole domain)."),
+            ("Add the extension.", "Click Add, then <b>Add from Chrome Web Store</b> and search for SVG to Slides, or <b>Add Chrome app or extension by ID</b> and enter <code>bdhhnakellmdnbgbdokiojipaebdeioi</code>."),
+            ("Set the policy and save.", "<b>Force install</b> puts it in every user&rsquo;s Chrome, and users can&rsquo;t remove it. <b>Force install + pin to browser toolbar</b> also pins it. <b>Allow install</b> lets people add it themselves. Click Save."),
+        ],
+        "sections": [
+            ("What IT usually asks", [
+                "<b>Permissions:</b> " + "access to Google Slides pages, where its tools run, and storage, to remember your settings. No access to other sites.",
+                "<b>Data:</b> the extension converts files inside the browser. Nothing is uploaded and there is no account. <a href=\"/privacy\">Privacy policy</a> &middot; <a href=\"/docs/permissions-privacy\">Permissions and data handling</a>.",
+                "<b>Cost:</b> free for any number of users. No Pro tier, no seat count.",
+                "<b>Updates:</b> Chrome updates it from the Chrome Web Store like any other extension.",
+            ]),
+            ("Rolling it out", [
+                "Start with one organizational unit, check it in a real deck, then widen it.",
+                "Point people at <a href=\"/guides/insert-svg-into-google-slides\">How to insert an SVG</a> and <a href=\"/vector-editor\">every editing tool</a>. For schools, see <a href=\"/teachers\">SVG to Slides for teachers</a>.",
+                "Google&rsquo;s own steps: <a href=\"https://support.google.com/chrome/a/answer/6306504\" rel=\"noopener\">Automatically install apps and extensions</a> and <a href=\"https://support.google.com/chrome/a/answer/6177447\" rel=\"noopener\">View and configure apps and extensions</a>.",
+            ]),
+        ],
+        "faq": [
+            ("Can I install SVG to Slides for everyone in my Google Workspace domain?", "Yes. In the Google Admin console, add it under Devices &gt; Chrome &gt; Apps &amp; extensions &gt; Users &amp; browsers and set it to Force install for the organizational units you choose."),
+            ("What is the extension ID?", "<code>bdhhnakellmdnbgbdokiojipaebdeioi</code>."),
+            ("Does it need a licence per user?", "No. It is free for any number of users, with every feature."),
+            ("Does it send our slides anywhere?", "No. SVG conversion happens in the browser, and the extension runs only on Google Slides pages."),
+        ],
+        "related": ["insert-svg-into-google-slides", "editable-icons-google-slides", "svg-logos-icons-google-slides"],
+    },
+]
+
+
 # Existing pages: SEO fixes applied in place by build_site.py.
 EXISTING = {
     "index.html": {
@@ -738,6 +781,7 @@ GUIDE_META = {
     "round-corners-google-slides": ("editing", "⬜", 2),
     "figma-to-google-slides": ("workflow", "🎛️", 2),
     "editable-icons-google-slides": ("workflow", "⭐", 2),
+    "install-for-your-team": ("start", "🏢", 2),
 }
 DEFAULT_FEATURED = "does-google-slides-support-svg"
 
