@@ -1,0 +1,197 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --bg: var(--figma-color-bg, #fff); --fg: var(--figma-color-text, #1c1e22); --mute: var(--figma-color-text-secondary, #6b6f76);
+          --rule: var(--figma-color-border, #e6e8eb); --blue: var(--figma-color-bg-brand, #0066ff); --onblue: var(--figma-color-text-onbrand, #fff);
+          --tint: var(--figma-color-bg-warning-tertiary, #fffbea); --hover: var(--figma-color-bg-hover, #f4f5f7); }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 14px 16px 12px; font: 12px/1.45 Inter, system-ui, -apple-system, "Segoe UI", Verdana, sans-serif; color: var(--fg); background: var(--bg); }
+  h1 { font-size: 13px; font-weight: 600; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+  h1 svg { width: 20px; height: 20px; flex: none; }
+  .sel { border: 1px solid var(--rule); border-radius: 8px; padding: 10px; min-height: 96px; display: flex; flex-direction: column; gap: 8px; }
+  .thumbs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .thumb { width: 52px; height: 52px; border: 1px solid var(--rule); border-radius: 6px; display: flex; align-items: center; justify-content: center; padding: 4px;
+           background: repeating-conic-gradient(#f2f3f5 0 25%, #fff 0 50%) 0 0 / 10px 10px; }
+  .thumb img { max-width: 100%; max-height: 100%; }
+  .thumb.more { background: none; color: var(--mute); }
+  .status { color: var(--mute); }
+  .status b { color: var(--fg); font-weight: 600; }
+  .empty { color: var(--mute); margin: auto 0; text-align: center; padding: 18px 6px; }
+  .row { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+  .row > span:first-child { width: 50px; color: var(--mute); flex: none; }
+  .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+  .seg button { border: 0; background: transparent; color: var(--fg); font: inherit; padding: 5px 10px; cursor: pointer; }
+  .seg button + button { border-left: 1px solid var(--rule); }
+  .seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  .go { margin-top: 14px; width: 100%; height: 36px; border: 0; border-radius: 6px; background: var(--blue); color: var(--onblue); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .go:disabled { opacity: .45; cursor: default; }
+  .hint { color: var(--mute); margin: 8px 0 0; }
+  .hint kbd { font-family: inherit; font-size: 11px; font-weight: 600; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; }
+  .sub { display: flex; gap: 12px; margin-top: 8px; }
+  .lnk { background: none; border: 0; padding: 0; color: var(--blue); font: inherit; cursor: pointer; }
+  .lnk:disabled { color: var(--mute); cursor: default; }
+  .warn { background: var(--tint); border-radius: 6px; padding: 7px 9px; margin-top: 10px; }
+  .warn:empty { display: none; }
+  .warn p { margin: 0; }
+  .warn p + p { margin-top: 4px; }
+  .done { color: #188038; font-weight: 600; }
+  footer { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--rule); color: var(--mute); }
+</style>
+</head>
+<body>
+<h1><svg viewBox="0 0 384 383" aria-hidden="true"><path fill-rule="evenodd" fill="#FFC700" d="M303.6 0C323.3 0 339.2 15.9 339.2 35.5V236.2C365.7 248.4 384 275.1 384 306.1C384 348.6 349.5 383 307 383C280.5 383 257.2 369.6 243.3 349.3H35.6C15.9 349.3 0 333.4 0 313.8V35.5C0 15.9 15.9 0 35.6 0H303.6ZM306.9 248.8C275.3 248.8 249.7 274.4 249.7 306C249.7 337.5 275.3 363.1 306.9 363.1C338.5 363.1 364.1 337.5 364.1 306C364.1 274.4 338.5 248.8 306.9 248.8ZM306.4 259.8C311.5 259.8 315.6 263.9 315.6 269V297.5H345.5C350.6 297.5 354.7 301.6 354.7 306.7C354.7 311.7 350.6 315.9 345.5 315.9H315.6V342.9C315.6 348 311.5 352.1 306.4 352.1C301.3 352.1 297.2 348 297.2 342.9V315.9H268.7C263.6 315.9 259.5 311.7 259.5 306.7C259.5 301.6 263.6 297.5 268.7 297.5H297.2V269C297.2 263.9 301.3 259.8 306.4 259.8Z"/></svg>SVG to Slides</h1>
+
+<div class="sel" id="sel"><p class="empty">Select one or more layers in Figma: a logo, an icon, a frame.</p></div>
+
+<div class="row" id="size-row"><span>Size</span>
+  <span class="seg" id="size"><button data-v="actual" aria-pressed="true">Actual size</button><button data-v="fit" aria-pressed="false">Fit slide</button></span></div>
+<div class="row" id="layout-row" hidden><span>Layout</span>
+  <span class="seg" id="layout"><button data-v="keep" aria-pressed="true">As arranged</button><button data-v="grid" aria-pressed="false">Grid</button></span></div>
+
+<button class="go" id="copy" disabled>Copy for Google Slides</button>
+<p class="hint" id="hint">Then click a slide in Google Slides&trade; and press <kbd>&#8984;</kbd>+<kbd>V</kbd>. It lands as shapes you can recolour and resize.</p>
+<div class="sub"><button class="lnk" id="copy-svg" disabled>Copy SVG code</button><button class="lnk" id="refresh">Refresh selection</button></div>
+<div class="warn" id="warn"></div>
+
+<footer>To edit points, combine shapes and recolour inside Slides, get the free <button class="lnk" id="ext">SVG to Slides extension</button>.</footer>
+
+<script>/*__CONVERTER__*/</script>
+<script>
+(() => {
+  'use strict';
+  const SLIDE_W = 720, SLIDE_H = 405, MARGIN = 24, PX_TO_PT = 0.75;
+  const $ = (id) => document.getElementById(id);
+  const post = (m) => parent.postMessage({ pluginMessage: m }, '*');
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const mac = /Mac/.test(navigator.platform);
+  if (!mac) $('hint').innerHTML = $('hint').innerHTML.replace('&#8984;', 'Ctrl').replace('⌘', 'Ctrl');
+
+  let items = [], total = 0, bundle = null, size = 'actual', layout = 'keep', shrunk = false;
+
+  // ---- layout: Figma pixels to Slides points, centred on a 16:9 slide (720 x 405 pt)
+  function boxesFor(list) {
+    const x0 = Math.min(...list.map((i) => i.x)), y0 = Math.min(...list.map((i) => i.y));
+    const x1 = Math.max(...list.map((i) => i.x + i.w)), y1 = Math.max(...list.map((i) => i.y + i.h));
+    const uw = Math.max(x1 - x0, 1), uh = Math.max(y1 - y0, 1);
+    const fit = Math.min((SLIDE_W - 2 * MARGIN) / uw, (SLIDE_H - 2 * MARGIN) / uh);
+    const s = size === 'fit' ? fit : Math.min(PX_TO_PT, fit);
+    shrunk = size === 'actual' && fit < PX_TO_PT;
+    const ox = (SLIDE_W - uw * s) / 2, oy = (SLIDE_H - uh * s) / 2;
+    return list.map((i) => [ox + (i.x - x0) * s, oy + (i.y - y0) * s, Math.max(i.w * s, 0.5), Math.max(i.h * s, 0.5)]);
+  }
+  function gridFor(list) {
+    const n = list.length, R = 0.4;
+    const cols = Math.min(n, Math.max(1, Math.ceil(Math.sqrt(n * SLIDE_W / SLIDE_H)))), rows = Math.ceil(n / cols);
+    const fitCell = Math.min((SLIDE_W - 2 * MARGIN) / (cols + (cols - 1) * R), (SLIDE_H - 2 * MARGIN) / (rows + (rows - 1) * R));
+    const want = size === 'fit' ? fitCell : Math.max(...list.map((i) => Math.max(i.w, i.h))) * PX_TO_PT;
+    const cell = Math.min(want, fitCell);
+    shrunk = size === 'actual' && want > fitCell;
+    const gap = cell * R;
+    return { cols, cell, gap, x: (SLIDE_W - (cols * cell + (cols - 1) * gap)) / 2, y: (SLIDE_H - (rows * cell + (rows - 1) * gap)) / 2 };
+  }
+
+  function build() {
+    bundle = null;
+    const ok = items.filter((i) => i.svg);
+    if (!ok.length) return;
+    const src = ok.map((i) => new TextEncoder().encode(i.svg));
+    try {
+      if (layout === 'grid' && ok.length > 1) {
+        const g = gridFor(ok);
+        bundle = SVG2S_CONVERT.buildClipGridAt(src, g.x, g.y, g.cell, g.gap, g.cols);
+      } else {
+        bundle = SVG2S_CONVERT.buildClipPlacedAt(src, boxesFor(ok));
+      }
+    } catch (e) {
+      bundle = null;
+      warn([`Could not convert this selection: ${esc(e.message || e)}`]);
+    }
+  }
+
+  function warn(lines) { $('warn').innerHTML = lines.map((l) => `<p>${l}</p>`).join(''); }
+
+  function render() {
+    const ok = items.filter((i) => i.svg);
+    const sel = $('sel');
+    if (!items.length) {
+      sel.innerHTML = '<p class="empty">Select one or more layers in Figma: a logo, an icon, a frame.</p>';
+    } else {
+      const shown = ok.slice(0, 11);
+      sel.innerHTML = `<div class="thumbs">${shown.map((i) => `<div class="thumb" title="${esc(i.name)}"><img alt="" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(i.svg)}"></div>`).join('')}` +
+        (ok.length > shown.length ? `<div class="thumb more">+${ok.length - shown.length}</div>` : '') + '</div>' +
+        `<div class="status"><b>${ok.length === 1 ? esc(ok[0].name) : ok.length + ' layers'}</b>${ok.length === 1 ? ` &middot; ${Math.round(ok[0].w)} &times; ${Math.round(ok[0].h)} px` : ''}</div>`;
+    }
+    $('layout-row').hidden = ok.length < 2;
+    $('copy').disabled = !bundle;
+    $('copy').textContent = ok.length > 1 ? `Copy ${ok.length} for Google Slides` : 'Copy for Google Slides';
+    $('copy-svg').disabled = ok.length !== 1;
+    const notes = [];
+    if (total > items.length) notes.push(`Only the first ${items.length} of ${total} layers are copied.`);
+    const failed = items.filter((i) => !i.svg);
+    if (failed.length) notes.push(`${failed.length} layer${failed.length > 1 ? 's' : ''} could not be exported: ${esc(failed.map((i) => i.name).join(', '))}.`);
+    const all = ok.map((i) => i.svg).join('');
+    if (/<image|<pattern/i.test(all)) notes.push('Images and image fills are left out: only vector shapes come across.');
+    if (/<filter/i.test(all)) notes.push('Shadows and blurs are left out.');
+    if (/<mask/i.test(all)) notes.push('Masked layers may not come out exactly as in Figma.');
+    if (shrunk) notes.push('Shrunk to fit a 16:9 slide.');
+    if (!$('warn').querySelector('.done') || notes.length) warn(notes);
+    post({ type: 'resize', height: document.body.scrollHeight + 4 });
+  }
+
+  // Must run inside the click: browsers only allow a clipboard write during a user gesture.
+  function writeClipboard(data) {
+    const onCopy = (e) => { e.preventDefault(); for (const [k, v] of Object.entries(data)) e.clipboardData.setData(k, v); };
+    document.addEventListener('copy', onCopy);
+    const t = document.createElement('textarea');
+    t.value = 'x'; t.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+    document.body.append(t); t.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) {}
+    document.removeEventListener('copy', onCopy); t.remove();
+    return ok;
+  }
+
+  $('copy').addEventListener('click', () => {
+    if (!bundle) return;
+    const n = items.filter((i) => i.svg).length;
+    if (writeClipboard(bundle)) {
+      warn([`<span class="done">Copied${n > 1 ? ' ' + n + ' layers' : ''}.</span> Click a slide in Google Slides and press ${mac ? '⌘' : 'Ctrl'}+V.`]);
+      post({ type: 'notify', text: `Copied for Google Slides. Paste with ${mac ? '⌘' : 'Ctrl'}+V on a slide.` });
+    } else {
+      warn(['Figma blocked the copy. Try again, or use the Figma desktop app.']);
+    }
+  });
+  $('copy-svg').addEventListener('click', () => {
+    const i = items.find((x) => x.svg);
+    if (i && writeClipboard({ 'text/plain': i.svg })) post({ type: 'notify', text: 'SVG code copied.' });
+  });
+  $('refresh').addEventListener('click', () => post({ type: 'refresh' }));
+  $('ext').addEventListener('click', () => post({ type: 'open-extension' }));
+  for (const id of ['size', 'layout']) {
+    $(id).addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      $(id).querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      if (id === 'size') size = b.dataset.v; else layout = b.dataset.v;
+      warn([]); build(); render();
+    });
+  }
+
+  window.onmessage = (e) => {
+    const m = e.data && e.data.pluginMessage;
+    if (!m) return;
+    if (m.type === 'busy') {
+      bundle = null; $('copy').disabled = true;
+      $('sel').querySelector('.status')?.insertAdjacentHTML('beforeend', ' &middot; updating…');
+      if (!$('sel').querySelector('.status')) $('sel').innerHTML = `<p class="empty">Reading ${m.count} layer${m.count > 1 ? 's' : ''}…</p>`;
+    } else if (m.type === 'selection') {
+      items = m.items || []; total = m.total || 0;
+      warn([]); build(); render();
+    }
+  };
+  render();
+})();
+</script>
+</body>
+</html>
