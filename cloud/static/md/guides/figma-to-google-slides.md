@@ -18,7 +18,13 @@ _Free forever. Every feature, no daily cap, no account, no Pro tier._
 - A Figma frame’s clip and white background are skipped, so the artwork lands on its own. Tested on 20 SVG features.
 - Masks, filters and some other SVG features do not convert. See SVG feature support.
 
+## Or copy from inside Figma
+- The free SVG to Slides Figma plugin does the conversion in Figma, with no Chrome extension needed. Select up to 48 layers, click Copy for Google Slides, then click a slide and press Command+V. Layers keep their arrangement or line up in a grid.
+
 ## Questions
+
+### Is there a Figma plugin?
+Yes. SVG to Slides for Figma copies selected layers in Slides’ own format. Paste on the slide and they land as native shapes, no extension needed.
 
 ### Can I paste from Figma into Google Slides?
 A normal paste gives a flat picture. With SVG to Slides installed, Copy as SVG in Figma and paste on the slide to get native, editable shapes.

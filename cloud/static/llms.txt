@@ -35,6 +35,7 @@ Product documentation (user's guide, shortcut and command reference, Knowledge B
 - [Install for your team or school](https://svgslid.es/guides/install-for-your-team.md): In the Google Admin console, go to Devices > Chrome > Apps & extensions > Users & browsers. Pick the organizational unit, add the extension from the Chrome Web Store or by its ID, bdhhnakellmdnbgbdokiojipaebdeioi, set Installation policy to Force install (or Allow install), and click Save.
 - [Web uploader](https://svgslid.es/convert.md): upload SVGs, get a Slides-ready Drive file
 - [Google Slides add-on](https://svgslid.es/google-slides-addon.md): insert SVGs from a dialog inside Slides
+- [Figma plugin](https://svgslid.es/figma-plugin.md): copy Figma layers into Google Slides as native shapes (Figma Community: https://www.figma.com/community/plugin/1712296789522100789)
 
 ## Icons
 Free icon library at svgslid.es/icons: more than 500,000 open-licence icons from about 260 sets (Lucide, Material Symbols, Tabler, Phosphor, Fluent, Heroicons, brand logos, emoji, flags). Each icon pastes into Google Slides as native, editable shapes (Copy for Slides, then Cmd+V or Ctrl+V on the slide), with no extension needed, or downloads as SVG. Up to 48 can be copied at once and land as a grid. Sets under MIT, Apache 2.0, ISC, CC0 and similar need no credit; CC BY sets are marked Credit required and give the exact credit line. Logo sets: the licence covers the drawing, not the trademark.

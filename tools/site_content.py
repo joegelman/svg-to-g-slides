@@ -8,6 +8,7 @@ aren't backed by one of those.
 CWS = "https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi"
 SITE = "https://svgslid.es"
 MARKETPLACE = "https://workspace.google.com/marketplace/app/svg_%E2%9E%94_slides/477942279738"
+FIGMA = "https://www.figma.com/community/plugin/1712296789522100789"
 GITHUB = "https://github.com/joegelman/svg-to-g-slides"
 
 FREE_LINE = "Free forever. Every feature, no daily cap, no account, no Pro tier."
@@ -581,8 +582,12 @@ PAGES += [
                 "A Figma frame&rsquo;s clip and white background are skipped, so the artwork lands on its own. <a href=\"/specs\">Tested on 20 SVG features</a>.",
                 "Masks, filters and some other SVG features do not convert. See <a href=\"/docs/svg-compatibility\">SVG feature support</a>.",
             ]),
+            ("Or copy from inside Figma", [
+                "The free <a href=\"/figma-plugin\">SVG to Slides Figma plugin</a> does the conversion in Figma, with no Chrome extension needed. Select up to 48 layers, click <b>Copy for Google Slides</b>, then click a slide and press Command+V. Layers keep their arrangement or line up in a grid.",
+            ]),
         ],
         "faq": [
+            ("Is there a Figma plugin?", "Yes. <a href=\"/figma-plugin\">SVG to Slides for Figma</a> copies selected layers in Slides&rsquo; own format. Paste on the slide and they land as native shapes, no extension needed."),
             ("Can I paste from Figma into Google Slides?", "A normal paste gives a flat picture. With SVG to Slides installed, Copy as SVG in Figma and paste on the slide to get native, editable shapes."),
             ("Can I recolour the design after pasting?", "Yes. Every path is its own shape, so the Slides fill picker works on each one."),
             ("Does it upload my design?", "No. The extension converts inside the browser, and nothing is uploaded."),
@@ -697,6 +702,7 @@ EXISTING = {
     "terms.html": {"path": "/terms", "title": None, "desc": None},
     "chrome.html": {"path": "/chrome", "title": None, "desc": None, "noindex": True},
     "addon.html": {"path": "/addon", "title": None, "desc": None, "noindex": True},
+    "figma.html": {"path": "/figma", "title": None, "desc": None, "noindex": True},
 }
 
 HOME_MD = """# SVG to Slides — editable SVGs in Google Slides

@@ -31,7 +31,7 @@ def nav_html(campaign, logo_svg):
 
 # --------------------------------------------------------------- footer
 FOOTER_COLS = [
-    ("Products", [("Chrome Extension", "CWS"), ("Vector Editor", "/vector-editor"), ("Workspace Add-on", "/google-slides-addon"), ("Web Uploader", "/convert")]),
+    ("Products", [("Chrome Extension", "CWS"), ("Vector Editor", "/vector-editor"), ("Workspace Add-on", "/google-slides-addon"), ("Figma Plugin", "/figma-plugin"), ("Web Uploader", "/convert")]),
     ("Resources", [("Icons", "/icons"), ("Guides", "/guides"), ("Docs", "/docs"), ("Specs", "/specs"), ("Blog", "/blog"), ("For Teachers", "/teachers")]),
     ("Details", [("Privacy", "/privacy"), ("Terms", "/terms")]),
     ("About", [("About", "/about")]),
