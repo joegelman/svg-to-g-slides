@@ -61,6 +61,62 @@
     } else toast('Your browser blocked the copy. Try again, or download the SVG.');
     return ok;
   }
+  // Several icons: a grid of equal cells, as wide as suits a 16:9 slide, centred, each icon its own group.
+  const MAX_PICK = 48;
+  function gridLayout(n, size) {
+    const M = 36, R = 0.5; // margin (pt), gap as a share of the cell
+    const cols = Math.min(n, Math.max(1, Math.ceil(Math.sqrt(n * SLIDE_W / SLIDE_H))));
+    const rows = Math.ceil(n / cols);
+    const cell = Math.min(SIZES[size] || SIZES.M, (SLIDE_W - 2 * M) / (cols + (cols - 1) * R), (SLIDE_H - 2 * M) / (rows + (rows - 1) * R));
+    const gap = cell * R;
+    return { cols, cell, gap, x: (SLIDE_W - (cols * cell + (cols - 1) * gap)) / 2, y: (SLIDE_H - (rows * cell + (rows - 1) * gap)) / 2 };
+  }
+  function copyManyForSlides(items, color, size) {
+    if (!window.SVG2S_CONVERT) { toast('Getting the converter ready. Click Copy again in a moment.'); loadConverter(); return false; }
+    const g = gridLayout(items.length, size);
+    let bundle;
+    try {
+      bundle = SVG2S_CONVERT.buildClipGridAt(items.map((ic) => new TextEncoder().encode(svgFor(ic, ic.style === 'color' ? null : color))), g.x, g.y, g.cell, g.gap, g.cols);
+    } catch (e) { toast('One of these icons could not be converted. Try fewer at a time.'); return false; }
+    if (!writeClipboard(bundle)) { toast('Your browser blocked the copy. Try again.'); return false; }
+    const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+    const need = items.filter((i) => i.credit).length;
+    toast(`Copied ${items.length} icons. Click your slide and press <kbd>${mac ? '⌘' : 'Ctrl'}</kbd>+<kbd>V</kbd>. They land in a grid.` + (need ? ` ${need} need a credit line.` : ''), 5000);
+    track('icon_copy_many', { count: items.length });
+    return true;
+  }
+  let SETS = {};
+  const setsReady = fetch('/api/icons/sets').then((r) => r.json()).then((s) => { s.forEach((x) => { SETS[x.prefix] = x; }); }).catch(() => {});
+  function creditLine(ic) {
+    const s = SETS[ic.set] || {};
+    return `“${ic.name}” icon from ${s.name || ic.set}${s.author ? ' by ' + s.author : ''}, ${s.license_title || s.license || ''} (${s.license_url || s.license || ''})`;
+  }
+  // A plain (stored, uncompressed) ZIP: enough for a folder of small SVGs, no library needed.
+  const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function crc32(b) { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+  function zip(files) {
+    const enc = new TextEncoder(), parts = [], dir = []; let off = 0;
+    const u16 = (v) => [v & 255, (v >> 8) & 255], u32 = (v) => [v & 255, (v >> 8) & 255, (v >> 16) & 255, (v >>> 24) & 255];
+    for (const [name, text] of files) {
+      const nb = enc.encode(name), db = enc.encode(text), crc = crc32(db);
+      const head = [...u32(0x04034b50), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(db.length), ...u32(db.length), ...u16(nb.length), ...u16(0)];
+      parts.push(new Uint8Array(head), nb, db);
+      dir.push(new Uint8Array([...u32(0x02014b50), ...u16(20), ...u16(20), ...u16(0x0800), ...u16(0), ...u16(0), ...u16(0x21), ...u32(crc), ...u32(db.length), ...u32(db.length), ...u16(nb.length), ...u16(0), ...u16(0), ...u16(0), ...u16(0), ...u32(0), ...u32(off)]), nb);
+      off += head.length + nb.length + db.length;
+    }
+    const dirLen = dir.reduce((n, b) => n + b.length, 0);
+    const end = new Uint8Array([...u32(0x06054b50), ...u16(0), ...u16(0), ...u16(files.length), ...u16(files.length), ...u32(dirLen), ...u32(off), ...u16(0)]);
+    return new Blob([...parts, ...dir, end], { type: 'application/zip' });
+  }
+  function downloadZip(items, color) {
+    const files = items.map((ic) => [`${ic.set}-${ic.name}.svg`, `<!-- ${creditLine(ic).replace(/--/g, '-‐')}. https://svgslid.es/icons/${ic.set}/${ic.name} -->\n` + svgFor(ic, ic.style === 'color' ? null : color)]);
+    const credits = items.map((ic) => `${ic.set}-${ic.name}.svg: ${creditLine(ic)}${ic.credit ? '  [credit required]' : ''}`).join('\n');
+    files.push(['CREDITS.txt', 'Icons from https://svgslid.es/icons\nLines marked [credit required] are CC BY: show that credit with the icon (on the slide or in the deck).\n\n' + credits + '\n']);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(zip(files)); a.download = `svgslides-icons-${items.length}.zip`;
+    document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    track('icon_download_zip', { count: items.length });
+  }
+
   async function copyText(text, msg) {
     try { await navigator.clipboard.writeText(text); toast(msg); } catch (_) { writeClipboard({ 'text/plain': text }) && toast(msg); }
   }
@@ -148,13 +204,60 @@
       set: fixed.set || P.get('set') || '', collection: P.get('collection') || '', sort: P.get('sort') || '' };
     const grid = $('#ib-grid'), more = $('#ib-more'), count = $('#ib-count'), filters = $('#ib-filters'), q = $('#ib-q');
     q.value = st.q;
-    let page = 0, total = 0, busy = false, seq = 0, setNames = {};
-    fetch('/api/icons/sets').then((r) => r.json()).then((s) => { s.forEach((x) => { setNames[x.prefix] = x; }); }).catch(() => {});
-
+    let page = 0, total = 0, busy = false, seq = 0;
+    const setNames = SETS;
+    const seen = new Map(); // key -> item, for everything loaded into the grid
+    const sel = new Map();  // key -> item, the current selection (kept across searches)
     const tile = (it) => {
-      const [l, t, w, h] = it.vb;
-      return `<a class="ic" href="/icons/${esc(it.set)}/${esc(it.name)}" data-k="${esc(it.set + ':' + it.name)}" title="${esc(it.name)} (${esc(it.set)})"><svg viewBox="${l} ${t} ${w} ${h}" aria-hidden="true">${it.body}</svg><span>${esc(it.name)}</span></a>`;
+      const [l, t, w, h] = it.vb, k = it.set + ':' + it.name;
+      seen.set(k, it);
+      const on = sel.has(k);
+      return `<div class="ic${on ? ' picked' : ''}" data-k="${esc(k)}"><a href="/icons/${esc(it.set)}/${esc(it.name)}" title="${esc(it.name)} (${esc(it.set)})"><svg viewBox="${l} ${t} ${w} ${h}" aria-hidden="true">${it.body}</svg><span>${esc(it.name)}</span></a>` +
+        `<button type="button" class="pick" aria-pressed="${on}" aria-label="Select ${esc(it.name)} (${esc(it.set)})"></button></div>`;
     };
+    // ---- selection and bulk bar
+    const bar = document.createElement('div');
+    bar.className = 'bulk'; bar.hidden = true; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Selected icons');
+    document.body.append(bar);
+    let bColor = '#000000', bSize = 'S';
+    function renderBar() {
+      ib.classList.toggle('selecting', sel.size > 0);
+      bar.hidden = sel.size === 0;
+      if (!sel.size) return;
+      const need = [...sel.values()].filter((i) => i.credit).length;
+      bar.innerHTML = `<div class="bin">
+        <b>${sel.size} selected</b>
+        <span class="row">${SWATCHES.map((c) => `<button class="sw" style="background:${c}" data-c="${c}" aria-label="Colour ${c}" aria-pressed="${c === bColor}"></button>`).join('')}</span>
+        <span class="seg">${Object.keys(SIZES).map((k) => `<button data-s="${k}" aria-pressed="${k === bSize}">${{ S: 'Small', M: 'Medium', L: 'Large' }[k]}</button>`).join('')}</span>
+        <button class="go" data-a="copy">Copy ${sel.size} for Slides</button>
+        <button class="lnk" data-a="zip">Download SVGs (.zip)</button>
+        ${need ? `<button class="lnk" data-a="credits">Copy ${need} credit line${need === 1 ? '' : 's'}</button>` : ''}
+        <button class="lnk" data-a="clear">Clear</button></div>`;
+    }
+    async function toggle(k) {
+      let it = seen.get(k);
+      if (!it) { // a server-rendered tile clicked before the live grid loaded
+        const [s, n] = k.split(/:(.*)/);
+        try { it = await (await fetch(`/api/icons/icon/${encodeURIComponent(s)}/${encodeURIComponent(n)}`)).json(); seen.set(k, it); } catch (_) { return; }
+      }
+      if (sel.has(k)) sel.delete(k);
+      else { if (sel.size >= MAX_PICK) { toast(`Up to ${MAX_PICK} icons at a time.`); return; } sel.set(k, it); }
+      const el = grid.querySelector(`.ic[data-k="${CSS.escape(k)}"]`);
+      if (el) { el.classList.toggle('picked', sel.has(k)); el.querySelector('.pick').setAttribute('aria-pressed', sel.has(k)); }
+      renderBar(); loadConverter();
+    }
+    bar.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      const items = [...sel.values()];
+      if (b.dataset.c) { bColor = b.dataset.c; renderBar(); }
+      else if (b.dataset.s) { bSize = b.dataset.s; renderBar(); }
+      else if (b.dataset.a === 'copy') copyManyForSlides(items, bColor, bSize);
+      else if (b.dataset.a === 'zip') setsReady.then(() => downloadZip(items, bColor));
+      else if (b.dataset.a === 'credits') setsReady.then(() => copyText(items.filter((i) => i.credit).map(creditLine).join('\n'), 'Credit lines copied.'));
+      else if (b.dataset.a === 'clear') { sel.clear(); grid.querySelectorAll('.ic.picked').forEach((x) => { x.classList.remove('picked'); x.querySelector('.pick').setAttribute('aria-pressed', false); }); renderBar(); }
+    });
+    // Capture phase, so this sees whether the tray was open before the tray's own Escape handler closes it.
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && sel.size && (!tray || tray.hidden)) bar.querySelector('[data-a=clear]')?.click(); }, true);
     function syncUrl() {
       if (trayKey) return;
       const u = new URLSearchParams();
@@ -193,7 +296,7 @@
       if (reset) {
         total = d.total; grid.innerHTML = '';
         renderFilters(d.facets);
-        count.textContent = total ? `${total.toLocaleString()} icon${total === 1 ? '' : 's'}${st.q ? ` for “${st.q}”` : ''}` : '';
+        count.innerHTML = total ? `${total.toLocaleString()} icon${total === 1 ? '' : 's'}${st.q ? ` for “${esc(st.q)}”` : ''} <button type="button" class="lnk" data-a="pickall">Select the first ${Math.min(total, MAX_PICK)}</button>` : '';
         if (!total) grid.innerHTML = `<p class="ib-empty">No icons match${st.q ? ` “${esc(st.q)}”` : ''}. Try fewer words or clear a filter.</p>`;
         if (st.q) track('icon_search', { search_term: st.q, results: total });
       }
@@ -219,8 +322,14 @@
     more.addEventListener('click', () => { if (!busy) { page++; load(false); } });
     new IntersectionObserver((es) => { if (es[0].isIntersecting && !busy && more.querySelector('button') && page < 30) { page++; load(false); } }, { rootMargin: '600px' }).observe(more);
     grid.addEventListener('click', (e) => {
-      const a = e.target.closest('.ic'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
-      e.preventDefault(); const [s, n] = a.dataset.k.split(/:(.*)/); openTray(s, n);
+      const t = e.target.closest('.ic'); if (!t) return;
+      if (e.target.closest('.pick') || sel.size || e.shiftKey) { e.preventDefault(); toggle(t.dataset.k); return; }
+      if (e.metaKey || e.ctrlKey) return; // open in a new tab
+      e.preventDefault(); const [s, n] = t.dataset.k.split(/:(.*)/); openTray(s, n);
+    });
+    count.addEventListener('click', (e) => {
+      if (!e.target.closest('[data-a=pickall]')) return;
+      for (const el of grid.querySelectorAll('.ic')) { if (sel.size >= MAX_PICK) break; if (!sel.has(el.dataset.k)) toggle(el.dataset.k); }
     });
     // Server-rendered tiles are already in the grid; replace them with a live, filterable list.
     load(true);

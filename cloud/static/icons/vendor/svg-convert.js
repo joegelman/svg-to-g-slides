@@ -1526,6 +1526,25 @@
     return wrap(addShapesToClipAt(sources.map(parseSvg), xEmu, yEmu, boxW, boxH));
   }
 
+  // svgslid.es/icons only (not in the extension): several SVGs in a grid of equal square cells,
+  // `cols` wide, each SVG fitted and centred in its cell. (xPt, yPt) is the grid's top-left corner.
+  function buildClipGridAt(sources, xPt, yPt, cellPt, gapPt, cols, opts = {}) {
+    precise = !opts.legacy;
+    const cell = Math.max(pyRound(cellPt * PT_TO_EMU), 1), gap = pyRound(gapPt * PT_TO_EMU);
+    const x0 = pyRound(xPt * PT_TO_EMU), y0 = pyRound(yPt * PT_TO_EMU);
+    const resolved = [];
+    sources.map(parseSvg).forEach(([vb, shapes], i) => {
+      const col = i % cols, row = Math.floor(i / cols);
+      const aspect = vb[3] ? vb[2] / vb[3] : 1;
+      let sw = cell, sh = cell;
+      if (aspect >= 1) sh = pyRound(cell / aspect); else sw = pyRound(cell * aspect);
+      const cx = x0 + col * (cell + gap) + Math.floor((cell - sw) / 2);
+      const cy = y0 + row * (cell + gap) + Math.floor((cell - sh) / 2);
+      resolved.push(...placeSvgGroup(shapes, vb, cx, cy, sw, sh));
+    });
+    return wrap(resolved);
+  }
+
   // files: File objects; placement: { x_pt, y_pt, box_w_pt, box_h_pt }.
   async function convertFiles(files, placement) {
     const sources = await Promise.all(files.map(async (f) => new Uint8Array(await f.arrayBuffer())));
@@ -1533,7 +1552,7 @@
   }
 
   self.SVG2S_CONVERT = {
-    buildClipBundleAt, convertFiles, ConvertError,
+    buildClipBundleAt, buildClipGridAt, convertFiles, ConvertError,
     // For tests.
     _setIdSource: (fn) => { newId = fn; },
     _internals: { arcToCubics, pyRound, pyRoundN, pyFloat, expandPath, normalizeArcs, strokeToOutline, parseColor },

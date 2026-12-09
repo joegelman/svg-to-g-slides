@@ -17,7 +17,17 @@ var reg=Promise.allSettled([
   annotations:ro, execute:async function(a){return {results:search(a&&a.query,a&&a.limit)};}}),
  mc.registerTool({name:'get_svg_to_slides_facts', description:'Product facts for SVG to Slides: current version, price, install links for the Chrome extension, web uploader and Workspace add-on, Chrome permissions, and documentation links.',
   inputSchema:{type:'object',properties:{}},
-  annotations:ro, execute:async function(){return FACTS;}})
+  annotations:ro, execute:async function(){return FACTS;}}),
+ mc.registerTool({name:'search_icons', description:'Search the svgslid.es icon library (more than 500,000 open-licence icons, logos, emoji and flags) for icons to use in Google Slides. Returns each icon with its page, SVG link, set, licence and whether credit is required. On the icon page, Copy for Slides puts it on the clipboard as editable Slides shapes.',
+  inputSchema:{type:'object',properties:{query:{type:'string',description:'What the icon shows, e.g. \"rocket\" or \"github logo\"'},style:{type:'string',enum:['outline','solid','duotone','color'],description:'Optional drawing style'},kind:{type:'string',enum:['icon','brand','emoji','flag'],description:'Optional type: icon, brand (logos), emoji or flag'},credit_free:{type:'boolean',description:'Only icons that need no credit line'},set:{type:'string',description:'Optional set prefix, e.g. lucide, tabler, ph, material-symbols, simple-icons'},limit:{type:'integer',minimum:1,maximum:48,description:'How many results (default 12)'}},required:['query']},
+  outputSchema:{type:'object',properties:{total:{type:'integer'},results:{type:'array',items:{type:'object',properties:{name:{type:'string'},set:{type:'string'},page:{type:'string'},svg:{type:'string'},style:{type:'string'},kind:{type:'string'},credit_required:{type:'boolean'}},required:['name','set','page','svg']}}},required:['total','results']},
+  annotations:ro, execute:async function(a){a=a||{}; var u=new URLSearchParams({q:a.query||'',style:a.style||'',kind:a.kind||'',set:a.set||'',licence:a.credit_free?'no-credit':'',limit:String(Math.min(48,a.limit||12)),facets:'0'});
+   var d=await (await fetch('/api/icons/search?'+u)).json(); return {total:d.total, results:d.items.map(function(i){return {name:i.name,set:i.set,page:location.origin+'/icons/'+i.set+'/'+i.name,svg:location.origin+'/icons/'+i.set+'/'+i.name+'.svg',style:i.style,kind:i.kind,credit_required:!!i.credit};})};}}),
+ mc.registerTool({name:'get_icon', description:'Details of one svgslid.es icon: SVG markup, licence, author and the credit line to use, by set prefix and icon name (as returned by search_icons).',
+  inputSchema:{type:'object',properties:{set:{type:'string',description:'Set prefix, e.g. lucide'},name:{type:'string',description:'Icon name, e.g. house'}},required:['set','name']},
+  outputSchema:{type:'object',properties:{name:{type:'string'},set_name:{type:'string'},svg:{type:'string'},license:{type:'string'},license_url:{type:'string'},credit_required:{type:'boolean'},credit_line:{type:'string'},page:{type:'string'}},required:['name','svg','license','credit_line','page']},
+  annotations:ro, execute:async function(a){var r=await fetch('/api/icons/icon/'+encodeURIComponent(a.set)+'/'+encodeURIComponent(a.name)); if(!r.ok) return {error:'No such icon'}; var i=await r.json(); var v=i.vb.join(' ');
+   return {name:i.name,set_name:i.set_name,svg:'<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"'+v+'\">'+i.body+'</svg>',license:i.license_title,license_url:i.license_url||'',credit_required:!!i.credit,credit_line:i.credit_line,page:location.origin+i.url};}})
 ]);
 if(mc.waitForToolsUntil) mc.waitForToolsUntil(reg);
 })();
