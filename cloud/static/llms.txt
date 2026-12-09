@@ -36,6 +36,15 @@ Product documentation (user's guide, shortcut and command reference, Knowledge B
 - [Web uploader](https://svgslid.es/convert.md): upload SVGs, get a Slides-ready Drive file
 - [Google Slides add-on](https://svgslid.es/google-slides-addon.md): insert SVGs from a dialog inside Slides
 
+## Icons
+Free icon library at svgslid.es/icons: more than 500,000 open-licence icons from about 260 sets (Lucide, Material Symbols, Tabler, Phosphor, Fluent, Heroicons, brand logos, emoji, flags). Each icon pastes into Google Slides as native, editable shapes (Copy for Slides, then Cmd+V or Ctrl+V on the slide), with no extension needed, or downloads as SVG. Up to 48 can be copied at once and land as a grid. Sets under MIT, Apache 2.0, ISC, CC0 and similar need no credit; CC BY sets are marked Credit required and give the exact credit line. Logo sets: the licence covers the drawing, not the trademark.
+- [Icon library](https://svgslid.es/icons.md): how to use it, licences, all sets
+- [All icon sets](https://svgslid.es/icons/sets.md): every set with icon count, licence and whether credit is required
+- Set page: https://svgslid.es/icons/<set> (Markdown: https://svgslid.es/icons/<set>.md), e.g. https://svgslid.es/icons/lucide.md
+- Icon page: https://svgslid.es/icons/<set>/<name> (Markdown: .md), e.g. https://svgslid.es/icons/lucide/house.md; SVG file: https://svgslid.es/icons/<set>/<name>.svg?color=RRGGBB
+- Search API (JSON, read-only): https://svgslid.es/api/icons/search?q=<words>&style=outline|solid|duotone|color&kind=icon|brand|emoji|flag&licence=no-credit|credit&set=<prefix>&page=0
+- Icon API (JSON: SVG body, licence, credit line): https://svgslid.es/api/icons/icon/<set>/<name>
+
 ## Product documentation
 - [SVG to Slides Documentation](https://svgslid.es/docs.md): Library home: every topic by book.
 - [What SVG to Slides does](https://svgslid.es/docs/overview.md): SVG to Slides converts SVG files into native, editable Google Slides shapes. Overview of the Chrome extension, the Web Uploader and the Workspace Add-on.

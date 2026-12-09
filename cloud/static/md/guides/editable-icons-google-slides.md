@@ -18,6 +18,10 @@ _Free forever. Every feature, no daily cap, no account, no Pro tier._
 - An icon whose stroke is set to currentColor arrives black. Pick the colour you want after placing it.
 SVG feature support
 
+## Free icons, ready to paste
+- svgslid.es/icons has more than 500,000 open-licence icons, logos, emoji and flags. Click one, press Copy for Slides and paste it into your slide: it lands as editable shapes, with no extension needed.
+- Tick several and copy them together: up to 48 land in a neat grid. Sets under CC BY show the credit line to use.
+
 ## A whole set at once
 - Upload a batch at svgslid.es/convert and get one slide per icon in Google Drive, ready to copy from.
 - Put icons you reuse in your theme layouts. SVG logos and icons in Slides themes.
@@ -26,6 +30,9 @@ SVG feature support
 
 ### How do I add icons to Google Slides that I can recolour?
 Insert them as SVG with SVG to Slides. Each icon becomes a native shape, and the fill picker recolours it.
+
+### Where can I get free icons for Google Slides?
+At svgslid.es/icons: more than 500,000 open-licence icons. Click one, press Copy for Slides and paste it into your slide as editable shapes.
 
 ### Do Lucide or Heroicons work?
 Yes. Since version 1.3.1, stroke-drawn sets including Lucide, Feather, Heroicons outline and Tabler import as shapes.

@@ -23,11 +23,29 @@
 
 .ib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
 .ib-grid.sm{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}
-.ic{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px 8px;border:1.5px solid transparent;border-radius:10px;text-decoration:none;color:var(--fg);min-width:0;background:#fff}
-.ic:hover,.ic:focus-visible{border-color:var(--rule);background:#fafbfc;outline:none}
+.ic{position:relative;min-width:0;border:1.5px solid transparent;border-radius:10px;background:#fff}
+.ic>a{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px 8px;text-decoration:none;color:var(--fg);border-radius:9px;outline:none}
+.ic:hover,.ic:focus-within{border-color:var(--rule);background:#fafbfc}
+.ic>a:focus-visible{box-shadow:0 0 0 2px var(--blue)}
 .ic.on{border-color:var(--blue)}
+.ic.picked{border-color:var(--blue);background:#eef4ff}
 .ic svg{width:36px;height:36px;color:var(--fg)}
 .ic span{font-size:11px;color:var(--mute);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Select box: shows on hover or focus, and on every tile once something is selected. */
+.pick{position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:6px;border:1.5px solid #b9bec5;background:#fff;cursor:pointer;padding:0;opacity:0;transition:opacity .1s}
+.ic:hover .pick,.pick:focus-visible,.ib.selecting .pick,.pick[aria-pressed="true"]{opacity:1}
+.pick:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.pick[aria-pressed="true"]{background:var(--blue) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"/></svg>') center/14px no-repeat;border-color:var(--blue)}
+@media (hover:none){.pick{opacity:1}}
+.lnk{background:none;border:0;color:var(--blue);font:14px var(--body);cursor:pointer;padding:0 2px}
+.lnk:hover{text-decoration:underline}
+/* Bulk bar */
+.bulk{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1.5px solid var(--rule);box-shadow:0 -6px 24px rgba(0,0,0,.08)}
+.bulk[hidden]{display:none}
+.bin{max-width:1040px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.bin>b{font:700 16px var(--display);margin-right:4px}
+.bin .go{width:auto;height:42px;padding:0 20px;font-size:15px}
+body:has(.bulk:not([hidden])) .sfoot{padding-bottom:110px}
 .ib-more{display:flex;justify-content:center;padding:18px 0}
 .ib-more button{border:1.5px solid var(--rule);background:#fff;border-radius:20px;height:40px;padding:0 20px;font:15px var(--body);cursor:pointer}
 .ib-empty{padding:40px 0;color:var(--mute)}
@@ -86,5 +104,6 @@
 .ipage{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:32px;align-items:start;margin:10px 0 10px}
 @media (max-width:720px){.ipage{grid-template-columns:1fr}.ipv{max-width:260px}}
 .ipd h1{margin-top:0!important}
-.ipactions{max-width:420px;margin:0 0 6px}
+.ipactions{max-width:420px;margin:0 0 6px;min-height:236px}
 .ipd .how,.ipd .meta{font-size:14px;color:var(--mute);max-width:40em}
+body:has(.bulk:not([hidden])) .toast{bottom:96px}

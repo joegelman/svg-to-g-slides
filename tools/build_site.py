@@ -958,6 +958,18 @@ def main():
     (STATIC / "robots.txt").write_text("\n".join(robots))
 
     # 7. llms.txt / llms-full.txt
+    ICONS_LLMS = [
+        "## Icons",
+        "Free icon library at svgslid.es/icons: more than 500,000 open-licence icons from about 260 sets (Lucide, Material Symbols, Tabler, Phosphor, Fluent, Heroicons, brand logos, emoji, flags). "
+        "Each icon pastes into Google Slides as native, editable shapes (Copy for Slides, then Cmd+V or Ctrl+V on the slide), with no extension needed, or downloads as SVG. "
+        "Up to 48 can be copied at once and land as a grid. Sets under MIT, Apache 2.0, ISC, CC0 and similar need no credit; CC BY sets are marked Credit required and give the exact credit line. "
+        "Logo sets: the licence covers the drawing, not the trademark.",
+        f"- [Icon library]({C.SITE}/icons.md): how to use it, licences, all sets",
+        f"- [All icon sets]({C.SITE}/icons/sets.md): every set with icon count, licence and whether credit is required",
+        f"- Set page: {C.SITE}/icons/<set> (Markdown: {C.SITE}/icons/<set>.md), e.g. {C.SITE}/icons/lucide.md",
+        f"- Icon page: {C.SITE}/icons/<set>/<name> (Markdown: .md), e.g. {C.SITE}/icons/lucide/house.md; SVG file: {C.SITE}/icons/<set>/<name>.svg?color=RRGGBB",
+        f"- Search API (JSON, read-only): {C.SITE}/api/icons/search?q=<words>&style=outline|solid|duotone|color&kind=icon|brand|emoji|flag&licence=no-credit|credit&set=<prefix>&page=0",
+        f"- Icon API (JSON: SVG body, licence, credit line): {C.SITE}/api/icons/icon/<set>/<name>", ""]
     llms = [
         "# SVG to Slides", "",
         "> Free Chrome extension (plus web uploader and Google Slides add-on) that inserts SVG files into Google Slides as native, editable shapes. " + C.FREE_LINE, "",
@@ -974,8 +986,8 @@ def main():
     ]
     llms += [f"- [{plain(p['nav'])}]({C.SITE}/guides/{p['slug']}.md): {plain(p['answer'])}" for p in C.PAGES]
     llms += [f"- [Web uploader]({C.SITE}/convert.md): upload SVGs, get a Slides-ready Drive file",
-             f"- [Google Slides add-on]({C.SITE}/google-slides-addon.md): insert SVGs from a dialog inside Slides", "",
-             "## Product documentation"]
+             f"- [Google Slides add-on]({C.SITE}/google-slides-addon.md): insert SVGs from a dialog inside Slides", ""]
+    llms += ICONS_LLMS + ["## Product documentation"]
     llms += [f"- [{t}]({C.SITE}{u}.md): {d}" for u, t, d, _m in docs_listing]
     llms += ["",
              "## Blog"] + [f"- [{p['h1']}]({C.SITE}/blog/{p['slug']}.md): {plain(p['dek'])}" for p in B.POSTS] + ["",
@@ -1013,7 +1025,17 @@ def main():
           "  annotations:ro, execute:async function(a){return {results:search(a&&a.query,a&&a.limit)};}}),\n"
           " mc.registerTool({name:'get_svg_to_slides_facts', description:'Product facts for SVG to Slides: current version, price, install links for the Chrome extension, web uploader and Workspace add-on, Chrome permissions, and documentation links.',\n"
           "  inputSchema:{type:'object',properties:{}},\n"
-          "  annotations:ro, execute:async function(){return FACTS;}})\n"
+          "  annotations:ro, execute:async function(){return FACTS;}}),\n"
+          " mc.registerTool({name:'search_icons', description:'Search the svgslid.es icon library (more than 500,000 open-licence icons, logos, emoji and flags) for icons to use in Google Slides. Returns each icon with its page, SVG link, set, licence and whether credit is required. On the icon page, Copy for Slides puts it on the clipboard as editable Slides shapes.',\n"
+          "  inputSchema:{type:'object',properties:{query:{type:'string',description:'What the icon shows, e.g. \\\"rocket\\\" or \\\"github logo\\\"'},style:{type:'string',enum:['outline','solid','duotone','color'],description:'Optional drawing style'},kind:{type:'string',enum:['icon','brand','emoji','flag'],description:'Optional type: icon, brand (logos), emoji or flag'},credit_free:{type:'boolean',description:'Only icons that need no credit line'},set:{type:'string',description:'Optional set prefix, e.g. lucide, tabler, ph, material-symbols, simple-icons'},limit:{type:'integer',minimum:1,maximum:48,description:'How many results (default 12)'}},required:['query']},\n"
+          "  outputSchema:{type:'object',properties:{total:{type:'integer'},results:{type:'array',items:{type:'object',properties:{name:{type:'string'},set:{type:'string'},page:{type:'string'},svg:{type:'string'},style:{type:'string'},kind:{type:'string'},credit_required:{type:'boolean'}},required:['name','set','page','svg']}}},required:['total','results']},\n"
+          "  annotations:ro, execute:async function(a){a=a||{}; var u=new URLSearchParams({q:a.query||'',style:a.style||'',kind:a.kind||'',set:a.set||'',licence:a.credit_free?'no-credit':'',limit:String(Math.min(48,a.limit||12)),facets:'0'});\n"
+          "   var d=await (await fetch('/api/icons/search?'+u)).json(); return {total:d.total, results:d.items.map(function(i){return {name:i.name,set:i.set,page:location.origin+'/icons/'+i.set+'/'+i.name,svg:location.origin+'/icons/'+i.set+'/'+i.name+'.svg',style:i.style,kind:i.kind,credit_required:!!i.credit};})};}}),\n"
+          " mc.registerTool({name:'get_icon', description:'Details of one svgslid.es icon: SVG markup, licence, author and the credit line to use, by set prefix and icon name (as returned by search_icons).',\n"
+          "  inputSchema:{type:'object',properties:{set:{type:'string',description:'Set prefix, e.g. lucide'},name:{type:'string',description:'Icon name, e.g. house'}},required:['set','name']},\n"
+          "  outputSchema:{type:'object',properties:{name:{type:'string'},set_name:{type:'string'},svg:{type:'string'},license:{type:'string'},license_url:{type:'string'},credit_required:{type:'boolean'},credit_line:{type:'string'},page:{type:'string'}},required:['name','svg','license','credit_line','page']},\n"
+          "  annotations:ro, execute:async function(a){var r=await fetch('/api/icons/icon/'+encodeURIComponent(a.set)+'/'+encodeURIComponent(a.name)); if(!r.ok) return {error:'No such icon'}; var i=await r.json(); var v=i.vb.join(' ');\n"
+          "   return {name:i.name,set_name:i.set_name,svg:'<svg xmlns=\\\"http://www.w3.org/2000/svg\\\" viewBox=\\\"'+v+'\\\">'+i.body+'</svg>',license:i.license_title,license_url:i.license_url||'',credit_required:!!i.credit,credit_line:i.credit_line,page:location.origin+i.url};}})\n"
           "]);\nif(mc.waitForToolsUntil) mc.waitForToolsUntil(reg);\n})();\n")
     (STATIC / "webmcp.js").write_text(js)
     full = [(MD / "index.md").read_text(), (MD / "convert.md").read_text()]
@@ -1021,6 +1043,7 @@ def main():
     full += [(MD / "blog" / f"{p['slug']}.md").read_text() for p in B.POSTS]
     full += [(MD / "vector-editor.md").read_text(), (MD / "teachers.md").read_text(), (MD / "whats-new.md").read_text(), (MD / "about.md").read_text()]
     full += [m for _u, _t, _d, m in docs_listing[1:]]
+    full += ["# Free icons for Google Slides\n\n" + "\n".join(ICONS_LLMS[1:])]
     (STATIC / "llms-full.txt").write_text("\n\n---\n\n".join(full))
 
     # 8. 404
