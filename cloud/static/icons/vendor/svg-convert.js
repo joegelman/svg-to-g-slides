@@ -11,6 +11,8 @@
 // The Python (svg_to_slides.py, cloud/slides_clip.py) stays the source for
 // the server and the command-line tool; a change there needs the same change
 // here. tools/convert-parity/ checks the two still agree.
+// svgslid.es copy of extension/svg-convert.js (tools-1.4), with buildClipGridAt, buildClipPlacedAt and
+// two background-rectangle changes marked "svgslid.es copy". Used by /icons and the Figma plugin.
 (() => {
   'use strict';
 
@@ -1121,8 +1123,10 @@
     const cp = el.ownerDocument.getElementById(m[1]);
     if (!cp || tagOf(cp) !== 'clipPath' || (attr(cp, 'clipPathUnits') || '') === 'objectBoundingBox') return null;
     const kidsOf = kids(cp).filter((c) => SHAPE_TAGS.has(tagOf(c)));
-    // A frame-sized rectangle (Figma's export wrapper) clips nothing.
-    if (vb && kidsOf.length === 1 && isBackgroundRect(kidsOf[0], ...vb) && !attr(kidsOf[0], 'transform')) return null;
+    // A frame-sized rectangle (Figma's export wrapper) clips nothing, unless its corners are rounded
+    // (svgslid.es copy: a rounded frame clips its contents to those corners).
+    const rounded = (r) => parseFloat(attr(r, 'rx') || attr(r, 'ry') || 0) > 0;
+    if (vb && kidsOf.length === 1 && isBackgroundRect(kidsOf[0], ...vb) && !attr(kidsOf[0], 'transform') && !rounded(kidsOf[0])) return null;
     const base = chain(xfm, parseTransform(attr(cp, 'transform', '')));
     const subs = [];
     for (const c of kidsOf) {
@@ -1181,7 +1185,9 @@
       const own = readClip(el, xfm, vb);
       next.clip = own ? (inh.clip || []).concat([own]) : inh.clip;
     }
-    if (SHAPE_TAGS.has(tagOf(el)) && !(vb && isBackgroundRect(el, ...vb))) {
+    // A frame-sized white rectangle is a background and is left out. (svgslid.es copy: the extension
+    // drops any frame-sized rectangle; here a coloured or gradient one is kept, as it is part of the art.)
+    if (SHAPE_TAGS.has(tagOf(el)) && !(vb && isBackgroundRect(el, ...vb) && (fill === null || fill === 'FFFFFF') && !stroke)) {
       let d = elementToD(el);
       if (d) d = normalizeArcs(d);
       if (d) {
@@ -1545,6 +1551,19 @@
     return wrap(resolved);
   }
 
+  // svgslid.es tools only (Figma plugin): each SVG into its own box [x, y, w, h] in points, so a
+  // multi-object selection keeps its arrangement.
+  function buildClipPlacedAt(sources, boxes, opts = {}) {
+    precise = !opts.legacy;
+    const resolved = [];
+    sources.map(parseSvg).forEach(([vb, shapes], i) => {
+      const [x, y, w, h] = boxes[i];
+      resolved.push(...placeSvgGroup(shapes, vb, pyRound(x * PT_TO_EMU), pyRound(y * PT_TO_EMU),
+        Math.max(pyRound(w * PT_TO_EMU), 1), Math.max(pyRound(h * PT_TO_EMU), 1)));
+    });
+    return wrap(resolved);
+  }
+
   // files: File objects; placement: { x_pt, y_pt, box_w_pt, box_h_pt }.
   async function convertFiles(files, placement) {
     const sources = await Promise.all(files.map(async (f) => new Uint8Array(await f.arrayBuffer())));
@@ -1552,7 +1571,7 @@
   }
 
   self.SVG2S_CONVERT = {
-    buildClipBundleAt, buildClipGridAt, convertFiles, ConvertError,
+    buildClipBundleAt, buildClipGridAt, buildClipPlacedAt, convertFiles, ConvertError,
     // For tests.
     _setIdSource: (fn) => { newId = fn; },
     _internals: { arcToCubics, pyRound, pyRoundN, pyFloat, expandPath, normalizeArcs, strokeToOutline, parseColor },
