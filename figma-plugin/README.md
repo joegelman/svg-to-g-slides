@@ -1,5 +1,7 @@
 # SVG to Slides for Figma
 
+Published: https://www.figma.com/community/plugin/1712296789522100789 · Landing page: https://svgslid.es/figma-plugin (short link https://svgslid.es/figma)
+
 Copies the selected Figma layers to the clipboard in Google Slides' own drawing format. Paste into a slide and every vector arrives as a native Slides shape. Nothing goes over the network.
 
 - `src/`: the plugin source (`code.js` main thread, `ui.html` panel).
@@ -25,7 +27,7 @@ Text is outlined by Figma's export. Image fills, shadows and blurs are left out;
 Not yet tested in Figma itself, and the browser version of Figma is the bigger unknown. The panel and the clipboard payload were tested in headless Chromium with Figma-style SVG exports: single layer, four layers kept in arrangement, grid, and fit slide.
 
 ## Publish to Community
-Plugins → Manage plugins (or the plugin's menu in Development) → **Publish**. Figma needs two-factor authentication on the account. Use the files in `listing/` and the copy below. Once published, put the assigned ID in `build/manifest.json` if it differs.
+Plugins → Manage plugins (or the plugin's menu in Development) → **Publish**. Figma needs two-factor authentication on the account. Use the files in `listing/` and the copy below. The published ID (1712296789522100789) is in `build/manifest.json`; the build keeps it.
 
 **Name:** SVG to Slides
 

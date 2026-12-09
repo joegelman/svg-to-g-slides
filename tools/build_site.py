@@ -877,6 +877,10 @@ def main():
     ve, ve_md = site_feature.vector_editor_page(ctx)
     (STATIC / "vector-editor.html").write_text(ve)
     (MD / "vector-editor.md").write_text(ve_md)
+    import site_figma
+    fg, fg_md = site_figma.page(ctx)
+    (STATIC / "figma-plugin.html").write_text(fg)
+    (MD / "figma-plugin.md").write_text(fg_md)
     te, te_md = site_feature.teachers_page(ctx)
     (STATIC / "teachers.html").write_text(te)
     (MD / "teachers.md").write_text(te_md)
@@ -889,7 +893,7 @@ def main():
 
     # 3. hand-maintained pages
     camp = {"index.html": "home", "features.html": "features", "support.html": "support",
-            "privacy.html": "privacy", "terms.html": "terms", "chrome.html": "chrome", "addon.html": "addon"}
+            "privacy.html": "privacy", "terms.html": "terms", "chrome.html": "chrome", "addon.html": "addon", "figma.html": "figma"}
     for fname, meta in C.EXISTING.items():
         if fname not in camp:
             continue
@@ -905,7 +909,7 @@ def main():
                                 "publisher": {"@id": C.SITE + "/#org"}},
                                faq_ld(C.HOME_FAQ)])
             doc = re.sub(r"  <!-- guides:start -->.*?<!-- guides:end -->\n", "", doc, flags=re.S)
-        if fname != "chrome.html":  # chrome.html's CWS link is a JS redirect, leave its target bare
+        if fname not in ("chrome.html", "figma.html"):  # chrome.html's CWS link is a JS redirect, leave its target bare
             doc = tag_ctas(doc, camp[fname])
         doc = add_sitejs(doc)
         f.write_text(doc)
@@ -918,7 +922,7 @@ def main():
     (STATIC / "redirects.json").write_text(json.dumps(redirects, indent=1, sort_keys=True) + "\n")
 
     # 5. sitemap
-    urls = [("/", "1.0"), ("/convert", "0.8"), ("/google-slides-addon", "0.8"), ("/guides", "0.9")] + [(f"/guides/{p['slug']}", "0.8") for p in C.PAGES] + \
+    urls = [("/", "1.0"), ("/convert", "0.8"), ("/google-slides-addon", "0.8"), ("/figma-plugin", "0.8"), ("/guides", "0.9")] + [(f"/guides/{p['slug']}", "0.8") for p in C.PAGES] + \
            [("/blog", "0.7")] + [(f"/blog/{p['slug']}", "0.7") for p in B.POSTS] + \
            [("/vector-editor", "0.8"), ("/teachers", "0.7"), ("/specs", "0.7"), ("/whats-new", "0.6"), ("/about", "0.5"), ("/support", "0.4"), ("/privacy", "0.2"), ("/terms", "0.2")]
     urls.insert(urls.index(("/about", "0.5")), ("/features", "0.4"))
@@ -986,7 +990,8 @@ def main():
     ]
     llms += [f"- [{plain(p['nav'])}]({C.SITE}/guides/{p['slug']}.md): {plain(p['answer'])}" for p in C.PAGES]
     llms += [f"- [Web uploader]({C.SITE}/convert.md): upload SVGs, get a Slides-ready Drive file",
-             f"- [Google Slides add-on]({C.SITE}/google-slides-addon.md): insert SVGs from a dialog inside Slides", ""]
+             f"- [Google Slides add-on]({C.SITE}/google-slides-addon.md): insert SVGs from a dialog inside Slides",
+             f"- [Figma plugin]({C.SITE}/figma-plugin.md): copy Figma layers into Google Slides as native shapes (Figma Community: {C.FIGMA})", ""]
     llms += ICONS_LLMS + ["## Product documentation"]
     llms += [f"- [{t}]({C.SITE}{u}.md): {d}" for u, t, d, _m in docs_listing]
     llms += ["",
@@ -1041,7 +1046,7 @@ def main():
     full = [(MD / "index.md").read_text(), (MD / "convert.md").read_text()]
     full += [(MD / "guides" / f"{p['slug']}.md").read_text() for p in C.PAGES]
     full += [(MD / "blog" / f"{p['slug']}.md").read_text() for p in B.POSTS]
-    full += [(MD / "vector-editor.md").read_text(), (MD / "teachers.md").read_text(), (MD / "whats-new.md").read_text(), (MD / "about.md").read_text()]
+    full += [(MD / "vector-editor.md").read_text(), (MD / "teachers.md").read_text(), (MD / "figma-plugin.md").read_text(), (MD / "whats-new.md").read_text(), (MD / "about.md").read_text()]
     full += [m for _u, _t, _d, m in docs_listing[1:]]
     full += ["# Free icons for Google Slides\n\n" + "\n".join(ICONS_LLMS[1:])]
     (STATIC / "llms-full.txt").write_text("\n\n---\n\n".join(full))
