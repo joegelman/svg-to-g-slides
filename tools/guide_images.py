@@ -262,7 +262,7 @@ def recolor():
     im = canvas()
     slide(im, (110, 100, 700, 520))
     d = ImageDraw.Draw(im)
-    # logo: three overlapping shapes, middle one recoloured + selected
+    # logo: three overlapping shapes, middle one recolored + selected
     d.ellipse(sc(200, 210, 380, 390), fill=(210, 214, 220))
     d.polygon(sc(*[c for p in star_pts(410, 300, 110, 46) for c in p]), fill=BLUE)
     d.rounded_rectangle(sc(470, 230, 620, 380), 30 * S, fill=(210, 214, 220))
@@ -271,7 +271,7 @@ def recolor():
     # fill picker panel
     card(im, (760, 120, 1100, 470), 18)
     d = ImageDraw.Draw(im)
-    d.text((790 * S, 168 * S), "Fill colour", font=f(26, "ExtraBold"), fill=INK, anchor="lm")
+    d.text((790 * S, 168 * S), "Fill color", font=f(26, "ExtraBold"), fill=INK, anchor="lm")
     for i, c in enumerate(PALETTE):
         x = 795 + (i % 4) * 74
         y = 220 + (i // 4) * 74

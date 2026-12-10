@@ -46,11 +46,11 @@ Our Layers panel (https://svgslid.es/guides/layers-panel-google-slides) is the c
 
 ## Convert to Shape
 
-PowerPoint inserts SVG files and, with Convert to Shape, breaks them into ordinary shapes you can recolour part by part. Slides can’t insert SVG at all. That leaves three routes: convert in PowerPoint and open the .pptx in Slides, go through EMF and Google Drawings, or use a converter that works in Slides. Our post on every route for an SVG (https://svgslid.es/blog/insert-svg-google-slides-every-method) compares them.
+PowerPoint inserts SVG files and, with Convert to Shape, breaks them into ordinary shapes you can recolor part by part. Slides can’t insert SVG at all. That leaves three routes: convert in PowerPoint and open the .pptx in Slides, go through EMF and Google Drawings, or use a converter that works in Slides. Our post on every route for an SVG (https://svgslid.es/blog/insert-svg-google-slides-every-method) compares them.
 
 ## Crop to Shape
 
-This one has a real equivalent. In Slides, select an image, click the arrow next to **Crop** and pick a shape, and the image is masked to it. The shapes are Slides’ own presets, and coloured handles adjust them. To mask with a shape you drew, or with a logo, the preset list isn’t enough; our extension’s mask, on Option+Shift+K, takes any shape.
+This one has a real equivalent. In Slides, select an image, click the arrow next to **Crop** and pick a shape, and the image is masked to it. The shapes are Slides’ own presets, and colored handles adjust them. To mask with a shape you drew, or with a logo, the preset list isn’t enough; our extension’s mask, on Option+Shift+K, takes any shape.
 
 ## The smaller tools
 

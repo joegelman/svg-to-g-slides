@@ -5,7 +5,7 @@
  * Library slide: every element titled lib:<name> is the item. A small white text box
  * titled lib-label holds the name and keywords, so Ctrl+F in the library finds it.
  * Asset deck: a shape titled icon:<key> is an icon slot (Icons tab maps key to name,
- * colour token and size). A shape titled ui:<name> is a mockup slot (uses lib:ui-<name>).
+ * color token and size). A shape titled ui:<name> is a mockup slot (uses lib:ui-<name>).
  *
  * Collateral > Place icons and UIs: replaces each slot with the library item.
  * Collateral > Add to library: copies the slides of a converted deck into a library.
@@ -41,7 +41,7 @@ function fill_(el, hex) {
   else if (type === SlidesApp.PageElementType.SHAPE) el.asShape().getFill().setSolidFill(hex);
 }
 
-/** Copy library elements onto slide, scaled to fit (w x h) and centred on box b. */
+/** Copy library elements onto slide, scaled to fit (w x h) and centered on box b. */
 function drop_(slide, src, b, w, h, title, hex) {
   const sb = box_(src);
   const s = Math.min(w / sb.w, h / sb.h);

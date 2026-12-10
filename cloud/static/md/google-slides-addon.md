@@ -9,7 +9,7 @@ A Google Slides add-on that inserts SVG files as real, editable vector shapes. G
 
 ## Good to know
 - Select several files and they land side by side on the current slide.
-- A gradient comes through as its first colour. For full gradients use the web uploader: https://svgslid.es/convert
+- A gradient comes through as its first color. For full gradients use the web uploader: https://svgslid.es/convert
 - Free forever. Every feature, no daily cap, no account, no Pro tier.
 
 ## Other ways in

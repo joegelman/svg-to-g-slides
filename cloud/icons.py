@@ -46,7 +46,7 @@ for group in [
     "settings gear cog preferences config", "search magnifier find zoom", "mail email envelope inbox",
     "close x cancel cross dismiss", "add plus new create", "edit pencil pen write compose",
     "chart graph analytics stats", "calendar date event schedule", "cart basket shop shopping bag",
-    "money dollar currency cash payment", "heart like love favorite", "star rating favourite",
+    "money dollar currency cash payment", "heart like love favorite", "star rating favorite",
     "warning alert caution danger", "info information help question", "phone call telephone",
     "lock security secure padlock", "image photo picture gallery", "video film movie camera",
     "chat message comment bubble speech conversation", "bell notification alarm",
@@ -73,7 +73,7 @@ def fts_query(q):
     return " AND ".join(parts)
 
 
-def _filters(set_=None, style=None, kind=None, licence=None, collection=None):
+def _filters(set_=None, style=None, kind=None, license=None, collection=None):
     where, args = [], []
     if set_:
         sets = [s for s in set_.split(",") if s][:20]
@@ -84,9 +84,9 @@ def _filters(set_=None, style=None, kind=None, licence=None, collection=None):
     if kind:
         ks = [k for k in kind.split(",") if k in KINDS]
         if ks: where.append("i.kind IN (%s)" % ",".join("?" * len(ks))); args += ks
-    if licence == "no-credit":
+    if license == "no-credit":
         where.append("s.attribution = 0")
-    elif licence == "credit":
+    elif license == "credit":
         where.append("s.attribution = 1")
     if collection:
         where.append("s.category = ?"); args.append(collection)
@@ -94,10 +94,10 @@ def _filters(set_=None, style=None, kind=None, licence=None, collection=None):
 
 
 @lru_cache(maxsize=2048)
-def _search(q, set_, style, kind, licence, collection, sort, page, limit, facets):
+def _search(q, set_, style, kind, license, collection, sort, page, limit, facets):
     con = db()
     fq = fts_query(q)
-    where, args = _filters(set_, style, kind, licence, collection)
+    where, args = _filters(set_, style, kind, license, collection)
     if fq:
         base = "FROM icons_fts f JOIN icons i ON i.id = f.rowid JOIN sets s ON s.prefix = i.prefix WHERE icons_fts MATCH ?"
         bargs = [fq]
@@ -128,11 +128,11 @@ def _search(q, set_, style, kind, licence, collection, sort, page, limit, facets
         for col, name in (("i.style", "style"), ("i.kind", "kind"), ("s.attribution", "credit"), ("s.category", "collection")):
             # Each facet counts with every other filter applied, but not its own.
             fw, fa = _filters(set_, None if name == "style" else style, None if name == "kind" else kind,
-                              None if name == "credit" else licence, None if name == "collection" else collection)
+                              None if name == "credit" else license, None if name == "collection" else collection)
             fws = "".join(" AND " + c for c in fw)
             fc[name] = {str(k): n for k, n in con.execute(
                 f"SELECT {col}, count(*) {base}{fws} GROUP BY 1 ORDER BY 2 DESC LIMIT 30", bargs + fa)}
-        fw, fa = _filters(None, style, kind, licence, collection)
+        fw, fa = _filters(None, style, kind, license, collection)
         fws = "".join(" AND " + c for c in fw)
         fc["set"] = {k: n for k, n in con.execute(
             f"SELECT i.prefix, count(*) {base}{fws} GROUP BY 1 ORDER BY 2 DESC LIMIT 60", bargs + fa)}
@@ -147,10 +147,11 @@ def _item(r):
 
 
 @router.get("/api/icons/search")
-def api_search(q: str = "", set: str = "", style: str = "", kind: str = "", licence: str = "",
+def api_search(q: str = "", set: str = "", style: str = "", kind: str = "", license: str = "",
                collection: str = "", sort: str = "", page: int = Query(0, ge=0, le=400),
-               limit: int = Query(PAGE, ge=1, le=200), facets: int = 1):
-    res = _search(q.strip()[:80], set, style, kind, licence, collection[:60], sort, page, limit, bool(facets))
+               limit: int = Query(PAGE, ge=1, le=200), facets: int = 1, licence: str = ""):
+    # `licence` is the parameter's pre-Dec 2026 spelling; old links and agents still send it.
+    res = _search(q.strip()[:80], set, style, kind, license or licence, collection[:60], sort, page, limit, bool(facets))
     return JSONResponse(res, headers={"Cache-Control": "public, max-age=3600"})
 
 
@@ -242,8 +243,8 @@ def md_response(text, canonical):
 AGENT_NOTE = (
     "## For agents\n"
     f"- Search (JSON): {SITE}/api/icons/search?q=<words>&style=outline|solid|duotone|color&kind=icon|brand|emoji|flag"
-    "&licence=no-credit|credit&set=<prefix>&page=0 (96 per page; each item has set, name, viewBox, SVG body, style, kind, credit)\n"
-    f"- One icon (JSON: SVG body, licence, credit line): {SITE}/api/icons/icon/<set>/<name>\n"
+    "&license=no-credit|credit&set=<prefix>&page=0 (96 per page; each item has set, name, viewBox, SVG body, style, kind, credit)\n"
+    f"- One icon (JSON: SVG body, license, credit line): {SITE}/api/icons/icon/<set>/<name>\n"
     f"- SVG file: {SITE}/icons/<set>/<name>.svg (optional ?color=RRGGBB replaces currentColor)\n"
     f"- Every icon page and set page also answers as Markdown at the same URL plus .md.\n"
 )
@@ -252,10 +253,10 @@ AGENT_NOTE = (
 def faq_hub(n, ns):
     return [
         ("Where can I get free icons for Google Slides?",
-         f"At svgslid.es/icons: {n:,} open-licence icons from {ns} sets, including Lucide, Material Symbols, Tabler, Phosphor, "
+         f"At svgslid.es/icons: {n:,} open-license icons from {ns} sets, including Lucide, Material Symbols, Tabler, Phosphor, "
          "brand logos, emoji and flags. Click an icon, press Copy for Slides, and paste it into your slide."),
         ("Do the icons stay editable in Google Slides?",
-         "Yes. They paste as native Slides shapes, not pictures, so you can recolour, resize and reshape them. "
+         "Yes. They paste as native Slides shapes, not pictures, so you can recolor, resize and reshape them. "
          "Each icon arrives as one group."),
         ("Can I copy several icons at once?",
          "Yes. Select up to 48 icons, press Copy for Slides, and paste: they land in a neat grid on the slide. "
@@ -264,7 +265,7 @@ def faq_hub(n, ns):
          "Most sets (MIT, Apache 2.0, ISC, CC0 and similar) need no credit on the slide. Sets under CC BY do: "
          "their icons are marked Credit required and show the exact credit line to copy."),
         ("Can I use brand logos?",
-         "The logo sets are open-licence drawings, but the marks belong to their owners. Using a logo can need the owner's permission."),
+         "The logo sets are open-license drawings, but the marks belong to their owners. Using a logo can need the owner's permission."),
         ("Do I need the Chrome extension?",
          "No. Copy for Slides works from this page in any desktop browser. The free SVG to Slides extension adds "
          "drag and drop for your own SVG files and tools to edit points, combine shapes and more."),
@@ -274,17 +275,17 @@ def faq_hub(n, ns):
 def faq_set(s):
     credit = (f"Yes. {s['name']} is licensed {s['license_title']}, which requires credit. Each icon page gives the exact line "
               "to put on the slide or in the deck." if s["attribution"] else
-              f"No credit is needed on the slide. {s['name']} is licensed {s['license_title']}; keep the licence notice if you "
+              f"No credit is needed on the slide. {s['name']} is licensed {s['license_title']}; keep the license notice if you "
               "redistribute the SVG files themselves.")
     return [
         (f"Can I use {s['name']} icons in Google Slides?",
          f"Yes. All {s['total']:,} {s['name']} icons on this page can be copied into Google Slides as editable shapes: click one, "
          "press Copy for Slides, then paste. Or download the SVG."),
         (f"Do I need to credit {s['name']}?", credit),
-        (f"Can I change the colour of {s['name']} icons in Slides?",
-         "Yes. They paste as native shapes, so the fill colour picker recolours them. You can also pick a colour before copying."
+        (f"Can I change the color of {s['name']} icons in Slides?",
+         "Yes. They paste as native shapes, so the fill color picker recolors them. You can also pick a color before copying."
          if not s["palette"] else
-         "They keep their own colours when pasted, as native shapes you can recolour one part at a time."),
+         "They keep their own colors when pasted, as native shapes you can recolor one part at a time."),
     ]
 
 
@@ -364,8 +365,8 @@ def icons_hub(request: Request):
     chips = "".join(f'<a href="/icons/{s["prefix"]}" title="{s["total"]:,} icons, {html.escape(s["license_title"])}">'
                     f'{html.escape(s["name"])}</a>' for s in feat)
     main = (f'<div class="wrap">{cr}<h1>Free icons for Google Slides</h1>'
-            f'<p class="lede">{n:,} open-licence icons from {ns} sets. Click one, press Copy for Slides, then paste into your deck '
-            'with Cmd+V (Ctrl+V on Windows). It lands as shapes you can recolour and resize, with no extension and no account.</p>'
+            f'<p class="lede">{n:,} open-license icons from {ns} sets. Click one, press Copy for Slides, then paste into your deck '
+            'with Cmd+V (Ctrl+V on Windows). It lands as shapes you can recolor and resize, with no extension and no account.</p>'
             + f'<nav class="setstrip" aria-label="Popular sets">{chips}<a href="/icons/sets">All {ns} sets &rarr;</a></nav>'
             + browser({}).replace("{GRID}", "".join(tile(i) for i in first["items"])) + '</div>')
     faq = faq_hub(n, ns)
@@ -373,7 +374,7 @@ def icons_hub(request: Request):
     robots = "noindex,follow" if request.url.query else "index,follow"
     ld = [crld, faq_ld(faq), {
         "@context": "https://schema.org", "@type": "CollectionPage", "name": "Free icons for Google Slides", "url": SITE + "/icons",
-        "description": f"{n:,} open-licence icons from {ns} sets that paste into Google Slides as editable shapes.",
+        "description": f"{n:,} open-license icons from {ns} sets that paste into Google Slides as editable shapes.",
         "isPartOf": {"@type": "WebSite", "name": "SVG to Slides", "url": SITE},
         "hasPart": [{"@type": "Collection", "name": s["name"], "url": f"{SITE}/icons/{s['prefix']}"} for s in feat]}]
     return page("Free Icons for Google Slides (550,000+, Editable) | SVG to Slides",
@@ -386,16 +387,16 @@ def icons_hub_md():
     n, ns = _totals()
     sets = _sets()
     out = [f"# Free icons for Google Slides", "",
-           f"> {n:,} open-licence icons from {ns} sets at {SITE}/icons. Each one pastes into Google Slides as native, editable "
+           f"> {n:,} open-license icons from {ns} sets at {SITE}/icons. Each one pastes into Google Slides as native, editable "
            "shapes (Copy for Slides, then Cmd+V / Ctrl+V), or downloads as SVG. Several can be copied at once and land as a grid.", "",
            "## How to use an icon in Google Slides",
-           "1. Open https://svgslid.es/icons and search (filters: style, type, licence, set, collection).",
-           "2. Click an icon, pick a colour and size, press Copy for Slides. To copy several, tick them and press Copy N for Slides.",
-           "3. Click the slide and press Cmd+V (Ctrl+V on Windows). The icon arrives as shapes you can recolour and resize.", "",
-           "## Licences",
+           "1. Open https://svgslid.es/icons and search (filters: style, type, license, set, collection).",
+           "2. Click an icon, pick a color and size, press Copy for Slides. To copy several, tick them and press Copy N for Slides.",
+           "3. Click the slide and press Cmd+V (Ctrl+V on Windows). The icon arrives as shapes you can recolor and resize.", "",
+           "## Licenses",
            "- Sets under MIT, Apache 2.0, ISC, CC0, Unlicense, BSD, OFL or MPL: no credit needed on the slide.",
            "- Sets under CC BY 3.0 or 4.0: credit required. Each icon shows the exact credit line.",
-           "- Logo sets: the licence covers the drawing; the trademark belongs to its owner.",
+           "- Logo sets: the license covers the drawing; the trademark belongs to its owner.",
            "- Left out: share-alike, noncommercial and GPL sets, animated icons, and icons that do not convert cleanly.", "",
            AGENT_NOTE,
            "## Questions"] + [f"### {q}\n{a}\n" for q, a in faq_hub(n, ns)] + ["", "## Sets"]
@@ -407,8 +408,8 @@ def icons_hub_md():
 @router.get("/icons/sets.md", include_in_schema=False)
 def icons_sets_md():
     sets = _sets()
-    out = ["# All icon sets", "", f"{len(sets)} open-licence icon sets on svgslid.es. Every icon pastes into Google Slides as editable shapes.", "",
-           "| Set | Icons | Licence | Credit | Collection | Page |", "|---|---|---|---|---|---|"]
+    out = ["# All icon sets", "", f"{len(sets)} open-license icon sets on svgslid.es. Every icon pastes into Google Slides as editable shapes.", "",
+           "| Set | Icons | License | Credit | Collection | Page |", "|---|---|---|---|---|---|"]
     out += [f"| {s['name']} | {s['total']:,} | {s['license_title']} | {'required' if s['attribution'] else 'not needed'} | "
             f"{s['category'] or ''} | {SITE}/icons/{s['prefix']} |" for s in sets]
     return md_response("\n".join(out) + "\n", "/icons/sets")
@@ -429,10 +430,10 @@ def icons_sets(request: Request):
                        for s in sorted(groups[g], key=lambda s: s["name"].lower()))
         body += f'<h2>{html.escape(g)}</h2><ul class="setlist">{rows}</ul>'
     cr, crld = crumbs(("All sets", None))
-    main = (f'<div class="wrap">{cr}<h1>All icon sets</h1><p class="lede">{len(sets)} open-licence icon sets, '
+    main = (f'<div class="wrap">{cr}<h1>All icon sets</h1><p class="lede">{len(sets)} open-license icon sets, '
             f'grouped the way Iconify groups them. Every icon can be pasted into Google Slides as editable shapes.</p>{body}</div>')
     return page("All Icon Sets for Google Slides | SVG to Slides",
-                f"{len(sets)} free icon sets for Google Slides with their licences: Lucide, Material Symbols, Tabler, Phosphor, Fluent and more.",
+                f"{len(sets)} free icon sets for Google Slides with their licenses: Lucide, Material Symbols, Tabler, Phosphor, Fluent and more.",
                 "/icons/sets", main, jsonld=[crld], md="/icons/sets.md")
 
 
@@ -445,9 +446,9 @@ def icon_set_md(s):
            f"{' (' + s['license_url'] + ')' if s['license_url'] else ''}. Each pastes into Google Slides as editable shapes "
            f"from {SITE}/icons/{s['prefix']}, or downloads as SVG.", "",
            f"- Credit: {'required (CC BY). Use the credit line on each icon page.' if s['attribution'] else 'not needed on the slide.'}",
-           f"- Collection: {s['category'] or 'n/a'}; colours: {'multicolour' if s['palette'] else 'single colour, recolourable'}",
+           f"- Collection: {s['category'] or 'n/a'}; colors: {'multicolor' if s['palette'] else 'single color, recolorable'}",
            "- Styles: " + ", ".join(f"{k} {v:,}" for k, v in sorted(styles.items(), key=lambda kv: -kv[1])),
-           (f"- Logos: the licence covers the drawings; the marks belong to their owners." if s["brand"] or s["category"] == "Logos" else ""), "",
+           (f"- Logos: the license covers the drawings; the marks belong to their owners." if s["brand"] or s["category"] == "Logos" else ""), "",
            AGENT_NOTE, "## Questions"] + [f"### {q}\n{a}\n" for q, a in faq_set(s)]
     more = f" (first {len(names):,} of {s['total']:,}; search the rest with the API above using set={s['prefix']})" if s["total"] > len(names) else ""
     out += ["", f"## Icons{more}"] + [f"- [{n}]({SITE}/icons/{s['prefix']}/{n}.md)" for n in names]
@@ -476,7 +477,7 @@ def icon_set(prefix: str, request: Request, page_: int = Query(0, alias="page", 
           else f' by {html.escape(s["author"])}' if s["author"] else "")
     credit = ("<p class=\"note\"><b>Credit required.</b> This set is licensed " + lic +
               ". When you use an icon, credit it on the slide or in the deck: the icon page gives the exact line to copy.</p>") if s["attribution"] else ""
-    brand = ("<p class=\"note\">These are logos and other marks. The licence covers the drawings; the marks themselves belong to "
+    brand = ("<p class=\"note\">These are logos and other marks. The license covers the drawings; the marks themselves belong to "
              "their owners, and using one can need the owner's permission.</p>") if s["brand"] or s["category"] == "Logos" else ""
     cr, crld = crumbs((s["name"], None))
     main = (f'<div class="wrap">{cr}<h1>{html.escape(s["name"])} icons for Google Slides</h1>'
@@ -486,7 +487,7 @@ def icon_set(prefix: str, request: Request, page_: int = Query(0, alias="page", 
             + (f'<nav class="pager" aria-label="Pages">{nav}</nav>' if nav else "") + '</div>')
     title = f"{s['name']} Icons for Google Slides ({s['total']:,} Free, Editable) | SVG to Slides"
     desc = (f"All {s['total']:,} {s['name']} icons, ready to paste into Google Slides as editable shapes. "
-            f"Free under {s['license_title']}. Search, recolour, copy or download SVG.")
+            f"Free under {s['license_title']}. Search, recolor, copy or download SVG.")
     faq = faq_set(s)
     main = main[:-len('</div>')] + faq_html(faq) + '</div>'
     canon = f"/icons/{prefix}" + (f"?page={page_}" if page_ else "")
@@ -515,14 +516,14 @@ def icon_md(s, r, name):
            f"> The {name} icon from {s['name']}{' by ' + s['author'] if s['author'] else ''}, licensed {s['license_title']}. "
            "Paste it into Google Slides as an editable shape, or download the SVG.", "",
            f"- Page: {SITE}/icons/{s['prefix']}/{name}",
-           f"- SVG: {SITE}/icons/{s['prefix']}/{name}.svg (add ?color=RRGGBB to recolour)",
-           f"- Licence: {s['license_title']}{' (' + s['license_url'] + ')' if s['license_url'] else ''}",
+           f"- SVG: {SITE}/icons/{s['prefix']}/{name}.svg (add ?color=RRGGBB to recolor)",
+           f"- License: {s['license_title']}{' (' + s['license_url'] + ')' if s['license_url'] else ''}",
            f"- Credit: {'required' if s['attribution'] else 'not needed on the slide'}. Credit line: {credit_line(s, name)}",
            f"- Style: {it['style']}; type: {it['kind']}" + (f"; categories: {', '.join(cats)}" if cats else ""),
-           ("- Logo: the licence covers the drawing; the mark belongs to its owner." if it["kind"] == "brand" else ""), "",
+           ("- Logo: the license covers the drawing; the mark belongs to its owner." if it["kind"] == "brand" else ""), "",
            "## Use it in Google Slides",
            f"1. Open {SITE}/icons/{s['prefix']}/{name}.",
-           "2. Pick a colour and size, then press Copy for Slides.",
+           "2. Pick a color and size, then press Copy for Slides.",
            "3. Click the slide and press Cmd+V (Ctrl+V on Windows). It arrives as native shapes.", "",
            "## SVG", "```svg", svg, "```"]
     return md_response("\n".join(x for x in out if x is not None) + "\n", f"/icons/{s['prefix']}/{name}")
@@ -556,14 +557,14 @@ def icon_page(prefix: str, name: str, request: Request):
     cats = [c for c in r["cats"].split("|") if c]
     lic = (f'<a href="{html.escape(s["license_url"])}" rel="nofollow">{html.escape(s["license_title"])}</a>'
            if s["license_url"] else html.escape(s["license_title"]))
-    brand = ('<p class="note">This is a logo or other mark. The licence covers the drawing; the mark belongs to its owner, '
+    brand = ('<p class="note">This is a logo or other mark. The license covers the drawing; the mark belongs to its owner, '
              'and using it can need the owner\'s permission.</p>') if it["kind"] == "brand" else ""
     cr, crld = crumbs((s["name"], f"/icons/{prefix}"), (name, None))
     main = (f'<div class="wrap">{cr}<div class="ipage" data-k="{html.escape(prefix)}:{html.escape(name)}">'
             f'<div class="ipv"><svg viewBox="{vb}" role="img" aria-label="{html.escape(pretty)} icon">{it["body"]}</svg></div>'
             f'<div class="ipd"><h1>{html.escape(pretty)} icon</h1>'
             f'<p class="lede">From <a href="/icons/{prefix}">{html.escape(s["name"])}</a>{" by " + html.escape(s["author"]) if s["author"] else ""}. '
-            f'Licence: {lic}.{" Credit required." if s["attribution"] else ""}</p>'
+            f'License: {lic}.{" Credit required." if s["attribution"] else ""}</p>'
             '<div id="ipactions" class="ipactions"></div>'
             f'<p class="credit"><span>Credit line</span><code id="credit">{html.escape(credit)}</code></p>{brand}'
             f'<p class="how">Copy for Slides puts the icon on your clipboard as Google Slides shapes. Click your slide and press '
@@ -584,7 +585,7 @@ def icon_page(prefix: str, name: str, request: Request):
                  "isPartOf": {"@type": "CollectionPage", "name": f"{s['name']} icons for Google Slides", "url": f"{SITE}/icons/{prefix}"}}]
     title = f"{pretty} Icon ({s['name']}) for Google Slides, Free SVG | SVG to Slides"
     desc = (f"{pretty} icon from {s['name']}, free under {s['license_title']}. Copy it into Google Slides as an editable "
-            "shape, recolour it, or download the SVG.")
+            "shape, recolor it, or download the SVG.")
     return page(title, desc, f"/icons/{prefix}/{name}", main, robots, ld, md=f"/icons/{prefix}/{name}.md")
 
 

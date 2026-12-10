@@ -9,7 +9,7 @@ The align and distribute commands move objects in one step, straight to the resu
 | Command | Shortcut | Needs |
 |---|---|---|
 | Align left | Option+A | One object or more |
-| Align centres horizontally | Option+H | One object or more |
+| Align centers horizontally | Option+H | One object or more |
 | Align right | Option+D | One object or more |
 | Align top | Option+W | One object or more |
 | Align middles vertically | Option+V | One object or more |
@@ -22,14 +22,14 @@ The align and distribute commands move objects in one step, straight to the resu
 1. Select the objects.
 2. Click **Align and distribute** on the toolbar and choose a command, or press its shortcut.
 
-![The Align and distribute pop-out with eight buttons and a tooltip reading Align centres horizontally, Option H](https://svgslid.es/static/docs/img/align-flyout.jpg)
+![The Align and distribute pop-out with eight buttons and a tooltip reading Align centers horizontally, Option H](https://svgslid.es/static/docs/img/align-flyout.jpg)
 Figure 1. The pop-out, with a title, a date and a logo selected.
 
 With two or more objects selected, the objects align to each other.
 
 ## One object aligns to the slide
 
-With one object selected, the align commands use the slide. Left, right, top and bottom move the object to that edge of the slide. Centre and middle centre it on the page.
+With one object selected, the align commands use the slide. Left, right, top and bottom move the object to that edge of the slide. Center and middle center it on the page.
 
 This works for images. The extension places a 1 pixel helper at the corner of the slide it needs, runs Slides' own Align, and removes the helper, all in one undo step. Nothing extra is left in the presentation.
 
@@ -48,4 +48,4 @@ The extension runs Slides' own Align, Distribute and Center on page commands beh
 - [Multi-step changes and undo](https://svgslid.es/docs/undo-and-still-copy.md)
 - [Keyboard shortcuts](https://svgslid.es/docs/keyboard-shortcuts.md#align)
 
-Source: https://svgslid.es/docs/align-distribute (SVG to Slides Documentation, User's Guide). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/align-distribute (SVG to Slides Documentation, User's Guide). Last reviewed December 10, 2026.

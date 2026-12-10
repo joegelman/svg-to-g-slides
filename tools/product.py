@@ -14,14 +14,14 @@ Statements tied to a past release ("since version 1.4.0", "versions before
 """
 
 # Newest Chrome extension version the site documents.
-VERSION = "1.4.0"
+VERSION = "1.4.2"
 # The version the Chrome Web Store installs. Set below VERSION to document a
 # release before the store has published it (the docs then add availability notes).
-STORE = "1.4.0"
-RELEASED = "November 2026"  # month the store published VERSION
-RELEASED_ISO = "2026-11-24"
+STORE = "1.4.1"
+RELEASED = "December 2026"  # month the store published VERSION
+RELEASED_ISO = "2026-12-10"  # set to the store's publish date when STORE becomes VERSION
 
-DOWNLOAD_SIZE = "434 KB"
+DOWNLOAD_SIZE = "436 KB"
 INSTALLED_SIZE = "1.3 MB"
 
 # Chrome permissions of VERSION, in the launch-kit wording. Never "no host
@@ -34,9 +34,11 @@ ADDED = {
     "1.2": "edits any shape's points and curves as SVG, directly on the slide",
     "1.3": ("adds drawing tools that work on any shape in the deck: a pen with grid snapping, exact stroke weights, "
             "outline text, image masks, union and subtract, a layers panel and a command palette"),
-    "1.4": ("adds a colour panel with opacity, an eyedropper and a gradient builder, text colour for highlighted words, "
-            "Replace a colour across one slide or the whole presentation, live preview, and image masks that keep "
-            "their shape and let you move the picture under them. SVG gradients and opacity now come across on import"),
+    "1.4": ("adds a color panel with opacity, an eyedropper and a gradient builder, text color for highlighted words, "
+            "Replace a color across one slide or the whole presentation, live preview, and image masks that keep "
+            "their shape and let you move the picture under them. SVG gradients and opacity now come across on import. "
+            "Version 1.4.2 lets you drag the toolbar and panels out of the way, draws strokes with sharp corners, "
+            "and adds a toolbar button for stroke corners and line ends"),
 }
 
 

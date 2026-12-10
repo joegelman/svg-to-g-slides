@@ -4,14 +4,14 @@ Applies to: SVG to Slides Chrome extension, version 1.3.0 and later.
 
 Press Option+1 to list every object on the current slide, front first. Click a row to select the object. Drag rows to restack, double-click to rename, and use the eye to hide an object while you work.
 
-![The Layers panel docked at the left of Google Slides, listing two text layers, a group named Vacay logo with two shapes inside, an image named Beach photo, and two greyed theme objects marked M](https://svgslid.es/static/docs/img/layers-panel.jpg)
+![The Layers panel docked at the left of Google Slides, listing two text layers, a group named Vacay logo with two shapes inside, an image named Beach photo, and two grayed theme objects marked M](https://svgslid.es/static/docs/img/layers-panel.jpg)
 Figure 1. The Layers panel on the cover slide of the sample deck.
 1. Close. Slides' filmstrip returns.
 2. A text layer. It is named by its words until you rename it.
 3. A group. The arrow folds it open and closed.
 4. The objects inside the group.
 5. The eye hides an object in your view.
-6. A theme object, greyed and marked **M**. See [Theme objects](https://svgslid.es/docs/theme-objects.md).
+6. A theme object, grayed and marked **M**. See [Theme objects](https://svgslid.es/docs/theme-objects.md).
 7. The **Layers** button on the toolbar.
 8. A reminder of the rules.
 
@@ -50,6 +50,6 @@ Layer names are kept on the computer you used. They are not saved in the present
 - [The toolbar](https://svgslid.es/docs/toolbar.md)
 - [Aligning and distributing](https://svgslid.es/docs/align-distribute.md)
 - [PRB: Layer names are missing on another computer](https://svgslid.es/docs/kb/layer-names-missing.md)
-- [INFO: An object in Layers is greyed and marked M](https://svgslid.es/docs/kb/object-greyed-with-m.md)
+- [INFO: An object in Layers is grayed and marked M](https://svgslid.es/docs/kb/object-grayed-with-m.md)
 
-Source: https://svgslid.es/docs/layers (SVG to Slides Documentation, User's Guide). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/layers (SVG to Slides Documentation, User's Guide). Last reviewed December 10, 2026.

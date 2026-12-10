@@ -24,7 +24,7 @@ Every key is in the Edit Shape reference.
 
 ## Slides’ own shapes, lines and WordArt
 - Edit Shape also opens on shapes from Slides’ shape menu, arrows, callouts, lines, text boxes and WordArt. It converts the object into custom shapes first.
-- Beside the Edit Shape button, a grey note says what the conversion costs, for example “text becomes outlines”. Cancel puts the original back.
+- Beside the Edit Shape button, a gray note says what the conversion costs, for example “text becomes outlines”. Cancel puts the original back.
 - A preset shape loses its adjustment handles. Text inside a shape stays editable. WordArt becomes letter outlines you can reshape but not retype.
 What each object becomes.
 

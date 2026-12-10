@@ -1,6 +1,8 @@
 # Permissions and data handling
 
-Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on for Google Slides.
+Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on for Google Slides.
+
+Availability: Version 1.4.2 is not in the Chrome Web Store yet. The store installs version 1.4.1. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
 
 The extension has no access to your Google account and runs only on Google Slides editor pages. Version 1.3.0 holds one Chrome permission, storage, and converts every file inside your browser.
 
@@ -26,9 +28,10 @@ The storage permission keeps these items in Chrome on the computer you use. None
 | Item | Used by |
 |---|---|
 | Whether the toolbar is open or closed, and whether Layers is open | [The toolbar](https://svgslid.es/docs/toolbar.md) |
+| Where you moved the toolbar and the Layers panel (version 1.4.2 and later) | [The toolbar](https://svgslid.es/docs/toolbar.md#move) |
 | Snapping settings | [Snapping](https://svgslid.es/docs/snapping.md) |
 | Layer names | [The Layers panel](https://svgslid.es/docs/layers.md#stored) |
-| Recent colours | [Colour, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#panel) |
+| Recent colors | [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#panel) |
 | The original text of outlined text | [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#restore) |
 | The original outline of shapes whose stroke was moved inside or outside | [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#position) |
 | Whether the update note has been shown | [Installing and updating](https://svgslid.es/docs/install.md#updates) |
@@ -49,7 +52,7 @@ SVG files are not uploaded. The extension makes one kind of network request: **O
 - The files you select are sent to the server, held in memory while the request runs, and not kept.
 - The result is written to your clipboard. You paste it.
 
-> **Note:** The [Privacy Policy](https://svgslid.es/privacy) is the governing statement for all three products. This topic summarises it and adds the per-version detail.
+> **Note:** The [Privacy Policy](https://svgslid.es/privacy) is the governing statement for all three products. This topic summarizes it and adds the per-version detail.
 
 ## See also
 
@@ -59,4 +62,4 @@ SVG files are not uploaded. The extension makes one kind of network request: **O
 - [Privacy Policy](https://svgslid.es/privacy)
 - [Terms](https://svgslid.es/terms)
 
-Source: https://svgslid.es/docs/permissions-privacy (SVG to Slides Documentation, Reference). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/permissions-privacy (SVG to Slides Documentation, Reference). Last reviewed December 10, 2026.

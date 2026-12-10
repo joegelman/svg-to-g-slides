@@ -44,15 +44,15 @@ Figure 2. Adjusting the picture. The part the mask hides is shown faded. *Illust
 
 ## Changing the outline afterwards
 
-Select the masked picture inside the group (click the group, then click the picture) and open it in [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md). The picture holds still while the outline changes. The editor draws the shape grey while you edit, and the picture returns when you click **Done**.
+Select the masked picture inside the group (click the group, then click the picture) and open it in [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md). The picture holds still while the outline changes. The editor draws the shape gray while you edit, and the picture returns when you click **Done**.
 
 The outline shape on top is a separate object. It does not follow the edit. Reshape it the same way, or delete it.
 
-## Colour on a mask group
+## Color on a mask group
 
 | Action | Result |
 |---|---|
-| Stroke colour or weight on the group | Applied to the shape. The picture is left alone. |
+| Stroke color or weight on the group | Applied to the shape. The picture is left alone. |
 | Fill on the group | Refused, because a fill would cover the picture. Select the shape inside the group to fill it on its own. |
 
 ## Requirements and limits
@@ -72,8 +72,8 @@ See [PRB: Mask image with shape shows a message and does not mask](https://svgsl
 - [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md)
 - [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md)
 - [Combining shapes](https://svgslid.es/docs/combine-shapes.md)
-- [Colour, gradients and stroke](https://svgslid.es/docs/fill-stroke.md)
+- [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md)
 - [Undo and redo](https://svgslid.es/docs/undo-redo.md)
 - [PRB: Mask image with shape shows a message and does not mask](https://svgslid.es/docs/kb/cannot-mask-image.md)
 
-Source: https://svgslid.es/docs/mask-image (SVG to Slides Documentation, User's Guide). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/mask-image (SVG to Slides Documentation, User's Guide). Last reviewed December 10, 2026.

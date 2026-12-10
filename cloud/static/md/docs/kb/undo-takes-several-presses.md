@@ -20,7 +20,7 @@ Keep pressing Command+Z until the slide is back to where you want it. Nothing is
 
 ## Status
 
-This behaviour is by design.
+This behavior is by design.
 
 ## More information
 

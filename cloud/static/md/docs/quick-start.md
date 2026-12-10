@@ -2,6 +2,8 @@
 
 Applies to: SVG to Slides Chrome extension, version 1.2.0 and later.
 
+Availability: Version 1.4.2 is not in the Chrome Web Store yet. The store installs version 1.4.1. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
+
 Drag an .svg file onto a slide, click where it goes, and it lands as native shapes. This topic walks through the first insert and the three things most people do next.
 
 **To put an SVG on a slide**
@@ -17,7 +19,7 @@ Figure 1. The file has been dropped. The preview follows the pointer until you c
 
 | To do this | Do this |
 |---|---|
-| Change a colour | Select a shape and use Slides' fill picker. Each path of the SVG is its own shape, so parts recolour separately. |
+| Change a color | Select a shape and use Slides' fill picker. Each path of the SVG is its own shape, so parts recolor separately. |
 | Resize | Drag a selection handle. The shapes are vectors, so edges stay sharp at any size. |
 | Work on one part | Shapes from one file arrive grouped. Double-click to reach a shape inside the group. In version 1.3.0 you can also hold Command and click it. See [The Layers panel](https://svgslid.es/docs/layers.md#direct-select). |
 | Change the outline | Double-click a shape and click **Edit Shape**. See [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md). |
@@ -33,4 +35,4 @@ Figure 1. The file has been dropped. The preview follows the pointer until you c
 - [SVG feature support](https://svgslid.es/docs/svg-compatibility.md)
 - [Guide: Recolor SVGs in Google Slides](https://svgslid.es/guides/recolor-svg-in-google-slides)
 
-Source: https://svgslid.es/docs/quick-start (SVG to Slides Documentation, Getting Started). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/quick-start (SVG to Slides Documentation, Getting Started). Last reviewed December 10, 2026.

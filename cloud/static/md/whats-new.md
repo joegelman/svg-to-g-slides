@@ -1,11 +1,19 @@
 # What's new in SVG to Slides
 
+## 1.4.2 (December 2026)
+
+- Drag the toolbar by the bar at its top, or any panel by an empty spot (Layers, color panel, command palette, editing bars, cards). Option-drag works from anywhere, buttons included. Double-click puts a window back. The toolbar and Layers panel positions are remembered on this computer.
+- Sharp corners: shapes drawn with the pen or saved from Edit Shape get square stroke corners instead of Slides' default rounded ones.
+- Stroke corners and ends (toolbar): sharp, round or beveled corners; flat, round or square line ends; on any shape or line, Slides' own included. It replaces the object, so animation and link are not kept.
+- Outline text on bold text in a font with no bold face (such as Anton) keeps square corners, as Chrome draws it.
+- Permissions unchanged: access to Google Slides pages, where the tools run, and storage.
+
 ## 1.4.0 (November 2026)
 
-- Colour picker in the toolbar (Option+Shift+F for fill, Option+Shift+L for stroke): spectrum, hue and opacity sliders, eyedropper, hex field, the slide's colours and recent ones. With text highlighted it sets the colour of those words only. Colour changes are made on the object itself, so animation and links stay.
+- Color picker in the toolbar (Option+Shift+F for fill, Option+Shift+L for stroke): spectrum, hue and opacity sliders, eyedropper, hex field, the slide's colors and recent ones. With text highlighted it sets the color of those words only. Color changes are made on the object itself, so animation and links stay.
 - Gradient builder: linear and radial, stops on a bar, an angle dial, a start point for radial. Results are native Slides gradients.
-- Replace a colour: with nothing selected, pick a colour in use and what it becomes. Changes fills, strokes, gradient stops and text, inside groups too. "All slides" lists the deck's colours and runs across every slide; one Cmd+Z undoes it.
-- Live preview: the slide shows the colour, opacity, gradient or stroke width while the panel is open.
+- Replace a color: with nothing selected, pick a color in use and what it becomes. Changes fills, strokes, gradient stops and text, inside groups too. "All slides" lists the deck's colors and runs across every slide; one Cmd+Z undoes it.
+- Live preview: the slide shows the color, opacity, gradient or stroke width while the panel is open.
 - Mask image with shape (Option+Shift+K) keeps the shape on top as an unfilled outline, grouped with the masked picture. Double-click the group, or press Mask again, to move or resize the picture under its mask.
 - SVG import: linear and radial gradients arrive as Slides gradients; opacity, fill-opacity and stroke-opacity come across.
 - From 1.3.1: icon sets drawn with strokes (Lucide, Feather, Heroicons outline, Tabler) import as shapes.
@@ -16,13 +24,13 @@
 
 - One toolbar at the left of the slide canvas (Option+Backslash): Layers, Edit Shape, Pen, command palette, Arrange, Align, Combine, Group, Outline, fill and stroke. Tooltips show shortcuts.
 - Pen (Option+Shift+P): click for corners, drag for curves (Option breaks handles, Shift constrains to 45 degrees), click the first point to close, Enter or Esc to leave open, Delete removes the last point. New paths start as a 2 px dark stroke with no fill. Done adds them in one undo step.
-- Snapping in the editor: points, the lines through them, slide edges and centre (pink guides), whole pixels, and a grid of any size (Cmd+' toggles). Hold Cmd to ignore.
-- Exact strokes: weight field in px with Option-drag scrubbing (Shift x10), stroke inside/centre/outside, typed width, height, rotation and corner radius in Edit Shape; Edit Shape's box scales, stretches, rotates and skews.
+- Snapping in the editor: points, the lines through them, slide edges and center (pink guides), whole pixels, and a grid of any size (Cmd+' toggles). Hold Cmd to ignore.
+- Exact strokes: weight field in px with Option-drag scrubbing (Shift x10), stroke inside/center/outside, typed width, height, rotation and corner radius in Edit Shape; Edit Shape's box scales, stretches, rotates and skews.
 - Outline text (Option+Cmd+T, restores on the same computer) and outline stroke (Option+Cmd+O).
 - Mask image with shape (Option+Shift+K): any shape, group or outlined text over a picture. The picture keeps its exact position and size. Rotated images not yet supported.
 - Combine: union, subtract, intersect, exclude, on the slide or in Edit Shape. One-press undo/redo for multi-step changes.
 - Align and distribute are instant and keep images intact; a single object, image included, aligns to the slide edges.
-- Layers (Option+1): nested groups fold open, Cmd-click selects inside groups, rename, hide, restack, zoom to tiny objects. Theme objects are greyed with an M; a second click opens the theme builder on them (Option+Shift+M), where one change updates every slide using that layout or master.
+- Layers (Option+1): nested groups fold open, Cmd-click selects inside groups, rename, hide, restack, zoom to tiny objects. Theme objects are grayed with an M; a second click opens the theme builder on them (Option+Shift+M), where one change updates every slide using that layout or master.
 - Command palette (Cmd+Backslash): every command and shortcut, searchable.
 - Paste SVG code: SVG markup on the clipboard pastes as native shapes.
 - Small SVGs keep full detail when enlarged later.

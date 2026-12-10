@@ -131,7 +131,7 @@ function boolean(op, shapes) {
   const items = shapes.map((s) => {
     // Open subpaths have no area: close them so they still take part.
     const subs = s.subs.map((sp) => Object.assign({}, sp, { closed: true }));
-    // Resolve each input's own overlaps first so its fill rule is honoured.
+    // Resolve each input's own overlaps first so its fill rule is honored.
     const raw = toPaper(subs, s.fillRule || 'nonzero');
     const u = raw.unite(raw, { insert: false }) || raw;
     u.fillRule = 'nonzero';
@@ -144,7 +144,7 @@ function boolean(op, shapes) {
     size = Math.max(size, b.width, b.height);
     bounds = bounds ? bounds.unite(b) : b.clone();
   });
-  const centre = bounds.center;
+  const center = bounds.center;
   let best = null;
   for (let attempt = 0; attempt < 4; attempt++) {
     let acc;
@@ -152,9 +152,9 @@ function boolean(op, shapes) {
       if (!attempt) acc = combine(op, items);
       else {
         const ang = 0.013 * attempt; // degrees
-        const turned = items.map((it) => { const c = it.clone({ insert: false }); c.rotate(ang, centre); return c; });
+        const turned = items.map((it) => { const c = it.clone({ insert: false }); c.rotate(ang, center); return c; });
         acc = combine(op, turned);
-        acc.rotate(-ang, centre);
+        acc.rotate(-ang, center);
       }
     } catch (err) {
       continue;

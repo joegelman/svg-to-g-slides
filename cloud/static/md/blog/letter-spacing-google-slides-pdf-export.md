@@ -51,15 +51,15 @@ If kerning had been lost, AV would have jumped by more than 3 pt. It didn’t, i
 
 ## Line breaks stay put
 
-The third failure was the subtlest, so we checked it visually as well. We laid a screenshot of the editor over a render of the PDF, with the editor in red and the PDF in cyan. Wherever both put ink in the same place, the overlay is grey.
+The third failure was the subtlest, so we checked it visually as well. We laid a screenshot of the editor over a render of the PDF, with the editor in red and the PDF in cyan. Wherever both put ink in the same place, the overlay is gray.
 
-[Figure: Editor in red, PDF in cyan. Almost all grey.]
+[Figure: Editor in red, PDF in cyan. Almost all gray.]
 
 Line breaks match too. At +3, the 11 pt line got too long for its box and wrapped, and it wrapped after the same word in both.
 
 ## What does change
 
-None of the three failures happened, but the test did turn up three behaviours worth knowing about.
+None of the three failures happened, but the test did turn up three behaviors worth knowing about.
 The first is the unit. The dialog shows none, but the value is in points, not a share of the font size. So +3 is barely visible on a 64 pt headline and very loose on 8 pt type, which means the value should be chosen per text style rather than once for the whole deck.
 
 [Figure: Same setting, very different results.]

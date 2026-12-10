@@ -22,7 +22,7 @@ _Free forever. Every feature, no daily cap, no account, no Pro tier._
 
 ## Insert SVG icons into Google Slides
 - Download icons as SVG files from any icon library and drag them onto your slide, up to 25 per drop.
-- Each icon arrives as native shapes with no background box, so you can recolour it with the fill picker to match your theme.
+- Each icon arrives as native shapes with no background box, so you can recolor it with the fill picker to match your theme.
 - For a whole icon set, upload it at svgslid.es/convert and get one slide per icon, ready to copy from.
 
 ## The manual workaround: EMF and Google Drawings
@@ -37,7 +37,7 @@ It works, but it's four steps for every file.
 2. Right-click the graphic and choose Convert to Shape.
 3. Save the presentation as .pptx and upload it to Google Drive.
 4. Open it with Google Slides and copy the shapes into your deck.
-It needs a PowerPoint licence and a round trip through Drive for every graphic.
+It needs a PowerPoint license and a round trip through Drive for every graphic.
 
 ## Questions
 
@@ -48,7 +48,7 @@ Install the free SVG to Slides Chrome extension and drag the SVG file onto a sli
 Not as an editable graphic. Without a converter, your options are to flatten it into a PNG or take the long way through EMF conversion, Google Drawings, and copy-paste. SVG to Slides converts the file into native Slides shapes instead.
 
 ### Can I insert SVG icons into Google Slides?
-Yes. Drag up to 25 SVG icons onto a slide at once. Each one becomes editable shapes you can recolour and resize without losing quality.
+Yes. Drag up to 25 SVG icons onto a slide at once. Each one becomes editable shapes you can recolor and resize without losing quality.
 
 ### How many SVGs can I insert at once?
 Up to 25 per drop with the Chrome extension. For larger batches, use the bulk converter at svgslid.es/convert.

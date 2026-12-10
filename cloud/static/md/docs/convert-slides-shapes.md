@@ -6,7 +6,7 @@ Edit Shape also opens on objects you did not bring in as SVG: shapes from Slides
 
 ## How it works
 
-Double-click the object. Slides does what it always does: it starts text editing or steps into the group. The **Edit Shape** button also appears, with a note of the cost in grey beside it, for example "text becomes outlines". Click the button to convert the object and open the editor.
+Double-click the object. Slides does what it always does: it starts text editing or steps into the group. The **Edit Shape** button also appears, with a note of the cost in gray beside it, for example "text becomes outlines". Click the button to convert the object and open the editor.
 
 The result looks the same as the original. It is a drawing made of custom shapes and is no longer the original preset, line or WordArt.
 
@@ -15,7 +15,7 @@ The result looks the same as the original. It is a drawing made of custom shapes
 | Object | After conversion | What is lost |
 |---|---|---|
 | A shape-menu shape with one outline: arrow, callout, star, rounded rectangle | One shape | Adjustment handles, the small yellow diamonds. |
-| A shaded shape: cube, can | A group. A cube becomes 4 shapes, a can 3. | Automatic shading. The shades are kept as flat colours. |
+| A shaded shape: cube, can | A group. A cube becomes 4 shapes, a can 3. | Automatic shading. The shades are kept as flat colors. |
 | A line or connector with ends | A group: the stroke and each arrowhead | Connection points. Arrowheads become separate shapes. |
 | A shape with text in it | One shape, text kept |  |
 | A text box | One shape with no fill and no stroke, text kept |  |
@@ -41,4 +41,4 @@ Text inside a shape stays editable after conversion.
 - [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md)
 - [Edit points and polylines](https://svgslid.es/docs/edit-points-and-polylines.md)
 
-Source: https://svgslid.es/docs/convert-slides-shapes (SVG to Slides Documentation, User's Guide). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/convert-slides-shapes (SVG to Slides Documentation, User's Guide). Last reviewed December 10, 2026.

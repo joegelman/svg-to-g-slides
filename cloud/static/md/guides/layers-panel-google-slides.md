@@ -15,7 +15,7 @@ _Free forever. Every feature, no daily cap, no account, no Pro tier._
 
 ## What the panel shows
 - Groups fold open and closed. Selecting an object inside a group opens the groups around it.
-- Objects that belong to the theme’s layout or master are greyed and marked M. Theme objects.
+- Objects that belong to the theme’s layout or master are grayed and marked M. Theme objects.
 - An object smaller than 6 pixels on screen: a second click on its row zooms in and selects it.
 - On the slide, Command-click (Ctrl-click on Windows) selects the innermost object under the pointer, however deep it sits in groups.
 

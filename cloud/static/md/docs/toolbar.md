@@ -26,9 +26,9 @@ Figure 2. The toolbar when open, with the logo selected. Buttons that do not app
 8. **Combine**. Union, subtract, intersect, exclude. See [Combining shapes](https://svgslid.es/docs/combine-shapes.md).
 9. **Group**, **Ungroup** and **Mask image with shape**. See [Masking an image](https://svgslid.es/docs/mask-image.md).
 10. **Outline stroke** and **Outline text**. See [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md).
-11. **Fill colour** and **Stroke colour**.
+11. **Fill color** and **Stroke color**.
 12. Stroke weight in pixels. Type a value. 0 means no stroke.
-13. **Stroke position** and **Stroke on / off**. See [Colour, gradients and stroke](https://svgslid.es/docs/fill-stroke.md).
+13. **Stroke position** and **Stroke on / off**. See [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md).
 
 | Section | Buttons | Shortcuts |
 |---|---|---|
@@ -37,7 +37,7 @@ Figure 2. The toolbar when open, with the logo selected. Buttons that do not app
 | Combine | Union, Subtract, Intersect, Exclude | Option+Shift+U, Option+Shift+S, Option+Shift+I, Option+Shift+E |
 | Group | Group, Ungroup, Mask image with shape | Command+Option+G, Shift+Command+Option+G, Option+Shift+K |
 | Outline | Outline stroke, Outline text | Option+Command+O, Option+Command+T |
-| Paint | Fill colour, Stroke colour, weight, Stroke position, Stroke on / off | Option+Shift+F, Option+Shift+L, Option+Shift+[ and Option+Shift+], Option+Shift+/ |
+| Paint | Fill color, Stroke color, weight, Stroke position, Stroke corners and ends (version 1.4.2), Stroke on / off | Option+Shift+F, Option+Shift+L, Option+Shift+[ and Option+Shift+], Option+Shift+/ |
 
 ## Tooltips
 
@@ -48,10 +48,24 @@ Figure 3. A tooltip. Every control has one.
 
 ## Pop-out menus
 
-Buttons with a small mark in the corner open a row of commands beside the toolbar. Arrange, Align and distribute, and Stroke position work this way.
+Buttons with a small mark in the corner open a row of commands beside the toolbar. Arrange, Align and distribute, Stroke position, and Stroke corners and ends work this way.
 
-![The Align and distribute button open, showing eight align and distribute buttons in a row, with a tooltip on Align centres horizontally](https://svgslid.es/static/docs/img/align-flyout.jpg)
+![The Align and distribute button open, showing eight align and distribute buttons in a row, with a tooltip on Align centers horizontally](https://svgslid.es/static/docs/img/align-flyout.jpg)
 Figure 4. The Align and distribute pop-out, with three objects selected.
+
+## Moving the toolbar and panels
+
+In version 1.4.2 and later, every window the extension shows can be dragged out of the way: the toolbar, the Layers panel, the color panel, the pop-out menus, the command palette, the bars that appear while you edit, and the cards.
+
+| To | Do this |
+|---|---|
+| Move a window | Drag an empty part of it, such as its title or margin. On the toolbar, drag the short bar at the top. |
+| Move it from anywhere on it | Hold Option and drag, even from a button. |
+| Put it back | Double-click an empty part of it. |
+
+Buttons, fields, sliders and swatches work as before. Dragging inside the color square picks a color and does not move the panel. A window cannot be dragged fully off the screen, and it stays on screen when the browser window gets smaller.
+
+The extension remembers where you put the toolbar and the Layers panel, on this computer. Other windows open in their usual place each time. See [Permissions and data](https://svgslid.es/docs/permissions-privacy.md#storage).
 
 ## Dimmed buttons
 
@@ -77,4 +91,4 @@ The toolbar is hidden while Edit Shape is open, because the editor has its own t
 - [The Layers panel](https://svgslid.es/docs/layers.md)
 - [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md)
 
-Source: https://svgslid.es/docs/toolbar (SVG to Slides Documentation, User's Guide). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/toolbar (SVG to Slides Documentation, User's Guide). Last reviewed December 10, 2026.

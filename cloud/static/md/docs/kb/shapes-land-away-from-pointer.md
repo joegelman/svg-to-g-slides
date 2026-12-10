@@ -4,7 +4,7 @@ Article ID: Q100115. Last reviewed: December 10, 2026.
 
 Applies to: SVG to Slides Chrome extension, versions 1.0.0 and 1.0.1.
 
-Versions 1.0.0 and 1.0.1 estimated the position from the size of the window, which was off when Slides was zoomed or its panels were resized. Version 1.2.0 measures the slide itself and centres the graphic on the point you click.
+Versions 1.0.0 and 1.0.1 estimated the position from the size of the window, which was off when Slides was zoomed or its panels were resized. Version 1.2.0 measures the slide itself and centers the graphic on the point you click.
 
 ## Symptoms
 
@@ -20,7 +20,7 @@ Update to version 1.2.0 or later. See [Installing and updating](https://svgslid.
 
 ## Status
 
-Fixed in version 1.2.0. The extension now measures the slide you have open. In testing, an inserted graphic was centred within 2 pixels of the point clicked.
+Fixed in version 1.2.0. The extension now measures the slide you have open. In testing, an inserted graphic was centered within 2 pixels of the point clicked.
 
 ## More information
 

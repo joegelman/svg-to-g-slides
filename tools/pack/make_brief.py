@@ -30,7 +30,7 @@ BRIEF = {
     "sb_subhead": ("subhead", "Bring SVGs in as native shapes, then edit points, curves and corners right on the slide. A free Chrome extension.", 190),
     "sb_hero_caption": ("label", "Three cards, twelve corners, one drag. Recorded in Google Slides.", 70),
     "sb_problem_title": ("title", "The problem", 24),
-    "sb_problem_body": ("body", "Google Slides doesn't support SVG files, and it can recolour and resize a shape but not reshape it. Edit points works only on lines and polylines you draw.", 170),
+    "sb_problem_body": ("body", "Google Slides doesn't support SVG files, and it can recolor and resize a shape but not reshape it. Edit points works only on lines and polylines you draw.", 170),
     "sb_solution_title": ("title", "How SVG to Slides fixes it", 30),
     "sb_solution_body": ("body", "Drag an SVG onto the slide and it lands as native shapes. Double-click any shape and a vector editor opens in place, at the shape's exact size and position.", 170),
     "sb_caps_title": ("title", "What's new in 1.2", 30),
@@ -50,7 +50,7 @@ BRIEF = {
     "step_3_title": ("title", "Reshape", 12),
     "step_3_body": ("body", "Double-click any shape and click Edit Shape to reshape it.", 60),
     "sb_changes_title": ("title", "What changes when a Slides shape converts", 44),
-    "sb_changes_body": ("body", "Shapes lose their adjustment handles.\nLines lose connection points, and arrowheads become separate shapes.\n3D shapes keep their shading as flat colours.\nWordArt becomes outlined letters.\nCancel puts the original back.", 230),
+    "sb_changes_body": ("body", "Shapes lose their adjustment handles.\nLines lose connection points, and arrowheads become separate shapes.\n3D shapes keep their shading as flat colors.\nWordArt becomes outlined letters.\nCancel puts the original back.", 230),
     "stat_1_value": ("stat", "5.0", 6),
     "stat_1_label": ("label", "Chrome Web Store rating", 26),
     "stat_2_value": ("stat", "0", 6),
@@ -80,7 +80,7 @@ def icon(p, key, x, y, size, token):
 def header(p, label):
     vec.place_svg(p.s, ROOT / "cloud/static/mark.svg", 0.6, 0.5, 0.5, tag="mark")
     p.text("wordmark", 1.25, 0.5, 3, 0.5, 16, C["ink"], "Overpass", True, anchor=MSO_ANCHOR.MIDDLE, text="SVG to Slides", slot=False)
-    p.text("doc_label", 4.9, 0.5, 3.0, 0.5, 9, C["grey"], "Verdana", False, PP_ALIGN.RIGHT, MSO_ANCHOR.MIDDLE, text=label, slot=False)
+    p.text("doc_label", 4.9, 0.5, 3.0, 0.5, 9, C["gray"], "Verdana", False, PP_ALIGN.RIGHT, MSO_ANCHOR.MIDDLE, text=label, slot=False)
 
 
 def picture(p, path, x, y, w, name):

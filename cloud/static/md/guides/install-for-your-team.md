@@ -32,7 +32,7 @@ Yes. In the Google Admin console, add it under Devices > Chrome > Apps & extensi
 ### What is the extension ID?
 bdhhnakellmdnbgbdokiojipaebdeioi.
 
-### Does it need a licence per user?
+### Does it need a license per user?
 No. It is free for any number of users, with every feature.
 
 ### Does it send our slides anywhere?

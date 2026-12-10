@@ -91,7 +91,7 @@ def flow():
 <div style="display:flex;align-items:center;gap:12px;margin-top:16px;justify-content:flex-end">
 {b("Brand style sheet", "Colors, Type, Layout, Logo, Imagery, Voice, Personality.", "background:#fff6d6;border-color:#f9c80e;width:260px")}{arr}
 {b("Export block", "One cell that scripts, agents and Gems read.", "background:#fff6d6;border-color:#f9c80e;width:230px")}{arr}
-<div style="width:176px;text-align:center" class="b"><span style="font-size:11px;color:#6b6f76">fonts, sizes and colours by role</span></div></div>
+<div style="width:176px;text-align:center" class="b"><span style="font-size:11px;color:#6b6f76">fonts, sizes and colors by role</span></div></div>
 <div class="b" style="margin-top:18px;font-size:12px;color:#6b6f76">Adjunct tabs on the messaging sheet: Refinements (change log), Audiences (variants per reader), Proof (evidence for each claim).</div></div>"""
 
 
@@ -123,17 +123,17 @@ def archtab():
                         title="SVG to Slides - Messaging architecture", )
 
 
-COLORS = [("ink", "#1C1E22", "Text", "Headlines and body on white"), ("grey", "#6B6F76", "Secondary text", "Body, labels, legal"), ("white", "#FFFFFF", "Background", "Every page. White backgrounds only."),
+COLORS = [("ink", "#1C1E22", "Text", "Headlines and body on white"), ("gray", "#6B6F76", "Secondary text", "Body, labels, legal"), ("white", "#FFFFFF", "Background", "Every page. White backgrounds only."),
           ("amber", "#F9C80E", "Accent", "Step badges, rules, highlights"), ("blue", "#0066FF", "Action", "Buttons, stats, eyebrow"), ("tint", "#F4F5F7", "Soft block", "Proof strip only")]
-TYPE = [("eyebrow", "Overpass", "SemiBold", 11, 14, "blue"), ("headline", "Overpass", "SemiBold", 34, 44, "ink"), ("subhead", "Verdana", "Regular", 12, 16, "grey"),
-        ("title", "Overpass", "SemiBold", 15, 22, "ink"), ("body", "Verdana", "Regular", 10, 14, "grey"), ("stat", "Overpass", "SemiBold", 30, 44, "blue"), ("cta", "Overpass", "SemiBold", 12, 16, "white")]
+TYPE = [("eyebrow", "Overpass", "SemiBold", 11, 14, "blue"), ("headline", "Overpass", "SemiBold", 34, 44, "ink"), ("subhead", "Verdana", "Regular", 12, 16, "gray"),
+        ("title", "Overpass", "SemiBold", 15, 22, "ink"), ("body", "Verdana", "Regular", 10, 14, "gray"), ("stat", "Overpass", "SemiBold", 30, 44, "blue"), ("cta", "Overpass", "SemiBold", 12, 16, "white")]
 
 
 @fig("style-sheet-colors-type")
 def style():
     tabs = ["Colors", "Type", "Layout", "Logo", "Imagery", "Voice", "Personality", "Gems", "Export"]
     g1 = ci.grid(["Token", "Hex", "Role", "Use for", "Swatch"], [110, 100, 150, 330, 110], [[t, h, r, u, f'<span class="sw" style="background:{h}"></span>'] for t, h, r, u in COLORS])
-    g2 = ci.grid(["Role", "Font", "Weight", "Print pt", "Deck pt", "Colour token"], [130, 150, 130, 100, 100, 190], [list(r) for r in TYPE])
+    g2 = ci.grid(["Role", "Font", "Weight", "Print pt", "Deck pt", "Color token"], [130, 150, 130, 100, 100, 190], [list(r) for r in TYPE])
     a = ci.sheet_win(g1, tabs, "Colors", "A1", "Token", title="SVG to Slides - Brand style sheet")
     b = ci.sheet_win(g2, tabs, "Type", "A1", "Role", title="SVG to Slides - Brand style sheet")
     return f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:26px;zoom:.62">{a}{b}</div>'
@@ -149,7 +149,7 @@ def export():
 <b>}</b>
 <b>type {</b>
   headline: Overpass SemiBold, print 34pt, deck 44pt, color ink;
-  body: Verdana Regular, print 10pt, deck 14pt, color grey;
+  body: Verdana Regular, print 10pt, deck 14pt, color gray;
 <b>}</b>
 <b>voice {</b>
   No em dashes. Do: Use a full stop or a comma.
@@ -162,7 +162,7 @@ def export():
     users = "".join(f'<div class="box" style="width:250px"><h6>{h}</h6><p>{p}</p></div>' for h, p in [
         ("Gems", "Paste it under each Gem&rsquo;s instructions: copy editor, image maker, asset checker."),
         ("Agents", "Claude, Codex or Gemini read the cell before they write or review."),
-        ("Script", "apply_style.gs reads the same tabs and sets fonts, sizes and colours by role.")])
+        ("Script", "apply_style.gs reads the same tabs and sets fonts, sizes and colors by role.")])
     return f"""<div class="dia"><div class="cap">Export tab: the whole style sheet in one cell</div>
 <div style="display:flex;gap:26px;align-items:center;margin-top:18px"><pre class="blk" style="flex:1">{blk}</pre><div class="arr" style="flex:none;width:44px"></div>
 <div style="display:flex;flex-direction:column;gap:10px">{users}</div></div></div>"""
@@ -184,12 +184,12 @@ def gems():
 def onepager():
     img = base64.b64encode((SRC / "svgs-one-pager.png").read_bytes()).decode()
     notes = "".join(f'<div style="display:flex;gap:10px;margin-bottom:12px"><span class="tag" style="position:static;align-self:flex-start">{t}</span><span class="b" style="font-size:12px;line-height:1.5">{d}</span></div>' for t, d in [
-        ("slot:headline", "Architecture &rsaquo; tagline. Overpass SemiBold 34 pt, ink."), ("slot:subhead", "Architecture &rsaquo; positioning. Verdana 12 pt, grey."),
-        ("slot:step_1_body", "Architecture &rsaquo; how_1. Verdana 10 pt, grey."), ("icon:step_1", "Phosphor icon as a native shape, ink on amber."), ("slot:stat_1_value", "Proof tab. Overpass SemiBold 30 pt, blue."),
+        ("slot:headline", "Architecture &rsaquo; tagline. Overpass SemiBold 34 pt, ink."), ("slot:subhead", "Architecture &rsaquo; positioning. Verdana 12 pt, gray."),
+        ("slot:step_1_body", "Architecture &rsaquo; how_1. Verdana 10 pt, gray."), ("icon:step_1", "Phosphor icon as a native shape, ink on amber."), ("slot:stat_1_value", "Proof tab. Overpass SemiBold 30 pt, blue."),
         ("slot:cta", "Overpass SemiBold 12 pt, white on a blue pill."), ("slot:legal", "Carries the Google trademark line.")])
     return f"""<div class="dia" style="display:flex;gap:36px;align-items:center"><img src="data:image/png;base64,{img}" style="width:470px;border:1px solid #dee1e6;box-shadow:0 8px 26px rgba(20,24,40,.12)">
 <div style="flex:1"><div class="cap">Built from the two sheets</div><div class="h" style="font-size:24px;margin:8px 0 18px">SVG to Slides one-pager</div>{notes}
-<div class="b" style="font-size:12px;color:#6b6f76;margin-top:8px">25 tagged text boxes and 7 tagged icons. Copy from the Messages tab, type and colour from the style sheet.</div></div></div>"""
+<div class="b" style="font-size:12px;color:#6b6f76;margin-top:8px">25 tagged text boxes and 7 tagged icons. Copy from the Messages tab, type and color from the style sheet.</div></div></div>"""
 
 
 @fig("vector-ui-mock", 1100)

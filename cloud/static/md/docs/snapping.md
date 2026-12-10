@@ -2,18 +2,18 @@
 
 Applies to: SVG to Slides Chrome extension, version 1.3.0 and later.
 
-Snapping pulls pen points and dragged points onto other points, the slide's edges and centre, whole pixels, or a grid. The magnet button in the editor's toolbar sets it. Points and pixels are on to start.
+Snapping pulls pen points and dragged points onto other points, the slide's edges and center, whole pixels, or a grid. The magnet button in the editor's toolbar sets it. Points and pixels are on to start.
 
 ![The Snapping pop-out beside the editor toolbar with three toggle buttons and a grid size field reading 10 px](https://svgslid.es/static/docs/img/snapping-menu.jpg)
 Figure 1. The Snapping pop-out.
-1. **Snap to points**, the lines through them, and the slide's edges and centre.
+1. **Snap to points**, the lines through them, and the slide's edges and center.
 2. **Snap to whole pixels**.
 3. **Snap to the grid**. Turning it on shows the grid.
 4. Grid size in pixels.
 
 ## Snap to points
 
-A point being placed or dragged snaps to other points, to the horizontal and vertical lines through them, and to the slide's edges and centre. Pink guides and a pink cross show what caught it. A point wins over the grid and pixels when it is within 6 screen pixels.
+A point being placed or dragged snaps to other points, to the horizontal and vertical lines through them, and to the slide's edges and center. Pink guides and a pink cross show what caught it. A point wins over the grid and pixels when it is within 6 screen pixels.
 
 ## Snap to whole pixels
 
@@ -44,4 +44,4 @@ Snapping settings are kept on this computer. They are not part of the presentati
 - [Keyboard shortcuts](https://svgslid.es/docs/keyboard-shortcuts.md#editor)
 - [Permissions and data](https://svgslid.es/docs/permissions-privacy.md#storage)
 
-Source: https://svgslid.es/docs/snapping (SVG to Slides Documentation, User's Guide). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/snapping (SVG to Slides Documentation, User's Guide). Last reviewed December 10, 2026.

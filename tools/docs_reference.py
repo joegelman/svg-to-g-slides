@@ -30,10 +30,10 @@ COMMANDS = [
     ("redo", "anytime", "Redo it", "Shift+Command+Z", "Redoes it in one press. Command+Y does the same.", "Right after an undo", "undo-redo", "ext"),
 
     ("align-left", "align", "Align left", "Option+A", "Aligns left edges. One object: to the slide's left edge.", "One object or more", "align-distribute", "ext"),
-    ("align-centre", "align", "Align centres horizontally", "Option+H", "Aligns centres on a vertical line. One object: centres it on the page.", "One object or more", "align-distribute", "ext"),
+    ("align-center", "align", "Align centers horizontally", "Option+H", "Aligns centers on a vertical line. One object: centers it on the page.", "One object or more", "align-distribute", "ext"),
     ("align-right", "align", "Align right", "Option+D", "Aligns right edges. One object: to the slide's right edge.", "One object or more", "align-distribute", "ext"),
     ("align-top", "align", "Align top", "Option+W", "Aligns top edges. One object: to the slide's top edge.", "One object or more", "align-distribute", "ext"),
-    ("align-middle", "align", "Align middles vertically", "Option+V", "Aligns middles on a horizontal line. One object: centres it on the page.", "One object or more", "align-distribute", "ext"),
+    ("align-middle", "align", "Align middles vertically", "Option+V", "Aligns middles on a horizontal line. One object: centers it on the page.", "One object or more", "align-distribute", "ext"),
     ("align-bottom", "align", "Align bottom", "Option+S", "Aligns bottom edges. One object: to the slide's bottom edge.", "One object or more", "align-distribute", "ext"),
     ("distribute-h", "align", "Distribute horizontal spacing", "Option+Shift+H", "Evens out the horizontal gaps.", "Three objects or more", "align-distribute", "ext"),
     ("distribute-v", "align", "Distribute vertical spacing", "Option+Shift+V", "Evens out the vertical gaps.", "Three objects or more", "align-distribute", "ext"),
@@ -51,14 +51,20 @@ COMMANDS = [
     ("outline-text", "outline", "Outline text", "Option+Command+T", "Turns text into shapes.", "An object with text", "outline-stroke-text", "ext"),
     ("restore-text", "outline", "Restore outlined text", "Option+Command+T", "Puts outlined text back as live text.", "Text outlined on this computer", "outline-stroke-text#restore", "ext"),
 
-    ("fill", "paint", "Fill colour", "Option+Shift+F", "Opens the colour panel on the fill. With text highlighted, sets the text colour. With nothing selected, opens Replace a colour.", "A shape, highlighted text, or nothing", "fill-stroke", "ext"),
-    ("stroke", "paint", "Stroke colour", "Option+Shift+L", "Opens the colour panel on the stroke.", "A shape or line", "fill-stroke", "ext"),
+    ("fill", "paint", "Fill color", "Option+Shift+F", "Opens the color panel on the fill. With text highlighted, sets the text color. With nothing selected, opens Replace a color.", "A shape, highlighted text, or nothing", "fill-stroke", "ext"),
+    ("stroke", "paint", "Stroke color", "Option+Shift+L", "Opens the color panel on the stroke.", "A shape or line", "fill-stroke", "ext"),
     ("stroke-toggle", "paint", "Stroke on / off", "Option+Shift+/", "Removes the stroke or puts it back.", "A shape or line", "fill-stroke#weight", "ext"),
     ("stroke-thinner", "paint", "Thinner stroke", "Option+Shift+[", "Steps the stroke weight down.", "A shape or line", "fill-stroke#weight", "ext"),
     ("stroke-thicker", "paint", "Thicker stroke", "Option+Shift+]", "Steps the stroke weight up.", "A shape or line", "fill-stroke#weight", "ext"),
-    ("stroke-centre", "paint", "Centre stroke", "", "Puts the stroke back on the outline.", "A closed shape with a stroke", "outline-stroke-text#position", "ext"),
+    ("stroke-center", "paint", "Center stroke", "", "Puts the stroke back on the outline.", "A closed shape with a stroke", "outline-stroke-text#position", "ext"),
     ("stroke-inside", "paint", "Inside stroke", "", "Moves the stroke inside the outline.", "A closed shape with a stroke", "outline-stroke-text#position", "ext"),
     ("stroke-outside", "paint", "Outside stroke", "", "Moves the stroke outside the outline.", "A closed shape with a stroke", "outline-stroke-text#position", "ext"),
+    ("join-miter", "paint", "Sharp corners", "", "Draws the stroke's corners square (mitered). Version 1.4.2.", "A shape or line with a stroke", "fill-stroke#corners", "ext"),
+    ("join-round", "paint", "Round corners", "", "Draws the stroke's corners rounded, as Slides does by default. Version 1.4.2.", "A shape or line with a stroke", "fill-stroke#corners", "ext"),
+    ("join-bevel", "paint", "Beveled corners", "", "Cuts the stroke's corners flat. Version 1.4.2.", "A shape or line with a stroke", "fill-stroke#corners", "ext"),
+    ("cap-butt", "paint", "Flat ends", "", "Ends an open line's stroke flat at its last point. Version 1.4.2.", "A line or open shape with a stroke", "fill-stroke#corners", "ext"),
+    ("cap-round", "paint", "Round ends", "", "Rounds the ends of an open line's stroke. Version 1.4.2.", "A line or open shape with a stroke", "fill-stroke#corners", "ext"),
+    ("cap-square", "paint", "Square ends", "", "Extends the ends of an open line's stroke by half its weight, square. Version 1.4.2.", "A line or open shape with a stroke", "fill-stroke#corners", "ext"),
 
     ("front", "arrange", "Bring to front", "Shift+Command+Up Arrow", "Moves the selection to the top of the stack.", "An object", "layers", "slides"),
     ("forward", "arrange", "Bring forward", "Command+Up Arrow", "Moves the selection up one place.", "An object", "layers", "slides"),
@@ -95,7 +101,7 @@ EDITOR_KEYS = [
     ("Ignore snapping for one move", "Hold <<Command>>"),
     ("Change a number by dragging", "Hold <<Option>> and drag across the field. <<Shift>> for steps of ten."),
     ("Round corners in 10 pixel steps", "Hold <<Shift>> while dragging a corner circle"),
-    ("Scale in proportion, or from the centre", "<<Shift>>, <<Option>> while dragging the box"),
+    ("Scale in proportion, or from the center", "<<Shift>>, <<Option>> while dragging the box"),
     ("Skew", "<<Command>> and drag an edge of the box"),
     ("Rotate", "<<Command>> and drag a corner of the box"),
     ("Pen: close the shape", "Click the first point"),
@@ -337,23 +343,23 @@ When a command cannot run, the extension shows a short message under the toolbar
         desc="Which SVG features convert to Google Slides shapes: paths, arcs, transforms, gradients, text, strokes, clip paths, masks, CSS classes, patterns, filters.",
         applies=[AALL, AADD, AWEB],
         summary="Paths, basic shapes, arcs, nested transforms and even-odd cut-outs convert in every product. Gradients convert in the Web Uploader and, since version 1.4.0, in the extension, which also keeps transparency. Text converts only in the Web Uploader. Masks, patterns and filters do not convert.",
-        keys=["SVG feature support", "compatibility", "gradients#partly", "clip paths#partly", "masks, SVG#partly", "CSS classes#partly", "currentColor#not-converted", "text, SVG#not-converted", "use and symbol#not-converted", "opacity#partly", "pattern fills#partly", "filters#partly", "hsl colours#partly", "arcs#works", "transforms#works"],
+        keys=["SVG feature support", "compatibility", "gradients#partly", "clip paths#partly", "masks, SVG#partly", "CSS classes#partly", "currentColor#not-converted", "text, SVG#not-converted", "use and symbol#not-converted", "opacity#partly", "pattern fills#partly", "filters#partly", "hsl colors#partly", "arcs#works", "transforms#works"],
         howto=False,
         body="""
 @@compat
 
 ## Reading the table {#reading}
 
-The extension column is for version 1.4.0. Version 1.3.1 added outline icon sets, colours from CSS classes, clip paths and use with symbol. Version 1.4.0 added gradients and transparency. The Workspace Add-on runs the earlier converter: it fills a gradient with its first colour and does not keep transparency. See [[how-conversion-works#javascript]].
+The extension column is for version 1.4.0. Version 1.3.1 added outline icon sets, colors from CSS classes, clip paths and use with symbol. Version 1.4.0 added gradients and transparency. The Workspace Add-on runs the earlier converter: it fills a gradient with its first color and does not keep transparency. See [[how-conversion-works#javascript]].
 
 ## Getting a file to convert {#workarounds}
 
 | Problem | What to do |
 |---|---|
-| A gradient arrives as one colour | Update the extension to version 1.4.0, which keeps gradients, or use the [[web-uploader]]. See [[kb/gradient-becomes-solid-colour]]. |
+| A gradient arrives as one color | Update the extension to version 1.4.0, which keeps gradients, or use the [[web-uploader]]. See [[kb/gradient-becomes-solid-color]]. |
 | Text is missing | Convert the text to outlines in your design tool before exporting, or use the [[web-uploader]]. |
 | A line icon inserts nothing | Update the extension to version 1.3.1 or later. See [[kb/line-icon-inserts-nothing]]. |
-| Colours arrive black | Export with colours written on each element. See [[kb/colours-arrive-black]]. |
+| Colors arrive black | Export with colors written on each element. See [[kb/colors-arrive-black]]. |
 | A masked shape shows in full | Apply the mask in your design tool before exporting, or mask it on the slide with [[mask-image]] and [[combine-shapes]]. |
 
 Have a file that does not convert? Send it to the address on the [Support](/support) page.
@@ -391,9 +397,10 @@ The storage permission keeps these items in Chrome on the computer you use. None
 | Item | Used by |
 |---|---|
 | Whether the toolbar is open or closed, and whether Layers is open | [[toolbar]] |
+| Where you moved the toolbar and the Layers panel (version 1.4.2 and later) | [[toolbar#move]] |
 | Snapping settings | [[snapping]] |
 | Layer names | [[layers#stored]] |
-| Recent colours | [[fill-stroke#panel]] |
+| Recent colors | [[fill-stroke#panel]] |
 | The original text of outlined text | [[outline-stroke-text#restore]] |
 | The original outline of shapes whose stroke was moved inside or outside | [[outline-stroke-text#position]] |
 | Whether the update note has been shown | [[install#updates]] |
@@ -414,14 +421,14 @@ SVG files are not uploaded. The extension makes one kind of network request: **O
 - The files you select are sent to the server, held in memory while the request runs, and not kept.
 - The result is written to your clipboard. You paste it.
 
-!!! Note: The [Privacy Policy](/privacy) is the governing statement for all three products. This topic summarises it and adds the per-version detail.
+!!! Note: The [Privacy Policy](/privacy) is the governing statement for all three products. This topic summarizes it and adds the per-version detail.
 """,
         see=["install", "how-shapes-reach-the-slide", "release-notes", ("Privacy Policy", "/privacy"), ("Terms", "/terms")],
     ),
     dict(
         slug="limits", book="reference", kind="Reference", nav="Limits and known issues",
         title="Limits and known issues",
-        desc="Known limits of SVG to Slides in one list: files per drop, text, masks, combine and outline limits, colour and gradient limits, rotated masks, undo, 7-day links.",
+        desc="Known limits of SVG to Slides in one list: files per drop, text, masks, combine and outline limits, color and gradient limits, rotated masks, undo, 7-day links.",
         applies=[A13, AWEB, AADD],
         summary="The limits stated across this library, gathered in one place. Each one links to the topic that explains it.",
         keys=["limits", "known issues", "maximum files"],
@@ -433,7 +440,7 @@ SVG files are not uploaded. The extension makes one kind of network request: **O
 |---|---|
 | Files per drop | 25 in the extension. See [[insert-svg#several]]. |
 | Where shapes land | On the slide you have open. The extension and the add-on cannot create slides. |
-| Gradients | Kept by the extension since version 1.4.0 and by the Web Uploader. First colour only in the add-on and in earlier versions of the extension. `gradientTransform` is not applied. |
+| Gradients | Kept by the extension since version 1.4.0 and by the Web Uploader. First color only in the add-on and in earlier versions of the extension. `gradientTransform` is not applied. |
 | SVG text | Not converted by the extension or the add-on. Outlined by the Web Uploader. |
 | Masks, patterns, filters | Not converted. See [[svg-compatibility]]. |
 
@@ -446,7 +453,7 @@ SVG files are not uploaded. The extension makes one kind of network request: **O
 | Gradient on text with several styles | The object is replaced, so its animation and link are not kept. See [[fill-stroke#applied]]. |
 | Stroke weight | A weight that is not one of Slides' own replaces the object. See [[fill-stroke#weight]]. |
 | Gradient stops | One opacity for the whole fill. Slides does not keep an opacity per stop. |
-| Replace a colour, all slides | Colours of slides far down a long filmstrip may not be listed until you scroll to them. See [[fill-stroke#replace]]. |
+| Replace a color, all slides | Colors of slides far down a long filmstrip may not be listed until you scroll to them. See [[fill-stroke#replace]]. |
 | Pen | Point by point only. No freehand mode. |
 | Skew | Available in Edit Shape only. |
 | Layers | Only top-level rows can be dragged to restack. |
@@ -455,7 +462,7 @@ SVG files are not uploaded. The extension makes one kind of network request: **O
 
 ## Kept on one computer {#local}
 
-Layer names, snapping settings, recent colours, the memory that restores outlined text, and the memory of stroke position are kept on the computer you used. They do not travel with the presentation. Hiding an object in Layers affects only your view and ends when the page is reloaded. See [[permissions-privacy#storage]].
+Layer names, snapping settings, recent colors, the memory that restores outlined text, and the memory of stroke position are kept on the computer you used. They do not travel with the presentation. Hiding an object in Layers affects only your view and ends when the page is reloaded. See [[permissions-privacy#storage]].
 
 ## Undo {#undo}
 
@@ -466,7 +473,7 @@ One-press undo applies right after one of the extension's changes. If you change
 | Limit | Detail |
 |---|---|
 | Web Uploader links | Deleted after 7 days. Make a copy to keep the file. |
-| Add-on gradients | First colour only. |
+| Add-on gradients | First color only. |
 | Add-on insert | Always ends with <<Command+V>>. A web page cannot paste for you. |
 """,
         see=["svg-compatibility", "kb", "release-notes/1-4-0#limits", "release-notes/1-3-0#limits"],
@@ -595,7 +602,7 @@ The page at svgslid.es/convert that converts SVG files to a Drive file. See [[we
 | | Extension and add-on | Web Uploader |
 |---|---|---|
 | Output | Slides' own shape data, handed to the open slide. See [[how-shapes-reach-the-slide]]. | A presentation file with one slide per SVG, each path a custom-geometry shape. |
-| Gradients | Extension 1.4.0: written as Slides gradients, with the stops re-timed onto the line Slides draws. Add-on and earlier extension versions: the first colour stop becomes a solid fill. | Kept as gradients. |
+| Gradients | Extension 1.4.0: written as Slides gradients, with the stops re-timed onto the line Slides draws. Add-on and earlier extension versions: the first color stop becomes a solid fill. | Kept as gradients. |
 | Text and some strokes | Not converted. | Outlined on the server before conversion. |
 
 ## The JavaScript converter in version 1.3.0 {#javascript}
@@ -613,7 +620,7 @@ The installed size fell from 14 MB to 1.1 MB. With no runtime to fall back from,
 
 ## Why some features do not convert {#why}
 
-A Slides shape has one outline and one fill. SVG features that depend on something else, such as a clip path, a mask, a filter, a pattern or per-element transparency, have no place to go and are dropped or ignored. Colours written as `hsl()` are not parsed and arrive black. The tested results are in [[svg-compatibility]].
+A Slides shape has one outline and one fill. SVG features that depend on something else, such as a clip path, a mask, a filter, a pattern or per-element transparency, have no place to go and are dropped or ignored. Colors written as `hsl()` are not parsed and arrive black. The tested results are in [[svg-compatibility]].
 """,
         see=["svg-compatibility", "how-shapes-reach-the-slide", "point-precision", "edit-points-and-polylines"],
     ),

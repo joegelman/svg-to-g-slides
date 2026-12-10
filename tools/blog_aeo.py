@@ -96,7 +96,7 @@ METHODS = table(
     ["Route", "What you need", "Lands as", "Cost and limits"],
     [["Export a PNG, then <b>Insert › Image</b>", "Anything that exports PNG", "Picture", "Free. One object that blurs when enlarged."],
      ["Convert to EMF, open it in Google Drawings, copy", "An SVG-to-EMF converter and Google Drive", "Shapes", "Free. Four steps for every file."],
-     ["PowerPoint&rsquo;s <b>Convert to Shape</b>, then open the .pptx in Slides", "Microsoft 365 PowerPoint on Windows", "Shapes", "A PowerPoint licence, and a round trip through Drive."],
+     ["PowerPoint&rsquo;s <b>Convert to Shape</b>, then open the .pptx in Slides", "Microsoft 365 PowerPoint on Windows", "Shapes", "A PowerPoint license, and a round trip through Drive."],
      ["<a href=\"" + U_INSERTSVG + "\">Insert SVG</a> (svg2gslides.com)", "A Chrome or Edge extension", "Shapes", "Free tier: one editable SVG a day, unlimited PNG inserts. Pro: unlimited."],
      ["SVG to Slides (svgslid.es)", "A Chrome extension, or no install: web uploader, add-on or Figma plugin", "Shapes", "Free, with no daily cap. Up to 25 files per drop in the extension."]])
 
@@ -105,7 +105,7 @@ SURVIVES = table(
     [["Paths, basic shapes, arcs, nested transforms, even-odd holes", "Converted", "Converted"],
      ["Linear and radial gradients", "Kept as gradients", "Kept as gradients"],
      ["Transparency (<code>fill-opacity</code>)", "Kept", "Shapes kept, transparency lost"],
-     ["Colours set by CSS classes, Illustrator style", "Converted", "Shapes kept, colours black"],
+     ["Colors set by CSS classes, Illustrator style", "Converted", "Shapes kept, colors black"],
      ["<code>&lt;use&gt;</code> with <code>&lt;symbol&gt;</code> (icon sprites)", "Converted", "Not converted"],
      ["<code>clip-path</code> that crops a shape", "Cropped", "Clip ignored; the full shape shows"],
      ["<code>&lt;text&gt;</code>", "Not converted", "Outlined into shapes, not editable text"],
@@ -117,13 +117,13 @@ aeo(
     kicker="SVG in Slides",
     title="How to Insert an SVG into Google Slides: Every Method Compared",
     h1="Every way to get an SVG into Google Slides, and what each one keeps",
-    dek="Slides doesn&rsquo;t import SVG files, so every route is a workaround. Some flatten the file into a picture. Others turn it into native shapes you can recolour. Here&rsquo;s each one, what it needs, and what survives the trip.",
+    dek="Slides doesn&rsquo;t import SVG files, so every route is a workaround. Some flatten the file into a picture. Others turn it into native shapes you can recolor. Here&rsquo;s each one, what it needs, and what survives the trip.",
     desc="How to insert an SVG into Google Slides and keep it editable: PNG, EMF and Google Drawings, PowerPoint's Convert to Shape, the Insert SVG extension and SVG to Slides, compared by what each route keeps.",
     hero=("hero-svg-methods", "Five ways to get an SVG into Google Slides, marked by whether each lands as a picture or as shapes"),
     og="og-svg-methods.png",
     tldr=[
         "Google Slides has no SVG import. It inserts images, such as PNG, JPEG and GIF files, so an SVG either becomes a picture or has to be converted into Slides&rsquo; own shapes.",
-        "A picture is one object that blurs when enlarged. Converted shapes can be recoloured part by part and resized without loss.",
+        "A picture is one object that blurs when enlarged. Converted shapes can be recolored part by part and resized without loss.",
         "Three kinds of route give you shapes: EMF through Google Drawings, PowerPoint&rsquo;s Convert to Shape, and a converter that works inside Slides, such as the Insert SVG extension or SVG to Slides.",
         "Every converter drops something. Check the file for text, masks, filters and gradients before you pick one.",
     ],
@@ -132,8 +132,8 @@ aeo(
 <p>Google&rsquo;s Slides API documentation spells out the rule for images: each one <a href="{U_API_IMG}">must be PNG, JPEG or GIF</a>, under 50 MB and no more than 25 megapixels. SVG isn&rsquo;t on the list, and Slides has no SVG import of any other kind. So every way of getting an SVG into a deck is a workaround, and the workarounds split into two groups by what they produce.</p>
 
 <h2 id="editable">Picture or shapes</h2>
-<p>That split matters more than the choice of tool. A <i>picture</i> is one object made of pixels. You can move it, crop it and resize it, but you can&rsquo;t select the part that&rsquo;s the wrong blue, and it blurs once you enlarge it past its pixel size. <i>Native shapes</i> are the objects Slides draws itself, the same kind you get from the Shape menu. When an SVG is converted, each of its paths becomes one of them, so you can recolour it with <b>Fill color</b>, resize it at any size and animate it on its own.</p>
-<p>So the first question isn&rsquo;t which tool to use. It&rsquo;s whether you&rsquo;ll need to change the graphic once it&rsquo;s on the slide. An illustration you&rsquo;ll never touch can be a picture. A logo you&rsquo;ll recolour for a dark slide, or an icon set you&rsquo;ll restyle to the theme, needs to be shapes.</p>
+<p>That split matters more than the choice of tool. A <i>picture</i> is one object made of pixels. You can move it, crop it and resize it, but you can&rsquo;t select the part that&rsquo;s the wrong blue, and it blurs once you enlarge it past its pixel size. <i>Native shapes</i> are the objects Slides draws itself, the same kind you get from the Shape menu. When an SVG is converted, each of its paths becomes one of them, so you can recolor it with <b>Fill color</b>, resize it at any size and animate it on its own.</p>
+<p>So the first question isn&rsquo;t which tool to use. It&rsquo;s whether you&rsquo;ll need to change the graphic once it&rsquo;s on the slide. An illustration you&rsquo;ll never touch can be a picture. A logo you&rsquo;ll recolor for a dark slide, or an icon set you&rsquo;ll restyle to the theme, needs to be shapes.</p>
 
 <h2 id="compare">The routes, compared</h2>
 <p>Five routes are in common use. Here they are side by side:</p>
@@ -141,7 +141,7 @@ aeo(
 <p>Add-ons that convert SVG to PNG inside Slides, such as <a href="{U_IMGCONV}">Image Converter for Google Slides</a>, belong in the first row. They save the export step, but what lands is still a picture.</p>
 
 <h2 id="png">The picture route</h2>
-<p>Exporting a PNG is where most people start, because it needs nothing new. For a one-off graphic at a fixed size, it&rsquo;s fine. The cost shows up later: the graphic can&rsquo;t change colour when the theme does, and it has to be exported again at a larger size before it goes on a big screen.</p>
+<p>Exporting a PNG is where most people start, because it needs nothing new. For a one-off graphic at a fixed size, it&rsquo;s fine. The cost shows up later: the graphic can&rsquo;t change color when the theme does, and it has to be exported again at a larger size before it goes on a big screen.</p>
 <p>If you take this route anyway, export at two or three times the size the graphic will appear on the slide. That keeps it sharp on a projector, though it does nothing for editing.</p>
 
 <h2 id="emf">The EMF route</h2>
@@ -155,14 +155,14 @@ aeo(
 <p>It works, and it costs nothing. The catch is four steps per file. For one logo that&rsquo;s a few minutes. For a 40-icon set it&rsquo;s an afternoon, and the result depends on the converter, so compare each icon against the original.</p>
 
 <h2 id="powerpoint">The PowerPoint route</h2>
-<p>PowerPoint reads SVG natively, which makes it a better converter than it looks. Insert the file, choose Convert to Shape, and Microsoft 365 breaks the graphic into ordinary PowerPoint shapes. Microsoft&rsquo;s help page notes one limit: to colour parts of an SVG separately you have to convert it first, and <a href="{U_MS_SVG}">for now that takes Office for Microsoft 365 on Windows</a>.</p>
+<p>PowerPoint reads SVG natively, which makes it a better converter than it looks. Insert the file, choose Convert to Shape, and Microsoft 365 breaks the graphic into ordinary PowerPoint shapes. Microsoft&rsquo;s help page notes one limit: to color parts of an SVG separately you have to convert it first, and <a href="{U_MS_SVG}">for now that takes Office for Microsoft 365 on Windows</a>.</p>
 <ol class="steps">
 <li>In PowerPoint, choose <b>Insert › Pictures</b> and pick the SVG.</li>
 <li>Select it and choose <b>Convert to Shape</b>.</li>
 <li>Save the file as .pptx and upload it to Google Drive.</li>
 <li>Open it with Google Slides and copy the shapes into your deck.</li>
 </ol>
-<p>If your company already lives in PowerPoint, this route needs no new tools. If it doesn&rsquo;t, it means a licence, and a round trip through Drive for every graphic.</p>
+<p>If your company already lives in PowerPoint, this route needs no new tools. If it doesn&rsquo;t, it means a license, and a round trip through Drive for every graphic.</p>
 
 <h2 id="in-slides">Converters that work inside Slides</h2>
 <p>The last two routes skip the bridge. Both are Chrome extensions that convert the SVG in your browser and place it on the slide as shapes, so the file goes from your folder to the deck in one move.</p>
@@ -173,11 +173,11 @@ aeo(
 <p>No converter keeps everything, because Slides&rsquo; shapes can&rsquo;t hold everything an SVG can describe. Paths, fills and outlines are the easy part. Text, masks and effects are where routes differ, so it pays to know what&rsquo;s in your file before you choose.</p>
 <p>We test our own products against 20 sample files, each built to exercise one SVG feature. Here&rsquo;s how the extension and the web uploader handle the features that most often go wrong:</p>
 {SURVIVES}
-<p>The add-on runs the earlier converter, which fills a gradient with its first colour and drops transparency. The full table, with the test files to download, is on the <a href="{SPECS}">specs page</a>.</p>
+<p>The add-on runs the earlier converter, which fills a gradient with its first color and drops transparency. The full table, with the test files to download, is on the <a href="{SPECS}">specs page</a>.</p>
 <p>We haven&rsquo;t run the same 20 files through the EMF, PowerPoint or Insert SVG routes, so we won&rsquo;t guess at their results. The files are free to download, which means you can run them through any route yourself.</p>
 
 <h2 id="choose">Which route to use</h2>
-<p>Most people need one of four answers. For a single logo you&rsquo;ll never recolour, a PNG is fine. For graphics you&rsquo;ll edit in a deck you work in every day, use a converter inside Slides. For a whole icon set, or a computer where you can&rsquo;t install extensions, use a web uploader. And if your team already designs in PowerPoint, Convert to Shape costs nothing new.</p>
+<p>Most people need one of four answers. For a single logo you&rsquo;ll never recolor, a PNG is fine. For graphics you&rsquo;ll edit in a deck you work in every day, use a converter inside Slides. For a whole icon set, or a computer where you can&rsquo;t install extensions, use a web uploader. And if your team already designs in PowerPoint, Convert to Shape costs nothing new.</p>
 <p>Two shortcuts skip the file altogether. The <a href="{ICONS}">svgslid.es icon library</a> copies any of its icons to the clipboard as Slides shapes, with no extension. And in Figma, the plugin does the same for any selection.</p>
 
 <h2 id="tested">What we have tested</h2>
@@ -187,14 +187,14 @@ aeo(
 <h2 id="rules">Rules of thumb</h2>
 <p>Choose the route by what you&rsquo;ll do with the graphic after it lands:</p>
 <ul>
-<li><b>Convert anything you&rsquo;ll recolour.</b> A picture can&rsquo;t change colour with the theme.</li>
+<li><b>Convert anything you&rsquo;ll recolor.</b> A picture can&rsquo;t change color with the theme.</li>
 <li><b>Check the file before you choose.</b> Text, masks and filters decide more than the tool does.</li>
 <li><b>Outline text in your design tool.</b> Outlined letters are paths, and paths convert.</li>
 </ul>
 """,
     faq=[
         ("How do I insert an SVG into Google Slides and keep it editable?",
-         "Convert it into Slides&rsquo; native shapes. The free routes are converting it to EMF and copying it from Google Drawings, PowerPoint&rsquo;s Convert to Shape, or a converter that works inside Slides, such as the SVG to Slides Chrome extension: drag the .svg onto the slide and each path becomes a shape you can recolour."),
+         "Convert it into Slides&rsquo; native shapes. The free routes are converting it to EMF and copying it from Google Drawings, PowerPoint&rsquo;s Convert to Shape, or a converter that works inside Slides, such as the SVG to Slides Chrome extension: drag the .svg onto the slide and each path becomes a shape you can recolor."),
         ("Can Google Slides import SVG files?",
          "No. Slides inserts images, such as PNG, JPEG and GIF files, but has no SVG import. An SVG has to be exported as an image, which turns it into a picture, or converted into shapes first."),
         ("Why does my SVG look blurry in Google Slides?",
@@ -218,7 +218,7 @@ FEATURES = table(
      ["Draw curves and polygons", "Yes", "Line menu: <b>Curve</b>, <b>Polyline</b>, <b>Scribble</b>"],
      ["Mask an image to a shape", "Preset shapes only", "Select the image, then the arrow next to <b>Crop</b>"],
      ["Gradient fills", "Yes", "<b>Fill color › Gradient</b>"],
-     ["Eyedropper, hex and RGBA colours", "Yes, since February 2023", "<b>Custom</b>, in any colour menu"],
+     ["Eyedropper, hex and RGBA colors", "Yes, since February 2023", "<b>Custom</b>, in any color menu"],
      ["Align and distribute", "Yes", "<b>Arrange › Align</b>, <b>Arrange › Distribute</b>"],
      ["Guides and snap to grid", "Yes", "<b>View › Guides</b>, <b>View › Snap to › Grid</b>"],
      ["Order and group", "Yes", "<b>Arrange › Order</b>, <b>Arrange › Group</b>"],
@@ -240,9 +240,9 @@ aeo(
     og="og-slides-shapes.png",
     tldr=[
         "Slides has <b>Edit points</b>, but only on polylines: shapes made of straight segments.",
-        "It masks images to its preset shapes from the arrow next to <b>Crop</b>, picks colours with an eyedropper, and fills shapes with gradients.",
+        "It masks images to its preset shapes from the arrow next to <b>Crop</b>, picks colors with an eyedropper, and fills shapes with gradients.",
         "It has no layers panel, no command to merge or subtract shapes, no SVG import and no way to turn text into shapes.",
-        "Answers that say Slides can&rsquo;t edit points or pick colours are out of date. Answers that promise a layers panel are wrong.",
+        "Answers that say Slides can&rsquo;t edit points or pick colors are out of date. Answers that promise a layers panel are wrong.",
     ],
     body=f"""
 <p>Ask a search engine or an AI assistant whether Google Slides can edit the points of a shape, and there&rsquo;s a good chance you&rsquo;ll be told it can&rsquo;t. When we asked Google&rsquo;s AI Mode on December 7, 2026, that&rsquo;s what it said. It was wrong, but only partly: Slides has an <b>Edit points</b> command, and it works on one kind of shape.</p>
@@ -258,12 +258,12 @@ aeo(
 <p>The Curve tool draws smooth lines, but through the points you click, with no handles to adjust afterwards. For curves you can shape point by point, you need an editor that adds them; ours is <a href="{G_POINTS}">Edit Shape</a>.</p>
 
 <h2 id="masks">Masks, to preset shapes</h2>
-<p>Slides has masked images to shapes since <a href="{U_2014_MASK}">March 2014</a>. Select an image, click the arrow next to <b>Crop</b>, and pick a shape. The shapes come from Slides&rsquo; own menus of shapes, arrows, callouts and equation signs, and <a href="{U_G_CROP}">the coloured handles</a> adjust them afterwards.</p>
+<p>Slides has masked images to shapes since <a href="{U_2014_MASK}">March 2014</a>. Select an image, click the arrow next to <b>Crop</b>, and pick a shape. The shapes come from Slides&rsquo; own menus of shapes, arrows, callouts and equation signs, and <a href="{U_G_CROP}">the colored handles</a> adjust them afterwards.</p>
 <p>What you can&rsquo;t do is mask an image with a shape you drew yourself, or with a logo. For that, see <a href="{G_MASK}">cropping an image to any shape</a>.</p>
 
-<h2 id="colour">Colour, with an eyedropper</h2>
-<p>The colour menus changed in <a href="{U_2023_COLOR}">February 2023</a>, when Google added an eyedropper and RGBA values to Slides, Docs, Sheets and Drawings. Under <b>Custom</b> in any colour menu, you can pick a colour with the eyedropper, or type it as hex or RGBA. The fourth RGBA value, alpha, is how Slides sets transparency on a fill.</p>
-<p>The same menus have a Gradient tab, with presets and a custom builder. One limit applies to every gradient: Slides keeps one opacity for the whole fill, not one per colour stop.</p>
+<h2 id="color">Color, with an eyedropper</h2>
+<p>The color menus changed in <a href="{U_2023_COLOR}">February 2023</a>, when Google added an eyedropper and RGBA values to Slides, Docs, Sheets and Drawings. Under <b>Custom</b> in any color menu, you can pick a color with the eyedropper, or type it as hex or RGBA. The fourth RGBA value, alpha, is how Slides sets transparency on a fill.</p>
+<p>The same menus have a Gradient tab, with presets and a custom builder. One limit applies to every gradient: Slides keeps one opacity for the whole fill, not one per color stop.</p>
 
 <h2 id="arrange">Arranging, without a panel</h2>
 <p>The <b>Arrange</b> menu covers the layout basics. <b>Order</b> moves an object in front of or behind others, <b>Group</b> locks objects together, <b>Align</b> lines up the edges of a selection, and <b>Distribute</b> evens out the space between three or more objects. Guides come from <b>View › Guides</b>, and <b>View › Snap to › Grid</b> turns on grid snapping. <b>Paint format</b> copies formatting from one object to another, and since <a href="{U_2018_PAINT}">November 2018</a> it can paint several objects in a row.</p>
@@ -280,11 +280,11 @@ aeo(
 <p>Each of those needs an extension, or another app before the artwork reaches the deck. Our <a href="{EDITOR}">vector editor</a> covers all four, inside Slides.</p>
 
 <h2 id="why">Why answers disagree</h2>
-<p>Most wrong answers about Slides aren&rsquo;t careless. They&rsquo;re old. The eyedropper arrived in February 2023 and <a href="{LS}">letter spacing</a> in autumn 2026, so an answer written before those dates is accurate about a Slides that no longer exists. Others generalise from one shape: Edit points really is missing on a circle, so &ldquo;Slides can&rsquo;t edit points&rdquo; is true of the first shape most people try.</p>
+<p>Most wrong answers about Slides aren&rsquo;t careless. They&rsquo;re old. The eyedropper arrived in February 2023 and <a href="{LS}">letter spacing</a> in autumn 2026, so an answer written before those dates is accurate about a Slides that no longer exists. Others generalize from one shape: Edit points really is missing on a circle, so &ldquo;Slides can&rsquo;t edit points&rdquo; is true of the first shape most people try.</p>
 <p>So when an answer about Slides matters, check its date, and check it against the product. A dated list like this one will go stale too, which is why its sources are listed at the end.</p>
 
 <h2 id="tested">What we have tested</h2>
-<p>The Edit points behaviour comes from our own tests, run while building our editor and written up in our <a href="{D_POINTS}">documentation</a>, last reviewed on November 24, 2026. The other rows come from Google&rsquo;s help pages and announcements, linked below. We checked those sources on December 10, 2026, but we didn&rsquo;t re-test every menu in the Slides editor for this post.</p>
+<p>The Edit points behavior comes from our own tests, run while building our editor and written up in our <a href="{D_POINTS}">documentation</a>, last reviewed on November 24, 2026. The other rows come from Google&rsquo;s help pages and announcements, linked below. We checked those sources on December 10, 2026, but we didn&rsquo;t re-test every menu in the Slides editor for this post.</p>
 
 <h2 id="rules">Rules of thumb</h2>
 <p>Most confusion about Slides comes from treating one kind of shape as all of them:</p>
@@ -302,14 +302,14 @@ aeo(
         ("Can you merge shapes in Google Slides?",
          "Not with a built-in command. Slides has no union, subtract or intersect. Build the shape in PowerPoint or a design tool and bring it in, or use an extension that adds the commands inside Slides."),
         ("Does Google Slides have an eyedropper?",
-         "Yes, since February 2023. Open any colour menu and choose Custom to pick a colour with the eyedropper, or type hex or RGBA values."),
+         "Yes, since February 2023. Open any color menu and choose Custom to pick a color with the eyedropper, or type hex or RGBA values."),
         ("Can I crop an image to a shape in Google Slides?",
          "Yes. Select the image, click the arrow next to Crop, and pick a shape. The shapes come from Slides&rsquo; own menus; a shape you drew can&rsquo;t be used as a mask without an extension."),
     ],
     sources=[("Insert and arrange text, shapes and lines (Google Docs Editors Help)", U_G_SHAPES),
              ("Crop and adjust images (Google Docs Editors Help)", U_G_CROP),
              ("Edit images right in Google Slides and Drawings (Google Workspace Updates, 2014)", U_2014_MASK),
-             ("Weekly recap, February 3, 2023: expanding colour options (Google Workspace Updates)", U_2023_COLOR),
+             ("Weekly recap, February 3, 2023: expanding color options (Google Workspace Updates)", U_2023_COLOR),
              ("Google Docs and Slides adding eyedropper tool to color picker (9to5Google)", U_9TO5_EYE),
              ("Copy formatting to multiple objects in Google Slides (Google Workspace Updates, 2018)", U_2018_PAINT),
              ("Add images to a slide (Google Slides API)", U_API_IMG),
@@ -457,10 +457,10 @@ aeo(
 <p>Our <a href="{G_LAYERS}">Layers panel</a> is the closest match. Press Option+1 and every object on the slide is listed, front first. Click a row to select it, drag rows to restack, double-click to rename, and click the eye to hide an object while you work. Two differences are worth knowing: hiding an object affects only your own view and ends when you reload the page, and layer names are kept on your computer, not in the file.</p>
 
 <h2 id="svg">Convert to Shape</h2>
-<p>PowerPoint inserts SVG files and, with Convert to Shape, breaks them into ordinary shapes you can recolour part by part. Slides can&rsquo;t insert SVG at all. That leaves three routes: convert in PowerPoint and open the .pptx in Slides, go through EMF and Google Drawings, or use a converter that works in Slides. Our post on <a href="{B_METHODS}">every route for an SVG</a> compares them.</p>
+<p>PowerPoint inserts SVG files and, with Convert to Shape, breaks them into ordinary shapes you can recolor part by part. Slides can&rsquo;t insert SVG at all. That leaves three routes: convert in PowerPoint and open the .pptx in Slides, go through EMF and Google Drawings, or use a converter that works in Slides. Our post on <a href="{B_METHODS}">every route for an SVG</a> compares them.</p>
 
 <h2 id="crop">Crop to Shape</h2>
-<p>This one has a real equivalent. In Slides, select an image, click the arrow next to <b>Crop</b> and pick a shape, and the image is masked to it. The shapes are Slides&rsquo; own presets, and coloured handles adjust them. To mask with a shape you drew, or with a logo, the preset list isn&rsquo;t enough; our extension&rsquo;s mask, on Option+Shift+K, takes any shape.</p>
+<p>This one has a real equivalent. In Slides, select an image, click the arrow next to <b>Crop</b> and pick a shape, and the image is masked to it. The shapes are Slides&rsquo; own presets, and colored handles adjust them. To mask with a shape you drew, or with a logo, the preset list isn&rsquo;t enough; our extension&rsquo;s mask, on Option+Shift+K, takes any shape.</p>
 
 <h2 id="smaller">The smaller tools</h2>
 <p>Several everyday tools carry straight over. Format Painter is <b>Paint format</b>, and it can paint several objects in a row. <b>Arrange › Align</b> and <b>Arrange › Distribute</b> work much as they do in PowerPoint, with Distribute needing three or more objects. Freeform drawing splits into three tools on Slides&rsquo; Line menu: <b>Polyline</b> for corners, <b>Curve</b> for smooth lines through the points you click, and <b>Scribble</b> for freehand.</p>
@@ -509,7 +509,7 @@ CHECK = table(
     ["If the file contains", "Expect", "Fix before export"],
     [["<code>&lt;text</code>", "Missing words, or words outlined into shapes", "Convert text to outlines"],
      ["<code>&lt;style</code>", "Black shapes in the web uploader", "Write styles as presentation attributes"],
-     ["<code>hsl(</code>", "Black shapes in the web uploader", "Export colours as hex"],
+     ["<code>hsl(</code>", "Black shapes in the web uploader", "Export colors as hex"],
      ["<code>stroke=\"currentColor\"</code> on the root <code>&lt;svg&gt;</code>", "Nothing, in extension versions before 1.3.1", "Outline strokes, or update the extension"],
      ["<code>&lt;mask</code>, <code>&lt;filter</code>, <code>&lt;pattern</code>", "Lost masks and shadows, black pattern fills", "Flatten or expand the effect"]])
 
@@ -519,15 +519,15 @@ aeo(
     kicker="Troubleshooting",
     title="SVG Not Working in Google Slides? Every Symptom and Fix",
     h1="Your SVG didn&rsquo;t make it into Google Slides intact. Here&rsquo;s why, symptom by symptom.",
-    dek="Most SVG failures in Slides come from something inside the file: text, CSS colours, masks, filters, or a stroke set in the wrong place. Find the symptom, then the cause, then the fix.",
+    dek="Most SVG failures in Slides come from something inside the file: text, CSS colors, masks, filters, or a stroke set in the wrong place. Find the symptom, then the cause, then the fix.",
     desc="Why an SVG won't insert into Google Slides, turns blurry, arrives black, or loses its text or gradient, and how to fix each one, with a checklist of what to look for inside the file.",
     hero=("hero-svg-trouble", "SVG code with the parts that cause trouble in Google Slides highlighted"),
     og="og-svg-trouble.png",
     tldr=[
         "Slides won&rsquo;t place an SVG because it has no SVG import. That&rsquo;s a format limit, not a broken file.",
         "A blurry graphic has become a picture. Go back to the .svg and convert it into shapes.",
-        "Missing text, black colours, lost masks and dropped shadows come from features inside the file. Open it in a text editor and look for <code>&lt;text&gt;</code>, <code>&lt;style&gt;</code>, <code>&lt;mask&gt;</code>, <code>&lt;filter&gt;</code> and <code>&lt;pattern&gt;</code>.",
-        "Most fixes happen in the design tool before export: outline text, flatten effects, and write colours on each element.",
+        "Missing text, black colors, lost masks and dropped shadows come from features inside the file. Open it in a text editor and look for <code>&lt;text&gt;</code>, <code>&lt;style&gt;</code>, <code>&lt;mask&gt;</code>, <code>&lt;filter&gt;</code> and <code>&lt;pattern&gt;</code>.",
+        "Most fixes happen in the design tool before export: outline text, flatten effects, and write colors on each element.",
     ],
     body=f"""
 <p>You&rsquo;ve tried the obvious things. You dragged the .svg onto the slide, tried <b>Insert › Image</b>, maybe followed an answer that promised a converter. Either nothing happened, or something came through that isn&rsquo;t quite your graphic: blurry, black, or missing its words.</p>
@@ -542,19 +542,19 @@ aeo(
 <p>A picture can&rsquo;t be repaired into a vector. Go back to the .svg and convert it into shapes, which stay sharp at any size.</p>
 
 <h2 id="nothing">A line icon inserted nothing</h2>
-<p>Line icons in the style of Lucide and Feather often set their stroke once, on the root <code>&lt;svg&gt;</code> element, as <code>stroke="currentColor"</code>, instead of on each path. Versions of our extension before 1.3.1 found nothing to draw in a file like that. Update to the current version, which turns these strokes into filled outline shapes. The web uploader converts them too, though a <code>currentColor</code> stroke comes out black, which you can recolour on the slide.</p>
+<p>Line icons in the style of Lucide and Feather often set their stroke once, on the root <code>&lt;svg&gt;</code> element, as <code>stroke="currentColor"</code>, instead of on each path. Versions of our extension before 1.3.1 found nothing to draw in a file like that. Update to the current version, which turns these strokes into filled outline shapes. The web uploader converts them too, though a <code>currentColor</code> stroke comes out black, which you can recolor on the slide.</p>
 
 <h2 id="black">The shapes arrived black</h2>
-<p>Black shapes mean the converter couldn&rsquo;t read a colour, and there are three usual reasons. Some design tools, Illustrator among them, can write colours as CSS classes in a <code>&lt;style&gt;</code> block rather than on each element. Some files write colours as <code>hsl()</code>. And a <i>pattern fill</i>, a repeated tile used as a fill, has no Slides equivalent.</p>
-<p>Our Chrome extension 1.4.0 reads CSS classes and <code>hsl()</code> colours. The web uploader reads neither, and pattern fills arrive black in both. To fix the file, look in your design tool&rsquo;s SVG export settings for the option that writes each colour on its own element, often called <i>presentation attributes</i>. Or recolour on the slide: every path is its own shape, so <b>Fill color</b> works on each.</p>
+<p>Black shapes mean the converter couldn&rsquo;t read a color, and there are three usual reasons. Some design tools, Illustrator among them, can write colors as CSS classes in a <code>&lt;style&gt;</code> block rather than on each element. Some files write colors as <code>hsl()</code>. And a <i>pattern fill</i>, a repeated tile used as a fill, has no Slides equivalent.</p>
+<p>Our Chrome extension 1.4.0 reads CSS classes and <code>hsl()</code> colors. The web uploader reads neither, and pattern fills arrive black in both. To fix the file, look in your design tool&rsquo;s SVG export settings for the option that writes each color on its own element, often called <i>presentation attributes</i>. Or recolor on the slide: every path is its own shape, so <b>Fill color</b> works on each.</p>
 
 <h2 id="text">The words are missing</h2>
 <p>Text in an SVG is stored as text, in a <code>&lt;text&gt;</code> element, not as outlines. Our extension and add-on don&rsquo;t convert text elements at all, so the shapes land and the words don&rsquo;t. The web uploader outlines text into shapes, which look right but can&rsquo;t be retyped.</p>
 <p>The dependable fix is in your design tool. Convert the text to outlines before export, so the letters are paths. If the words need to stay editable, leave them out of the SVG and set them in a Slides text box.</p>
 
-<h2 id="gradient">A gradient became one colour</h2>
-<p>Our extension keeps gradients since version 1.4.0, and the web uploader keeps them too. Our add-on runs the earlier converter, which fills the shape with the gradient&rsquo;s first colour, and so did the extension before 1.4.0. So check your extension version, or use the web uploader for a file with gradients.</p>
-<p>Two limits apply everywhere. A <code>gradientTransform</code> isn&rsquo;t applied, and Slides keeps one opacity for a whole gradient, not one per colour stop.</p>
+<h2 id="gradient">A gradient became one color</h2>
+<p>Our extension keeps gradients since version 1.4.0, and the web uploader keeps them too. Our add-on runs the earlier converter, which fills the shape with the gradient&rsquo;s first color, and so did the extension before 1.4.0. So check your extension version, or use the web uploader for a file with gradients.</p>
+<p>Two limits apply everywhere. A <code>gradientTransform</code> isn&rsquo;t applied, and Slides keeps one opacity for a whole gradient, not one per color stop.</p>
 
 <h2 id="effects">A mask, shadow or crop disappeared</h2>
 <p>SVG can describe effects that Slides shapes can&rsquo;t hold. In our tests, a <i>mask</i> was ignored, so the masked shape showed in full, and a drop-shadow <i>filter</i> was dropped while the shape kept its fill, in both the extension and the web uploader. A <code>clip-path</code> that crops a shape is cropped by extension 1.4.0 and ignored by the web uploader.</p>
@@ -581,7 +581,7 @@ aeo(
 <p>Most of these problems are cheaper to fix in the file than on the slide:</p>
 <ul>
 <li><b>Outline text before export.</b> Then words can&rsquo;t go missing.</li>
-<li><b>Write colours on each element.</b> Style sheets are where black shapes come from.</li>
+<li><b>Write colors on each element.</b> Style sheets are where black shapes come from.</li>
 <li><b>Flatten effects in the design tool.</b> Slides shapes can&rsquo;t hold masks, filters or patterns.</li>
 </ul>
 """,
@@ -590,8 +590,8 @@ aeo(
          "Slides has no SVG import, so it can&rsquo;t place an .svg file. Export a PNG, which makes a picture, or convert the SVG into Slides shapes with a converter such as SVG to Slides."),
         ("Why is my SVG blurry in Google Slides?",
          "It went in as a picture, made of pixels, so it blurs when enlarged. Convert the original .svg into shapes instead; they stay sharp at any size."),
-        ("Why do my SVG colours turn black in Google Slides?",
-         "The converter couldn&rsquo;t read the colour. Colours written as CSS classes or hsl() arrive black in some converters, and pattern fills arrive black in all of them. Export with colours written on each element, or recolour the shapes in Slides."),
+        ("Why do my SVG colors turn black in Google Slides?",
+         "The converter couldn&rsquo;t read the color. Colors written as CSS classes or hsl() arrive black in some converters, and pattern fills arrive black in all of them. Export with colors written on each element, or recolor the shapes in Slides."),
         ("Why is the text missing from my SVG in Google Slides?",
          "Text in an SVG is stored as text, and many converters don&rsquo;t convert it. Convert the text to outlines in your design tool before export, or set the words in a Slides text box."),
     ],

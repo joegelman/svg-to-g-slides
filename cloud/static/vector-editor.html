@@ -18,13 +18,13 @@
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Vector Editor for Google Slides: Points, Pen, Masks</title>
-  <meta name="description" content="Edit points and curves, draw with a pen, combine shapes, mask images, outline text, manage layers and replace colours, all inside Google Slides. Free.">
+  <meta name="description" content="Edit points and curves, draw with a pen, combine shapes, mask images, outline text, manage layers and replace colors, all inside Google Slides. Free.">
   <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32.png">
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
   <meta property="og:site_name" content="SVG to Slides">
-  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Vector Editor for Google Slides: Points, Pen, Masks | SVG to Slides">
-  <meta property="og:description" content="Edit points and curves, draw with a pen, combine shapes, mask images, outline text, manage layers and replace colours, all inside Google Slides. Free.">
+  <meta property="og:description" content="Edit points and curves, draw with a pen, combine shapes, mask images, outline text, manage layers and replace colors, all inside Google Slides. Free.">
   <meta property="og:image" content="https://svgslid.es/static/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -36,12 +36,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Vector editor for Google Slides", "url": "https://svgslid.es/vector-editor", "description": "Edit points and curves, draw with a pen, combine shapes, mask images, outline text, manage layers and replace colours across a deck, all inside Google Slides. Free Chrome extension.", "about": {"@id": "https://svgslid.es/#app"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Vector editor for Google Slides", "url": "https://svgslid.es/vector-editor", "description": "Edit points and curves, draw with a pen, combine shapes, mask images, outline text, manage layers and replace colors across a deck, all inside Google Slides. Free Chrome extension.", "about": {"@id": "https://svgslid.es/#app"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Vector editor", "item": "https://svgslid.es/vector-editor"}]}</script>
   <!-- ld:end -->
 <style>
 html{scroll-behavior:smooth}
-/* Layout: one centred column, 2010-Apple cadence — headline, one product shot, hairline rules between quiet sections. */
+/* Layout: one centered column, 2010-Apple cadence — headline, one product shot, hairline rules between quiet sections. */
 :root{
   --bg:#ffffff; --fg:#1c1e22; --mute:#6b6f76; --rule:#e6e8eb; --tint:#fffbea;
   --yellow:#FFC700; --blue:#0066FF; --blue-ink:#0a57d0; --check:#4CCB3E;
@@ -206,13 +206,13 @@ a{color:inherit}
   <div class="wrap"><p class="crumb"><a href="/">SVG to Slides</a> &rsaquo; Vector editor</p></div>
   <section class="wrap phero wnp">
     <h1>A vector editor inside Google Slides&trade;.</h1>
-    <p class="lede">SVG to Slides adds the drawing tools Slides leaves out: point editing, a pen, shape combining, image masks, outline text, layers, and a colour panel with gradients. They work on any shape in the deck, including Slides&rsquo; own shapes, not only SVGs you bring in.</p>
+    <p class="lede">SVG to Slides adds the drawing tools Slides leaves out: point editing, a pen, shape combining, image masks, outline text, layers, and a color panel with gradients. They work on any shape in the deck, including Slides&rsquo; own shapes, not only SVGs you bring in.</p>
     <div class="ctas"><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi?utm_source=svgslid.es&amp;utm_medium=web&amp;utm_campaign=vector-editor&amp;utm_content=hero" data-cta="hero"><img src="/static/chrome-glyph.svg" alt="">Add to Chrome, free</a><a class="btn btn-ghost" href="/docs/toolbar">Read the docs</a></div>
     <p class="free">Free forever. Every feature, no daily cap, no account, no Pro tier.</p>
   </section>
   <article class="about wn">
     <h2 id="contents">The tools</h2>
-    <ul class="jump"><li><a href="#points">Edit points and curves</a></li><li><a href="#corners">Round any corner</a></li><li><a href="#pen">Draw with the pen</a></li><li><a href="#combine">Union, subtract, intersect, exclude</a></li><li><a href="#mask">Mask an image with any shape</a></li><li><a href="#outline">Outline strokes and text</a></li><li><a href="#colour">Colour, gradients and Replace a colour</a></li><li><a href="#layers">Layers</a></li><li><a href="#palette">Command palette</a></li></ul>
+    <ul class="jump"><li><a href="#points">Edit points and curves</a></li><li><a href="#corners">Round any corner</a></li><li><a href="#pen">Draw with the pen</a></li><li><a href="#combine">Union, subtract, intersect, exclude</a></li><li><a href="#mask">Mask an image with any shape</a></li><li><a href="#outline">Outline strokes and text</a></li><li><a href="#color">Color, gradients and Replace a color</a></li><li><a href="#layers">Layers</a></li><li><a href="#palette">Command palette</a></li></ul>
     <h2 id="points">Edit points and curves</h2>
     <p>Double-click any shape and click <b>Edit Shape</b>. A vector editor opens on the slide at the shape&rsquo;s exact size and position. Drag points and curve handles, add or remove points, scale, rotate or skew with the box, or type exact sizes. Click <b>Done</b> and the shape updates in place. Slides&rsquo; own Edit points works only on polylines, which have straight segments only.</p>
     <div class="clip"><video src="/static/whats-new/edit-points.mp4" poster="/static/whats-new/edit-points.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Double-clicking a palm tree in Google Slides and dragging its points and curve handles in the editor"></video></div><p class="cap">Double-click, Edit Shape, drag.</p>
@@ -243,11 +243,11 @@ a{color:inherit}
     <div class="clip"><div class="lot" data-lottie="/static/lottie/svgslides_13_beach.json" style="aspect-ratio:16/9" role="img" aria-label="Typing BEACH in a heavy condensed font, outlining it, and masking a beach photo with the letters"></div></div><p class="cap">Type, outline, select both, mask.</p>
     <table><tbody><tr><td>Outline text</td><td><kbd>&#8997;&#8984;T</kbd></td></tr></tbody></table>
     <p class="more"><a href="/docs/outline-stroke-text">Full reference</a></p>
-    <h2 id="colour">Colour, gradients and Replace a colour</h2>
-    <p>The paint bucket opens a colour panel with opacity, an eyedropper and a gradient builder, for the fill or the stroke. With words highlighted it sets their colour. With nothing selected it becomes <b>Replace a colour</b>: pick a colour in use and choose what it becomes, on one slide or every slide. The slide shows each change while you pick.</p>
-    <div class="clip"><div class="lot" data-lottie="/static/lottie/svgslides_14_replace.json" style="aspect-ratio:16/9" role="img" aria-label="Picking a teal in Replace a colour, choosing indigo, ticking All slides, then every slide in the deck changing in turn"></div></div><p class="cap">Pick the colour, choose the new one, tick All slides.</p>
-    <table><tbody><tr><td>Fill colour, or Replace a colour</td><td><kbd>&#8997;&#8679;F</kbd></td></tr><tr><td>Stroke colour</td><td><kbd>&#8997;&#8679;L</kbd></td></tr></tbody></table>
-    <p class="more"><a href="/guides/replace-color-google-slides">Replace a colour across Google Slides</a> &middot; <a href="/docs/fill-stroke">Full reference</a></p>
+    <h2 id="color">Color, gradients and Replace a color</h2>
+    <p>The paint bucket opens a color panel with opacity, an eyedropper and a gradient builder, for the fill or the stroke. With words highlighted it sets their color. With nothing selected it becomes <b>Replace a color</b>: pick a color in use and choose what it becomes, on one slide or every slide. The slide shows each change while you pick.</p>
+    <div class="clip"><div class="lot" data-lottie="/static/lottie/svgslides_14_replace.json" style="aspect-ratio:16/9" role="img" aria-label="Picking a teal in Replace a color, choosing indigo, ticking All slides, then every slide in the deck changing in turn"></div></div><p class="cap">Pick the color, choose the new one, tick All slides.</p>
+    <table><tbody><tr><td>Fill color, or Replace a color</td><td><kbd>&#8997;&#8679;F</kbd></td></tr><tr><td>Stroke color</td><td><kbd>&#8997;&#8679;L</kbd></td></tr></tbody></table>
+    <p class="more"><a href="/guides/replace-color-google-slides">Replace a color across Google Slides</a> &middot; <a href="/docs/fill-stroke">Full reference</a></p>
     <h2 id="layers">Layers</h2>
     <p>List every object on the slide, front first. Click a row to select it, drag rows to restack, double-click to rename, and hide an object while you work. Nested groups open in the list.</p>
     <div class="clip"><div class="lot" data-lottie="/static/lottie/svgslides_13_layers.json" style="aspect-ratio:16/9" role="img" aria-label="Opening three levels of nested groups in the Layers panel, Command-clicking an icon on the slide, and renaming it"></div></div><p class="cap">Three levels down, Command-click, rename.</p>
@@ -260,9 +260,9 @@ a{color:inherit}
     <p class="more"><a href="/docs/command-palette">Full reference</a></p>
     <h2 id="any-shape">Works on any shape</h2>
     <p>The tools open on shapes from Slides&rsquo; shape menu, arrows, lines, text boxes and WordArt as well as on SVGs. The extension converts the object into custom shapes first and says what that costs before you start, for example &ldquo;text becomes outlines&rdquo;. <a href="/docs/convert-slides-shapes">What each object becomes</a>.</p>
-    <p>Combine, mask, colour changes and a whole Edit Shape session each undo with one press of &#8984;Z. On Windows, use Ctrl for &#8984; and Alt for &#8997;.</p>
+    <p>Combine, mask, color changes and a whole Edit Shape session each undo with one press of &#8984;Z. On Windows, use Ctrl for &#8984; and Alt for &#8997;.</p>
     <h2 id="where">Where it runs</h2>
-    <p>The editing tools are in the Chrome extension, version 1.4.0. It asks Chrome for access to Google Slides pages, where its tools run, and storage, to remember your settings. No access to other sites. Files are converted inside your browser, and nothing is uploaded. The <a href="/convert">web uploader</a> and the <a href="/google-slides-addon">add-on</a> insert SVGs but have no editing tools.</p>
+    <p>The editing tools are in the Chrome extension, version 1.4.2. It asks Chrome for access to Google Slides pages, where its tools run, and storage, to remember your settings. No access to other sites. Files are converted inside your browser, and nothing is uploaded. The <a href="/convert">web uploader</a> and the <a href="/google-slides-addon">add-on</a> insert SVGs but have no editing tools.</p>
   </article>
   <div class="wrap"><hr class="rule" style="margin-top:56px"></div>
   <section class="wrap close">

@@ -33,7 +33,7 @@ ARTICLES = [
 An SVG placed on a slide without SVG to Slides behaves as one picture:
 
 - It blurs or shows pixels when enlarged.
-- Its parts cannot be selected or recoloured.
+- Its parts cannot be selected or recolored.
 - Slides offers it picture options only.
 
 ## Cause {#cause}
@@ -61,19 +61,19 @@ There are two manual routes that need no extension: convert the SVG to EMF, open
        ["insert-svg", "overview", "svg-compatibility", ("Guide: Does Google Slides support SVG?", "/guides/does-google-slides-support-svg"), ("Guide: SVG vs PNG in Google Slides", "/guides/svg-vs-png-google-slides")],
        ["flat image", "blurry SVG", "pixelated SVG", "PNG, SVG becomes", "EMF route#more", "PowerPoint route#more"]),
 
-    kb(100102, "gradient-becomes-solid-colour", "FIX", "A gradient arrives as one solid colour",
-       "SVG gradients inserted into Google Slides with SVG to Slides versions before 1.4.0, or with the add-on, arrive as a single solid colour. Fixed in extension version 1.4.0.",
+    kb(100102, "gradient-becomes-solid-color", "FIX", "A gradient arrives as one solid color",
+       "SVG gradients inserted into Google Slides with SVG to Slides versions before 1.4.0, or with the add-on, arrive as a single solid color. Fixed in extension version 1.4.0.",
        ["SVG to Slides Chrome extension, versions 1.0.0 through 1.3.1", AADD],
-       "Why did my SVG gradient become a solid colour in Google Slides?",
-       "Versions of the Chrome extension before 1.4.0, and the add-on, fill each shape with the gradient's first colour. Version 1.4.0 of the extension keeps linear and radial gradients. The Web Uploader has always kept them.",
+       "Why did my SVG gradient become a solid color in Google Slides?",
+       "Versions of the Chrome extension before 1.4.0, and the add-on, fill each shape with the gradient's first color. Version 1.4.0 of the extension keeps linear and radial gradients. The Web Uploader has always kept them.",
        """
 ## Symptoms {#symptoms}
 
-A shape that has a linear or radial gradient in the SVG lands with one flat colour. A radial gradient with a white centre lands white.
+A shape that has a linear or radial gradient in the SVG lands with one flat color. A radial gradient with a white center lands white.
 
 ## Cause {#cause}
 
-Extension versions before 1.4.0 and the add-on write each shape with a single fill. They use the first colour stop of the gradient.
+Extension versions before 1.4.0 and the add-on write each shape with a single fill. They use the first color stop of the gradient.
 
 ## Resolution {#resolution}
 
@@ -85,7 +85,7 @@ If you use the add-on, or cannot update, convert the file with the [[web-uploade
 
 ## Status {#status}
 
-Fixed in version 1.4.0 of the Chrome extension. The add-on still fills with the first colour. A `gradientTransform` on the gradient is not applied.
+Fixed in version 1.4.0 of the Chrome extension. The add-on still fills with the first color. A `gradientTransform` on the gradient is not applied.
 """,
        ["insert-svg#converts", "web-uploader", "svg-compatibility#partly", "how-conversion-works#outputs", "release-notes/1-4-0"],
        ["gradient becomes solid", "radial gradient", "linear gradient"]),
@@ -134,14 +134,14 @@ You drop a line icon and click to place it. Nothing lands on the slide. Icon set
 
 These icons do not put a stroke on each path. They set it once on the root `<svg>` element, often as `stroke="currentColor"`. Extension versions before 1.3.1 did not pick up a stroke set there and did not resolve `currentColor`, so they found nothing to draw.
 
-Strokes written on the elements themselves, with a stated colour, always converted. They land as filled outline shapes.
+Strokes written on the elements themselves, with a stated color, always converted. They land as filled outline shapes.
 
 ## Resolution {#resolution}
 
 Use any of these methods.
 
 - Update the extension to version 1.3.1 or later. Chrome does this on its own. To check, see [[kb/which-version]]. Then insert the icon again: its strokes land as filled outline shapes.
-- Convert the icons with the [[web-uploader]]. It converts strokes set on the whole SVG into filled outline shapes. A `currentColor` stroke comes out black, and you can recolour it in Slides.
+- Convert the icons with the [[web-uploader]]. It converts strokes set on the whole SVG into filled outline shapes. A `currentColor` stroke comes out black, and you can recolor it in Slides.
 - In your design tool, outline the strokes, then export again.
 
 ## Status {#status}
@@ -151,11 +151,11 @@ Fixed in version 1.3.1 of the Chrome extension. The add-on runs the earlier conv
        ["svg-compatibility", "web-uploader", "how-conversion-works#stages", ("Guide: SVG logos and icons in Slides themes", "/guides/svg-logos-icons-google-slides")],
        ["line icon", "stroke icons", "Lucide", "Feather", "currentColor", "nothing is inserted"]),
 
-    kb(100105, "colours-arrive-black", "PRB", "Shapes arrive black",
-       "SVG shapes arrive black in Google Slides when their colours come from pattern fills, or from CSS classes and hsl() values in the Web Uploader. Causes and how to export so colours convert.",
+    kb(100105, "colors-arrive-black", "PRB", "Shapes arrive black",
+       "SVG shapes arrive black in Google Slides when their colors come from pattern fills, or from CSS classes and hsl() values in the Web Uploader. Causes and how to export so colors convert.",
        [AALL, AADD, AWEB],
        "Why are my SVG shapes black after inserting them into Google Slides?",
-       "Pattern fills arrive black in every product. Colours set by CSS classes in a style block, or written as hsl(), arrive black in the Web Uploader and in extension versions before 1.3.1; extension 1.3.1 and later read them. Export with colours written on each element, or recolour the shapes in Slides.",
+       "Pattern fills arrive black in every product. Colors set by CSS classes in a style block, or written as hsl(), arrive black in the Web Uploader and in extension versions before 1.3.1; extension 1.3.1 and later read them. Export with colors written on each element, or recolor the shapes in Slides.",
        """
 ## Symptoms {#symptoms}
 
@@ -165,18 +165,18 @@ The shapes land with the right outlines but filled black.
 
 | In the SVG | Chrome extension 1.3.1 and later | Web Uploader, and extension versions before 1.3.1 |
 |---|---|---|
-| Colours set by CSS classes in a `<style>` block, as some Illustrator exports write them | Colours kept. | Shapes kept, colours black. |
-| Colours written as `hsl()` | Exact. | Black. `rgb()`, named colours and short hex values are exact. |
+| Colors set by CSS classes in a `<style>` block, as some Illustrator exports write them | Colors kept. | Shapes kept, colors black. |
+| Colors written as `hsl()` | Exact. | Black. `rgb()`, named colors and short hex values are exact. |
 | A pattern fill | Shape kept, filled black. | Shape kept, filled black. |
 
 ## Resolution {#resolution}
 
-- In your design tool's SVG export settings, choose the option that writes each colour on its own element instead of in a style sheet. It is often called presentation attributes.
-- Or select the shapes in Slides and set their colours with the fill picker. Each path is its own shape.
+- In your design tool's SVG export settings, choose the option that writes each color on its own element instead of in a style sheet. It is often called presentation attributes.
+- Or select the shapes in Slides and set their colors with the fill picker. Each path is its own shape.
 
 ## Status {#status}
 
-Pattern fills are a known limit in all three products. Colours from CSS classes and `hsl()` were fixed in version 1.3.1 of the Chrome extension.
+Pattern fills are a known limit in all three products. Colors from CSS classes and `hsl()` were fixed in version 1.3.1 of the Chrome extension.
 """,
        ["svg-compatibility#partly", "quick-start#next", ("Guide: Recolor SVGs in Google Slides", "/guides/recolor-svg-in-google-slides")],
        ["black shapes", "CSS classes", "Illustrator export", "hsl()", "pattern fill"]),
@@ -228,7 +228,7 @@ Files from one drop are laid out in a grid on the current slide. Past 25 files t
 
 ## Status {#status}
 
-This behaviour is by design.
+This behavior is by design.
 """,
        ["insert-svg#several", "web-uploader", "limits#inserting"],
        ["too many files", "25 files", "batch"]),
@@ -274,7 +274,7 @@ Keep pressing <<Command+Z>> until the slide is back to where you want it. Nothin
 
 ## Status {#status}
 
-This behaviour is by design.
+This behavior is by design.
 
 ## More information {#more}
 
@@ -303,7 +303,7 @@ There is none. Rename the layers on the other computer if you need the names the
 
 ## Status {#status}
 
-This behaviour is by design.
+This behavior is by design.
 
 ## More information {#more}
 
@@ -312,15 +312,15 @@ The same applies to snapping settings, the memory that restores outlined text, a
        ["layers#stored", "permissions-privacy#storage", "limits#local"],
        ["layer names missing", "another computer"]),
 
-    kb(100111, "object-greyed-with-m", "INFO", "An object in Layers is greyed and marked M",
-       "Objects shown greyed with an M badge in the SVG to Slides Layers panel belong to the slide's layout or master. How to select and edit them in the theme builder.",
+    kb(100111, "object-grayed-with-m", "INFO", "An object in Layers is grayed and marked M",
+       "Objects shown grayed with an M badge in the SVG to Slides Layers panel belong to the slide's layout or master. How to select and edit them in the theme builder.",
        [A13],
        "What does the M badge mean in the SVG to Slides Layers panel?",
        "The M marks a theme object: one that belongs to the slide's layout or master. It cannot be changed on the slide. Click its row twice to open Slides' theme builder on the layout or master that holds it.",
        """
 ## Summary {#summary}
 
-Some rows in the Layers panel are grey with an **M** badge, and clicking the object on the slide does nothing.
+Some rows in the Layers panel are gray with an **M** badge, and clicking the object on the slide does nothing.
 
 ## More information {#more}
 
@@ -334,7 +334,7 @@ Slides draws layout and master objects on every slide that uses them. They can b
 If the Layers panel says it could not select an object that is not marked **M**, click the object on the slide instead.
 """,
        ["theme-objects", "layers"],
-       ["M badge", "greyed layer", "cannot select an object"]),
+       ["M badge", "grayed layer", "cannot select an object"]),
 
     kb(100112, "cannot-mask-image", "PRB", "Mask image with shape shows a message and does not mask",
        "Messages shown by Mask image with shape in SVG to Slides for Google Slides, what each means, and how to fix the selection, rotated images and text masks.",
@@ -418,7 +418,7 @@ If the link has already expired, upload the SVG files again at [svgslid.es/conve
 
 ## Status {#status}
 
-This behaviour is by design.
+This behavior is by design.
 """,
        ["web-uploader#keep", "permissions-privacy#web-uploader"],
        ["expired link", "7 days", "Drive link"]),
@@ -427,7 +427,7 @@ This behaviour is by design.
        "In SVG to Slides 1.0, inserted shapes could land away from the pointer when Google Slides was zoomed or its layout changed. Fixed in version 1.2.0.",
        ["SVG to Slides Chrome extension, versions 1.0.0 and 1.0.1"],
        "Why did my SVG land in the wrong place on the slide?",
-       "Versions 1.0.0 and 1.0.1 estimated the position from the size of the window, which was off when Slides was zoomed or its panels were resized. Version 1.2.0 measures the slide itself and centres the graphic on the point you click.",
+       "Versions 1.0.0 and 1.0.1 estimated the position from the size of the window, which was off when Slides was zoomed or its panels were resized. Version 1.2.0 measures the slide itself and centers the graphic on the point you click.",
        """
 ## Symptoms {#symptoms}
 
@@ -443,7 +443,7 @@ Update to version 1.2.0 or later. See [[install#updates]].
 
 ## Status {#status}
 
-Fixed in version 1.2.0. The extension now measures the slide you have open. In testing, an inserted graphic was centred within 2 pixels of the point clicked.
+Fixed in version 1.2.0. The extension now measures the slide you have open. In testing, an inserted graphic was centered within 2 pixels of the point clicked.
 
 ## More information {#more}
 
@@ -481,7 +481,7 @@ There is no round button and no toolbar at the left of the slide.
        "How to check the installed version of the SVG to Slides Chrome extension, and how to tell versions 1.0, 1.2, 1.3 and 1.4 apart on the slide.",
        [AALL],
        "How do I check which version of SVG to Slides I have?",
-       "Type chrome://extensions in Chrome's address bar and find SVG to Slides. The version number is beside the name. On the slide, versions 1.3.0 and later show a round toolbar button at the left of the canvas, and in version 1.4.0 the paint bucket opens a colour panel.",
+       "Type chrome://extensions in Chrome's address bar and find SVG to Slides. The version number is beside the name. On the slide, versions 1.3.0 and later show a round toolbar button at the left of the canvas, and in version 1.4.0 the paint bucket opens a color panel.",
        """
 >> To check the version
 1. In Chrome's address bar, type `chrome://extensions` and press <<Enter>>.
@@ -491,8 +491,8 @@ There is no round button and no toolbar at the left of the slide.
 
 | Version | What you see in Google Slides |
 |---|---|
-| 1.4.0 | The toolbar's paint bucket opens the extension's own colour panel, and works with nothing selected. |
-| 1.3.0, 1.3.1 | A round button at the left edge of the slide canvas. It opens the toolbar. The paint bucket opens Slides' own colour menu. |
+| 1.4.0 | The toolbar's paint bucket opens the extension's own color panel, and works with nothing selected. |
+| 1.3.0, 1.3.1 | A round button at the left edge of the slide canvas. It opens the toolbar. The paint bucket opens Slides' own color menu. |
 | 1.2.0 | No toolbar. Double-clicking a shape shows an **Edit Shape** button. |
 | 1.0.0, 1.0.1 | Neither. Dropping an SVG ends with a prompt to press <<Command+V>>. |
 
@@ -537,7 +537,7 @@ TOPICS = [
 
 | Prefix | Meaning |
 |---|---|
-| PRB | A problem and its cause. The behaviour may be by design. |
+| PRB | A problem and its cause. The behavior may be by design. |
 | FIX | A problem that a later version corrects. |
 | INFO | Background on how something behaves. |
 | HOWTO | A procedure. |

@@ -25,7 +25,7 @@ If the link has already expired, upload the SVG files again at [svgslid.es/conve
 
 ## Status
 
-This behaviour is by design.
+This behavior is by design.
 
 ## See also
 

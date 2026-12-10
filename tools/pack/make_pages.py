@@ -10,7 +10,7 @@ from make_brand import C, slot, mark, icon
 
 OUT = Path("pages"); OUT.mkdir(exist_ok=True); Path("ui").mkdir(exist_ok=True)
 for n, (f, _, _) in ui_kit.UIS.items(): Path(f"ui/{n}.svg").write_text(f())
-POS = "Drag an SVG into your deck. SVG to Slides converts it into native Google Slides shapes, so you can edit individual elements, change colours, and resize without losing quality."
+POS = "Drag an SVG into your deck. SVG to Slides converts it into native Google Slides shapes, so you can edit individual elements, change colors, and resize without losing quality."
 # key, role, recipe, source (Architecture key or project context), line, budget, used in
 M = [
  ("sol_hero_eyebrow", "eyebrow", "R1 Hero", "champion", "For product marketing teams", 32, "Solution"),
@@ -27,8 +27,8 @@ M = [
  ("sol_pillar_3_title", "title", "R4 Pillar trio", "benefit_4", "On-brand", 18, "Solution"),
  ("sol_pillar_3_body", "body", "R4 Pillar trio", "benefit_4", "Keep every team on-brand with the real logo.", 70, "Solution"),
  ("row_edit_eyebrow", "eyebrow", "R5 Feature row", "", "Edit", 14, "Solution, Product"),
- ("row_edit_title", "title", "R5 Feature row (capability-led)", "need_important", "Recolour with the fill picker", 34, "Solution, Product"),
- ("row_edit_body", "body", "R5 Feature row", "promise", "Every SVG path becomes a shape that behaves like one drawn in Slides: selectable, recolourable and sharp at any size.", 130, "Solution, Product"),
+ ("row_edit_title", "title", "R5 Feature row (capability-led)", "need_important", "Recolor with the fill picker", 34, "Solution, Product"),
+ ("row_edit_body", "body", "R5 Feature row", "promise", "Every SVG path becomes a shape that behaves like one drawn in Slides: selectable, recolorable and sharp at any size.", 130, "Solution, Product"),
  ("row_reuse_eyebrow", "eyebrow", "R5 Feature row", "", "Reuse", 14, "Solution"),
  ("row_reuse_title", "title", "R5 Feature row (benefit-led)", "benefit_2", "Import once, use everywhere", 34, "Solution"),
  ("row_reuse_body", "body", "R5 Feature row", "benefit_2", "Import once, then reuse the shape in themes, Docs and Drawings.", 130, "Solution"),
@@ -52,7 +52,7 @@ M = [
  ("faq_3_q", "title", "R9 FAQ", "", "How many files at once?", 40, "Solution, Product"),
  ("faq_3_a", "body", "R9 FAQ", "proof log", "Up to 25 per drop in the extension. Larger batches go to the web converter.", 110, "Solution, Product"),
  ("faq_4_q", "title", "R9 FAQ", "", "Do gradients convert?", 40, "Solution, Product"),
- ("faq_4_a", "body", "R9 FAQ", "known limitations", "The web converter keeps gradients. The extension and add-on use the gradient's first colour.", 110, "Solution, Product"),
+ ("faq_4_a", "body", "R9 FAQ", "known limitations", "The web converter keeps gradients. The extension and add-on use the gradient's first color.", 110, "Solution, Product"),
  ("sol_close_headline", "headline", "R10 Closing CTA", "how_1", "Drag in your first SVG", 40, "Solution"),
  ("prod_hero_eyebrow", "eyebrow", "R1 Hero", "category", "Chrome extension", 32, "Product"),
  ("prod_hero_headline", "headline", "R1 Hero (feature-led)", "category", "SVG import for Google Slides", 40, "Product"),
@@ -64,7 +64,7 @@ M = [
  ("row_private_body", "body", "R5 Feature row", "unique", "The extension converts locally in the browser and asks for no Google permissions.", 130, "Product"),
  ("row_shapes_eyebrow", "eyebrow", "R5 Feature row", "", "Shapes", 14, "Product"),
  ("row_shapes_title", "title", "R5 Feature row (feature-led)", "unique", "Every path is its own shape", 34, "Product"),
- ("row_shapes_body", "body", "R5 Feature row", "positioning", "Edit individual elements, change colours, and resize without losing quality.", 130, "Product"),
+ ("row_shapes_body", "body", "R5 Feature row", "positioning", "Edit individual elements, change colors, and resize without losing quality.", 130, "Product"),
  ("facts_title", "title", "R11 Fact columns", "", "Three ways in", 30, "Product"),
  ("facts_1_body", "body", "R11 Fact columns", "project context", "Drag and drop onto the slide\nConverts in your browser\nUp to 25 files per drop", 110, "Product"),
  ("facts_2_body", "body", "R11 Fact columns", "project context", "Opens from the Extensions menu\nPick files in a dialog\nCopy, then paste into the slide", 110, "Product"),
@@ -72,7 +72,7 @@ M = [
  ("prod_close_headline", "headline", "R10 Closing CTA", "cta", "Add it to Chrome", 40, "Product"),
 ]
 for m in M: mb.LINE[m[0]] = m[4]
-GREY = C["grey"]
+GRAY = C["gray"]
 
 def ui(p, name, x, y, w):
     h, n, t = vec.place_svg(p.s, f"ui/{name}.svg", x, y, w, tag=f"ui:{name}", text_tag=f"uitext:{name}")
@@ -81,7 +81,7 @@ def ui(p, name, x, y, w):
     return h
 def base(prs, recipe):
     p = mt.Page(prs); mark(p, 0.8, 0.5, 0.45)
-    p.text("recipe_tag", 9.3, 0.58, 3.2, 0.3, 9, GREY, "Verdana", align=PP_ALIGN.RIGHT, text=recipe, slot=False)
+    p.text("recipe_tag", 9.3, 0.58, 3.2, 0.3, 9, GRAY, "Verdana", align=PP_ALIGN.RIGHT, text=recipe, slot=False)
     slot(p, "legal", "legal", 0.8, 7.0, 11.7, 0.3, "deck"); return p
 def cta(p, x, y, center=False):
     p.rect(x, y, 2.6, 0.62, C["blue"], "block_cta", MSO_SHAPE.ROUNDED_RECTANGLE).adjustments[0] = 0.5

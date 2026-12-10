@@ -15,7 +15,7 @@ None of that is unusual. Proof points are borrowed, and most teams treat them as
 
 ## Borrowed proof
 
-The fix is to treat a logo or a quote like anything else with a licence: record the terms, and track the end date. It helps to know exactly what you’re guarding against, because borrowed proof goes wrong in three ways:
+The fix is to treat a logo or a quote like anything else with a license: record the terms, and track the end date. It helps to know exactly what you’re guarding against, because borrowed proof goes wrong in three ways:
 
 - The permission ends, and nobody notices.
 - The scope was narrower than the use. It was approved for the website and printed on a one-pager.
@@ -32,7 +32,7 @@ Then come the dates. Expires holds the date the permission ends, or a review dat
 
     =IF(G2="","No date",G2-TODAY())
 
-Colour it red under 30 days and amber under 90. The last column, Used in, lists every asset that carries the proof point, and it’s the one that makes expiry cheap to handle. When a quote ends, you already know which files to open.
+Color it red under 30 days and amber under 90. The last column, Used in, lists every asset that carries the proof point, and it’s the one that makes expiry cheap to handle. When a quote ends, you already know which files to open.
 
 ## A warning before it expires
 
@@ -51,7 +51,7 @@ There’s one constraint to plan around. Google’s getting-started guide (https
 
 [Figure: An expired logo, caught before the next print run.]
 
-The library tells you which files carry a proof point. The files themselves should make it easy to find. Start with logos as vectors: a customer logo pasted as a PNG goes soft in print and can’t be recoloured for a one-colour strip, so add the logo to Google Slides as an SVG (https://svgslid.es/guides/svg-logos-icons-google-slides) and recolour it (https://svgslid.es/guides/recolor-svg-in-google-slides) to match the strip.
+The library tells you which files carry a proof point. The files themselves should make it easy to find. Start with logos as vectors: a customer logo pasted as a PNG goes soft in print and can’t be recolored for a one-color strip, so add the logo to Google Slides as an SVG (https://svgslid.es/guides/svg-logos-icons-google-slides) and recolor it (https://svgslid.es/guides/recolor-svg-in-google-slides) to match the strip.
 Then tag each logo in its alt text title with the key of its row in the library, such as `proof:acme-logo`. A search, by hand or by script, will then find every use. Quotes need less: they keep their attribution exactly as approved, with name, title and company.
 That closes all three gaps from the start. Days left and the weekly flow catch an ending permission. The Scope column stops a web-only quote reaching print. And Used in, together with the alt text tag, lists every file that carries it.
 

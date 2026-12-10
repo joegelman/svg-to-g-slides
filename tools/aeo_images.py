@@ -54,7 +54,7 @@ def hero_shapes():
     part = '<b style="color:#8A5A00">Partly</b>'
     no = '<b style="color:#d93025">No</b>'
     items = [("Edit points", "Polylines only", part), ("Mask an image to a shape", "Preset shapes, from Crop", part),
-             ("Eyedropper and RGBA colours", "Since February 2023", ok), ("Gradient fills", "Fill colour › Gradient", ok),
+             ("Eyedropper and RGBA colors", "Since February 2023", ok), ("Gradient fills", "Fill color › Gradient", ok),
              ("Layers panel", "Arrange › Order instead", no), ("Merge or subtract shapes", "No command", no),
              ("Import an SVG as shapes", "No SVG import", no)]
     card = rows(items, 620)

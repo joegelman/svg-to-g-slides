@@ -49,7 +49,7 @@ The pen draws point by point. There is no freehand mode.
 
 - [Snapping](https://svgslid.es/docs/snapping.md)
 - [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md)
-- [Colour, gradients and stroke](https://svgslid.es/docs/fill-stroke.md)
+- [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md)
 - [Combining shapes](https://svgslid.es/docs/combine-shapes.md)
 - [Keyboard shortcuts](https://svgslid.es/docs/keyboard-shortcuts.md#editor)
 

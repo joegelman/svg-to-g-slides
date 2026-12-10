@@ -17,18 +17,18 @@
   <link rel="alternate" type="text/markdown" href="/whats-new.md">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>What's New in 1.4: Colour Picker and Gradients in Slides</title>
-  <meta name="description" content="SVG to Slides 1.4 adds a colour picker with eyedropper, a gradient builder, replace a colour across a deck, live preview and adjustable image masks.">
+  <title>What's New in 1.4: Color Picker and Gradients in Slides</title>
+  <meta name="description" content="SVG to Slides 1.4 adds a color picker with eyedropper, a gradient builder, replace a color across a deck, live preview and adjustable image masks.">
   <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32.png">
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
   <meta property="og:site_name" content="SVG to Slides">
-  <meta property="og:locale" content="en_GB">
-  <meta property="og:title" content="What&#x27;s New in 1.4: Colour Picker, Gradients and Replace Colour in Google Slides | SVG to Slides">
-  <meta property="og:description" content="SVG to Slides 1.4 adds a colour picker with eyedropper, a gradient builder, replace a colour across a deck, live preview and adjustable image masks.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="What&#x27;s New in 1.4: Color Picker, Gradients and Replace Color in Google Slides | SVG to Slides">
+  <meta property="og:description" content="SVG to Slides 1.4 adds a color picker with eyedropper, a gradient builder, replace a color across a deck, live preview and adjustable image masks.">
   <meta property="og:image" content="https://svgslid.es/static/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="What&#x27;s New in 1.4: Colour Picker, Gradients and Replace Colour in Google Slides | SVG to Slides">
+  <meta property="og:image:alt" content="What&#x27;s New in 1.4: Color Picker, Gradients and Replace Color in Google Slides | SVG to Slides">
   <meta property="og:url" content="https://svgslid.es/whats-new">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
@@ -36,12 +36,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "What's new in SVG to Slides", "url": "https://svgslid.es/whats-new", "about": {"@id": "https://svgslid.es/#app"}, "dateModified": "2026-11-23"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "What's new in SVG to Slides", "url": "https://svgslid.es/whats-new", "about": {"@id": "https://svgslid.es/#app"}, "dateModified": "2026-12-10"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "What's new", "item": "https://svgslid.es/whats-new"}]}</script>
   <!-- ld:end -->
 <style>
 html{scroll-behavior:smooth}
-/* Layout: one centred column, 2010-Apple cadence — headline, one product shot, hairline rules between quiet sections. */
+/* Layout: one centered column, 2010-Apple cadence — headline, one product shot, hairline rules between quiet sections. */
 :root{
   --bg:#ffffff; --fg:#1c1e22; --mute:#6b6f76; --rule:#e6e8eb; --tint:#fffbea;
   --yellow:#FFC700; --blue:#0066FF; --blue-ink:#0a57d0; --check:#4CCB3E;
@@ -206,27 +206,40 @@ a{color:inherit}
   <div class="wrap"><p class="crumb"><a href="/">SVG to Slides</a> &rsaquo; What&rsquo;s new</p></div>
   <section class="wrap phero wnp">
     <h1>Draw, mask and combine inside Slides.</h1>
-    <p class="lede">1.4 adds a colour picker, gradients, replace a colour and masks you can adjust. 1.3 added the pen, masks, layers and shape combining. Free, and nothing is uploaded.</p>
-    <div class="ctas"><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi?utm_source=svgslid.es&amp;utm_medium=web&amp;utm_campaign=whats-new&amp;utm_content=hero" data-cta="hero"><img src="/static/chrome-glyph.svg" alt="">Add to Chrome, free</a><a class="btn btn-ghost" href="#v14">New in 1.4</a></div>
+    <p class="lede">1.4.2 lets you drag the toolbar out of the way and gives strokes sharp corners. 1.4 added a color picker, gradients, replace a color and masks you can adjust. 1.3 added the pen, masks, layers and shape combining. Free, and nothing is uploaded.</p>
+    <div class="ctas"><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi?utm_source=svgslid.es&amp;utm_medium=web&amp;utm_campaign=whats-new&amp;utm_content=hero" data-cta="hero"><img src="/static/chrome-glyph.svg" alt="">Add to Chrome, free</a><a class="btn btn-ghost" href="#v142">New in 1.4.2</a></div>
   </section>
+  <article class="about wn" id="v142">
+    <div class="rel">Version 1.4.2 &middot; December 2026</div>
+    <p>Version 1.4.2 is about getting out of the way. Every window the extension shows can be dragged aside, and strokes get the sharp corners Slides never had.</p>
+    <h2 id="move">Move the toolbar and panels</h2>
+    <p>Drag the toolbar by the short bar at its top, or any panel by an empty spot: the Layers panel, the color panel, the command palette, the bars that appear while you edit. Hold <kbd>&#8997;</kbd> to drag from anywhere, buttons included. Double-click to put a window back.</p>
+    <p>The toolbar and the Layers panel stay where you put them, on this computer. Nothing can be dragged fully off the screen.</p>
+    <h2 id="corners">Sharp corners</h2>
+    <p>Slides draws every stroke with slightly rounded corners, and has no setting for it. Zoom in on a square with a thick border and you will see them. Shapes you draw with the pen or save from Edit Shape now get square corners.</p>
+    <p>A new toolbar button, <b>Stroke corners and ends</b>, sets corners to sharp, round or beveled, and the ends of open lines to flat, round or square, on any shape or line, Slides&rsquo; own included. It replaces the object, so its animation and link are not kept.</p>
+    <h2 id="outline-bold">Outlined bold text keeps its corners</h2>
+    <p>A font with no bold of its own, like Anton, set in bold is thickened by Chrome with square corners. <b>Outline text</b> now thickens it the same way, so the shapes match the text you outlined.</p>
+    <p>1.4.2 asks for nothing new: access to Google Slides pages, where the tools run, and <b>storage</b>.</p>
+  </article>
   <article class="about wn" id="v14">
     <div class="rel">Version 1.4.0 &middot; November 2026</div>
-    <p>Version 1.4 puts colour in the toolbar. It has its own picker, a gradient builder, and a way to swap one colour for another across a slide or the whole deck. The slide shows each change while you pick. Image masks now keep their shape, and the picture under a mask can be moved.</p>
-    <h2 id="colour">A colour picker of its own</h2>
-    <p>Select a shape and press the paint bucket (<kbd>&#8997;&#8679;F</kbd>), or the stroke button (<kbd>&#8997;&#8679;L</kbd>). The panel has a spectrum, hue and opacity sliders, an eyedropper, a hex field, the colours already on the slide and the ones you used last.</p>
-    <div class="clip"><div class="lot" data-lottie="/static/lottie/svgslides_14_colour.json" style="aspect-ratio:16/9" role="img" aria-label="Picking a new fill colour in the panel while the card on the slide changes with it"></div></div><p class="cap">Open the panel, drag, and the shape follows.</p>
-    <p>Highlight a stretch of text and the same panel becomes <b>Text colour</b>. It recolours those words and leaves the rest of the box alone.</p>
-    <p>A colour change is made on the object itself, so its animation and link stay.</p>
+    <p>Version 1.4 puts color in the toolbar. It has its own picker, a gradient builder, and a way to swap one color for another across a slide or the whole deck. The slide shows each change while you pick. Image masks now keep their shape, and the picture under a mask can be moved.</p>
+    <h2 id="color">A color picker of its own</h2>
+    <p>Select a shape and press the paint bucket (<kbd>&#8997;&#8679;F</kbd>), or the stroke button (<kbd>&#8997;&#8679;L</kbd>). The panel has a spectrum, hue and opacity sliders, an eyedropper, a hex field, the colors already on the slide and the ones you used last.</p>
+    <div class="clip"><div class="lot" data-lottie="/static/lottie/svgslides_14_color.json" style="aspect-ratio:16/9" role="img" aria-label="Picking a new fill color in the panel while the card on the slide changes with it"></div></div><p class="cap">Open the panel, drag, and the shape follows.</p>
+    <p>Highlight a stretch of text and the same panel becomes <b>Text color</b>. It recolors those words and leaves the rest of the box alone.</p>
+    <p>A color change is made on the object itself, so its animation and link stay.</p>
     <h2 id="gradients">Gradients</h2>
     <p>Switch the panel to linear or radial. Add and drag stops on the bar, set the angle on the dial, and pick where a radial gradient starts. The result is a real Slides gradient.</p>
-    <div class="clip"><div class="lot" data-lottie="/static/lottie/svgslides_14_gradient.json" style="aspect-ratio:16/9" role="img" aria-label="Switching the panel to Linear, adding a stop on the bar and turning the angle dial"></div></div><p class="cap">Add a stop on the bar, colour it, turn the dial.</p>
-    <h2 id="replace">Replace a colour</h2>
-    <p>With nothing selected, the paint bucket opens <b>Replace a colour</b>. Pick a colour that is in use, from the list or with the eyedropper, and choose what it becomes. It changes fills, strokes, gradient stops and text, including inside groups.</p>
-    <p>Turn on <b>All slides</b> and the list shows every colour in the deck. The change runs across every slide, with a progress bar, and one <kbd>&#8984;Z</kbd> undoes all of it.</p>
-    <div class="clip"><div class="lot" data-lottie="/static/lottie/svgslides_14_replace.json" style="aspect-ratio:16/9" role="img" aria-label="Picking the card&rsquo;s teal in Replace a colour, choosing indigo, ticking All slides, then each slide and thumbnail in the deck changing in turn"></div></div><p class="cap">Pick the colour, choose the new one, tick All slides. Every slide follows.</p>
+    <div class="clip"><div class="lot" data-lottie="/static/lottie/svgslides_14_gradient.json" style="aspect-ratio:16/9" role="img" aria-label="Switching the panel to Linear, adding a stop on the bar and turning the angle dial"></div></div><p class="cap">Add a stop on the bar, color it, turn the dial.</p>
+    <h2 id="replace">Replace a color</h2>
+    <p>With nothing selected, the paint bucket opens <b>Replace a color</b>. Pick a color that is in use, from the list or with the eyedropper, and choose what it becomes. It changes fills, strokes, gradient stops and text, including inside groups.</p>
+    <p>Turn on <b>All slides</b> and the list shows every color in the deck. The change runs across every slide, with a progress bar, and one <kbd>&#8984;Z</kbd> undoes all of it.</p>
+    <div class="clip"><div class="lot" data-lottie="/static/lottie/svgslides_14_replace.json" style="aspect-ratio:16/9" role="img" aria-label="Picking the card&rsquo;s teal in Replace a color, choosing indigo, ticking All slides, then each slide and thumbnail in the deck changing in turn"></div></div><p class="cap">Pick the color, choose the new one, tick All slides. Every slide follows.</p>
     <h2 id="preview">Live preview</h2>
-    <p>While the panel is open, the slide shows the colour, opacity, gradient or stroke width in hand. &#10003; keeps it. &#10005; puts the slide back.</p>
-    <div class="clip"><div class="lot" data-lottie="/static/lottie/svgslides_14_preview.json" style="aspect-ratio:16/9" role="img" aria-label="A highlighted word changing colour as the panel is dragged"></div></div><p class="cap">Highlighted words take the colour while you are still picking.</p>
+    <p>While the panel is open, the slide shows the color, opacity, gradient or stroke width in hand. &#10003; keeps it. &#10005; puts the slide back.</p>
+    <div class="clip"><div class="lot" data-lottie="/static/lottie/svgslides_14_preview.json" style="aspect-ratio:16/9" role="img" aria-label="A highlighted word changing color as the panel is dragged"></div></div><p class="cap">Highlighted words take the color while you are still picking.</p>
     <h2 id="mask-adjust">Masks you can keep working with</h2>
     <p><b>Mask image with shape</b> (<kbd>&#8997;&#8679;K</kbd>) now keeps the shape. It sits on top as an outline with no fill, grouped with the masked picture, so you can restyle its stroke afterwards.</p>
     <p>Double-click the group, or press Mask again, to adjust the picture under its mask. Drag to move it, drag a corner to resize, nudge with the arrow keys, type a percentage, or press <b>Fit</b>. <kbd>&#8629;</kbd> keeps the change and <kbd>Esc</kbd> cancels.</p>
@@ -254,7 +267,7 @@ a{color:inherit}
     <div><b>Free</b><span>No account, no Pro tier</span></div>
   </div>
   <div class="wn wnmid"><div class="clip"><div class="lot" data-lottie="/static/lottie/svgslides_13_hero.json" style="aspect-ratio:16/9" role="img" aria-label="SVG to Slides 1.3"></div></div><p class="cap">Every clip on this page is drawn as a vector animation, using the Vacay.com pitch deck we use for demos.</p></div>
-  <div class="wnband"><p>Chrome updates the extension on its own. Check chrome://extensions for 1.4.0.</p><div class="ctas"><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi?utm_source=svgslid.es&amp;utm_medium=web&amp;utm_campaign=whats-new&amp;utm_content=mid" data-cta="mid"><img src="/static/chrome-glyph.svg" alt="">Add to Chrome, free</a></div></div>
+  <div class="wnband"><p>Chrome updates the extension on its own. Check chrome://extensions for 1.4.1.</p><div class="ctas"><a class="btn btn-primary" href="https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi?utm_source=svgslid.es&amp;utm_medium=web&amp;utm_campaign=whats-new&amp;utm_content=mid" data-cta="mid"><img src="/static/chrome-glyph.svg" alt="">Add to Chrome, free</a></div></div>
   <article class="about wn">
     <p>SVG to Slides started as a way to drop SVG files onto a slide as real shapes. Version 1.3 turns it into a set of drawing tools that work on any shape in the deck: a pen that draws curves and snaps them to a grid, exact stroke weights, text you can outline and use as a mask, union and subtract, a layers panel that reaches into nested groups and theme objects, and a command palette that lists all of it. The extension also got 92% smaller, and it no longer talks to a server.</p>
     <div class="rel">Version 1.3.0 &middot; November 2026</div>
@@ -300,7 +313,7 @@ a{color:inherit}
     <p class="val">Clean geometry without eyeballing it: snap to points, whole pixels or a grid you size.</p>
     <p>The magnet button in the editor controls snapping for the pen, for dragged points and for curve handles.</p>
     <ul>
-      <li><b>Points:</b> other points, the horizontal and vertical lines through them, and the slide&rsquo;s edges and centre. Pink guides and a small &times; show what caught.</li>
+      <li><b>Points:</b> other points, the horizontal and vertical lines through them, and the slide&rsquo;s edges and center. Pink guides and a small &times; show what caught.</li>
       <li><b>Pixels:</b> rounds to whole pixels.</li>
       <li><b>Grid:</b> shows a grid from the slide&rsquo;s top-left corner and snaps to it. Type a size in pixels; typing one turns the grid on. <kbd>&#8984;'</kbd> shows or hides it. The grid hides itself when its lines would be less than 6 screen pixels apart.</li>
       <li>Points win when one is within 6 screen pixels; otherwise the grid or pixel rounding applies.</li>
@@ -312,10 +325,10 @@ a{color:inherit}
     <div class="clip"><div class="lot" data-lottie="/static/lottie/svgslides_13_stroke.json" style="aspect-ratio:16/9" role="img" aria-label="Filling the wave, scrubbing its stroke weight from 2 to 14 pixels, moving the stroke inside and outside, then typing 8"></div></div><p class="cap">Option-drag to scrub, type to be exact.</p>
     <ul>
       <li><b>Weight in pixels.</b> The toolbar&rsquo;s weight field takes any value. Hold <kbd>&#8997;</kbd> and drag on it to scrub; add <kbd>&#8679;</kbd> to move in steps of 10.</li>
-      <li><b>Stroke position:</b> inside, centre or outside. Inside and outside move the outline in or out by half the weight, so the shape keeps its visual size. The setting is remembered on this computer.</li>
-      <li><b>Stroke on or off, thinner, thicker</b>, and fill and stroke colour all have shortcuts (see <a href="#keys">below</a>).</li>
+      <li><b>Stroke position:</b> inside, center or outside. Inside and outside move the outline in or out by half the weight, so the shape keeps its visual size. The setting is remembered on this computer.</li>
+      <li><b>Stroke on or off, thinner, thicker</b>, and fill and stroke color all have shortcuts (see <a href="#keys">below</a>).</li>
       <li><b>Exact geometry</b> in Edit Shape: type a width, height, rotation or corner radius in the pill under the shape, and scrub any of them with <kbd>&#8997;</kbd>-drag.</li>
-      <li><b>The box in Edit Shape</b> scales from its corners (<kbd>&#8679;</kbd> keeps proportions, <kbd>&#8997;</kbd> scales from the centre), stretches from its edges, rotates from just outside a corner, and skews with <kbd>&#8984;</kbd> on an edge. <kbd>&#8679;</kbd> snaps rotation and skew to 15&deg;.</li>
+      <li><b>The box in Edit Shape</b> scales from its corners (<kbd>&#8679;</kbd> keeps proportions, <kbd>&#8997;</kbd> scales from the center), stretches from its edges, rotates from just outside a corner, and skews with <kbd>&#8984;</kbd> on an edge. <kbd>&#8679;</kbd> snaps rotation and skew to 15&deg;.</li>
     </ul>
 
     <h2 id="outline">Outline text, then use it</h2>
@@ -350,7 +363,7 @@ a{color:inherit}
     <h2 id="align">Align and distribute, instantly</h2>
     <p class="val">Align a single photo to the slide edges. Objects move once, straight to the result.</p>
     <div class="clip"><div class="lot" data-lottie="/static/lottie/svgslides_13_align.json" style="aspect-ratio:16/9" role="img" aria-label="Aligning a single photo to the left, top and bottom edges of the slide"></div></div><p class="cap">One photo, three edges, no in-between frames.</p>
-    <p>Align and distribute run Slides&rsquo; own commands behind a still copy of the slide, so objects move once, straight to the result. Because nothing is deleted or pasted, images stay intact. And a single object, image included, now aligns to the slide: left, centre, right, top, middle or bottom.</p>
+    <p>Align and distribute run Slides&rsquo; own commands behind a still copy of the slide, so objects move once, straight to the result. Because nothing is deleted or pasted, images stay intact. And a single object, image included, now aligns to the slide: left, center, right, top, middle or bottom.</p>
 
     <h2 id="layers">Layers and nested groups</h2>
     <p class="val">Select, rename and hide anything on the slide, even deep inside groups.</p>
@@ -367,8 +380,8 @@ a{color:inherit}
 
     <h2 id="theme">Theme objects and the theme builder</h2>
     <p class="val">Pick a theme object in Layers, or &#8984;-click it, and go straight to the editor that holds it.</p>
-    <div class="clip"><div class="lot" data-lottie="/static/lottie/svgslides_13_theme.json" style="aspect-ratio:16/9" role="img" aria-label="Clicking a theme object twice to open it in the theme builder, recolouring it, and seeing every slide update"></div></div><p class="cap">Click a theme object twice and the theme builder opens on it.</p>
-    <p>Logos, footers and backgrounds that come from the theme can&rsquo;t be selected on a normal slide, which is why they seem stuck. Layers shows them greyed with an <b>M</b>. Click one: a note says it lives on the theme. Click again within five seconds and the theme builder opens on the layout or master that holds it, with the object selected. Change it there, press <kbd>&#8997;&#8679;M</kbd> (or close the builder) to go back, and every slide that uses that layout or master shows the change.</p>
+    <div class="clip"><div class="lot" data-lottie="/static/lottie/svgslides_13_theme.json" style="aspect-ratio:16/9" role="img" aria-label="Clicking a theme object twice to open it in the theme builder, recoloring it, and seeing every slide update"></div></div><p class="cap">Click a theme object twice and the theme builder opens on it.</p>
+    <p>Logos, footers and backgrounds that come from the theme can&rsquo;t be selected on a normal slide, which is why they seem stuck. Layers shows them grayed with an <b>M</b>. Click one: a note says it lives on the theme. Click again within five seconds and the theme builder opens on the layout or master that holds it, with the object selected. Change it there, press <kbd>&#8997;&#8679;M</kbd> (or close the builder) to go back, and every slide that uses that layout or master shows the change.</p>
 
     <h2 id="palette">Command palette</h2>
     <p class="val">Every command, searchable, with its shortcut beside it.</p>
@@ -376,9 +389,9 @@ a{color:inherit}
     <p><kbd>&#8984;&#92;</kbd> opens a searchable list of every command, grouped the way the toolbar is, with its shortcut beside it. Type to filter, use the arrow keys, press <kbd>Enter</kbd> to run, and <kbd>Esc</kbd> or <kbd>&#8984;&#92;</kbd> again to close.</p>
 
     <h2 id="paste">Paste SVG code</h2>
-    <p class="val">Paste SVG code from any site and get shapes you can recolour and edit.</p>
+    <p class="val">Paste SVG code from any site and get shapes you can recolor and edit.</p>
     <div class="clip"><div class="lot" data-lottie="/static/lottie/svgslides_13_paste.json" style="aspect-ratio:16/9" role="img" aria-label="Copying a logo&rsquo;s SVG element from browser developer tools and pasting it onto a slide as shapes"></div></div><p class="cap">Copy element in DevTools, Command-V in Slides.</p>
-    <p>You don&rsquo;t need a file. Copy SVG markup from anywhere (a site&rsquo;s logo via <b>Inspect &rsaquo; Copy &rsaquo; Copy element</b>, a code editor, an icon library&rsquo;s &ldquo;copy SVG&rdquo; button) and press <kbd>&#8984;V</kbd> on a slide. The extension recognises SVG code on the clipboard and sends it through the same converter as a dropped file, so it lands as native shapes you can recolour and edit. Use logos you have the right to use.</p>
+    <p>You don&rsquo;t need a file. Copy SVG markup from anywhere (a site&rsquo;s logo via <b>Inspect &rsaquo; Copy &rsaquo; Copy element</b>, a code editor, an icon library&rsquo;s &ldquo;copy SVG&rdquo; button) and press <kbd>&#8984;V</kbd> on a slide. The extension recognizes SVG code on the clipboard and sends it through the same converter as a dropped file, so it lands as native shapes you can recolor and edit. Use logos you have the right to use.</p>
 
     <h2 id="lossless">Small SVGs keep their detail</h2>
     <p class="val">Small icons keep their detail when you enlarge them.</p>
@@ -402,7 +415,7 @@ a{color:inherit}
     </ul>
 
     <h2 id="keys">Shortcuts</h2>
-    <table><thead><tr><th>Action</th><th>Mac (Windows: Ctrl for &#8984;, Alt for &#8997;)</th></tr></thead><tbody><tr><td>Show or hide the toolbar</td><td><kbd>&#8997;&#92;</kbd></td></tr><tr><td>Command palette</td><td><kbd>&#8984;&#92;</kbd></td></tr><tr><td>Layers</td><td><kbd>&#8997;1</kbd></td></tr><tr><td>Theme builder, and back</td><td><kbd>&#8997;&#8679;M</kbd></td></tr><tr><td>Pen: draw anywhere, or edit the selection</td><td><kbd>&#8997;&#8679;P</kbd></td></tr><tr><td>In the editor: pen, select</td><td><kbd>P</kbd>, <kbd>V</kbd></td></tr><tr><td>Snap to grid on or off (editor)</td><td><kbd>&#8984;'</kbd>; hold <kbd>&#8984;</kbd> to place freely</td></tr><tr><td>Mask image with shape</td><td><kbd>&#8997;&#8679;K</kbd></td></tr><tr><td>Union, subtract, intersect, exclude</td><td><kbd>&#8997;&#8679;U</kbd>, <kbd>&#8997;&#8679;S</kbd>, <kbd>&#8997;&#8679;I</kbd>, <kbd>&#8997;&#8679;E</kbd></td></tr><tr><td>Outline stroke</td><td><kbd>&#8997;&#8984;O</kbd></td></tr><tr><td>Outline text, or restore it</td><td><kbd>&#8997;&#8984;T</kbd></td></tr><tr><td>Align left, centre, right</td><td><kbd>&#8997;A</kbd>, <kbd>&#8997;H</kbd>, <kbd>&#8997;D</kbd></td></tr><tr><td>Align top, middle, bottom</td><td><kbd>&#8997;W</kbd>, <kbd>&#8997;V</kbd>, <kbd>&#8997;S</kbd></td></tr><tr><td>Distribute horizontally, vertically</td><td><kbd>&#8997;&#8679;H</kbd>, <kbd>&#8997;&#8679;V</kbd></td></tr><tr><td>Group, ungroup</td><td><kbd>&#8984;&#8997;G</kbd>, <kbd>&#8679;&#8984;&#8997;G</kbd></td></tr><tr><td>Bring forward, send backward; to front, to back</td><td><kbd>&#8984;&uarr;</kbd>, <kbd>&#8984;&darr;</kbd>; <kbd>&#8679;&#8984;&uarr;</kbd>, <kbd>&#8679;&#8984;&darr;</kbd></td></tr><tr><td>Rotate 15&deg; or 1&deg;</td><td><kbd>&#8997;&larr;</kbd> <kbd>&#8997;&rarr;</kbd>; add <kbd>&#8679;</kbd> for 1&deg;</td></tr><tr><td>Larger, smaller</td><td><kbd>&#8984;&#8963;K</kbd>, <kbd>&#8984;&#8963;J</kbd></td></tr><tr><td>Fill colour, stroke colour</td><td><kbd>&#8997;&#8679;F</kbd>, <kbd>&#8997;&#8679;L</kbd></td></tr><tr><td>Stroke on or off, thinner, thicker</td><td><kbd>&#8997;&#8679;/</kbd>, <kbd>&#8997;&#8679;[</kbd>, <kbd>&#8997;&#8679;]</kbd></td></tr><tr><td>Undo or redo one of the extension&rsquo;s changes in one press</td><td><kbd>&#8984;Z</kbd>, <kbd>&#8679;&#8984;Z</kbd> or <kbd>&#8984;Y</kbd></td></tr><tr><td>Select inside a group</td><td><kbd>&#8984;</kbd>-click; <kbd>&#8679;&#8984;</kbd>-click adds</td></tr></tbody></table>
+    <table><thead><tr><th>Action</th><th>Mac (Windows: Ctrl for &#8984;, Alt for &#8997;)</th></tr></thead><tbody><tr><td>Show or hide the toolbar</td><td><kbd>&#8997;&#92;</kbd></td></tr><tr><td>Command palette</td><td><kbd>&#8984;&#92;</kbd></td></tr><tr><td>Layers</td><td><kbd>&#8997;1</kbd></td></tr><tr><td>Theme builder, and back</td><td><kbd>&#8997;&#8679;M</kbd></td></tr><tr><td>Pen: draw anywhere, or edit the selection</td><td><kbd>&#8997;&#8679;P</kbd></td></tr><tr><td>In the editor: pen, select</td><td><kbd>P</kbd>, <kbd>V</kbd></td></tr><tr><td>Snap to grid on or off (editor)</td><td><kbd>&#8984;'</kbd>; hold <kbd>&#8984;</kbd> to place freely</td></tr><tr><td>Mask image with shape</td><td><kbd>&#8997;&#8679;K</kbd></td></tr><tr><td>Union, subtract, intersect, exclude</td><td><kbd>&#8997;&#8679;U</kbd>, <kbd>&#8997;&#8679;S</kbd>, <kbd>&#8997;&#8679;I</kbd>, <kbd>&#8997;&#8679;E</kbd></td></tr><tr><td>Outline stroke</td><td><kbd>&#8997;&#8984;O</kbd></td></tr><tr><td>Outline text, or restore it</td><td><kbd>&#8997;&#8984;T</kbd></td></tr><tr><td>Align left, center, right</td><td><kbd>&#8997;A</kbd>, <kbd>&#8997;H</kbd>, <kbd>&#8997;D</kbd></td></tr><tr><td>Align top, middle, bottom</td><td><kbd>&#8997;W</kbd>, <kbd>&#8997;V</kbd>, <kbd>&#8997;S</kbd></td></tr><tr><td>Distribute horizontally, vertically</td><td><kbd>&#8997;&#8679;H</kbd>, <kbd>&#8997;&#8679;V</kbd></td></tr><tr><td>Group, ungroup</td><td><kbd>&#8984;&#8997;G</kbd>, <kbd>&#8679;&#8984;&#8997;G</kbd></td></tr><tr><td>Bring forward, send backward; to front, to back</td><td><kbd>&#8984;&uarr;</kbd>, <kbd>&#8984;&darr;</kbd>; <kbd>&#8679;&#8984;&uarr;</kbd>, <kbd>&#8679;&#8984;&darr;</kbd></td></tr><tr><td>Rotate 15&deg; or 1&deg;</td><td><kbd>&#8997;&larr;</kbd> <kbd>&#8997;&rarr;</kbd>; add <kbd>&#8679;</kbd> for 1&deg;</td></tr><tr><td>Larger, smaller</td><td><kbd>&#8984;&#8963;K</kbd>, <kbd>&#8984;&#8963;J</kbd></td></tr><tr><td>Fill color, stroke color</td><td><kbd>&#8997;&#8679;F</kbd>, <kbd>&#8997;&#8679;L</kbd></td></tr><tr><td>Stroke on or off, thinner, thicker</td><td><kbd>&#8997;&#8679;/</kbd>, <kbd>&#8997;&#8679;[</kbd>, <kbd>&#8997;&#8679;]</kbd></td></tr><tr><td>Undo or redo one of the extension&rsquo;s changes in one press</td><td><kbd>&#8984;Z</kbd>, <kbd>&#8679;&#8984;Z</kbd> or <kbd>&#8984;Y</kbd></td></tr><tr><td>Select inside a group</td><td><kbd>&#8984;</kbd>-click; <kbd>&#8679;&#8984;</kbd>-click adds</td></tr></tbody></table>
 
     <h2 id="fixes">Smaller fixes</h2>
     <ul>
@@ -423,7 +436,7 @@ a{color:inherit}
     <h2 id="update">Getting 1.3</h2>
     <p>Chrome updates extensions on its own, usually within a few hours; check <b>chrome://extensions</b> for version 1.3.0. The update removes a permission, the converter server&rsquo;s address. What&rsquo;s left is access to Google Slides pages, where the tools run, and <b>storage</b>. It still has no access to your Google account.</p>
     <div class="rel">Version 1.2.0 &middot; November 2026</div>
-    <p>Slides lets you recolour and resize a shape, but not reshape it. Version 1.2 added a vector editor that opens right on the slide, so you can move the points and curves of any shape and put it back where it was.</p>
+    <p>Slides lets you recolor and resize a shape, but not reshape it. Version 1.2 added a vector editor that opens right on the slide, so you can move the points and curves of any shape and put it back where it was.</p>
     <div class="clip"><video src="/static/whats-new/edit-points.mp4" poster="/static/whats-new/edit-points.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Double-clicking a palm tree in Google Slides, then dragging its points and curve handles in the editor"></video></div><p class="cap">Double-click, Edit Shape, drag. Recorded in Google Slides.</p>
     <h2>Edit Shape</h2>
     <p>Double-click a shape, then click <b>Edit Shape</b>. The editor opens on top of the slide at the shape&rsquo;s exact size and position. Drag points and curve handles, add or remove points with the pen, and select several at once. Undo, redo and zoom work the way they do in Figma and Illustrator. Click <b>Done</b> and the shape updates in place, at the zoom you were editing at.</p>
@@ -437,7 +450,7 @@ a{color:inherit}
     <ul>
       <li>Shapes lose their adjustment handles (the small yellow diamonds).</li>
       <li>Lines lose their connection points, and arrowheads become separate shapes.</li>
-      <li>3D shapes like the cube and can keep their shading as flat colours.</li>
+      <li>3D shapes like the cube and can keep their shading as flat colors.</li>
       <li>WordArt becomes outlined letters, so you can reshape them but not retype them.</li>
     </ul>
     <p>Text inside a shape stays editable. Cancel puts the original back.</p>

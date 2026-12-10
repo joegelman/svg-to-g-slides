@@ -13,7 +13,7 @@ _Free forever. Every feature, no daily cap, no account, no Pro tier._
 3. **Edit the letters.** Reshape them in Edit Shape, combine them, or use them to mask a picture.
 
 ## Outline stroke
-- Option+Command+O turns a line or border into a filled shape in the stroke’s colour, as wide as the stroke was.
+- Option+Command+O turns a line or border into a filled shape in the stroke’s color, as wide as the stroke was.
 - A shape with both a fill and a stroke becomes two shapes: the fill, and the outline that was its stroke.
 
 ## Fonts and restoring

@@ -51,11 +51,11 @@
   <span class="seg" id="layout"><button data-v="keep" aria-pressed="true">As arranged</button><button data-v="grid" aria-pressed="false">Grid</button></span></div>
 
 <button class="go" id="copy" disabled>Copy for Google Slides</button>
-<p class="hint" id="hint">Then click a slide in Google Slides&trade; and press <kbd>&#8984;</kbd>+<kbd>V</kbd>. It lands as shapes you can recolour and resize.</p>
+<p class="hint" id="hint">Then click a slide in Google Slides&trade; and press <kbd>&#8984;</kbd>+<kbd>V</kbd>. It lands as shapes you can recolor and resize.</p>
 <div class="sub"><button class="lnk" id="copy-svg" disabled>Copy SVG code</button><button class="lnk" id="refresh">Refresh selection</button></div>
 <div class="warn" id="warn"></div>
 
-<footer>To edit points, combine shapes and recolour inside Slides, get the free <button class="lnk" id="ext">SVG to Slides extension</button>.</footer>
+<footer>To edit points, combine shapes and recolor inside Slides, get the free <button class="lnk" id="ext">SVG to Slides extension</button>.</footer>
 
 <script>// SVG → Google Slides clipboard payload, in plain JavaScript.
 //
@@ -1652,7 +1652,7 @@ var GEO=(()=>{var Ln=Object.create;var we=Object.defineProperty;var Nn=Object.ge
 
   let items = [], total = 0, bundle = null, size = 'actual', layout = 'keep', shrunk = false;
 
-  // ---- layout: Figma pixels to Slides points, centred on a 16:9 slide (720 x 405 pt)
+  // ---- layout: Figma pixels to Slides points, centered on a 16:9 slide (720 x 405 pt)
   function boxesFor(list) {
     const x0 = Math.min(...list.map((i) => i.x)), y0 = Math.min(...list.map((i) => i.y));
     const x1 = Math.max(...list.map((i) => i.x + i.w)), y1 = Math.max(...list.map((i) => i.y + i.h));

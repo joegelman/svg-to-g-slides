@@ -21,7 +21,7 @@ TOPICS = [
         title="What SVG to Slides does",
         desc="SVG to Slides converts SVG files into native, editable Google Slides shapes. Overview of the Chrome extension, the Web Uploader and the Workspace Add-on.",
         applies=[AALL, AWEB, AADD],
-        summary="Google Slides has no SVG import. An SVG placed on a slide is flattened into a picture. SVG to Slides converts each path of the SVG into a native Slides shape, so the result can be selected, recoloured, resized and reshaped like a shape drawn in Slides.",
+        summary="Google Slides has no SVG import. An SVG placed on a slide is flattened into a picture. SVG to Slides converts each path of the SVG into a native Slides shape, so the result can be selected, recolored, resized and reshaped like a shape drawn in Slides.",
         keys=["SVG to Slides, overview", "products, the three", "Chrome extension, overview", "price", "Google Drawings", "native shapes"],
         body="""
 ## The three products {#products}
@@ -106,10 +106,10 @@ The first time you open Slides after an update, a short note in the corner of th
     dict(
         slug="quick-start", book="start", kind="How to", nav="Quick start",
         title="Quick start: your first SVG",
-        desc="Put an SVG into Google Slides as editable shapes in three steps: drag the file onto the slide, click to place it, then recolour, resize or reshape it.",
+        desc="Put an SVG into Google Slides as editable shapes in three steps: drag the file onto the slide, click to place it, then recolor, resize or reshape it.",
         applies=[A12],
         summary="Drag an .svg file onto a slide, click where it goes, and it lands as native shapes. This topic walks through the first insert and the three things most people do next.",
-        keys=["quick start", "first SVG", "recolouring a shape#next", "resizing#next"],
+        keys=["quick start", "first SVG", "recoloring a shape#next", "resizing#next"],
         body="""
 >> To put an SVG on a slide
 1. Open your presentation in Google Chrome with the extension installed.
@@ -122,7 +122,7 @@ The first time you open Slides after an update, a short note in the corner of th
 
 | To do this | Do this |
 |---|---|
-| Change a colour | Select a shape and use Slides' fill picker. Each path of the SVG is its own shape, so parts recolour separately. |
+| Change a color | Select a shape and use Slides' fill picker. Each path of the SVG is its own shape, so parts recolor separately. |
 | Resize | Drag a selection handle. The shapes are vectors, so edges stay sharp at any size. |
 | Work on one part | Shapes from one file arrive grouped. Double-click to reach a shape inside the group. In version 1.3.0 you can also hold <<Command>> and click it. See [[layers#direct-select]]. |
 | Change the outline | Double-click a shape and click **Edit Shape**. See [[edit-shape]]. |
@@ -166,7 +166,7 @@ The full list, with both columns, is in [[keyboard-shortcuts]].
 | `Monospace` | File names, addresses, SVG code and text you type. |
 | CAPITALS in a box | Keys. |
 
-Spelling follows the product: colour, centre.
+Spelling follows the product: color, center.
 
 ## Versions {#versions}
 
@@ -189,7 +189,7 @@ A procedure starts with a line that begins "To", followed by numbered steps. Do 
 
 Screen pictures show the extension's own interface running over a sample deck, the Vacay.com pitch deck. Numbered yellow markers on a figure match the numbered list under it.
 
-Figures labelled *Illustration* are frames from the release animations. They show the result on the slide and draw the toolbar in simplified form.
+Figures labeled *Illustration* are frames from the release animations. They show the result on the slide and draw the toolbar in simplified form.
 
 ## Knowledge Base articles {#kb}
 
@@ -197,7 +197,7 @@ Knowledge Base articles are numbered Q100101 and up. The first word of the title
 
 | Prefix | Kind of article |
 |---|---|
-| PRB | A problem and its cause. The behaviour may be by design. |
+| PRB | A problem and its cause. The behavior may be by design. |
 | FIX | A problem that a later version corrects. |
 | INFO | Background on how something behaves. |
 | HOWTO | A procedure. |
@@ -212,20 +212,20 @@ Knowledge Base articles are numbered Q100101 and up. The first word of the title
         desc="Insert SVG files into Google Slides with the SVG to Slides extension: drag and drop, click to place, several files at once, pasting SVG code, size and position.",
         applies=[AALL + ". Click to place: version 1.2.0 and later. Pasting SVG code: version 1.3.0 and later. Gradients and transparency: version 1.4.0."],
         summary="Drag one or more .svg files from your computer onto an open Google Slides tab, then click where they go. Every path lands as its own native shape. Paths from one file arrive as a group.",
-        keys=["inserting SVG files", "drag and drop", "Click to Place", "placement#size", "several files#several", "25 files#several", "pasting SVG code#paste-code", "SVG code, pasting#paste-code", "cancelling an insert#cancel", "size of inserted shapes#size"],
+        keys=["inserting SVG files", "drag and drop", "Click to Place", "placement#size", "several files#several", "25 files#several", "pasting SVG code#paste-code", "SVG code, pasting#paste-code", "canceling an insert#cancel", "size of inserted shapes#size"],
         body="""
 >> To insert an SVG file
 1. Open the presentation in Google Chrome.
 2. Drag the .svg file from a folder or the desktop onto the slide. A faint preview of the file follows the pointer, with a green plus badge and the label **Click to Place**.
-3. Click the point where the graphic should be centred.
+3. Click the point where the graphic should be centered.
 
 The shapes appear at that point, selected. Nothing needs pasting.
 
-@fig insert-click-to-place | A slide with a faint palm icon under the pointer, a green plus badge and a grey pill reading Click to Place | After the drop. The preview follows the pointer until you click.
+@fig insert-click-to-place | A slide with a faint palm icon under the pointer, a green plus badge and a gray pill reading Click to Place | After the drop. The preview follows the pointer until you click.
 
 ## Size and position {#size}
 
-The graphic is fitted to about a fifth of the slide and centred on the point you click. Resize it afterwards with Slides' selection handles.
+The graphic is fitted to about a fifth of the slide and centered on the point you click. Resize it afterwards with Slides' selection handles.
 
 From version 1.3.0 a graphic keeps all of its detail however small it lands, so it can be enlarged later without loss. See [[point-precision]].
 
@@ -239,7 +239,7 @@ If the drop holds more than 25 .svg files, nothing is inserted and a message say
 
 In version 1.3.0, SVG markup copied as text can be pasted onto the slide. Copy the code, click the slide and press <<Command+V>>. The same preview appears, and you click to place it.
 
-## Cancelling {#cancel}
+## Canceling {#cancel}
 
 Press <<Esc>> before you click. The preview disappears and nothing is inserted.
 
@@ -255,7 +255,7 @@ The extension hands the shapes to Slides the way a paste does. If Slides does no
 
 ## What converts {#converts}
 
-Paths, basic shapes, arcs, transforms and cut-outs convert. Strokes, including outline icon sets, become filled shapes. Since version 1.4.0 linear and radial gradients arrive as Slides gradients, and `opacity`, `fill-opacity` and `stroke-opacity` are kept. In earlier versions a gradient arrives as its first colour. Text, masks, patterns and filters do not convert in the extension. The full table is in [[svg-compatibility]].
+Paths, basic shapes, arcs, transforms and cut-outs convert. Strokes, including outline icon sets, become filled shapes. Since version 1.4.0 linear and radial gradients arrive as Slides gradients, and `opacity`, `fill-opacity` and `stroke-opacity` are kept. In earlier versions a gradient arrives as its first color. Text, masks, patterns and filters do not convert in the extension. The full table is in [[svg-compatibility]].
 """,
         see=["quick-start", "svg-compatibility", "web-uploader", "how-shapes-reach-the-slide", "kb/svg-becomes-a-flat-image", ("Guide: How to insert an SVG into Google Slides", "/guides/insert-svg-into-google-slides")],
     ),
@@ -265,7 +265,7 @@ Paths, basic shapes, arcs, transforms and cut-outs convert. Strokes, including o
         desc="The SVG to Slides toolbar in Google Slides: where it is, how to open it, and what each button does: Layers, Edit Shape, Pen, Align, Combine, Outline.",
         applies=[A13],
         summary="The toolbar sits at the left edge of the slide canvas. Closed, it is one round button. Click the button or press <<Option+\\>> to open it. It holds every tool the extension adds to Slides.",
-        keys=["toolbar", "svgslid.es button#closed", "opening the toolbar#closed", "hiding the toolbar#closed", "tooltips#tooltips", "dimmed buttons#dimmed", "pop-out menus#pop-outs", "stroke weight field#parts", "short screens#short"],
+        keys=["toolbar", "svgslid.es button#closed", "opening the toolbar#closed", "hiding the toolbar#closed", "tooltips#tooltips", "dimmed buttons#dimmed", "pop-out menus#pop-outs", "stroke weight field#parts", "short screens#short", "moving the toolbar#move", "dragging panels#move", "toolbar position#move"],
         howto=False,
         body="""
 ## The toolbar, closed {#closed}
@@ -276,7 +276,7 @@ The toolbar starts closed. Once you open or close it, the extension remembers th
 
 ## The toolbar, open {#parts}
 
-@fig toolbar-open | The open toolbar: a two-column strip of icon buttons at the left of the slide, with numbered markers | The toolbar when open, with the logo selected. Buttons that do not apply to the selection are dimmed. | 1=svgslid.es button. Closes the toolbar.; 2=**Layers**. Opens the [[layers|Layers panel]].; 3=**Edit Shape**. Opens the [[edit-shape|point editor]] on the selection.; 4=**Pen**. [[pen|Draws a new shape]].; 5=**Commands**. Opens the [[command-palette|command palette]].; 6=**Arrange**. Bring forward, send backward, front, back.; 7=**Align and distribute**. See [[align-distribute]].; 8=**Combine**. Union, subtract, intersect, exclude. See [[combine-shapes]].; 9=**Group**, **Ungroup** and **Mask image with shape**. See [[mask-image]].; 10=**Outline stroke** and **Outline text**. See [[outline-stroke-text]].; 11=**Fill colour** and **Stroke colour**.; 12=Stroke weight in pixels. Type a value. 0 means no stroke.; 13=**Stroke position** and **Stroke on / off**. See [[fill-stroke]].
+@fig toolbar-open | The open toolbar: a two-column strip of icon buttons at the left of the slide, with numbered markers | The toolbar when open, with the logo selected. Buttons that do not apply to the selection are dimmed. | 1=svgslid.es button. Closes the toolbar.; 2=**Layers**. Opens the [[layers|Layers panel]].; 3=**Edit Shape**. Opens the [[edit-shape|point editor]] on the selection.; 4=**Pen**. [[pen|Draws a new shape]].; 5=**Commands**. Opens the [[command-palette|command palette]].; 6=**Arrange**. Bring forward, send backward, front, back.; 7=**Align and distribute**. See [[align-distribute]].; 8=**Combine**. Union, subtract, intersect, exclude. See [[combine-shapes]].; 9=**Group**, **Ungroup** and **Mask image with shape**. See [[mask-image]].; 10=**Outline stroke** and **Outline text**. See [[outline-stroke-text]].; 11=**Fill color** and **Stroke color**.; 12=Stroke weight in pixels. Type a value. 0 means no stroke.; 13=**Stroke position** and **Stroke on / off**. See [[fill-stroke]].
 
 | Section | Buttons | Shortcuts |
 |---|---|---|
@@ -285,7 +285,7 @@ The toolbar starts closed. Once you open or close it, the extension remembers th
 | Combine | Union, Subtract, Intersect, Exclude | <<Option+Shift+U>>, <<Option+Shift+S>>, <<Option+Shift+I>>, <<Option+Shift+E>> |
 | Group | Group, Ungroup, Mask image with shape | <<Command+Option+G>>, <<Shift+Command+Option+G>>, <<Option+Shift+K>> |
 | Outline | Outline stroke, Outline text | <<Option+Command+O>>, <<Option+Command+T>> |
-| Paint | Fill colour, Stroke colour, weight, Stroke position, Stroke on / off | <<Option+Shift+F>>, <<Option+Shift+L>>, <<Option+Shift+[>> and <<Option+Shift+]>>, <<Option+Shift+/>> |
+| Paint | Fill color, Stroke color, weight, Stroke position, Stroke corners and ends (version 1.4.2), Stroke on / off | <<Option+Shift+F>>, <<Option+Shift+L>>, <<Option+Shift+[>> and <<Option+Shift+]>>, <<Option+Shift+/>> |
 
 ## Tooltips {#tooltips}
 
@@ -295,9 +295,23 @@ Point at any button, pop-out item or field to see its name and shortcut.
 
 ## Pop-out menus {#pop-outs}
 
-Buttons with a small mark in the corner open a row of commands beside the toolbar. Arrange, Align and distribute, and Stroke position work this way.
+Buttons with a small mark in the corner open a row of commands beside the toolbar. Arrange, Align and distribute, Stroke position, and Stroke corners and ends work this way.
 
-@fig align-flyout | The Align and distribute button open, showing eight align and distribute buttons in a row, with a tooltip on Align centres horizontally | The Align and distribute pop-out, with three objects selected.
+@fig align-flyout | The Align and distribute button open, showing eight align and distribute buttons in a row, with a tooltip on Align centers horizontally | The Align and distribute pop-out, with three objects selected.
+
+## Moving the toolbar and panels {#move}
+
+In version 1.4.2 and later, every window the extension shows can be dragged out of the way: the toolbar, the Layers panel, the color panel, the pop-out menus, the command palette, the bars that appear while you edit, and the cards.
+
+| To | Do this |
+|---|---|
+| Move a window | Drag an empty part of it, such as its title or margin. On the toolbar, drag the short bar at the top. |
+| Move it from anywhere on it | Hold <<Option>> and drag, even from a button. |
+| Put it back | Double-click an empty part of it. |
+
+Buttons, fields, sliders and swatches work as before. Dragging inside the color square picks a color and does not move the panel. A window cannot be dragged fully off the screen, and it stays on screen when the browser window gets smaller.
+
+The extension remembers where you put the toolbar and the Layers panel, on this computer. Other windows open in their usual place each time. See [[permissions-privacy#storage]].
 
 ## Dimmed buttons {#dimmed}
 
@@ -359,8 +373,8 @@ In version 1.3.0 a box surrounds the selection inside the editor. Dragging it tr
 
 | Drag | Result |
 |---|---|
-| A corner | Scale. <<Shift>> keeps the proportions. <<Option>> scales from the centre. |
-| An edge | Stretch in one direction. <<Option>> stretches from the centre. |
+| A corner | Scale. <<Shift>> keeps the proportions. <<Option>> scales from the center. |
+| An edge | Stretch in one direction. <<Option>> stretches from the center. |
 | <<Command>> + an edge | Skew. <<Shift>> snaps to 15°. |
 | <<Command>> + a corner, or just outside a corner | Rotate. <<Shift>> snaps to 15°. |
 
@@ -474,17 +488,17 @@ The pen draws point by point. There is no freehand mode.
     dict(
         slug="snapping", book="guide", kind="Reference", nav="Snapping",
         title="Snapping",
-        desc="Snapping in the SVG to Slides editor: snap pen points and dragged points to other points, slide edges and centre, whole pixels, or a grid of any size in Google Slides.",
+        desc="Snapping in the SVG to Slides editor: snap pen points and dragged points to other points, slide edges and center, whole pixels, or a grid of any size in Google Slides.",
         applies=[A13],
-        summary="Snapping pulls pen points and dragged points onto other points, the slide's edges and centre, whole pixels, or a grid. The magnet button in the editor's toolbar sets it. Points and pixels are on to start.",
+        summary="Snapping pulls pen points and dragged points onto other points, the slide's edges and center, whole pixels, or a grid. The magnet button in the editor's toolbar sets it. Points and pixels are on to start.",
         keys=["snapping", "grid#grid", "grid size#grid", "magnet button", "guides, pink#points", "pixels, snapping to#pixels", "snapping, turning off for one move#override"],
         howto=False,
         body="""
-@fig snapping-menu | The Snapping pop-out beside the editor toolbar with three toggle buttons and a grid size field reading 10 px | The Snapping pop-out. | 1=**Snap to points**, the lines through them, and the slide's edges and centre.; 2=**Snap to whole pixels**.; 3=**Snap to the grid**. Turning it on shows the grid.; 4=Grid size in pixels.
+@fig snapping-menu | The Snapping pop-out beside the editor toolbar with three toggle buttons and a grid size field reading 10 px | The Snapping pop-out. | 1=**Snap to points**, the lines through them, and the slide's edges and center.; 2=**Snap to whole pixels**.; 3=**Snap to the grid**. Turning it on shows the grid.; 4=Grid size in pixels.
 
 ## Snap to points {#points}
 
-A point being placed or dragged snaps to other points, to the horizontal and vertical lines through them, and to the slide's edges and centre. Pink guides and a pink cross show what caught it. A point wins over the grid and pixels when it is within 6 screen pixels.
+A point being placed or dragged snaps to other points, to the horizontal and vertical lines through them, and to the slide's edges and center. Pink guides and a pink cross show what caught it. A point wins over the grid and pixels when it is within 6 screen pixels.
 
 ## Snap to whole pixels {#pixels}
 
@@ -554,15 +568,15 @@ The mask and the outline shape stay where they are. Only the picture moves. The 
 
 ## Changing the outline afterwards {#editing}
 
-Select the masked picture inside the group (click the group, then click the picture) and open it in [[edit-shape]]. The picture holds still while the outline changes. The editor draws the shape grey while you edit, and the picture returns when you click **Done**.
+Select the masked picture inside the group (click the group, then click the picture) and open it in [[edit-shape]]. The picture holds still while the outline changes. The editor draws the shape gray while you edit, and the picture returns when you click **Done**.
 
 The outline shape on top is a separate object. It does not follow the edit. Reshape it the same way, or delete it.
 
-## Colour on a mask group {#colour}
+## Color on a mask group {#color}
 
 | Action | Result |
 |---|---|
-| Stroke colour or weight on the group | Applied to the shape. The picture is left alone. |
+| Stroke color or weight on the group | Applied to the shape. The picture is left alone. |
 | Fill on the group | Refused, because a fill would cover the picture. Select the shape inside the group to fill it on its own. |
 
 ## Requirements and limits {#limits}
@@ -623,14 +637,14 @@ The same four buttons are on the editor's toolbar. There they act on the shapes 
         desc="Align and distribute objects in Google Slides instantly with SVG to Slides, including aligning a single image to the slide's left, right, top or bottom edge.",
         applies=[A13],
         summary="The align and distribute commands move objects in one step, straight to the result, and leave images intact. One object on its own, an image included, aligns to the slide's edges.",
-        keys=["aligning", "distributing", "align to slide edge#single", "single object, aligning#single", "image, aligning#single", "centre on page#single"],
+        keys=["aligning", "distributing", "align to slide edge#single", "single object, aligning#single", "image, aligning#single", "center on page#single"],
         body="""
 ## Commands {#commands}
 
 | Command | Shortcut | Needs |
 |---|---|---|
 | Align left | <<Option+A>> | One object or more |
-| Align centres horizontally | <<Option+H>> | One object or more |
+| Align centers horizontally | <<Option+H>> | One object or more |
 | Align right | <<Option+D>> | One object or more |
 | Align top | <<Option+W>> | One object or more |
 | Align middles vertically | <<Option+V>> | One object or more |
@@ -642,13 +656,13 @@ The same four buttons are on the editor's toolbar. There they act on the shapes 
 1. Select the objects.
 2. Click **Align and distribute** on the toolbar and choose a command, or press its shortcut.
 
-@fig align-flyout | The Align and distribute pop-out with eight buttons and a tooltip reading Align centres horizontally, Option H | The pop-out, with a title, a date and a logo selected.
+@fig align-flyout | The Align and distribute pop-out with eight buttons and a tooltip reading Align centers horizontally, Option H | The pop-out, with a title, a date and a logo selected.
 
 With two or more objects selected, the objects align to each other.
 
 ## One object aligns to the slide {#single}
 
-With one object selected, the align commands use the slide. Left, right, top and bottom move the object to that edge of the slide. Centre and middle centre it on the page.
+With one object selected, the align commands use the slide. Left, right, top and bottom move the object to that edge of the slide. Center and middle center it on the page.
 
 This works for images. The extension places a 1 pixel helper at the corner of the slide it needs, runs Slides' own Align, and removes the helper, all in one undo step. Nothing extra is left in the presentation.
 
@@ -669,7 +683,7 @@ The extension runs Slides' own Align, Distribute and Center on page commands beh
         keys=["Layers panel", "layers", "renaming a layer#actions", "hiding an object#hide", "eye#hide", "restacking#actions", "groups in Layers#actions", "small objects#small", "direct select#direct-select", "COMMAND-click#direct-select", "selecting inside a group#direct-select"],
         howto=False,
         body="""
-@fig layers-panel | The Layers panel docked at the left of Google Slides, listing two text layers, a group named Vacay logo with two shapes inside, an image named Beach photo, and two greyed theme objects marked M | The Layers panel on the cover slide of the sample deck. | 1=Close. Slides' filmstrip returns.; 2=A text layer. It is named by its words until you rename it.; 3=A group. The arrow folds it open and closed.; 4=The objects inside the group.; 5=The eye hides an object in your view.; 6=A theme object, greyed and marked **M**. See [[theme-objects]].; 7=The **Layers** button on the toolbar.; 8=A reminder of the rules.
+@fig layers-panel | The Layers panel docked at the left of Google Slides, listing two text layers, a group named Vacay logo with two shapes inside, an image named Beach photo, and two grayed theme objects marked M | The Layers panel on the cover slide of the sample deck. | 1=Close. Slides' filmstrip returns.; 2=A text layer. It is named by its words until you rename it.; 3=A group. The arrow folds it open and closed.; 4=The objects inside the group.; 5=The eye hides an object in your view.; 6=A theme object, grayed and marked **M**. See [[theme-objects]].; 7=The **Layers** button on the toolbar.; 8=A reminder of the rules.
 
 The panel docks over Slides' filmstrip and shows the slide you have open. Close the panel to get the filmstrip back.
 
@@ -700,14 +714,14 @@ Hold <<Command>> and click an object on the slide to select the innermost object
 
 Layer names are kept on the computer you used. They are not saved in the presentation and do not appear for other people or on another computer. Hiding is not kept at all: it applies to the page you have open. See [[kb/layer-names-missing]].
 """,
-        see=["theme-objects", "toolbar", "align-distribute", "kb/layer-names-missing", "kb/object-greyed-with-m"],
+        see=["theme-objects", "toolbar", "align-distribute", "kb/layer-names-missing", "kb/object-grayed-with-m"],
     ),
     dict(
         slug="theme-objects", book="guide", kind="Reference", nav="Theme objects",
         title="Theme objects and the theme builder",
         desc="Why some objects on a Google Slides slide cannot be selected: they belong to the layout or master. How SVG to Slides marks theme objects and opens the theme builder on them.",
         applies=[A13],
-        summary="Objects that come from the slide's layout or master are drawn on the slide but cannot be changed there. The Layers panel greys them and marks them **M**. A second click opens Slides' theme builder on the layout or master that holds the object.",
+        summary="Objects that come from the slide's layout or master are drawn on the slide but cannot be changed there. The Layers panel grays them and marks them **M**. A second click opens Slides' theme builder on the layout or master that holds the object.",
         keys=["theme objects", "theme builder", "master", "layout", "M badge", "objects that cannot be selected"],
         body="""
 ## What a theme object is {#what}
@@ -716,7 +730,7 @@ A logo in the corner of every slide, a footer line, a background shape: these us
 
 ## How they are marked {#marked}
 
-In the [[layers|Layers panel]], theme objects are listed at the bottom, greyed, with an **M** badge. With <<Command>> held over the slide, a theme object gets a dashed amber outline in place of the blue one.
+In the [[layers|Layers panel]], theme objects are listed at the bottom, grayed, with an **M** badge. With <<Command>> held over the slide, a theme object gets a dashed amber outline in place of the blue one.
 
 >> To edit a theme object
 1. Click its row in the Layers panel. A message explains that the object belongs to the theme, and the row turns amber.
@@ -732,7 +746,7 @@ A <<Command>>-click on a theme object on the slide follows the same two steps.
 
 !!! Note: A change made in the theme builder affects every slide that uses that layout or master.
 """,
-        see=["layers", "kb/object-greyed-with-m", "keyboard-shortcuts#anytime"],
+        see=["layers", "kb/object-grayed-with-m", "keyboard-shortcuts#anytime"],
     ),
     dict(
         slug="outline-stroke-text", book="guide", kind="How to", nav="Outlining strokes and text",
@@ -748,7 +762,7 @@ A <<Command>>-click on a theme object on the slide follows the same two steps.
 1. Select a shape or line that has a stroke.
 2. Press <<Option+Command+O>>, or click **Outline stroke** on the toolbar.
 
-The stroke becomes a filled shape in the stroke's colour, as wide as the stroke was. A shape that had both a fill and a stroke becomes two shapes: the fill, and the outline that was its stroke. Use it when a border has to be reshaped, combined or used as a mask like any other shape.
+The stroke becomes a filled shape in the stroke's color, as wide as the stroke was. A shape that had both a fill and a stroke becomes two shapes: the fill, and the outline that was its stroke. Use it when a border has to be reshaped, combined or used as a mask like any other shape.
 
 ## Outline text {#text}
 
@@ -778,9 +792,9 @@ If no source works, the extension reports that it could not get the font. See [[
 
 ## Stroke position {#position}
 
-**Stroke position** on the toolbar sets whether a closed shape's stroke sits inside the outline, centred on it, or outside it. Slides always centres a stroke, so the extension moves the outline by half the stroke weight to get the other two.
+**Stroke position** on the toolbar sets whether a closed shape's stroke sits inside the outline, centered on it, or outside it. Slides always centers a stroke, so the extension moves the outline by half the stroke weight to get the other two.
 
-The extension remembers the original outline on this computer, so **Centre stroke** returns to it.
+The extension remembers the original outline on this computer, so **Center stroke** returns to it.
 
 ## Limits {#limits}
 
@@ -791,85 +805,85 @@ The extension remembers the original outline on this computer, so **Centre strok
         see=["fill-stroke", "combine-shapes", "mask-image", "kb/outline-text-font", "permissions-privacy#network"],
     ),
     dict(
-        slug="fill-stroke", book="guide", kind="Reference", nav="Colour, gradients and stroke",
-        title="Colour, gradients, stroke and exact values",
-        desc="The SVG to Slides colour panel for Google Slides: fill and stroke colour with opacity, gradients, text colour, replacing a colour across a deck, stroke weight.",
-        applies=[A13 + ". The colour panel, gradients, text colour, Replace a colour and live preview: version 1.4.0."],
-        summary="The Paint section of the toolbar opens a colour panel for the fill or the stroke of the selection, with opacity, an eyedropper and a gradient builder. With text highlighted it sets the colour of those words. With nothing selected it replaces one colour across the slide or the whole presentation. The slide shows each change while you pick.",
-        keys=["fill colour", "stroke colour", "colour panel#panel", "colour picker#panel", "opacity#panel", "eyedropper#panel", "hex colour#panel", "gradients#gradients", "linear gradient#gradients", "radial gradient#gradients", "gradient stops#gradients", "text colour#text", "Replace a colour#replace", "All slides#replace", "live preview#preview", "stroke weight#weight", "stroke on / off#weight", "scrubbing a number#scrub", "rotate shortcuts#transform", "resize shortcuts#transform"],
+        slug="fill-stroke", book="guide", kind="Reference", nav="Color, gradients and stroke",
+        title="Color, gradients, stroke and exact values",
+        desc="The SVG to Slides color panel for Google Slides: fill and stroke color with opacity, gradients, text color, replacing a color across a deck, stroke weight.",
+        applies=[A13 + ". The color panel, gradients, text color, Replace a color and live preview: version 1.4.0."],
+        summary="The Paint section of the toolbar opens a color panel for the fill or the stroke of the selection, with opacity, an eyedropper and a gradient builder. With text highlighted it sets the color of those words. With nothing selected it replaces one color across the slide or the whole presentation. The slide shows each change while you pick.",
+        keys=["fill color", "stroke color", "stroke corners#corners", "sharp corners#corners", "line ends#corners", "line caps#corners", "line joins#corners", "color panel#panel", "color picker#panel", "opacity#panel", "eyedropper#panel", "hex color#panel", "gradients#gradients", "linear gradient#gradients", "radial gradient#gradients", "gradient stops#gradients", "text color#text", "Replace a color#replace", "All slides#replace", "live preview#preview", "stroke weight#weight", "stroke on / off#weight", "scrubbing a number#scrub", "rotate shortcuts#transform", "resize shortcuts#transform"],
         howto=False,
         body="""
-## The colour panel {#panel}
+## The color panel {#panel}
 
 | Command | Shortcut | What happens |
 |---|---|---|
-| **Fill colour** | <<Option+Shift+F>> | Opens the colour panel on the fill of the selection. |
-| **Stroke colour** | <<Option+Shift+L>> | Opens the colour panel on the stroke of the selection. |
+| **Fill color** | <<Option+Shift+F>> | Opens the color panel on the fill of the selection. |
+| **Stroke color** | <<Option+Shift+L>> | Opens the color panel on the stroke of the selection. |
 
-The bar under each button shows the current colour of the selection.
+The bar under each button shows the current color of the selection.
 
 | Part of the panel | What it does |
 |---|---|
 | **Solid**, **Linear**, **Radial**, **None** | The kind of fill or stroke. **None** removes it. |
-| The square | Sets how strong and how bright the colour is. Drag in it. |
+| The square | Sets how strong and how bright the color is. Drag in it. |
 | The rainbow bar | Sets the hue. |
 | The second bar, and the **%** field | Set the opacity. |
-| The eyedropper | Picks a colour from anywhere on the screen. |
-| **Hex** | Takes a colour typed as 3, 6 or 8 hex digits. Eight digits include the opacity. |
-| **On this slide** | The colours the open slide already uses. Click one to take it. |
-| **Recent** | The colours you used last. They are kept on this computer. |
+| The eyedropper | Picks a color from anywhere on the screen. |
+| **Hex** | Takes a color typed as 3, 6 or 8 hex digits. Eight digits include the opacity. |
+| **On this slide** | The colors the open slide already uses. Click one to take it. |
+| **Recent** | The colors you used last. They are kept on this computer. |
 | The cross and the tick | The cross puts the slide back as it was. The tick keeps the change. <<Enter>> is the tick and <<Esc>> is the cross. |
 
-@fig colour-panel | The colour panel open beside the toolbar on a slide. It has a title, Solid, Linear, Radial and None tabs, a colour square, hue and opacity bars, Hex and percent fields, swatches of the slide's colours, and a cross and a tick. The selected card on the slide shows the colour being picked. | The colour panel on a fill. The card on the slide already shows the colour in the panel. *Illustration.*
+@fig color-panel | The color panel open beside the toolbar on a slide. It has a title, Solid, Linear, Radial and None tabs, a color square, hue and opacity bars, Hex and percent fields, swatches of the slide's colors, and a cross and a tick. The selected card on the slide shows the color being picked. | The color panel on a fill. The card on the slide already shows the color in the panel. *Illustration.*
 
 The panel places itself beside the toolbar and stays inside the window.
 
-!!! Note: In version 1.3.0 the two buttons open Slides' own fill and border colour menus. Those menus are still there in Slides' toolbar and can be used at any time.
+!!! Note: In version 1.3.0 the two buttons open Slides' own fill and border color menus. Those menus are still there in Slides' toolbar and can be used at any time.
 
 ## Gradients {#gradients}
 
 >> To fill a shape with a gradient
 1. Select the shape and press <<Option+Shift+F>>.
-2. Click **Linear** or **Radial**. The shape takes a gradient that starts from its current colour.
-3. Click a stop on the bar to select it, then set its colour in the square or the **Hex** field. Click an empty part of the bar to add a stop. Drag a stop along the bar to move it. **Remove stop** deletes the selected stop, and **Reverse** swaps the order.
+2. Click **Linear** or **Radial**. The shape takes a gradient that starts from its current color.
+3. Click a stop on the bar to select it, then set its color in the square or the **Hex** field. Click an empty part of the bar to add a stop. Drag a stop along the bar to move it. **Remove stop** deletes the selected stop, and **Reverse** swaps the order.
 4. For a linear gradient, turn the dial or type an angle. For a radial gradient, choose where it starts: the middle or a corner.
 5. Click the tick.
 
-@fig gradient-builder | The colour panel in Linear mode. Under the tabs is a gradient bar with three stops, a Stop percent field, Remove stop and Reverse buttons, an angle dial with a degrees field, and buttons for 0, 45, 90 and 180 degrees. The card on the slide is filled with the gradient. | The gradient builder with three stops. *Illustration.*
+@fig gradient-builder | The color panel in Linear mode. Under the tabs is a gradient bar with three stops, a Stop percent field, Remove stop and Reverse buttons, an angle dial with a degrees field, and buttons for 0, 45, 90 and 180 degrees. The card on the slide is filled with the gradient. | The gradient builder with three stops. *Illustration.*
 
 The result is a gradient of Slides' own kind. It can be edited later in this panel or in Slides' own fill menu.
 
 !!! Note: Slides does not keep a separate opacity for each stop. The opacity applies to the whole fill.
 
-## Text colour {#text}
+## Text color {#text}
 
-With a stretch of text highlighted in a text box, **Fill colour** opens the panel as **Text colour**. The colour applies to the highlighted words only, and the highlight stays. Text takes a solid colour, with no opacity.
+With a stretch of text highlighted in a text box, **Fill color** opens the panel as **Text color**. The color applies to the highlighted words only, and the highlight stays. Text takes a solid color, with no opacity.
 
-## Replacing a colour {#replace}
+## Replacing a color {#replace}
 
->> To change one colour everywhere it is used
+>> To change one color everywhere it is used
 1. Click an empty part of the slide so that nothing is selected.
-2. Press <<Option+Shift+F>>. The panel opens as **Replace a colour**.
-3. Click the colour to change in the list, or pick it from the slide with the eyedropper.
-4. Set the new colour. The slide shows it in every place the old colour is used.
-5. To change it on every slide, tick **All slides**. The list then shows the colours of the whole presentation.
+2. Press <<Option+Shift+F>>. The panel opens as **Replace a color**.
+3. Click the color to change in the list, or pick it from the slide with the eyedropper.
+4. Set the new color. The slide shows it in every place the old color is used.
+5. To change it on every slide, tick **All slides**. The list then shows the colors of the whole presentation.
 6. Click the tick.
 
 Fills, strokes, gradient stops and text are changed, inside groups too. A run across all slides shows a progress bar and is undone with one press of <<Command+Z>>.
 
-@fig replace-colour | The panel titled Replace a colour, with the old colour and the new colour as two chips joined by an arrow, an All slides box, and the slide's colours listed. The card on the slide shows the new colour. | Replace a colour. The old and the new colour are at the top of the panel. *Illustration.*
+@fig replace-color | The panel titled Replace a color, with the old color and the new color as two chips joined by an arrow, an All slides box, and the slide's colors listed. The card on the slide shows the new color. | Replace a color. The old and the new color are at the top of the panel. *Illustration.*
 
-!!! Note: The colours of other slides are read from the filmstrip. In a long presentation, slides far down the filmstrip may not be listed until you scroll to them.
+!!! Note: The colors of other slides are read from the filmstrip. In a long presentation, slides far down the filmstrip may not be listed until you scroll to them.
 
 ## Live preview {#preview}
 
-While the panel is open, the slide shows the colour, opacity, gradient or text colour in hand, and the stroke weight as you type or drag it. Nothing is changed in the presentation until you click the tick. The cross puts the slide back.
+While the panel is open, the slide shows the color, opacity, gradient or text color in hand, and the stroke weight as you type or drag it. Nothing is changed in the presentation until you click the tick. The cross puts the slide back.
 
-## How a colour change is applied {#applied}
+## How a color change is applied {#applied}
 
 | Change | How it is made | What is kept |
 |---|---|---|
-| Solid colour, fill opacity, text colour | Through Slides' own custom colour dialog. | The object, with its animation and link. |
+| Solid color, fill opacity, text color | Through Slides' own custom color dialog. | The object, with its animation and link. |
 | None | Through Slides' own **Transparent**. | The object, with its animation and link. |
 | Gradient, or a stroke with opacity | Through Slides' paint format, from a temporary copy that is removed again. | The object, with its animation and link. |
 | Gradient on an object whose text has more than one style | The object is replaced. | The text styles. Animations and links on the object are not kept, and the extension says so. |
@@ -884,7 +898,27 @@ Each of these is one undo step. See [[undo-redo]].
 | Thinner stroke | <<Option+Shift+[>> | Steps down through Slides' weights: 24, 16, 12, 8, 4, 3, 2, 1 pixels. |
 | Thicker stroke | <<Option+Shift+]>> | Steps up through the same weights. |
 | **Stroke on / off** | <<Option+Shift+/>> | Removes the stroke or puts it back. |
-| **Stroke position** | | Inside, centre or outside. See [[outline-stroke-text#position]]. |
+| **Stroke position** | | Inside, center or outside. See [[outline-stroke-text#position]]. |
+| **Stroke corners and ends** | | Sharp, round or beveled corners, and flat, round or square ends. See [[fill-stroke#corners]]. |
+
+## Corners and line ends {#corners}
+
+Slides draws every stroke with slightly rounded corners, which shows when you zoom in, and has no setting to change it. In version 1.4.2 and later, **Stroke corners and ends** on the toolbar sets them:
+
+| Command | What it does |
+|---|---|
+| **Sharp corners** | Square, mitered corners. |
+| **Round corners** | Rounded corners, as Slides draws them by default. |
+| **Beveled corners** | Corners cut off flat. |
+| **Flat ends** | The stroke stops at the line's last point. |
+| **Round ends** | Half a circle beyond each end. |
+| **Square ends** | Half the stroke weight beyond each end, square. |
+
+Line ends matter only on open lines. The commands work on the extension's shapes and on Slides' own shapes and lines.
+
+Shapes the extension makes get sharp corners: shapes drawn with the [[pen]] and shapes saved from [[edit-shape|Edit Shape]]. A shape that already has a corner style keeps it. Slides keeps the setting, through reloads and its own border menus.
+
+!!! Note: A corner or end command replaces the object, so its animation and link are not kept. **Stroke on / off** keeps the object and leaves its corners as they were.
 
 ## Changing a number by dragging {#scrub}
 
@@ -931,7 +965,7 @@ Commands that need a selection are dimmed while nothing is selected. The Pen, th
     dict(
         slug="undo-redo", book="guide", kind="Reference", nav="Undo and redo",
         title="Undo and redo",
-        desc="How undo works with SVG to Slides: one press of Command+Z undoes a combine, outline, mask, colour change or a whole Edit Shape session.",
+        desc="How undo works with SVG to Slides: one press of Command+Z undoes a combine, outline, mask, color change or a whole Edit Shape session.",
         applies=[A13],
         summary="One press of <<Command+Z>> undoes a whole change made by the extension, even when the change took several steps inside Slides. <<Shift+Command+Z>> or <<Command+Y>> redoes it in one press.",
         keys=["undo", "redo", "one-step undo", "COMMAND+Z"],
@@ -943,8 +977,8 @@ Commands that need a selection are dimmed while nothing is selected. The Pen, th
 - Mask image with shape.
 - Outline stroke, Outline text and Restore outlined text.
 - Stroke position, a typed stroke weight, Thinner stroke and Thicker stroke.
-- A colour, opacity or gradient set in the colour panel, and text colour.
-- Replace a colour, on one slide or across all slides.
+- A color, opacity or gradient set in the color panel, and text color.
+- Replace a color, on one slide or across all slides.
 - Moving the picture under its mask.
 - Restacking in the Layers panel.
 - Aligning one object to a slide edge.
@@ -984,7 +1018,7 @@ Inside the editor, <<Command+Z>> undoes one edit at a time: one moved point, one
         body="""
 ## How it works {#how}
 
-Double-click the object. Slides does what it always does: it starts text editing or steps into the group. The **Edit Shape** button also appears, with a note of the cost in grey beside it, for example "text becomes outlines". Click the button to convert the object and open the editor.
+Double-click the object. Slides does what it always does: it starts text editing or steps into the group. The **Edit Shape** button also appears, with a note of the cost in gray beside it, for example "text becomes outlines". Click the button to convert the object and open the editor.
 
 The result looks the same as the original. It is a drawing made of custom shapes and is no longer the original preset, line or WordArt.
 
@@ -993,7 +1027,7 @@ The result looks the same as the original. It is a drawing made of custom shapes
 | Object | After conversion | What is lost |
 |---|---|---|
 | A shape-menu shape with one outline: arrow, callout, star, rounded rectangle | One shape | Adjustment handles, the small yellow diamonds. |
-| A shaded shape: cube, can | A group. A cube becomes 4 shapes, a can 3. | Automatic shading. The shades are kept as flat colours. |
+| A shaded shape: cube, can | A group. A cube becomes 4 shapes, a can 3. | Automatic shading. The shades are kept as flat colors. |
 | A line or connector with ends | A group: the stroke and each arrowhead | Connection points. Arrowheads become separate shapes. |
 | A shape with text in it | One shape, text kept | |
 | A text box | One shape with no fill and no stroke, text kept | |
@@ -1047,7 +1081,7 @@ The copy belongs to your account and does not expire.
 | | Web Uploader | Chrome extension |
 |---|---|---|
 | Where the result goes | A new file, one slide per SVG | The slide you have open |
-| Gradients | Kept as gradients | Kept as gradients since version 1.4.0. First colour only before that |
+| Gradients | Kept as gradients | Kept as gradients since version 1.4.0. First color only before that |
 | SVG text | Outlined into shapes. Not editable as text. | Not converted |
 | Line icons that set the stroke on the whole SVG | Converted. Strokes become filled outline shapes. | Converted since version 1.3.1. Strokes become filled outline shapes. |
 | Transparency | Lost | Kept since version 1.4.0 |
@@ -1082,7 +1116,7 @@ Uploaded SVG files are held only while the request runs and are deleted when it 
 ## Good to know {#notes}
 
 - Select more than one file and they land side by side on the current slide.
-- A gradient comes through as its first colour. For full gradients use the [[web-uploader]].
+- A gradient comes through as its first color. For full gradients use the [[web-uploader]].
 - The add-on is installed from the Google Workspace Marketplace: [svgslid.es/addon](/addon).
 
 ## What the add-on can access {#access}

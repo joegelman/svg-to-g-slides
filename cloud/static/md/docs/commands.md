@@ -23,10 +23,10 @@ Every command the toolbar and the command palette offer, by group, with what eac
 | Command | What it does | Needs selected | Shortcut (Mac) |
 |---|---|---|---|
 | Align left | Aligns left edges. One object: to the slide's left edge. | One object or more | Option+A |
-| Align centres horizontally | Aligns centres on a vertical line. One object: centres it on the page. | One object or more | Option+H |
+| Align centers horizontally | Aligns centers on a vertical line. One object: centers it on the page. | One object or more | Option+H |
 | Align right | Aligns right edges. One object: to the slide's right edge. | One object or more | Option+D |
 | Align top | Aligns top edges. One object: to the slide's top edge. | One object or more | Option+W |
-| Align middles vertically | Aligns middles on a horizontal line. One object: centres it on the page. | One object or more | Option+V |
+| Align middles vertically | Aligns middles on a horizontal line. One object: centers it on the page. | One object or more | Option+V |
 | Align bottom | Aligns bottom edges. One object: to the slide's bottom edge. | One object or more | Option+S |
 | Distribute horizontal spacing | Evens out the horizontal gaps. | Three objects or more | Option+Shift+H |
 | Distribute vertical spacing | Evens out the vertical gaps. | Three objects or more | Option+Shift+V |
@@ -60,14 +60,20 @@ Every command the toolbar and the command palette offer, by group, with what eac
 
 | Command | What it does | Needs selected | Shortcut (Mac) |
 |---|---|---|---|
-| Fill colour | Opens the colour panel on the fill. With text highlighted, sets the text colour. With nothing selected, opens Replace a colour. | A shape, highlighted text, or nothing | Option+Shift+F |
-| Stroke colour | Opens the colour panel on the stroke. | A shape or line | Option+Shift+L |
+| Fill color | Opens the color panel on the fill. With text highlighted, sets the text color. With nothing selected, opens Replace a color. | A shape, highlighted text, or nothing | Option+Shift+F |
+| Stroke color | Opens the color panel on the stroke. | A shape or line | Option+Shift+L |
 | Stroke on / off | Removes the stroke or puts it back. | A shape or line | Option+Shift+/ |
 | Thinner stroke | Steps the stroke weight down. | A shape or line | Option+Shift+[ |
 | Thicker stroke | Steps the stroke weight up. | A shape or line | Option+Shift+] |
-| Centre stroke | Puts the stroke back on the outline. | A closed shape with a stroke |  |
+| Center stroke | Puts the stroke back on the outline. | A closed shape with a stroke |  |
 | Inside stroke | Moves the stroke inside the outline. | A closed shape with a stroke |  |
 | Outside stroke | Moves the stroke outside the outline. | A closed shape with a stroke |  |
+| Sharp corners | Draws the stroke's corners square (mitered). Version 1.4.2. | A shape or line with a stroke |  |
+| Round corners | Draws the stroke's corners rounded, as Slides does by default. Version 1.4.2. | A shape or line with a stroke |  |
+| Beveled corners | Cuts the stroke's corners flat. Version 1.4.2. | A shape or line with a stroke |  |
+| Flat ends | Ends an open line's stroke flat at its last point. Version 1.4.2. | A line or open shape with a stroke |  |
+| Round ends | Rounds the ends of an open line's stroke. Version 1.4.2. | A line or open shape with a stroke |  |
+| Square ends | Extends the ends of an open line's stroke by half its weight, square. Version 1.4.2. | A line or open shape with a stroke |  |
 
 ## Arrange, rotate and resize
 

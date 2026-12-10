@@ -127,7 +127,7 @@ post(
     title="Google Apps Script for GTM: 5 Scripts Product Marketers Can Run This Week (Part 1)",
     h1="Launch work is the same five chores on repeat. Script them.",
     dek="Five short scripts turn a sheet into a launch control panel: a copy-length formula, one deck per account, follow-up drafts, a Monday digest and a change log. Slides, code and a cheat sheet included.",
-    desc="A practical Google Apps Script guide for product marketing and GTM teams: custom menus, a copy-length formula, personalised decks from a template, Gmail drafts from a sheet, time triggers and onEdit. Embedded slides, copyable code and a two-page cheat sheet.",
+    desc="A practical Google Apps Script guide for product marketing and GTM teams: custom menus, a copy-length formula, personalized decks from a template, Gmail drafts from a sheet, time triggers and onEdit. Embedded slides, copyable code and a two-page cheat sheet.",
     hero=("hero-appscript-1", "Apps Script code that builds one Google Slides deck per account from a template"),
     og="og-appscript-1.png",
     tldr=[

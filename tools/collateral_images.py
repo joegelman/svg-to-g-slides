@@ -160,7 +160,7 @@ def gemini_panel(done=True):
 <div class="ch"><em>Label</em><span><s>plans include SSO*</s> &rarr; <b>plans include SSO</b></span></div>
 <div class="btnrow" style="margin-top:12px"><span class="gbtn">Undo</span><span class="gbtn">Version history</span></div></div>""" if done else ""
     return f"""<div class="side"><div class="sh"><span class="star"></span>Gemini<span class="x">&times;</span></div><div class="bd">
-<div class="bub">Update this presentation from the Line column of <span class="chip">@01 Messaging sheet</span>. Use the wording exactly. Keep every layout, font, colour and image as it is. Do not add or delete pages.</div>
+<div class="bub">Update this presentation from the Line column of <span class="chip">@01 Messaging sheet</span>. Use the wording exactly. Keep every layout, font, color and image as it is. Do not add or delete pages.</div>
 {summary}</div><div class="ask">Ask Gemini<span class="sp"></span>&#x27A4;</div></div>"""
 
 
@@ -255,7 +255,7 @@ def pagesetup():
 <div style="display:flex;gap:8px;align-items:center;margin-top:12px"><div class="fld" style="width:64px">8.5</div>&times;<div class="fld" style="width:64px">11</div>
 <div class="fld" style="flex:1"><span>Inches</span><span>&#9662;</span></div></div>
 <div class="btnrow" style="justify-content:flex-end;margin-top:22px"><span class="gbtn">Cancel</span><span class="gbtn p">Apply</span></div></div>
-<div class="note" style="left:50%;top:372px;margin-left:-250px">File &rsaquo; Page setup &rsaquo; Custom. Units: inches, centimetres, points or pixels.</div>"""
+<div class="note" style="left:50%;top:372px;margin-left:-250px">File &rsaquo; Page setup &rsaquo; Custom. Units: inches, centimeters, points or pixels.</div>"""
     return slides_win(stage, on="File", title="Untitled presentation", extra=dlg)
 
 
@@ -271,7 +271,7 @@ def bleed():
 <div style="flex:1"><div class="cap">Print one-pager, US Letter</div>
 <div class="h" style="font-size:26px;margin:8px 0 18px">Canvas 8.75 &times; 11.25 in</div>
 <div style="display:flex;flex-direction:column;gap:14px" class="b">
-<div style="display:flex;gap:12px"><span style="width:34px;border-top:3px solid #1c1e22;margin-top:8px;flex:none"></span><div><b>Bleed: 0.125 in per side.</b><br><span style="color:#6b6f76">Colour blocks and images run to the canvas edge. This strip is cut off.</span></div></div>
+<div style="display:flex;gap:12px"><span style="width:34px;border-top:3px solid #1c1e22;margin-top:8px;flex:none"></span><div><b>Bleed: 0.125 in per side.</b><br><span style="color:#6b6f76">Color blocks and images run to the canvas edge. This strip is cut off.</span></div></div>
 <div style="display:flex;gap:12px"><span style="width:34px;border-top:3px dashed #e24034;margin-top:8px;flex:none"></span><div><b>Trim: 8.5 &times; 11 in.</b><br><span style="color:#6b6f76">The finished page. Draw it as a guide, delete it before export.</span></div></div>
 <div style="display:flex;gap:12px"><span style="width:34px;border-top:3px dashed #0066ff;margin-top:8px;flex:none"></span><div><b>Safe margin: 0.25 in inside the trim.</b><br><span style="color:#6b6f76">Text and logos stay inside this line.</span></div></div>
 </div><div class="b" style="margin-top:20px;font-size:12px;color:#6b6f76">Slides has no bleed setting. You make the page bigger and draw the guides yourself. Ask your printer for their bleed; 0.125 in (3 mm) is common.</div></div></div>"""

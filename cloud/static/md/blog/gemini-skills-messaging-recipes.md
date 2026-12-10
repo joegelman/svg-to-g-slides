@@ -51,7 +51,7 @@ Notice that it does one job. A headline skill, a proof line skill and a battleca
 - Gemini applies the skill’s instructions and any reference files.
 - Check the output against the fact. A skill sets the rules; it doesn’t check the claim.
 
-Gemini can also recognise when a skill applies and use it without the @. That’s convenient for writers, and it’s also the reason to make each skill’s “when to use” line precise. If skills don’t appear at all, they may not be switched on yet. Admins do that in the Admin console, under Workspace Studio.
+Gemini can also recognize when a skill applies and use it without the @. That’s convenient for writers, and it’s also the reason to make each skill’s “when to use” line precise. If skills don’t appear at all, they may not be switched on yet. Admins do that in the Admin console, under Workspace Studio.
 
 ## How skills go wrong
 

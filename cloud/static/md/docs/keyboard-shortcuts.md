@@ -29,7 +29,7 @@ With objects selected. Not while typing in a text box.
 | Command | Mac | Windows |
 |---|---|---|
 | Align left | Option+A | Alt+A |
-| Align centres horizontally | Option+H | Alt+H |
+| Align centers horizontally | Option+H | Alt+H |
 | Align right | Option+D | Alt+D |
 | Align top | Option+W | Alt+W |
 | Align middles vertically | Option+V | Alt+V |
@@ -68,8 +68,8 @@ With two or more shapes selected.
 
 | Command | Mac | Windows |
 |---|---|---|
-| Fill colour | Option+Shift+F | Alt+Shift+F |
-| Stroke colour | Option+Shift+L | Alt+Shift+L |
+| Fill color | Option+Shift+F | Alt+Shift+F |
+| Stroke color | Option+Shift+L | Alt+Shift+L |
 | Stroke on / off | Option+Shift+/ | Alt+Shift+/ |
 | Thinner stroke | Option+Shift+[ | Alt+Shift+[ |
 | Thicker stroke | Option+Shift+] | Alt+Shift+] |
@@ -110,7 +110,7 @@ On Windows use Ctrl for Command, Alt for Option and Backspace for Delete.
 | Ignore snapping for one move | Hold Command |
 | Change a number by dragging | Hold Option and drag across the field. Shift for steps of ten. |
 | Round corners in 10 pixel steps | Hold Shift while dragging a corner circle |
-| Scale in proportion, or from the centre | Shift, Option while dragging the box |
+| Scale in proportion, or from the center | Shift, Option while dragging the box |
 | Skew | Command and drag an edge of the box |
 | Rotate | Command and drag a corner of the box |
 | Pen: close the shape | Click the first point |

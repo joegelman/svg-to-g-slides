@@ -7,7 +7,7 @@
  *
  * How it works: each row on the Messages tab has a Key and a Role (headline, body,
  * stat...). Each text box in an asset carries slot:<key> in its alt text. The script
- * looks up the role's font, weight, size and colour on the style sheet's Type and
+ * looks up the role's font, weight, size and color on the style sheet's Type and
  * Colors tabs and sets them on the box. Size comes from "Print pt" or "Deck pt",
  * chosen by the Kind column on the Assets tab.
  * It never changes text, position or size of a box.

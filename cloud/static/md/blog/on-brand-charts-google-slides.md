@@ -2,7 +2,7 @@
 
 *Oct 26, 2026 · svgslid.es blog*
 
-Sheets keeps adding chart types, and none of them look like your brand once they're in a deck. Drawing the chart as shapes instead means every bar takes your colours and type.
+Sheets keeps adding chart types, and none of them look like your brand once they're in a deck. Drawing the chart as shapes instead means every bar takes your colors and type.
 
 ## TL;DR
 - A linked Sheets chart is the one thing on a branded slide that isn’t yours, so for final numbers, draw the chart as native shapes.
@@ -16,7 +16,7 @@ A chart on a slide should make one point. A linked Sheets chart makes two: the p
 ## More chart types, same look
 
 Sheets has had a busy year for charts: combo charts (https://workspaceupdates.googleblog.com/2026/07/import-and-create-combo-charts-in-Google-Sheets.html) and scatter charts with multiple x-series (https://workspaceupdates.googleblog.com/2026/07/create-and-import-scatter-charts-with-multiple-x-series-in-Google-Sheets.html) in July, and native box and whisker charts (https://androidauthority.com/google-sheets-adds-box-plot-support-3726846) rolling out in October. All of them are useful for analysis.
-Paste one into Slides, though, and it still looks like Sheets, which causes three problems on a customer slide. The fonts aren’t yours. The colours ignore your palette. And nothing about it can be changed from Slides: you restyle it in Sheets, within what the chart editor offers, or not at all. In a sales deck built on your own type and palette, a default chart is the one thing on the slide that isn’t yours. (For why default type reads as default, Linus Boman’s video essays on typography (https://www.youtube.com/channel/UCSb-xYOELhIqVr2n9s-b_4w) are a good watch.)
+Paste one into Slides, though, and it still looks like Sheets, which causes three problems on a customer slide. The fonts aren’t yours. The colors ignore your palette. And nothing about it can be changed from Slides: you restyle it in Sheets, within what the chart editor offers, or not at all. In a sales deck built on your own type and palette, a default chart is the one thing on the slide that isn’t yours. (For why default type reads as default, Linus Boman’s video essays on typography (https://www.youtube.com/channel/UCSb-xYOELhIqVr2n9s-b_4w) are a good watch.)
 
 [Figure: Same data. Left: linked chart. Right: native shapes.]
 
@@ -29,13 +29,13 @@ That doesn’t make linked charts wrong. It makes them right for a different job
 
 | It’s an internal review deck | It’s a customer-facing deck or one-pager |
 
-| Accuracy matters more than look | It must match your type, colours and spacing |
+| Accuracy matters more than look | It must match your type, colors and spacing |
 
 Linked charts update from **Tools › Linked objects**, and Google’s help page (https://support.google.com/docs/answer/7009814) covers how. Everything below is about the right-hand column.
 
 ## Bars, by script
 
-A bar chart is only rectangles and labels, and Slides draws both natively. That means a script can build one on the current slide from a range in Sheets, and the result is ordinary Slides objects: every bar a shape you can recolour, and every label text in your font.
+A bar chart is only rectangles and labels, and Slides draws both natively. That means a script can build one on the current slide from a range in Sheets, and the result is ordinary Slides objects: every bar a shape you can recolor, and every label text in your font.
 
     // Draws a bar chart on the current slide as native rectangles and text boxes.
     // Data: a two-column range (label, value) in the sheet named below.
@@ -71,19 +71,19 @@ Bars are the easy case. Lines, areas and donuts need curves, and curves need cus
 
 [Figure: Data to SVG to native shapes.]
 
-- Style the chart in brand colours before export. Flat fills, no gradients or shadows.
+- Style the chart in brand colors before export. Flat fills, no gradients or shadows.
 - Export as SVG.
 - Drag the file onto your Slides tab with SVG to Slides and press Cmd/Ctrl+V. Every path lands as a native shape. See how to insert an SVG into Google Slides (https://svgslid.es/guides/insert-svg-into-google-slides).
 - Add labels as Slides text boxes, in your type styles. SVG text is not converted, and live labels are easier to edit and translate anyway.
 
 Native shapes also stay sharp at any size, which matters when the same chart goes on a printed one-pager. The SVG vs PNG comparison (https://svgslid.es/guides/svg-vs-png-google-slides) shows the difference.
 
-## One bar in colour
+## One bar in color
 
-[Figure: Click a bar, pick a colour. It’s a shape.]
+[Figure: Click a bar, pick a color. It’s a shape.]
 
-The best reason to draw charts as shapes is that you can make the point of the chart obvious. Grey every bar, then recolour the one that matters. Recolouring a shape in Google Slides (https://svgslid.es/guides/recolor-svg-in-google-slides) is one click in the fill picker. And if the brand colour changes later, the SVG to Slides extension can replace one colour across every slide (https://svgslid.es/guides/replace-color-google-slides) in one step.
-That handles all three problems from the start. The labels are your text boxes, the colours are fills you set, and every mark is a shape you can edit on the slide.
+The best reason to draw charts as shapes is that you can make the point of the chart obvious. Gray every bar, then recolor the one that matters. Recoloring a shape in Google Slides (https://svgslid.es/guides/recolor-svg-in-google-slides) is one click in the fill picker. And if the brand color changes later, the SVG to Slides extension can replace one color across every slide (https://svgslid.es/guides/replace-color-google-slides) in one step.
+That handles all three problems from the start. The labels are your text boxes, the colors are fills you set, and every mark is a shape you can edit on the slide.
 
 ## What we have tested
 
@@ -95,7 +95,7 @@ If localized decks carry these charts, give the labels budgets too: see localizi
 Whether a chart is linked or drawn, it should look like it belongs on the slide:
 
 - **Link charts whose numbers change.** Draw the ones that are final.
-- **Grey the context, colour the point.** One highlighted mark per chart.
+- **Gray the context, color the point.** One highlighted mark per chart.
 - **Keep labels as live text.** They take your type, and they translate.
 
 The screens in this post are mockups, not captures of Google’s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.

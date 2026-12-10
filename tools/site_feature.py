@@ -1,7 +1,7 @@
 """/vector-editor: the editing toolkit on one page.
 
 The homepage sells SVG import. This page is the second way in, for people who
-want to draw, reshape, combine, mask or recolour in Google Slides and have never
+want to draw, reshape, combine, mask or recolor in Google Slides and have never
 searched for an SVG converter. Each section is a short description, one clip
 already used on /whats-new, the keys, and links to the docs topic and the guide.
 
@@ -14,7 +14,7 @@ import site_pages as P
 
 TITLE = "Vector Editor for Google Slides: Points, Pen, Masks | SVG to Slides"
 DESC = ("Edit points and curves, draw with a pen, combine shapes, mask images, outline text, manage layers and "
-        "replace colours across a deck, all inside Google Slides. Free Chrome extension.")
+        "replace colors across a deck, all inside Google Slides. Free Chrome extension.")
 
 # (anchor, heading, paragraph, clip, keys [(label, mac keys)], docs slug, guide slug or None)
 # clip: ("lot", lottie name, aria label, caption) or ("vid", file stem, aria label, caption)
@@ -66,13 +66,13 @@ TOOLS = [
       "Type, outline, select both, mask."),
      [("Outline text", "<kbd>&#8997;&#8984;T</kbd>")],
      "outline-stroke-text", None),
-    ("colour", "Colour, gradients and Replace a colour",
-     "The paint bucket opens a colour panel with opacity, an eyedropper and a gradient builder, for the fill or the stroke. "
-     "With words highlighted it sets their colour. With nothing selected it becomes <b>Replace a colour</b>: pick a colour "
+    ("color", "Color, gradients and Replace a color",
+     "The paint bucket opens a color panel with opacity, an eyedropper and a gradient builder, for the fill or the stroke. "
+     "With words highlighted it sets their color. With nothing selected it becomes <b>Replace a color</b>: pick a color "
      "in use and choose what it becomes, on one slide or every slide. The slide shows each change while you pick.",
-     ("lot", "14_replace", "Picking a teal in Replace a colour, choosing indigo, ticking All slides, then every slide in the deck changing in turn",
-      "Pick the colour, choose the new one, tick All slides."),
-     [("Fill colour, or Replace a colour", "<kbd>&#8997;&#8679;F</kbd>"), ("Stroke colour", "<kbd>&#8997;&#8679;L</kbd>")],
+     ("lot", "14_replace", "Picking a teal in Replace a color, choosing indigo, ticking All slides, then every slide in the deck changing in turn",
+      "Pick the color, choose the new one, tick All slides."),
+     [("Fill color, or Replace a color", "<kbd>&#8997;&#8679;F</kbd>"), ("Stroke color", "<kbd>&#8997;&#8679;L</kbd>")],
      "fill-stroke", "replace-color-google-slides"),
     ("layers", "Layers",
      "List every object on the slide, front first. Click a row to select it, drag rows to restack, double-click to rename, "
@@ -124,7 +124,7 @@ def vector_editor_page(ctx):
     body = f"""  <div class="wrap"><p class="crumb"><a href="/">SVG to Slides</a> &rsaquo; Vector editor</p></div>
   <section class="wrap phero wnp">
     <h1>A vector editor inside Google Slides&trade;.</h1>
-    <p class="lede">SVG to Slides adds the drawing tools Slides leaves out: point editing, a pen, shape combining, image masks, outline text, layers, and a colour panel with gradients. They work on any shape in the deck, including Slides&rsquo; own shapes, not only SVGs you bring in.</p>
+    <p class="lede">SVG to Slides adds the drawing tools Slides leaves out: point editing, a pen, shape combining, image masks, outline text, layers, and a color panel with gradients. They work on any shape in the deck, including Slides&rsquo; own shapes, not only SVGs you bring in.</p>
     <div class="ctas"><a class="btn btn-primary" href="{cws('vector-editor', 'hero')}" data-cta="hero"><img src="/static/chrome-glyph.svg" alt="">Add to Chrome, free</a><a class="btn btn-ghost" href="/docs/toolbar">Read the docs</a></div>
     <p class="free">{C.FREE_LINE}</p>
   </section>
@@ -134,7 +134,7 @@ def vector_editor_page(ctx):
 {chr(10).join(secs)}
     <h2 id="any-shape">Works on any shape</h2>
     <p>The tools open on shapes from Slides&rsquo; shape menu, arrows, lines, text boxes and WordArt as well as on SVGs. The extension converts the object into custom shapes first and says what that costs before you start, for example &ldquo;text becomes outlines&rdquo;. <a href="/docs/convert-slides-shapes">What each object becomes</a>.</p>
-    <p>Combine, mask, colour changes and a whole Edit Shape session each undo with one press of &#8984;Z. On Windows, use Ctrl for &#8984; and Alt for &#8997;.</p>
+    <p>Combine, mask, color changes and a whole Edit Shape session each undo with one press of &#8984;Z. On Windows, use Ctrl for &#8984; and Alt for &#8997;.</p>
     <h2 id="where">Where it runs</h2>
     <p>The editing tools are in the Chrome extension, version {PR.VERSION}. It asks Chrome for {PR.PERMISSIONS} Files are converted inside your browser, and nothing is uploaded. The <a href="/convert">web uploader</a> and the <a href="/google-slides-addon">add-on</a> insert SVGs but have no editing tools.</p>
   </article>
@@ -156,7 +156,7 @@ def vector_editor_page(ctx):
         .replace("&deg;", "°").replace("&middot;", "·").replace("&trade;", "™")
     md = [f"# A vector editor inside Google Slides", "",
           "SVG to Slides adds the drawing tools Slides leaves out: point editing, a pen, shape combining, image masks, outline text, "
-          "layers, and a colour panel with gradients. They work on any shape in the deck, not only SVGs you bring in.", "",
+          "layers, and a color panel with gradients. They work on any shape in the deck, not only SVGs you bring in.", "",
           f"_{C.FREE_LINE}_ Install: {C.CWS}", ""]
     for a, h, para, clip, keys, docs, guide in TOOLS:
         md += [f"## {h}", strip(para), ""] + [f"- {strip(k)}: {strip(v)}" for k, v in keys]
@@ -175,18 +175,18 @@ def vector_editor_page(ctx):
 # changes.
 
 T_TITLE = "SVG to Slides for Teachers: Clipart, Shapes and Photos in Google Slides"
-T_DESC = ("Recolour clipart to your class colours, make shapes the menu doesn't have, put photos in any shape, and "
-          "change a colour across a whole template in Google Slides. Free Chrome extension. Nothing is uploaded.")
+T_DESC = ("Recolor clipart to your class colors, make shapes the menu doesn't have, put photos in any shape, and "
+          "change a color across a whole template in Google Slides. Free Chrome extension. Nothing is uploaded.")
 CWS_ID = C.CWS.rsplit("/", 1)[1]
 
 T_TASKS = [
-    ("clipart", "Recolour clipart to your class colours",
+    ("clipart", "Recolor clipart to your class colors",
      "Clipart often comes as an SVG file. Drag the .svg onto a slide and every part arrives as its own Slides shape. "
-     "Select one piece, recolour it with the regular fill picker, and resize it without losing quality.",
-     ("lot", "recolor", "Selecting one part of an imported SVG in Google Slides and recolouring it with the fill picker",
-      "Select one part, recolour it with the fill picker."),
+     "Select one piece, recolor it with the regular fill picker, and resize it without losing quality.",
+     ("lot", "recolor", "Selecting one part of an imported SVG in Google Slides and recoloring it with the fill picker",
+      "Select one part, recolor it with the fill picker."),
      "Check your clipart&rsquo;s terms first: some artists allow editable or moveable pieces only with an extended license.",
-     [("/guides/recolor-svg-in-google-slides", "Recolouring SVGs in Google Slides"),
+     [("/guides/recolor-svg-in-google-slides", "Recoloring SVGs in Google Slides"),
       ("/guides/insert-svg-into-google-slides", "Inserting an SVG, step by step")]),
     ("shapes", "Make the shapes the menu doesn&rsquo;t have",
      "Draw a shape point by point with the pen, or build one from shapes you already have: Union joins them, "
@@ -205,13 +205,13 @@ T_TASKS = [
       "Type, outline, select both, mask."),
      None,
      [("/docs/mask-image", "Masking an image with a shape"), ("/docs/outline-stroke-text", "Outlining text")]),
-    ("templates", "Change one colour across a whole template",
-     "With nothing selected, open <b>Replace a colour</b>, pick the colour to change and the new one, and tick "
+    ("templates", "Change one color across a whole template",
+     "With nothing selected, open <b>Replace a color</b>, pick the color to change and the new one, and tick "
      "<b>All slides</b>. Fills, strokes, gradient stops and text change, inside groups too, and one &#8984;Z undoes the lot.",
      ("lot", "14_replace", "Replacing a teal with indigo across every slide of a Google Slides deck",
-      "Pick the colour, choose the new one, tick All slides."),
+      "Pick the color, choose the new one, tick All slides."),
      None,
-     [("/guides/replace-color-google-slides", "Replace a colour across Google Slides")]),
+     [("/guides/replace-color-google-slides", "Replace a color across Google Slides")]),
 ]
 
 
@@ -223,7 +223,7 @@ def _it_rows():
         ("Files", "Converted inside the browser. Nothing is uploaded."),
         ("Network", "One kind of request. Outline text downloads its font from Google Fonts. The request names the font "
                     "family, weight and style, is sent without cookies, and carries no text, files or slide content."),
-        ("Stored on the computer", "Whether the toolbar and Layers are open, snapping settings, layer names, recent colours, "
+        ("Stored on the computer", "Whether the toolbar and Layers are open, snapping settings, layer names, recent colors, "
                                    "the original text of outlined text, the original outline of shapes whose stroke was moved, "
                                    "and whether the update note was shown. Not synced. Removed with the extension."),
         ("Tracking", "None in the extension. No account."),
@@ -244,7 +244,7 @@ def teachers_page(ctx):
     body = f"""  <div class="wrap"><p class="crumb"><a href="/">SVG to Slides</a> &rsaquo; For teachers</p></div>
   <section class="wrap phero wnp">
     <h1>Classroom visuals, made in Google Slides&trade;.</h1>
-    <p class="lede">Recolour clipart to match your room, make the shapes the menu doesn&rsquo;t have, put a student photo in any shape, and change one colour across a whole template. SVG to Slides is a free Chrome extension. It converts files inside your browser, and nothing is uploaded.</p>
+    <p class="lede">Recolor clipart to match your room, make the shapes the menu doesn&rsquo;t have, put a student photo in any shape, and change one color across a whole template. SVG to Slides is a free Chrome extension. It converts files inside your browser, and nothing is uploaded.</p>
     <div class="ctas"><a class="btn btn-primary" href="{cws('teachers', 'hero')}" data-cta="hero"><img src="/static/chrome-glyph.svg" alt="">Add to Chrome, free</a><a class="btn btn-ghost" href="#it">For your IT team</a></div>
     <p class="free">{C.FREE_LINE}</p>
   </section>
@@ -272,8 +272,8 @@ def teachers_page(ctx):
     import re
     strip = lambda s: re.sub(r"<[^>]+>", "", s).replace("&rsquo;", "'").replace("&#8984;", "Command+").replace("&middot;", "·").replace("&trade;", "™")
     md = ["# Classroom visuals, made in Google Slides", "",
-          "Recolour clipart to match your room, make the shapes the menu doesn't have, put a student photo in any shape, and "
-          "change one colour across a whole template. SVG to Slides is a free Chrome extension. It converts files inside "
+          "Recolor clipart to match your room, make the shapes the menu doesn't have, put a student photo in any shape, and "
+          "change one color across a whole template. SVG to Slides is a free Chrome extension. It converts files inside "
           "your browser, and nothing is uploaded.", "", f"_{C.FREE_LINE}_ Install: {C.CWS}", ""]
     for a, h, para, clip, note, links in T_TASKS:
         md += [f"## {strip(h)}", strip(para)] + ([strip(note)] if note else []) + [""] + [f"- {strip(t)}: {C.SITE}{u}" for u, t in links] + [""]

@@ -1,6 +1,6 @@
-# INFO: An object in Layers is greyed and marked M
+# INFO: An object in Layers is grayed and marked M
 
-Article ID: Q100111. Last reviewed: November 24, 2026.
+Article ID: Q100111. Last reviewed: December 10, 2026.
 
 Applies to: SVG to Slides Chrome extension, version 1.3.0 and later.
 
@@ -8,7 +8,7 @@ The M marks a theme object: one that belongs to the slide's layout or master. It
 
 ## Summary
 
-Some rows in the Layers panel are grey with an **M** badge, and clicking the object on the slide does nothing.
+Some rows in the Layers panel are gray with an **M** badge, and clicking the object on the slide does nothing.
 
 ## More information
 
@@ -27,4 +27,4 @@ If the Layers panel says it could not select an object that is not marked **M**,
 - [Theme objects](https://svgslid.es/docs/theme-objects.md)
 - [The Layers panel](https://svgslid.es/docs/layers.md)
 
-Source: https://svgslid.es/docs/kb/object-greyed-with-m (SVG to Slides Documentation, Knowledge Base). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/kb/object-grayed-with-m (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.

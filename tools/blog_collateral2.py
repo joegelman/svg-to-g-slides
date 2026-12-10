@@ -25,13 +25,13 @@ BODY = """
 <p>They usually aren&rsquo;t. Upstream of the deck, three things go wrong:</p>
 <ul>
 <li>Briefs get invented per asset. Each one-pager restates the product from scratch, because there&rsquo;s no agreed list of messages to take from.</li>
-<li>The brand lives in someone&rsquo;s head. Fonts, colours and voice are known to two people, everyone else guesses, and a script can&rsquo;t guess at all.</li>
-<li>Graphics are pasted pictures. Icons and product screens go in as images, so they can&rsquo;t be recoloured or updated with the copy.</li>
+<li>The brand lives in someone&rsquo;s head. Fonts, colors and voice are known to two people, everyone else guesses, and a script can&rsquo;t guess at all.</li>
+<li>Graphics are pasted pictures. Icons and product screens go in as images, so they can&rsquo;t be recolored or updated with the copy.</li>
 </ul>
 
 <h2 id="what">What part 2 adds</h2>
-<p>This part covers what comes before and beside the messaging sheet. A workshop, run as a Google Form, collects the raw material. A <i>messaging architecture</i>, five levels of message drafted from the workshop answers, supplies the briefs for the Messages tab. A brand style sheet puts colours, type, layout, logo, imagery, voice and personality in one Google Sheets&trade; file that scripts, agents and Gems can read. Icon and UI libraries hold master decks of native shapes for asset decks to pull from. Page recipes give block formulas taken from seven live solution and product pages. And a worked example fills all of it in for SVG to Slides.</p>
-{fig:flow-workshop-to-assets|Flow diagram: workshop form, workshop tab, architecture, messages, assets, with the brand style sheet and its export block feeding fonts, sizes and colours by role|The messaging sheet carries the words. The style sheet carries how they look and sound.}
+<p>This part covers what comes before and beside the messaging sheet. A workshop, run as a Google Form, collects the raw material. A <i>messaging architecture</i>, five levels of message drafted from the workshop answers, supplies the briefs for the Messages tab. A brand style sheet puts colors, type, layout, logo, imagery, voice and personality in one Google Sheets&trade; file that scripts, agents and Gems can read. Icon and UI libraries hold master decks of native shapes for asset decks to pull from. Page recipes give block formulas taken from seven live solution and product pages. And a worked example fills all of it in for SVG to Slides.</p>
+{fig:flow-workshop-to-assets|Flow diagram: workshop form, workshop tab, architecture, messages, assets, with the brand style sheet and its export block feeding fonts, sizes and colors by role|The messaging sheet carries the words. The style sheet carries how they look and sound.}
 
 <h2 id="workshop">The workshop, as a form</h2>
 <p>A messaging workshop is a set of questions asked in a fixed order, which is exactly what a form is good at. People answer on their own time, the answers land in one row, and nobody has to take notes.</p>
@@ -80,19 +80,19 @@ BODY = """
 <p>Web pages keep their look in a style sheet. Collateral in Slides usually keeps it in someone&rsquo;s head. The brand style sheet is a Google Sheets file that writes it down, in a form a script can read.</p>
 {fig:style-sheet-colors-type|Mockups of the Colors tab with tokens, hex values, roles and swatches, and the Type tab with roles, fonts, weights and point sizes for print and deck|The Colors and Type tabs for SVG to Slides. Mockup.}
 <ul>
-<li><b>Colors:</b> a token, a hex value, a role, where to use it, and what colour text goes on it.</li>
-<li><b>Type:</b> one row per role, with font, weight, size for print, size for decks, line spacing and colour token.</li>
+<li><b>Colors:</b> a token, a hex value, a role, where to use it, and what color text goes on it.</li>
+<li><b>Type:</b> one row per role, with font, weight, size for print, size for decks, line spacing and color token.</li>
 <li><b>Layout:</b> margins, bleed, safe margin, gaps and corner rules.</li>
 <li><b>Logo:</b> the file, clear space, minimum size, allowed backgrounds, and what not to do.</li>
 <li><b>Imagery:</b> style, background, palette, what to avoid, and export format.</li>
 <li><b>Voice:</b> each rule with a do, a do not, and a before and after.</li>
 <li><b>Personality:</b> the archetype and tone scores from the workshop, plus &ldquo;we are&rdquo; and &ldquo;we are not&rdquo;.</li>
 </ul>
-<p>Roles are what tie the two sheets together. The Messages tab says a slot is a headline. The Type tab says a headline is Overpass SemiBold at 34 points in ink. The <b>Apply style</b> menu item reads both, and sets the font, size and colour on every tagged text box without touching the words.</p>
+<p>Roles are what tie the two sheets together. The Messages tab says a slot is a headline. The Type tab says a headline is Overpass SemiBold at 34 points in ink. The <b>Apply style</b> menu item reads both, and sets the font, size and color on every tagged text box without touching the words.</p>
 
 <h2 id="export">One cell for the whole brand</h2>
 <p>The <b>Export</b> tab joins every other tab into a single cell of plain text, by formula, so a change anywhere, such as a new hex value on the Colors tab, changes the block too.</p>
-{fig:style-export-block|A dark code block listing colours, type, voice and personality rules for SVG to Slides, with arrows to three users: Gems, agents and a script|One cell holds the whole style sheet as text.}
+{fig:style-export-block|A dark code block listing colors, type, voice and personality rules for SVG to Slides, with arrows to three users: Gems, agents and a script|One cell holds the whole style sheet as text.}
 <p>That cell is what you hand to anything that writes or reviews for the brand. An agent reads it before it drafts. A reviewer pastes it next to a deck. And a Gem carries it permanently.</p>
 
 <h2 id="gems">Gems</h2>
@@ -112,7 +112,7 @@ BODY = """
 {fig:svgs-one-pager|The SVG to Slides one-pager: mark, headline Editable SVGs in Google Slides, a problem paragraph, three steps, four benefits, three stats and an Add to Chrome button, with notes on which sheet each slot comes from|The one-pager, built from the two sheets. Rendered from the template file.}
 <ul>
 <li><a href="%EX_ARCH%">Messaging architecture</a>: workshop answers, 17 architecture lines, 82 slots, rules and a proof log.</li>
-<li><a href="%EX_STYLE%">Brand style sheet</a>: nine colour tokens, nine type roles, seven voice rules and the export block.</li>
+<li><a href="%EX_STYLE%">Brand style sheet</a>: nine color tokens, nine type roles, seven voice rules and the export block.</li>
 <li><a href="%EX_ONE%">One-pager</a>, US Letter, and a <a href="%EX_DECK%">three-slide deck</a>, 16:9. Every text box and icon is tagged.</li>
 </ul>
 <p>The graphics follow the same rule as the copy: native objects, tagged by name, pulled from one source.</p>
@@ -123,9 +123,9 @@ BODY = """
 <ul>
 <li>Tags. Every element of a library item carries <code>lib:&lt;name&gt;</code> in its alt text. An icon slot in an asset carries <code>icon:step_1</code>, and a mockup slot carries <code>ui:fill-picker</code>.</li>
 <li>Search. Each library slide has a 6 point white text box next to the item, with its name and keywords, so Ctrl+F in the deck finds it.</li>
-<li>The Icons tab. It has one row per icon slot, with key, icon, colour token and size. The Icon cell is a dropdown of every icon in the library, and typing filters it.</li>
+<li>The Icons tab. It has one row per icon slot, with key, icon, color token and size. The Icon cell is a dropdown of every icon in the library, and typing filters it.</li>
 </ul>
-<p>Two menu items act on all this. <b>Place icons and UIs</b> replaces each tagged slot with its library item, scaled to the slot and coloured from the style sheet. <b>Add to library</b> takes the link from <a href="/convert">the web converter</a>, appends each converted slide to a library, tags it, and adds it to the dropdown.</p>
+<p>Two menu items act on all this. <b>Place icons and UIs</b> replaces each tagged slot with its library item, scaled to the slot and colored from the style sheet. <b>Add to library</b> takes the link from <a href="/convert">the web converter</a>, appends each converted slide to a library, tags it, and adds it to the dropdown.</p>
 {fig:vector-ui-mock|Deck slide titled In your deck showing a simple editor mockup made of native shapes, with notes that the shapes came from Gemini's SVG and the labels are text boxes|The first mockup. Gemini wrote the SVG. The shapes are native and the labels are text boxes. Rendered from the template file.}
 <p>The first mockup was drawn by Gemini, as code. We asked the Slides side panel for the SVG code of an editor mockup, limited to the brand palette and to rectangles, circles and text. It returned 16 elements, and the converter turned them into native shapes and two text boxes. The other twelve were drawn the same way, as plain SVG.</p>
 <p>Two things went wrong with mockup text, and both are now fixed in the script. Labels wrapped, because Slides always wraps at the edge of a text box and renders Verdana wider than we&rsquo;d estimated, so the boxes are now half again as wide. And text didn&rsquo;t scale: a mockup placed smaller than its library size kept its full-size type. The script now sets mockup type from the height of its box.</p>
@@ -135,11 +135,11 @@ BODY = """
 <p>First, twelve blocks cover all seven pages: hero, proof bar, problem, pillar trio, feature row, benefit list, feature grid, how it works, FAQ, closing CTA, fact columns and testimonial. Second, the feature row is the repeating unit, with a title of 3 to 7 words, a body of 17 to 28 words, and one UI crop that shows what the body names. Third, solution pages keep feature names out of headlines until a grid near the end, and their headlines state the reader&rsquo;s result. Fourth, product pages do the reverse: they name the feature in the hero and explain the mechanism before the gain, with flat fact lists carrying terms and limits.</p>
 <p>The <a href="%RECIPES%">page recipes sheet</a> turns that into a headline formula, a body formula, lengths and a visual for each block, plus the block order for both page types. We filled them in for SVG to Slides as two decks, one block per slide: a <a href="%PAGE_SOL%">solution page</a> for product marketing teams, and a <a href="%PAGE_PROD%">product page</a> for the Chrome extension. Their 57 lines sit on the same Messages tab as everything else. We left the testimonial block out, because we have no customer quotes on file.</p>
 
-<p>The example sheet also has a <b>Home</b> tab, with one row per tab saying what it holds, who edits it, and a live count. Tabs are coloured by stage: inputs, working copy, output and logs.</p>
+<p>The example sheet also has a <b>Home</b> tab, with one row per tab saying what it holds, who edits it, and a live count. Tabs are colored by stage: inputs, working copy, output and logs.</p>
 <p>Filling it in taught us three things. Most of it already existed: the lead message, the problem statement and the four benefits were on the homepage, and the scaffold gave each of them one address. Proof needs a date, because a store rating is true on the day you check it, which is why the Proof tab records that day. And personality was the gap. The copy rules were written down, but the archetype and tone scores weren&rsquo;t, so the sheet marks them as proposed until a workshop confirms them.</p>
 
 <h2 id="gaps">The three gaps, closed</h2>
-<p>Back to the three things that go wrong upstream. Briefs are no longer invented per asset: every brief comes from one of 17 architecture lines, looked up by formula, so changing a line changes every brief that uses it. The brand no longer lives in someone&rsquo;s head, because the style sheet writes it down by role, and Apply style sets fonts, sizes and colours from it on every tagged box. And graphics are no longer pasted pictures. Icons and mockups are native shapes in two library decks, and Place icons and UIs swaps them into tagged slots, coloured from the style sheet.</p>
+<p>Back to the three things that go wrong upstream. Briefs are no longer invented per asset: every brief comes from one of 17 architecture lines, looked up by formula, so changing a line changes every brief that uses it. The brand no longer lives in someone&rsquo;s head, because the style sheet writes it down by role, and Apply style sets fonts, sizes and colors from it on every tagged box. And graphics are no longer pasted pictures. Icons and mockups are native shapes in two library decks, and Place icons and UIs swaps them into tagged slots, colored from the style sheet.</p>
 
 <h2 id="tests">What happened when we ran it</h2>
 <p><i>Updated Nov 10, 2026.</i></p>
@@ -164,8 +164,8 @@ BODY = """
 <p>The messaging sheet only works as well as what feeds it:</p>
 <ul>
 <li><b>Set the architecture by hand.</b> Seventeen lines are worth a person&rsquo;s time. Every brief downstream inherits them.</li>
-<li><b>Store the brand by role.</b> A headline, a body line and a label each get one font, size and colour.</li>
-<li><b>Keep graphics native.</b> A shape can be recoloured and replaced from a library. A pasted image can&rsquo;t.</li>
+<li><b>Store the brand by role.</b> A headline, a body line and a label each get one font, size and color.</li>
+<li><b>Keep graphics native.</b> A shape can be recolored and replaced from a library. A pasted image can&rsquo;t.</li>
 </ul>
 <p style="font-size:14px;color:var(--mute)">The screens in this post are mockups, not captures of Google&rsquo;s products. Google Slides, Google Sheets, Google Forms, Google Drive and Gemini are trademarks of Google LLC.</p>
 """
@@ -183,8 +183,8 @@ POST = {
     "kicker": "Product marketing in Slides, part 2",
     "title": TITLE,
     "h1": "The messaging sheet is the easy half. Write down what feeds it.",
-    "dek": "A form collects the workshop answers, and one sheet turns them into 17 lines of messaging. A second sheet holds the brand's colours, type and voice in a form that scripts and Gems can read.",
-    "desc": "Run a messaging workshop as a Google Form, turn the answers into a five-level messaging architecture, and keep fonts, colours and voice in a brand style sheet in Google Sheets.",
+    "dek": "A form collects the workshop answers, and one sheet turns them into 17 lines of messaging. A second sheet holds the brand's colors, type and voice in a form that scripts and Gems can read.",
+    "desc": "Run a messaging workshop as a Google Form, turn the answers into a five-level messaging architecture, and keep fonts, colors and voice in a brand style sheet in Google Sheets.",
     "hero": ("hero-messaging-architecture", "Messaging architecture for SVG to Slides on five levels, from the lead message down to secondary points"),
     "og": "og-messaging-architecture.png",
     "tldr": [
@@ -193,8 +193,8 @@ POST = {
         "Answers feed a <b>five-level messaging architecture</b> of 17 lines. Those lines are the briefs Gemini writes every slot from.",
         "<b>Icons and UI mockups</b> live in two library decks of native shapes. Asset decks pull from them by tag.",
         "<b>Page recipes</b> from seven live pages give a formula for each block of a solution or product page.",
-        "A <b>brand style sheet</b> holds colours, type, voice and personality, and exports itself as one cell of text.",
-        "<b>Roles</b> tie the two sheets together, so a script can set fonts and colours on tagged text boxes.",
+        "A <b>brand style sheet</b> holds colors, type, voice and personality, and exports itself as one cell of text.",
+        "<b>Roles</b> tie the two sheets together, so a script can set fonts and colors on tagged text boxes.",
         "The <a href=\"#example\">worked example</a> fills all of it in for SVG to Slides.",
     ],
     "body": BODY,

@@ -2,7 +2,7 @@
 
 Article ID: Q100101. Last reviewed: December 10, 2026.
 
-Applies to: Google Slides; SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on for Google Slides.
+Applies to: Google Slides; SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on for Google Slides.
 
 Google Slides has no SVG import, so an SVG placed on a slide is flattened into a picture. To keep it as vectors, insert it with SVG to Slides: drag the file onto the slide with the Chrome extension, or convert it with the Web Uploader.
 
@@ -11,7 +11,7 @@ Google Slides has no SVG import, so an SVG placed on a slide is flattened into a
 An SVG placed on a slide without SVG to Slides behaves as one picture:
 
 - It blurs or shows pixels when enlarged.
-- Its parts cannot be selected or recoloured.
+- Its parts cannot be selected or recolored.
 - Slides offers it picture options only.
 
 ## Cause
