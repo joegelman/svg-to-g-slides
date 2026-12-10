@@ -54,7 +54,7 @@ And watch the cross-references. A client who types “Figure 3” by hand has pu
 
 ## What we have tested
 
-We haven’t tried captions, cross-references or .docx compare yet. The menu paths and behaviour above come from Google’s announcements. Per Google, captions are available to all Workspace customers and personal accounts, and Word compare is on by default, with no admin setting.
+We haven’t tried captions, cross-references or .docx compare yet. The menu paths and behavior above come from Google’s announcements. Per Google, captions are available to all Workspace customers and personal accounts, and Word compare is on by default, with no admin setting.
 
 ## Rules of thumb
 

@@ -2,13 +2,13 @@
 
 *Dec 10, 2026 · svgslid.es blog*
 
-Most SVG failures in Slides come from something inside the file: text, CSS colours, masks, filters, or a stroke set in the wrong place. Find the symptom, then the cause, then the fix.
+Most SVG failures in Slides come from something inside the file: text, CSS colors, masks, filters, or a stroke set in the wrong place. Find the symptom, then the cause, then the fix.
 
 ## TL;DR
 - Slides won’t place an SVG because it has no SVG import. That’s a format limit, not a broken file.
 - A blurry graphic has become a picture. Go back to the .svg and convert it into shapes.
-- Missing text, black colours, lost masks and dropped shadows come from features inside the file. Open it in a text editor and look for <text>, <style>, <mask>, <filter> and <pattern>.
-- Most fixes happen in the design tool before export: outline text, flatten effects, and write colours on each element.
+- Missing text, black colors, lost masks and dropped shadows come from features inside the file. Open it in a text editor and look for <text>, <style>, <mask>, <filter> and <pattern>.
+- Most fixes happen in the design tool before export: outline text, flatten effects, and write colors on each element.
 
 You’ve tried the obvious things. You dragged the .svg onto the slide, tried **Insert › Image**, maybe followed an answer that promised a converter. Either nothing happened, or something came through that isn’t quite your graphic: blurry, black, or missing its words.
 Each of those symptoms has a specific cause, and most of the causes are in the file rather than in Slides. This post goes symptom by symptom. The results for our own tools come from our tests of 20 sample SVGs. Where a fix belongs in your design tool, it works whatever converter you use.
@@ -25,22 +25,22 @@ A picture can’t be repaired into a vector. Go back to the .svg and convert it 
 
 ## A line icon inserted nothing
 
-Line icons in the style of Lucide and Feather often set their stroke once, on the root `<svg>` element, as `stroke="currentColor"`, instead of on each path. Versions of our extension before 1.3.1 found nothing to draw in a file like that. Update to the current version, which turns these strokes into filled outline shapes. The web uploader converts them too, though a `currentColor` stroke comes out black, which you can recolour on the slide.
+Line icons in the style of Lucide and Feather often set their stroke once, on the root `<svg>` element, as `stroke="currentColor"`, instead of on each path. Versions of our extension before 1.3.1 found nothing to draw in a file like that. Update to the current version, which turns these strokes into filled outline shapes. The web uploader converts them too, though a `currentColor` stroke comes out black, which you can recolor on the slide.
 
 ## The shapes arrived black
 
-Black shapes mean the converter couldn’t read a colour, and there are three usual reasons. Some design tools, Illustrator among them, can write colours as CSS classes in a `<style>` block rather than on each element. Some files write colours as `hsl()`. And a *pattern fill*, a repeated tile used as a fill, has no Slides equivalent.
-Our Chrome extension 1.4.0 reads CSS classes and `hsl()` colours. The web uploader reads neither, and pattern fills arrive black in both. To fix the file, look in your design tool’s SVG export settings for the option that writes each colour on its own element, often called *presentation attributes*. Or recolour on the slide: every path is its own shape, so **Fill color** works on each.
+Black shapes mean the converter couldn’t read a color, and there are three usual reasons. Some design tools, Illustrator among them, can write colors as CSS classes in a `<style>` block rather than on each element. Some files write colors as `hsl()`. And a *pattern fill*, a repeated tile used as a fill, has no Slides equivalent.
+Our Chrome extension 1.4.0 reads CSS classes and `hsl()` colors. The web uploader reads neither, and pattern fills arrive black in both. To fix the file, look in your design tool’s SVG export settings for the option that writes each color on its own element, often called *presentation attributes*. Or recolor on the slide: every path is its own shape, so **Fill color** works on each.
 
 ## The words are missing
 
 Text in an SVG is stored as text, in a `<text>` element, not as outlines. Our extension and add-on don’t convert text elements at all, so the shapes land and the words don’t. The web uploader outlines text into shapes, which look right but can’t be retyped.
 The dependable fix is in your design tool. Convert the text to outlines before export, so the letters are paths. If the words need to stay editable, leave them out of the SVG and set them in a Slides text box.
 
-## A gradient became one colour
+## A gradient became one color
 
-Our extension keeps gradients since version 1.4.0, and the web uploader keeps them too. Our add-on runs the earlier converter, which fills the shape with the gradient’s first colour, and so did the extension before 1.4.0. So check your extension version, or use the web uploader for a file with gradients.
-Two limits apply everywhere. A `gradientTransform` isn’t applied, and Slides keeps one opacity for a whole gradient, not one per colour stop.
+Our extension keeps gradients since version 1.4.0, and the web uploader keeps them too. Our add-on runs the earlier converter, which fills the shape with the gradient’s first color, and so did the extension before 1.4.0. So check your extension version, or use the web uploader for a file with gradients.
+Two limits apply everywhere. A `gradientTransform` isn’t applied, and Slides keeps one opacity for a whole gradient, not one per color stop.
 
 ## A mask, shadow or crop disappeared
 
@@ -67,7 +67,7 @@ Most of these symptoms can be predicted before you convert anything. An .svg is 
 |---|---|---|
 | `<text` | Missing words, or words outlined into shapes | Convert text to outlines |
 | `<style` | Black shapes in the web uploader | Write styles as presentation attributes |
-| `hsl(` | Black shapes in the web uploader | Export colours as hex |
+| `hsl(` | Black shapes in the web uploader | Export colors as hex |
 | `stroke="currentColor"` on the root `<svg>` | Nothing, in extension versions before 1.3.1 | Outline strokes, or update the extension |
 | `<mask`, `<filter`, `<pattern` | Lost masks and shadows, black pattern fills | Flatten or expand the effect |
 
@@ -82,7 +82,7 @@ Every result above comes from 20 sample files, each built to test one SVG featur
 Most of these problems are cheaper to fix in the file than on the slide:
 
 - **Outline text before export.** Then words can’t go missing.
-- **Write colours on each element.** Style sheets are where black shapes come from.
+- **Write colors on each element.** Style sheets are where black shapes come from.
 - **Flatten effects in the design tool.** Slides shapes can’t hold masks, filters or patterns.
 
 ## Questions
@@ -95,9 +95,9 @@ Slides has no SVG import, so it can’t place an .svg file. Export a PNG, which 
 
 It went in as a picture, made of pixels, so it blurs when enlarged. Convert the original .svg into shapes instead; they stay sharp at any size.
 
-### Why do my SVG colours turn black in Google Slides?
+### Why do my SVG colors turn black in Google Slides?
 
-The converter couldn’t read the colour. Colours written as CSS classes or hsl() arrive black in some converters, and pattern fills arrive black in all of them. Export with colours written on each element, or recolour the shapes in Slides.
+The converter couldn’t read the color. Colors written as CSS classes or hsl() arrive black in some converters, and pattern fills arrive black in all of them. Export with colors written on each element, or recolor the shapes in Slides.
 
 ### Why is the text missing from my SVG in Google Slides?
 

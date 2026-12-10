@@ -30,7 +30,7 @@ The copy belongs to your account and does not expire.
 |  | Web Uploader | Chrome extension |
 |---|---|---|
 | Where the result goes | A new file, one slide per SVG | The slide you have open |
-| Gradients | Kept as gradients | Kept as gradients since version 1.4.0. First colour only before that |
+| Gradients | Kept as gradients | Kept as gradients since version 1.4.0. First color only before that |
 | SVG text | Outlined into shapes. Not editable as text. | Not converted |
 | Line icons that set the stroke on the whole SVG | Converted. Strokes become filled outline shapes. | Converted since version 1.3.1. Strokes become filled outline shapes. |
 | Transparency | Lost | Kept since version 1.4.0 |

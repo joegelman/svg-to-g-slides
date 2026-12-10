@@ -12,7 +12,7 @@ A14 = "SVG to Slides Chrome extension, version 1.4.0"
 
 # Wording that depends on whether the Chrome Web Store has published the current version
 # (site_docs.STORE). The %...% tokens in the topics below are filled in at the end of this module.
-_ADDS = ("adds a colour panel with opacity and an eyedropper, a gradient builder, Replace a colour across a slide or "
+_ADDS = ("adds a color panel with opacity and an eyedropper, a gradient builder, Replace a color across a slide or "
          "the whole presentation, live preview, and image masks that keep their shape. SVG gradients and transparency "
          "now come across on import. Each release has a technical changelog below.")
 TOKENS = {
@@ -27,7 +27,7 @@ LEGEND = """
 | Mark | Meaning |
 |---|---|
 | NEW | Added in this version. |
-| CHG | Behaviour that changed. |
+| CHG | Behavior that changed. |
 | FIX | A fault corrected. |
 | REM | Removed. |
 """
@@ -47,8 +47,8 @@ TOPICS = [
 
 | Version | Date | What it added | Download | Installed | Chrome permissions |
 |---|---|---|---|---|---|
-| [[release-notes/1-4-0|1.4.0]] | %DATE140% | Colour panel, gradient builder, text colour, Replace a colour, live preview, masks that keep their shape, the picture adjustable under its mask, gradients and transparency on import | 434 KB | 1.3 MB | storage |
-| 1.3.1 | November 2026 | Outline icon sets convert (strokes set on the root element), round caps and joins, colours from CSS classes, currentColor, hsl(), clip paths, use and symbol | 399 KB | 1.1 MB | storage |
+| [[release-notes/1-4-0|1.4.0]] | %DATE140% | Color panel, gradient builder, text color, Replace a color, live preview, masks that keep their shape, the picture adjustable under its mask, gradients and transparency on import | 434 KB | 1.3 MB | storage |
+| 1.3.1 | November 2026 | Outline icon sets convert (strokes set on the root element), round caps and joins, colors from CSS classes, currentColor, hsl(), clip paths, use and symbol | 399 KB | 1.1 MB | storage |
 | [[release-notes/1-3-0|1.3.0]] | %DATE130% | Toolbar, pen, snapping, image masks, combine, one-press undo, instant align, Layers, outline stroke and text, command palette, full-precision points, JavaScript converter | 392 KB | 1.1 MB | storage |
 | [[release-notes/1-2-0|1.2.0]] | November 2026 | Edit Shape, round corners, editing Slides' own shapes, click to insert, exact placement | 5.8 MB | 14 MB | storage, one host permission |
 | [[release-notes/1-0|1.0.1]] | July 2026 | Removed an unused permission | | | One host permission |
@@ -82,11 +82,11 @@ Version 1.1.0 was an internal build and was not released. Its changes shipped in
 | Paste SVG code | | | Yes | Yes |
 | [[point-precision|Full-precision points]] | | | Yes | Yes |
 | Server fallback for conversion | Yes | Yes | Removed | Removed |
-| Outline icon sets, CSS class colours, clip paths, use and symbol | | | 1.3.1 | Yes |
-| [[fill-stroke#panel|Colour panel with opacity and eyedropper]] | | | | Yes |
+| Outline icon sets, CSS class colors, clip paths, use and symbol | | | 1.3.1 | Yes |
+| [[fill-stroke#panel|Color panel with opacity and eyedropper]] | | | | Yes |
 | [[fill-stroke#gradients|Gradient builder]] | | | | Yes |
-| [[fill-stroke#text|Text colour for highlighted words]] | | | | Yes |
-| [[fill-stroke#replace|Replace a colour, one slide or all]] | | | | Yes |
+| [[fill-stroke#text|Text color for highlighted words]] | | | | Yes |
+| [[fill-stroke#replace|Replace a color, one slide or all]] | | | | Yes |
 | [[fill-stroke#preview|Live preview]] | | | | Yes |
 | [[mask-image#result|Mask keeps the shape as an outline]] | | | | Yes |
 | [[mask-image#adjust|Move the picture under its mask]] | | | | Yes |
@@ -112,10 +112,10 @@ The illustrated release posts, with animations of each feature, are on the [What
     dict(
         slug="release-notes/1-4-0", book="release", kind="Technical changelog", nav="Version 1.4.0",
         title="Version 1.4.0: technical changelog",
-        desc="Technical changelog for SVG to Slides 1.4.0: colour panel, gradient builder, Replace a colour, live preview, masks that keep their shape, gradients on import.",
+        desc="Technical changelog for SVG to Slides 1.4.0: color panel, gradient builder, Replace a color, live preview, masks that keep their shape, gradients on import.",
         applies=[A14],
-        summary="Version 1.4.0 gives the toolbar its own colour panel, with opacity, an eyedropper and a gradient builder. It replaces a colour across a slide or the whole presentation, shows changes on the slide while you pick, keeps the shape when it masks an image, and brings SVG gradients and transparency across on import. It asks for no new permission.",
-        keys=["version 1.4.0", "1.4.0", "colour panel#colour", "Replace a colour#colour", "gradients on import#import"],
+        summary="Version 1.4.0 gives the toolbar its own color panel, with opacity, an eyedropper and a gradient builder. It replaces a color across a slide or the whole presentation, shows changes on the slide while you pick, keeps the shape when it masks an image, and brings SVG gradients and transparency across on import. It asks for no new permission.",
+        keys=["version 1.4.0", "1.4.0", "color panel#color", "Replace a color#color", "gradients on import#import"],
         howto=False,
         version="1.4.0",
         body="""
@@ -127,19 +127,19 @@ The illustrated release posts, with animations of each feature, are on the [What
 | Installed size | 1.3 MB (1.3.1: 1.1 MB) |
 | Chrome permissions | storage (unchanged) |
 
-## Colour {#colour}
+## Color {#color}
 
 | Mark | Change | Topic |
 |---|---|---|
-| NEW | Colour panel for fill and stroke: colour square, hue and opacity bars, eyedropper, hex field, the slide's colours and recent colours. | [[fill-stroke#panel]] |
-| CHG | **Fill colour** and **Stroke colour** open the colour panel. In 1.3.0 they opened Slides' own menus. | [[fill-stroke#panel]] |
+| NEW | Color panel for fill and stroke: color square, hue and opacity bars, eyedropper, hex field, the slide's colors and recent colors. | [[fill-stroke#panel]] |
+| CHG | **Fill color** and **Stroke color** open the color panel. In 1.3.0 they opened Slides' own menus. | [[fill-stroke#panel]] |
 | NEW | Gradient builder: linear and radial, stops on a bar, an angle dial, a start point for radial gradients. | [[fill-stroke#gradients]] |
-| NEW | Text colour. With text highlighted, the panel colours those words only. | [[fill-stroke#text]] |
-| NEW | Replace a colour. With nothing selected, one colour is changed wherever it is used: fills, strokes, gradient stops and text, inside groups too. **All slides** runs it across the presentation. | [[fill-stroke#replace]] |
-| NEW | Live preview. The slide shows the colour, opacity, gradient, text colour or stroke weight while the panel or the field is in use. | [[fill-stroke#preview]] |
-| CHG | **Fill colour** is available with nothing selected. | [[fill-stroke#replace]] |
-| NEW | A colour change is made on the object itself, through Slides' own colour dialog or paint format, so the object keeps its animation and link. | [[fill-stroke#applied]] |
-| NEW | A change that takes longer than about a fifth of a second shows a labelled progress bar. | [[undo-redo]] |
+| NEW | Text color. With text highlighted, the panel colors those words only. | [[fill-stroke#text]] |
+| NEW | Replace a color. With nothing selected, one color is changed wherever it is used: fills, strokes, gradient stops and text, inside groups too. **All slides** runs it across the presentation. | [[fill-stroke#replace]] |
+| NEW | Live preview. The slide shows the color, opacity, gradient, text color or stroke weight while the panel or the field is in use. | [[fill-stroke#preview]] |
+| CHG | **Fill color** is available with nothing selected. | [[fill-stroke#replace]] |
+| NEW | A color change is made on the object itself, through Slides' own color dialog or paint format, so the object keeps its animation and link. | [[fill-stroke#applied]] |
+| NEW | A change that takes longer than about a fifth of a second shows a labeled progress bar. | [[undo-redo]] |
 
 ## Image masks {#masks}
 
@@ -147,7 +147,7 @@ The illustrated release posts, with animations of each feature, are on the [What
 |---|---|---|
 | CHG | **Mask image with shape** keeps the shape. It stays on top of the masked picture with no fill, and the two are grouped. | [[mask-image#result]] |
 | NEW | The picture can be moved and resized under its mask: double-click the group, or press <<Option+Shift+K>> again. | [[mask-image#adjust]] |
-| NEW | A stroke applied to a mask group goes to the shape only. A fill on the whole group is refused. | [[mask-image#colour]] |
+| NEW | A stroke applied to a mask group goes to the shape only. A fill on the whole group is refused. | [[mask-image#color]] |
 
 ## Inserting SVG files {#import}
 
@@ -155,7 +155,7 @@ The illustrated release posts, with animations of each feature, are on the [What
 |---|---|---|
 | NEW | Linear and radial gradients arrive as Slides gradients. The stops are re-timed onto the line Slides draws. | [[insert-svg#converts]] |
 | NEW | `opacity`, `fill-opacity` and `stroke-opacity` are kept. | [[insert-svg#converts]] |
-| FIX | A gradient no longer arrives as its first colour. | [[kb/gradient-becomes-solid-colour]] |
+| FIX | A gradient no longer arrives as its first color. | [[kb/gradient-becomes-solid-color]] |
 
 ## Edit Shape and text {#editor}
 
@@ -171,8 +171,8 @@ The illustrated release posts, with animations of each feature, are on the [What
 
 | Mark | Change | Topic |
 |---|---|---|
-| NEW | Colour changes, Replace a colour across all slides, and moving the picture under a mask each undo with one press. | [[undo-redo#which]] |
-| FIX | One-press undo no longer stops short after a change to opacity, text colour, a gradient, or a picture's position under its mask. | [[undo-redo]] |
+| NEW | Color changes, Replace a color across all slides, and moving the picture under a mask each undo with one press. | [[undo-redo#which]] |
+| FIX | One-press undo no longer stops short after a change to opacity, text color, a gradient, or a picture's position under its mask. | [[undo-redo]] |
 
 ## Limits in this version {#limits}
 
@@ -182,8 +182,8 @@ The illustrated release posts, with animations of each feature, are on the [What
 | Stroke weights that are not Slides' own | The object is replaced. |
 | Fill on a whole mask group | Refused. Fill the shape inside the group. |
 | Rotated images | Still cannot be masked. |
-| Deck colours | Read from the filmstrip. Slides far down a long filmstrip may not be listed until scrolled to. |
-| A narrow window | If Slides folds its fill or border button under the More menu, the colour panel cannot apply a colour and says so. Use Slides' own menu, or widen the window. |
+| Deck colors | Read from the filmstrip. Slides far down a long filmstrip may not be listed until scrolled to. |
+| A narrow window | If Slides folds its fill or border button under the More menu, the color panel cannot apply a color and says so. Use Slides' own menu, or widen the window. |
 | Workspace Add-on and Web Uploader | Unchanged by this release. |
 
 ## Release post {#post}
@@ -225,7 +225,7 @@ The illustrated post, with a clip of each feature, is on the [What's new](/whats
 | Mark | Change | Topic |
 |---|---|---|
 | NEW | Pen. Draws new shapes anywhere on the slide, point by point. <<Option+Shift+P>>. | [[pen]] |
-| NEW | Snapping to points, their lines, the slide's edges and centre, whole pixels, or a grid of any size. | [[snapping]] |
+| NEW | Snapping to points, their lines, the slide's edges and center, whole pixels, or a grid of any size. | [[snapping]] |
 | NEW | A box around the selection in Edit Shape scales, stretches, skews and rotates. | [[edit-shape#smart-box]] |
 | NEW | Exact values: width, height, rotation and corner radius can be typed. <<Option>>-drag changes any number. | [[edit-shape#exact-values]] |
 | CHG | The Edit Shape toolbar has two columns and repeats the main toolbar's command groups. Commands used inside the editor are applied on **Done**. | [[edit-shape#scope]] |
@@ -239,7 +239,7 @@ The illustrated post, with a clip of each feature, is on the [What's new](/whats
 | NEW | Union, Subtract, Intersect, Exclude, on the slide and inside Edit Shape. | [[combine-shapes]] |
 | NEW | Mask image with shape, <<Option+Shift+K>>. Any shape or group cuts the picture under it, and the picture keeps its position and size. The result is the same kind of object Slides makes when an image is cropped to a shape. | [[mask-image]] |
 | NEW | Outline stroke and Outline text. Outlined text can be restored on the computer that outlined it. | [[outline-stroke-text]] |
-| NEW | Stroke position: inside, centre, outside. | [[outline-stroke-text#position]] |
+| NEW | Stroke position: inside, center, outside. | [[outline-stroke-text#position]] |
 | NEW | Align and distribute commands with shortcuts. They run Slides' own Align, Distribute and Center on page behind a still copy of the slide, so objects move once and images stay intact. | [[align-distribute]] |
 | NEW | One object, an image included, aligns to the slide's edges. A 1 pixel helper is placed, used and removed in one undo step. | [[align-distribute#single]] |
 | NEW | One-press undo and redo for the extension's multi-step changes. | [[undo-redo]] |
@@ -249,7 +249,7 @@ The illustrated post, with a clip of each feature, is on the [What's new](/whats
 | Mark | Change | Topic |
 |---|---|---|
 | NEW | Layers panel, <<Option+1>>: select, add to the selection, restack, rename, hide, fold groups. | [[layers]] |
-| NEW | Theme objects are greyed and marked M. A second click opens the theme builder on the layout or master that holds the object. <<Option+Shift+M>> opens the theme builder and returns. | [[theme-objects]] |
+| NEW | Theme objects are grayed and marked M. A second click opens the theme builder on the layout or master that holds the object. <<Option+Shift+M>> opens the theme builder and returns. | [[theme-objects]] |
 | NEW | <<Command>>-click selects the innermost object inside groups. | [[layers#direct-select]] |
 | NEW | Objects under 6 pixels on screen get a zoom-in on the second click. | [[layers#small]] |
 
@@ -269,7 +269,7 @@ The illustrated post, with a clip of each feature, is on the [What's new](/whats
 | REM | The converter fallback on the svgslid.es server, and the host permission that reached it. SVG files are never uploaded. |
 | REM | The content security policy entry that allowed WebAssembly to run. |
 | CHG | Chrome permissions: storage only. Storage now also holds the toolbar state, snapping settings, layer names, and the memory that restores outlined text and stroke position. See [[permissions-privacy#storage]]. |
-| NEW | Bundled open-source libraries, all under the MIT licence: Paper.js 0.12.18 and paperjs-offset 2.2.2 for shape geometry, fontkit 3.0.0 for reading font outlines. |
+| NEW | Bundled open-source libraries, all under the MIT license: Paper.js 0.12.18 and paperjs-offset 2.2.2 for shape geometry, fontkit 3.0.0 for reading font outlines. |
 
 ## Fixes {#fixes}
 

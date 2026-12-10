@@ -1,6 +1,6 @@
 # Figma to Google Slides, as shapes you can edit
 
-SVG to Slides for Figma is a free Figma plugin. Select a logo, an icon or a whole frame in Figma and click Copy for Google Slides. Click a slide and press Cmd+V (Ctrl+V on Windows). Every vector lands as a native Slides shape you can recolour and resize.
+SVG to Slides for Figma is a free Figma plugin. Select a logo, an icon or a whole frame in Figma and click Copy for Google Slides. Click a slide and press Cmd+V (Ctrl+V on Windows). Every vector lands as a native Slides shape you can recolor and resize.
 
 Get it (Figma Community): https://www.figma.com/community/plugin/1712296789522100789
 
@@ -16,7 +16,7 @@ Get it (Figma Community): https://www.figma.com/community/plugin/171229678952210
 - Copy SVG code: Copies the SVG markup instead, for anything else that takes SVG.
 
 ## What comes across
-- Vectors: Every vector lands as a native Slides shape. Change its fill with Slides' own colour picker and resize it without blur.
+- Vectors: Every vector lands as a native Slides shape. Change its fill with Slides' own color picker and resize it without blur.
 - Text: Outlined, so it looks the same without the font. It arrives as shapes, not as text you can retype.
 - Gradients: Come across as Slides gradients.
 - Left out: Image fills, shadows and blurs. The panel tells you when a selection has them. Masks may not match exactly.
@@ -29,7 +29,7 @@ The plugin has no network access: Figma blocks it from making any request. The c
 Select the layers in Figma, run the SVG to Slides plugin and click Copy for Google Slides. Then click a slide in Google Slides and press ⌘V or Ctrl+V. Every vector arrives as a native Slides shape.
 
 ### Why not use Copy as PNG?
-A PNG is a picture: its colours are fixed and it blurs when you enlarge it. The plugin pastes shapes, so you can recolour them with Slides' fill picker and resize them at any size.
+A PNG is a picture: its colors are fixed and it blurs when you enlarge it. The plugin pastes shapes, so you can recolor them with Slides' fill picker and resize them at any size.
 
 ### Can I edit the text after pasting?
 Not as text. Figma outlines it on export, so it looks the same without the font but arrives as shapes.

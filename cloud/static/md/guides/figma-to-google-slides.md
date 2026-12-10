@@ -1,6 +1,6 @@
 # How to get Figma designs into Google Slides™ as editable shapes
 
-Install SVG to Slides. In Figma, right-click the frame or layer and choose Copy/Paste as > Copy as SVG. In Google Slides, click the slide and press Command+V (Ctrl+V on Windows). A preview appears; click to place it. Each path becomes a native Slides shape you can recolour and reshape.
+Install SVG to Slides. In Figma, right-click the frame or layer and choose Copy/Paste as > Copy as SVG. In Google Slides, click the slide and press Command+V (Ctrl+V on Windows). A preview appears; click to place it. Each path becomes a native Slides shape you can recolor and reshape.
 
 _Free forever. Every feature, no daily cap, no account, no Pro tier._
 
@@ -29,7 +29,7 @@ Yes. SVG to Slides for Figma copies selected layers in Slides’ own format. Pas
 ### Can I paste from Figma into Google Slides?
 A normal paste gives a flat picture. With SVG to Slides installed, Copy as SVG in Figma and paste on the slide to get native, editable shapes.
 
-### Can I recolour the design after pasting?
+### Can I recolor the design after pasting?
 Yes. Every path is its own shape, so the Slides fill picker works on each one.
 
 ### Does it upload my design?

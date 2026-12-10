@@ -523,7 +523,7 @@ BLOG_CSS = """
 .pcard p{margin:0;color:var(--mute)}
 """
 
-PRODUCTS = {  # key: (label, chip bg, chip text, text colour on white)
+PRODUCTS = {  # key: (label, chip bg, chip text, text color on white)
     "slides": ("Google Slides", "#F4B400", "#1C1E22", "#8A5A00"),
     "sheets": ("Google Sheets", "#188038", "#FFFFFF", "#137333"),
     "gemini": ("Gemini", "#3B5BDB", "#FFFFFF", "#3B5BDB"),
@@ -636,7 +636,7 @@ def blog_shell(title, desc, path, og, ld, body, css, head_icons, campaign, md, o
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="author" content="Joe Gelman">
 {head_icons}  <meta property="og:site_name" content="SVG to Slides">
-  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(desc)}">
   <meta property="og:image" content="{C.SITE}/static/{og}">
@@ -704,7 +704,7 @@ def post_html(p, css, head_icons):
     modified = post_modified(p)
     words = len(plain(p["body"]).split())
     ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": plain(p["h1"]), "name": plain(p["title"]),
-           "description": plain(p["desc"]), "url": C.SITE + path, "inLanguage": "en-GB",
+           "description": plain(p["desc"]), "url": C.SITE + path, "inLanguage": "en-US",
            "datePublished": p["date"], "dateModified": modified,
            "image": {"@type": "ImageObject", "url": f"{C.SITE}/static/blog/img/{p['og']}", "width": 1200, "height": 630},
            "author": {"@type": "Person", "name": "Joe Gelman", "url": C.SITE + "/about"},
@@ -749,7 +749,7 @@ def blog_index_html(css, head_icons):
     <div class="legend">{legend}</div>
     {cards}
   </section>"""
-    ld = [{"@context": "https://schema.org", "@type": "Blog", "@id": C.SITE + "/blog#blog", "name": "SVG to Slides blog", "url": C.SITE + "/blog", "inLanguage": "en-GB", "publisher": org_ld(),
+    ld = [{"@context": "https://schema.org", "@type": "Blog", "@id": C.SITE + "/blog#blog", "name": "SVG to Slides blog", "url": C.SITE + "/blog", "inLanguage": "en-US", "publisher": org_ld(),
            "blogPost": [{"@type": "BlogPosting", "headline": plain(p["h1"]), "url": f"{C.SITE}/blog/{p['slug']}", "datePublished": p["date"]} for p in B.POSTS]},
           crumbs_multi([("Blog", "/blog")])]
     return blog_shell("Blog: Google Slides Design and Product Marketing | SVG to Slides",
@@ -810,18 +810,18 @@ SNIPPET_FIX = {
     "/guides/install-for-your-team": ("Install SVG to Slides for a Team or School | Google Admin", None),
     "/guides/svg-to-google-slides-converter": ("SVG to Google Slides Converter: Free Online and Extension", None),
     "/teachers": ("SVG to Slides for Teachers: Clipart and Shapes in Slides",
-                  "Recolour clipart to class colours, make shapes the menu lacks, put photos in any shape, and change a colour across a template in Google Slides. Free."),
-    "/whats-new": ("What's New in 1.4: Colour Picker and Gradients in Slides",
-                   "SVG to Slides 1.4 adds a colour picker with eyedropper, a gradient builder, replace a colour across a deck, live preview and adjustable image masks."),
+                  "Recolor clipart to class colors, make shapes the menu lacks, put photos in any shape, and change a color across a template in Google Slides. Free."),
+    "/whats-new": ("What's New in 1.4: Color Picker and Gradients in Slides",
+                   "SVG to Slides 1.4 adds a color picker with eyedropper, a gradient builder, replace a color across a deck, live preview and adjustable image masks."),
     "/docs/add-on": (None, "Insert SVG files into Google Slides with the SVG to Slides Workspace Add-on: pick files in a dialog, copy, and paste them as editable vector shapes."),
     "/docs/edit-points-and-polylines": (None, "Why Slides' own Edit points works on some inserted SVG shapes: straight-line shapes land as polylines; curved shapes need SVG to Slides' Edit Shape."),
     "/docs/keyboard-shortcuts": (None, "Every SVG to Slides keyboard shortcut on Mac and Windows: toolbar, Layers, pen, align, combine, mask, outline, stroke and the Edit Shape editor."),
-    "/docs/limits": (None, "Known limits of SVG to Slides in one list: files per drop, text, masks, combine and outline, colour and gradients, rotated masks, undo, 7-day links."),
+    "/docs/limits": (None, "Known limits of SVG to Slides in one list: files per drop, text, masks, combine and outline, color and gradients, rotated masks, undo, 7-day links."),
     "/docs/permissions-privacy": (None, "What the SVG to Slides extension, Web Uploader and add-on can access: Chrome permissions by version, what's stored locally, and what's sent."),
     "/docs/release-notes": (None, "SVG to Slides version history: what each Chrome extension release added, package sizes, permissions by version, and features from 1.0 to 1.4."),
-    "/docs/snapping": (None, "Snapping in the SVG to Slides editor: snap points to other points, slide edges and centre, whole pixels, or a grid of any size in Google Slides."),
+    "/docs/snapping": (None, "Snapping in the SVG to Slides editor: snap points to other points, slide edges and center, whole pixels, or a grid of any size in Google Slides."),
     "/guides/layers-panel-google-slides": (None, "Google Slides has no layers panel. SVG to Slides adds one: list every object, select inside groups, restack, rename and hide. Free Chrome extension."),
-    "/vector-editor": (None, "Edit points and curves, draw with a pen, combine shapes, mask images, outline text, manage layers and replace colours, all inside Google Slides. Free."),
+    "/vector-editor": (None, "Edit points and curves, draw with a pen, combine shapes, mask images, outline text, manage layers and replace colors, all inside Google Slides. Free."),
 }
 ROBOTS_META = '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">'
 _IMG_SIZE = {}
@@ -872,7 +872,7 @@ def seo_polish(text):
                       lambda mm: f'<meta {attr}="{prop}" content="{html.escape(_trim_desc(html.unescape(mm.group(1))), quote=True)}">', head)
     og = re.search(r'  <meta property="og:[a-z]', head)
     if og and "og:site_name" not in head:
-        head = head[:og.start()] + '  <meta property="og:site_name" content="SVG to Slides">\n  <meta property="og:locale" content="en_GB">\n' + head[og.start():]
+        head = head[:og.start()] + '  <meta property="og:site_name" content="SVG to Slides">\n  <meta property="og:locale" content="en_US">\n' + head[og.start():]
     ot = re.search(r'<meta property="og:title" content="([^"]*)">', head)
     alt = ot.group(1) if ot else ""
     img = re.search(r'(  <meta property="og:image" content="([^"]*)">\n)', head)
@@ -1040,7 +1040,7 @@ def main():
             pname = plain(meta.get("title") or fname).split(" | ")[0].split(" — ")[0]
             if "application/ld+json" not in doc:
                 doc = set_ld(doc, [{"@context": "https://schema.org", "@type": "WebPage", "name": pname, "url": C.SITE + meta["path"],
-                                    "description": plain(meta.get("desc") or ""), "inLanguage": "en-GB",
+                                    "description": plain(meta.get("desc") or ""), "inLanguage": "en-US",
                                     "isPartOf": {"@type": "WebSite", "name": "SVG to Slides", "url": C.SITE + "/"}, "publisher": org_ld()},
                                    crumbs_multi([(pname, meta["path"])])])
             (MD / f"{fname[:-5]}.md").write_text(html_to_md(doc, pname, meta["path"]))
@@ -1108,16 +1108,16 @@ def main():
     # 7. llms.txt / llms-full.txt
     ICONS_LLMS = [
         "## Icons",
-        "Free icon library at svgslid.es/icons: more than 500,000 open-licence icons from about 260 sets (Lucide, Material Symbols, Tabler, Phosphor, Fluent, Heroicons, brand logos, emoji, flags). "
+        "Free icon library at svgslid.es/icons: more than 500,000 open-license icons from about 260 sets (Lucide, Material Symbols, Tabler, Phosphor, Fluent, Heroicons, brand logos, emoji, flags). "
         "Each icon pastes into Google Slides as native, editable shapes (Copy for Slides, then Cmd+V or Ctrl+V on the slide), with no extension needed, or downloads as SVG. "
         "Up to 48 can be copied at once and land as a grid. Sets under MIT, Apache 2.0, ISC, CC0 and similar need no credit; CC BY sets are marked Credit required and give the exact credit line. "
-        "Logo sets: the licence covers the drawing, not the trademark.",
-        f"- [Icon library]({C.SITE}/icons.md): how to use it, licences, all sets",
-        f"- [All icon sets]({C.SITE}/icons/sets.md): every set with icon count, licence and whether credit is required",
+        "Logo sets: the license covers the drawing, not the trademark.",
+        f"- [Icon library]({C.SITE}/icons.md): how to use it, licenses, all sets",
+        f"- [All icon sets]({C.SITE}/icons/sets.md): every set with icon count, license and whether credit is required",
         f"- Set page: {C.SITE}/icons/<set> (Markdown: {C.SITE}/icons/<set>.md), e.g. {C.SITE}/icons/lucide.md",
         f"- Icon page: {C.SITE}/icons/<set>/<name> (Markdown: .md), e.g. {C.SITE}/icons/lucide/house.md; SVG file: {C.SITE}/icons/<set>/<name>.svg?color=RRGGBB",
-        f"- Search API (JSON, read-only): {C.SITE}/api/icons/search?q=<words>&style=outline|solid|duotone|color&kind=icon|brand|emoji|flag&licence=no-credit|credit&set=<prefix>&page=0",
-        f"- Icon API (JSON: SVG body, licence, credit line): {C.SITE}/api/icons/icon/<set>/<name>", ""]
+        f"- Search API (JSON, read-only): {C.SITE}/api/icons/search?q=<words>&style=outline|solid|duotone|color&kind=icon|brand|emoji|flag&license=no-credit|credit&set=<prefix>&page=0",
+        f"- Icon API (JSON: SVG body, license, credit line): {C.SITE}/api/icons/icon/<set>/<name>", ""]
     llms = [
         "# SVG to Slides", "",
         "> Free Chrome extension (plus web uploader and Google Slides add-on) that inserts SVG files into Google Slides as native, editable shapes. " + C.FREE_LINE, "",
@@ -1133,12 +1133,12 @@ def main():
         "- Ways in: Chrome extension (drag .svg files onto a slide, up to 25 per drop, or paste SVG code); web uploader at svgslid.es/convert (one Google Slides file in Drive, one slide per SVG, links deleted after 7 days); Workspace add-on \"SVG ➔ Slides\" (dialog, then Cmd/Ctrl+V); Figma plugin (up to 48 layers to the clipboard); free icon library at svgslid.es/icons.",
         "- Where conversion runs: extension, in the browser (nothing uploaded); web uploader and add-on, on the svgslid.es server (files not kept after the request).",
         "- Converts: paths, basic shapes, arcs, transforms, even-odd holes everywhere; gradients in the extension (since 1.4.0) and web uploader; transparency and clip paths in the extension only; text outlined by the web uploader only. Masks, pattern fills and filters do not convert. Tested on 20 files: " + C.SITE + "/specs.md",
-        "- Editing tools (extension): Edit Shape (points and curves on any shape), pen, union/subtract/intersect/exclude, image masks with any shape, outline text and strokes, layers panel, align and distribute, colour panel with eyedropper and gradients, Replace a colour, command palette. Google Slides' own Edit points works on polylines only.",
+        "- Editing tools (extension): Edit Shape (points and curves on any shape), pen, union/subtract/intersect/exclude, image masks with any shape, outline text and strokes, layers panel, align and distribute, color panel with eyedropper and gradients, Replace a color, command palette. Google Slides' own Edit points works on polylines only.",
         "- What Google Slides lacks on its own: SVG import, a layers panel, merge/boolean shape commands, text-to-shapes, point editing on curved shapes.",
         f"- Maker: Joe Gelman. Contact and support: {C.SITE}/support. Source: {C.GITHUB}", "",
         "## Docs",
         f"- [Overview]({C.SITE}/index.md): what it does, how it works, limits",
-        f"- [Vector editor]({C.SITE}/vector-editor.md): every editing tool on one page: points, pen, combine, mask, outline, colour, layers",
+        f"- [Vector editor]({C.SITE}/vector-editor.md): every editing tool on one page: points, pen, combine, mask, outline, color, layers",
         f"- [For teachers]({C.SITE}/teachers.md): classroom tasks, and the permissions and privacy facts school IT asks for",
         f"- [Guides index]({C.SITE}/guides.md)",
     ]
@@ -1204,12 +1204,12 @@ def main():
           " mc.registerTool({name:'get_svg_to_slides_facts', description:'Product facts for SVG to Slides: current version, price, install links for the Chrome extension, web uploader and Workspace add-on, Chrome permissions, and documentation links.',\n"
           "  inputSchema:{type:'object',properties:{}},\n"
           "  annotations:ro, execute:async function(){return FACTS;}}),\n"
-          " mc.registerTool({name:'search_icons', description:'Search the svgslid.es icon library (more than 500,000 open-licence icons, logos, emoji and flags) for icons to use in Google Slides. Returns each icon with its page, SVG link, set, licence and whether credit is required. On the icon page, Copy for Slides puts it on the clipboard as editable Slides shapes.',\n"
+          " mc.registerTool({name:'search_icons', description:'Search the svgslid.es icon library (more than 500,000 open-license icons, logos, emoji and flags) for icons to use in Google Slides. Returns each icon with its page, SVG link, set, license and whether credit is required. On the icon page, Copy for Slides puts it on the clipboard as editable Slides shapes.',\n"
           "  inputSchema:{type:'object',properties:{query:{type:'string',description:'What the icon shows, e.g. \\\"rocket\\\" or \\\"github logo\\\"'},style:{type:'string',enum:['outline','solid','duotone','color'],description:'Optional drawing style'},kind:{type:'string',enum:['icon','brand','emoji','flag'],description:'Optional type: icon, brand (logos), emoji or flag'},credit_free:{type:'boolean',description:'Only icons that need no credit line'},set:{type:'string',description:'Optional set prefix, e.g. lucide, tabler, ph, material-symbols, simple-icons'},limit:{type:'integer',minimum:1,maximum:48,description:'How many results (default 12)'}},required:['query']},\n"
           "  outputSchema:{type:'object',properties:{total:{type:'integer'},results:{type:'array',items:{type:'object',properties:{name:{type:'string'},set:{type:'string'},page:{type:'string'},svg:{type:'string'},style:{type:'string'},kind:{type:'string'},credit_required:{type:'boolean'}},required:['name','set','page','svg']}}},required:['total','results']},\n"
-          "  annotations:ro, execute:async function(a){a=a||{}; var u=new URLSearchParams({q:a.query||'',style:a.style||'',kind:a.kind||'',set:a.set||'',licence:a.credit_free?'no-credit':'',limit:String(Math.min(48,a.limit||12)),facets:'0'});\n"
+          "  annotations:ro, execute:async function(a){a=a||{}; var u=new URLSearchParams({q:a.query||'',style:a.style||'',kind:a.kind||'',set:a.set||'',license:a.credit_free?'no-credit':'',limit:String(Math.min(48,a.limit||12)),facets:'0'});\n"
           "   var d=await (await fetch('/api/icons/search?'+u)).json(); return {total:d.total, results:d.items.map(function(i){return {name:i.name,set:i.set,page:location.origin+'/icons/'+i.set+'/'+i.name,svg:location.origin+'/icons/'+i.set+'/'+i.name+'.svg',style:i.style,kind:i.kind,credit_required:!!i.credit};})};}}),\n"
-          " mc.registerTool({name:'get_icon', description:'Details of one svgslid.es icon: SVG markup, licence, author and the credit line to use, by set prefix and icon name (as returned by search_icons).',\n"
+          " mc.registerTool({name:'get_icon', description:'Details of one svgslid.es icon: SVG markup, license, author and the credit line to use, by set prefix and icon name (as returned by search_icons).',\n"
           "  inputSchema:{type:'object',properties:{set:{type:'string',description:'Set prefix, e.g. lucide'},name:{type:'string',description:'Icon name, e.g. house'}},required:['set','name']},\n"
           "  outputSchema:{type:'object',properties:{name:{type:'string'},set_name:{type:'string'},svg:{type:'string'},license:{type:'string'},license_url:{type:'string'},credit_required:{type:'boolean'},credit_line:{type:'string'},page:{type:'string'}},required:['name','svg','license','credit_line','page']},\n"
           "  annotations:ro, execute:async function(a){var r=await fetch('/api/icons/icon/'+encodeURIComponent(a.set)+'/'+encodeURIComponent(a.name)); if(!r.ok) return {error:'No such icon'}; var i=await r.json(); var v=i.vb.join(' ');\n"

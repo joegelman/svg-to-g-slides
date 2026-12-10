@@ -5,7 +5,7 @@
 Downloads each pinned @iconify-json/<prefix> tarball from the npm registry (checked against its
 sha512), or reuses it from --cache. Runs during the Docker build, so the database is never committed.
 
-Kept out: sets whose licence is not on ALLOWED, icons Iconify marks hidden, animated icons (the
+Kept out: sets whose license is not on ALLOWED, icons Iconify marks hidden, animated icons (the
 static frame is empty or partial), and icons listed in qc-exclude.json (masked or clipped icons whose
 converted silhouette differs from the source; see tools/icon-survey).
 """

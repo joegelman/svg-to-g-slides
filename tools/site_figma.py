@@ -11,7 +11,7 @@ import site_pages as P
 
 PATH = "/figma-plugin"
 TITLE = "Figma Plugin for Google Slides: Copy Layers as Shapes | SVG to Slides"
-DESC = ("A free Figma plugin that copies selected layers into Google Slides as native shapes you can recolour "
+DESC = ("A free Figma plugin that copies selected layers into Google Slides as native shapes you can recolor "
         "and resize. Select, copy, paste. The plugin has no network access.")
 
 STEPS = [
@@ -28,7 +28,7 @@ OPTIONS = [
 ]
 
 CARRIES = [
-    ("Vectors", "Every vector lands as a native Slides shape. Change its fill with Slides&rsquo; own colour picker and resize it without blur."),
+    ("Vectors", "Every vector lands as a native Slides shape. Change its fill with Slides&rsquo; own color picker and resize it without blur."),
     ("Text", "Outlined, so it looks the same without the font. It arrives as shapes, not as text you can retype."),
     ("Gradients", "Come across as Slides gradients."),
     ("Left out", "Image fills, shadows and blurs. The panel tells you when a selection has them. Masks may not match exactly."),
@@ -39,8 +39,8 @@ FAQ = [
      "Select the layers in Figma, run the SVG to Slides plugin and click Copy for Google Slides. Then click a slide in "
      "Google Slides and press &#8984;V or Ctrl+V. Every vector arrives as a native Slides shape."),
     ("Why not use Copy as PNG?",
-     "A PNG is a picture: its colours are fixed and it blurs when you enlarge it. The plugin pastes shapes, so you can "
-     "recolour them with Slides&rsquo; fill picker and resize them at any size."),
+     "A PNG is a picture: its colors are fixed and it blurs when you enlarge it. The plugin pastes shapes, so you can "
+     "recolor them with Slides&rsquo; fill picker and resize them at any size."),
     ("Can I edit the text after pasting?",
      "Not as text. Figma outlines it on export, so it looks the same without the font but arrives as shapes."),
     ("How many layers can I copy at once?",
@@ -127,7 +127,7 @@ def page(ctx):
   <section class="wrap phero">
     <div class="kick">Figma plugin</div>
     <h1>Figma to Google Slides&trade;, as shapes you can edit.</h1>
-    <p class="lede">Select a logo, an icon or a whole frame in Figma and click Copy for Google Slides. Click a slide and press &#8984;V. Every vector lands as a native Slides shape you can recolour and resize.</p>
+    <p class="lede">Select a logo, an icon or a whole frame in Figma and click Copy for Google Slides. Click a slide and press &#8984;V. Every vector lands as a native Slides shape you can recolor and resize.</p>
     <div class="ctas"><a class="btn btn-primary" href="{fig}" data-cta="figma-hero">Get the Figma plugin</a><a class="btn btn-ghost" href="#how">How it works</a></div>
     <p class="free">Free. No account. Nothing leaves your computer.</p>
     {_demo()}
@@ -170,7 +170,7 @@ def page(ctx):
     md = ["# Figma to Google Slides, as shapes you can edit", "",
           "SVG to Slides for Figma is a free Figma plugin. Select a logo, an icon or a whole frame in Figma and click "
           "Copy for Google Slides. Click a slide and press Cmd+V (Ctrl+V on Windows). Every vector lands as a native "
-          "Slides shape you can recolour and resize.", "", f"Get it (Figma Community): {fig}", "", "## How it works"]
+          "Slides shape you can recolor and resize.", "", f"Get it (Figma Community): {fig}", "", "## How it works"]
     md += [f"{i}. {_plain(h)} {_plain(p)}" for i, (h, p) in enumerate(STEPS, 1)]
     md += ["", "## Options in the panel"] + [f"- {h}: {_plain(p)}" for h, p in OPTIONS]
     md += ["", "## What comes across"] + [f"- {h}: {_plain(p)}" for h, p in CARRIES]

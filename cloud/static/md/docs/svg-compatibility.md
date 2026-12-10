@@ -11,7 +11,7 @@ Tested November 11, 2026 on 20 sample files. Per-file table and sample files: ht
 | SVG feature | Chrome extension 1.4.0 | Web Uploader |
 |---|---|---|
 | One filled path | Converts. | Works |
-| Circle, rounded rectangle and path in three colours | Converts. | Works |
+| Circle, rounded rectangle and path in three colors | Converts. | Works |
 | rect, circle, ellipse, polygon, polyline, line | Lines and polylines become filled outline shapes | Works. Lines and polylines become filled outline shapes |
 | Line icon with the stroke set on the root <svg> (Lucide and Feather style) | Strokes become filled outline shapes | Works. Strokes become filled outline shapes |
 | Arc commands (A and a) | Converts. | Works |
@@ -19,13 +19,13 @@ Tested November 11, 2026 on 20 sample files. Per-file table and sample files: ht
 | fill-rule="evenodd" cut-outs | Converts. | Works |
 | Linear gradient fill | Kept as a gradient | Works. Kept as a gradient |
 | Radial gradient fill | Kept as a gradient | Works. Kept as a gradient |
-| Colours set by CSS classes in a <style> block (Illustrator style) | Converts. | Partly. Shapes kept, colours become black |
+| Colors set by CSS classes in a <style> block (Illustrator style) | Converts. | Partly. Shapes kept, colors become black |
 | Figma-style frame clip and white background | Frame clip and background skipped | Works. Frame clip and background skipped |
 | clip-path that crops a shape | Cropped to the clip shape | Partly. Clip ignored; the full shape shows |
 | <use> referencing a <symbol> (icon sprites) | Converts. | Not converted. Not converted |
 | fill-opacity | Transparency kept | Partly. Shapes kept, transparency lost |
-| stroke="currentColor" | Strokes become filled outline shapes | Partly. Converted, but black instead of the inherited colour |
-| rgb(), named, short hex and hsl() colours | Converts. | Partly. hsl() becomes black; the rest are exact |
+| stroke="currentColor" | Strokes become filled outline shapes | Partly. Converted, but black instead of the inherited color |
+| rgb(), named, short hex and hsl() colors | Converts. | Partly. hsl() becomes black; the rest are exact |
 
 ## Converts in part
 
@@ -44,16 +44,16 @@ Tested November 11, 2026 on 20 sample files. Per-file table and sample files: ht
 
 ## Reading the table
 
-The extension column is for version 1.4.0. Version 1.3.1 added outline icon sets, colours from CSS classes, clip paths and use with symbol. Version 1.4.0 added gradients and transparency. The Workspace Add-on runs the earlier converter: it fills a gradient with its first colour and does not keep transparency. See [How conversion works](https://svgslid.es/docs/how-conversion-works.md#javascript).
+The extension column is for version 1.4.0. Version 1.3.1 added outline icon sets, colors from CSS classes, clip paths and use with symbol. Version 1.4.0 added gradients and transparency. The Workspace Add-on runs the earlier converter: it fills a gradient with its first color and does not keep transparency. See [How conversion works](https://svgslid.es/docs/how-conversion-works.md#javascript).
 
 ## Getting a file to convert
 
 | Problem | What to do |
 |---|---|
-| A gradient arrives as one colour | Update the extension to version 1.4.0, which keeps gradients, or use the [Web Uploader](https://svgslid.es/docs/web-uploader.md). See [FIX: A gradient arrives as one solid colour](https://svgslid.es/docs/kb/gradient-becomes-solid-colour.md). |
+| A gradient arrives as one color | Update the extension to version 1.4.0, which keeps gradients, or use the [Web Uploader](https://svgslid.es/docs/web-uploader.md). See [FIX: A gradient arrives as one solid color](https://svgslid.es/docs/kb/gradient-becomes-solid-color.md). |
 | Text is missing | Convert the text to outlines in your design tool before exporting, or use the [Web Uploader](https://svgslid.es/docs/web-uploader.md). |
 | A line icon inserts nothing | Update the extension to version 1.3.1 or later. See [FIX: A line icon inserts nothing](https://svgslid.es/docs/kb/line-icon-inserts-nothing.md). |
-| Colours arrive black | Export with colours written on each element. See [PRB: Shapes arrive black](https://svgslid.es/docs/kb/colours-arrive-black.md). |
+| Colors arrive black | Export with colors written on each element. See [PRB: Shapes arrive black](https://svgslid.es/docs/kb/colors-arrive-black.md). |
 | A masked shape shows in full | Apply the mask in your design tool before exporting, or mask it on the slide with [Masking an image](https://svgslid.es/docs/mask-image.md) and [Combining shapes](https://svgslid.es/docs/combine-shapes.md). |
 
 Have a file that does not convert? Send it to the address on the [Support](https://svgslid.es/support) page.
@@ -66,4 +66,4 @@ Have a file that does not convert? Send it to the address on the [Support](https
 - [Limits and known issues](https://svgslid.es/docs/limits.md)
 - [Specs: tested compatibility table](https://svgslid.es/specs#compatibility)
 
-Source: https://svgslid.es/docs/svg-compatibility (SVG to Slides Documentation, Reference). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/svg-compatibility (SVG to Slides Documentation, Reference). Last reviewed December 10, 2026.

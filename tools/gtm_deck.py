@@ -14,7 +14,7 @@ sys.path.insert(0, __file__.rsplit("/", 1)[0])
 import gtm_appscript as G  # noqa: E402
 
 W, H = 720, 405  # points, Google Slides 16:9 default
-INK, GREY, RULE, TINT = "1C1E22", "6B6F76", "DADCE0", "F4F5F7"
+INK, GRAY, RULE, TINT = "1C1E22", "6B6F76", "DADCE0", "F4F5F7"
 ACCENT, AMBER = "1A73E8", "F9C80E"
 HEAD, BODY, MONO = "Overpass", "Verdana", "Roboto Mono"
 
@@ -69,8 +69,8 @@ def chrome(slide, n, eyebrow, title):
     box(slide, 36, 30, 28, 4, fill=ACCENT)
     text(slide, 36, 40, 600, 16, eyebrow.upper(), size=9, font=HEAD, color=ACCENT, bold=True)
     text(slide, 36, 56, 648, 44, title, size=24, font=HEAD, bold=True, spacing=1.0)
-    text(slide, 36, 378, 400, 14, "Apps Script for GTM  ·  Part 1  ·  svgslid.es", size=7.5, color=GREY)
-    text(slide, 600, 378, 84, 14, str(n), size=7.5, color=GREY, align=PP_ALIGN.RIGHT)
+    text(slide, 36, 378, 400, 14, "Apps Script for GTM  ·  Part 1  ·  svgslid.es", size=7.5, color=GRAY)
+    text(slide, 600, 378, 84, 14, str(n), size=7.5, color=GRAY, align=PP_ALIGN.RIGHT)
 
 
 def code_panel(slide, x, y, w, h, key, max_size=12):
@@ -120,8 +120,8 @@ def build(out):
             box(sl, 0, 0, W, H, fill="FFFFFF")
             box(sl, 36, 64, 40, 6, fill=ACCENT)
             text(sl, 36, 84, 360, 120, s["title"], size=44, font=HEAD, bold=True, spacing=0.95)
-            text(sl, 36, 200, 330, 70, s["sub"], size=15, color=GREY, spacing=1.25)
-            text(sl, 36, 360, 300, 16, s["foot"], size=9, color=GREY)
+            text(sl, 36, 200, 330, 70, s["sub"], size=15, color=GRAY, spacing=1.25)
+            text(sl, 36, 360, 300, 16, s["foot"], size=9, color=GRAY)
             box(sl, 400, 70, 284, 230, fill=G.DARK["bg"][1:], shape=MSO_SHAPE.ROUNDED_RECTANGLE, radius=0.05)
             for i, c in enumerate(("FF5F57", "FEBC2E", "28C840")):
                 box(sl, 414 + i * 11, 82, 6, 6, fill=c, shape=MSO_SHAPE.OVAL)

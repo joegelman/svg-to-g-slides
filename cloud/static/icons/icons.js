@@ -10,7 +10,7 @@
   const SIZES = { S: 36, M: 72, L: 144 };
   const SWATCHES = ['#000000', '#6b6f76', '#0066FF', '#34a853', '#ea4335', '#FFC700'];
   const LABELS = {
-    style: { outline: 'Outline', solid: 'Solid', duotone: 'Duotone', color: 'Colour' },
+    style: { outline: 'Outline', solid: 'Solid', duotone: 'Duotone', color: 'Color' },
     kind: { icon: 'Icons', brand: 'Logos', emoji: 'Emoji', flag: 'Flags' },
     credit: { 0: 'No credit needed', 1: 'Credit required' },
   };
@@ -61,7 +61,7 @@
     } else toast('Your browser blocked the copy. Try again, or download the SVG.');
     return ok;
   }
-  // Several icons: a grid of equal cells, as wide as suits a 16:9 slide, centred, each icon its own group.
+  // Several icons: a grid of equal cells, as wide as suits a 16:9 slide, centered, each icon its own group.
   const MAX_PICK = 48;
   function gridLayout(n, size) {
     const M = 36, R = 0.5; // margin (pt), gap as a share of the cell
@@ -127,7 +127,7 @@
   function pitch() {
     if (pitched) return '';
     pitched = true;
-    return ` <span class="tpitch">To edit points, recolour or combine them inside Slides, <a href="${CWS}" target="_blank" rel="noopener" data-cta="copy">get the free extension</a>.</span>`;
+    return ` <span class="tpitch">To edit points, recolor or combine them inside Slides, <a href="${CWS}" target="_blank" rel="noopener" data-cta="copy">get the free extension</a>.</span>`;
   }
   let toastT;
   function toast(html, ms = 2600) {
@@ -140,8 +140,8 @@
     const recolor = !ic.palette && ic.body.includes('currentColor');
     let color = '#000000', size = 'M';
     host.innerHTML = `<div class="acts">
-      ${recolor ? `<div class="row"><span class="lbl">Colour</span>${SWATCHES.map((c) => `<button class="sw" style="background:${c}" data-c="${c}" aria-label="Colour ${c}" aria-pressed="${c === color}"></button>`).join('')}
-        <label class="sw pick" aria-label="Pick a colour"><input type="color" value="#000000"></label></div>` : ''}
+      ${recolor ? `<div class="row"><span class="lbl">Color</span>${SWATCHES.map((c) => `<button class="sw" style="background:${c}" data-c="${c}" aria-label="Color ${c}" aria-pressed="${c === color}"></button>`).join('')}
+        <label class="sw pick" aria-label="Pick a color"><input type="color" value="#000000"></label></div>` : ''}
       <div class="row"><span class="lbl">Size</span><span class="seg">${Object.keys(SIZES).map((k) => `<button data-s="${k}" aria-pressed="${k === size}">${{ S: 'Small', M: 'Medium', L: 'Large' }[k]}</button>`).join('')}</span></div>
       <button class="go" data-a="copy">Copy for Slides</button>
       <p class="hint">Then click your slide and paste. It lands as editable shapes.</p>
@@ -184,7 +184,7 @@
       <div class="pv" data-pv="${esc(key)}"><svg viewBox="${l} ${t} ${w} ${h}" aria-hidden="true">${ic.body}</svg></div>
       <div class="ta"></div>
       <p class="credit${ic.credit ? ' req' : ''}"><span>${ic.credit ? 'Credit required' : 'Credit (optional)'}</span><code>${esc(ic.credit_line)}</code><button data-a="credit">Copy credit line</button></p>
-      ${ic.kind === 'brand' ? '<p class="hint">A logo or other mark: the licence covers the drawing, and the mark belongs to its owner.</p>' : ''}
+      ${ic.kind === 'brand' ? '<p class="hint">A logo or other mark: the license covers the drawing, and the mark belongs to its owner.</p>' : ''}
       <a class="more" href="/icons/${esc(set)}/${esc(name)}">Open icon page →</a>`;
     actions(tray.querySelector('.ta'), ic);
     tray.querySelector('.x').onclick = () => closeTray();
@@ -209,7 +209,7 @@
   if (ib) {
     const fixed = JSON.parse(ib.dataset.state || '{}');
     const P = new URLSearchParams(location.search);
-    const st = { q: P.get('q') || '', style: P.get('style') || '', kind: P.get('kind') || '', licence: P.get('licence') || '',
+    const st = { q: P.get('q') || '', style: P.get('style') || '', kind: P.get('kind') || '', license: P.get('license') || P.get('licence') || '',
       set: fixed.set || P.get('set') || '', collection: P.get('collection') || '', sort: P.get('sort') || '' };
     const grid = $('#ib-grid'), more = $('#ib-more'), count = $('#ib-count'), filters = $('#ib-filters'), q = $('#ib-q');
     q.value = st.q;
@@ -236,7 +236,7 @@
       const need = [...sel.values()].filter((i) => i.credit).length;
       bar.innerHTML = `<div class="bin">
         <b>${sel.size} selected</b>
-        <span class="row">${SWATCHES.map((c) => `<button class="sw" style="background:${c}" data-c="${c}" aria-label="Colour ${c}" aria-pressed="${c === bColor}"></button>`).join('')}</span>
+        <span class="row">${SWATCHES.map((c) => `<button class="sw" style="background:${c}" data-c="${c}" aria-label="Color ${c}" aria-pressed="${c === bColor}"></button>`).join('')}</span>
         <span class="seg">${Object.keys(SIZES).map((k) => `<button data-s="${k}" aria-pressed="${k === bSize}">${{ S: 'Small', M: 'Medium', L: 'Large' }[k]}</button>`).join('')}</span>
         <button class="go" data-a="copy">Copy ${sel.size} for Slides</button>
         <button class="lnk" data-a="zip">Download SVGs (.zip)</button>
@@ -270,14 +270,14 @@
     function syncUrl() {
       if (trayKey) return;
       const u = new URLSearchParams();
-      for (const k of ['q', 'style', 'kind', 'licence', 'collection', 'sort']) if (st[k]) u.set(k, st[k]);
+      for (const k of ['q', 'style', 'kind', 'license', 'collection', 'sort']) if (st[k]) u.set(k, st[k]);
       if (st.set && !fixed.set) u.set('set', st.set);
       const s = u.toString();
       history.replaceState(history.state, '', location.pathname + (s ? '?' + s : ''));
     }
     function renderFilters(f) {
       const chips = (key, vals) => vals.map(([v, label]) => {
-        const n = f ? (f[key === 'licence' ? 'credit' : key] || {})[key === 'licence' ? (v === 'credit' ? '1' : '0') : v] : null;
+        const n = f ? (f[key === 'license' ? 'credit' : key] || {})[key === 'license' ? (v === 'credit' ? '1' : '0') : v] : null;
         const on = st[key].split(',').includes(v);
         return `<button class="chip" data-f="${key}" data-v="${v}" aria-pressed="${on}"${!on && n === 0 ? ' disabled' : ''}>${label}${n != null ? ` <small>${n.toLocaleString()}</small>` : ''}</button>`;
       }).join('');
@@ -286,18 +286,18 @@
       filters.innerHTML =
         `<div class="fg"><b>Style</b>${chips('style', Object.entries(LABELS.style))}</div>` +
         `<div class="fg"><b>Type</b>${chips('kind', Object.entries(LABELS.kind))}</div>` +
-        `<div class="fg"><b>Licence</b>${chips('licence', [['no-credit', 'No credit needed'], ['credit', 'Credit required']])}</div>` +
+        `<div class="fg"><b>License</b>${chips('license', [['no-credit', 'No credit needed'], ['credit', 'Credit required']])}</div>` +
         `<div class="fg">${fixed.set ? '' : `<select class="fsel" data-f="set" aria-label="Icon set"><option value="">All sets</option>${
           (st.set && !setOpts.some(([k]) => k === st.set) ? [[st.set, null]] : []).concat(setOpts).map(([k, n]) => `<option value="${esc(k)}"${k === st.set ? ' selected' : ''}>${esc(setNames[k]?.name || k)}${n != null ? ` (${n.toLocaleString()})` : ''}</option>`).join('')}</select>`}
           <select class="fsel" data-f="collection" aria-label="Collection"><option value="">All collections</option>${cols.map(([k, n]) => `<option value="${esc(k)}"${k === st.collection ? ' selected' : ''}>${esc(k)} (${n.toLocaleString()})</option>`).join('')}</select>
           <select class="fsel" data-f="sort" aria-label="Sort"><option value="">Best match</option><option value="name"${st.sort === 'name' ? ' selected' : ''}>A to Z</option><option value="set"${st.sort === 'set' ? ' selected' : ''}>By set</option></select>
-          ${['style', 'kind', 'licence', 'collection', 'sort'].some((k) => st[k]) || (st.set && !fixed.set) ? '<button class="clear" data-f="clear">Clear filters</button>' : ''}</div>`;
+          ${['style', 'kind', 'license', 'collection', 'sort'].some((k) => st[k]) || (st.set && !fixed.set) ? '<button class="clear" data-f="clear">Clear filters</button>' : ''}</div>`;
     }
     async function load(reset) {
       const my = ++seq;
       if (reset) { page = 0; }
       busy = true;
-      const u = new URLSearchParams({ q: st.q, style: st.style, kind: st.kind, licence: st.licence, set: st.set, collection: st.collection, sort: st.sort, page, facets: reset ? 1 : 0 });
+      const u = new URLSearchParams({ q: st.q, style: st.style, kind: st.kind, license: st.license, set: st.set, collection: st.collection, sort: st.sort, page, facets: reset ? 1 : 0 });
       let d;
       try { d = await (await fetch('/api/icons/search?' + u)).json(); } catch (_) { busy = false; return; }
       if (my !== seq) return;
@@ -318,11 +318,11 @@
     q.addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(() => { st.q = q.value.trim(); syncUrl(); load(true); }, 220); });
     filters.addEventListener('click', (e) => {
       const b = e.target.closest('[data-f]'); if (!b || b.tagName === 'SELECT') return;
-      if (b.dataset.f === 'clear') { for (const k of ['style', 'kind', 'licence', 'collection', 'sort']) st[k] = ''; if (!fixed.set) st.set = ''; }
+      if (b.dataset.f === 'clear') { for (const k of ['style', 'kind', 'license', 'collection', 'sort']) st[k] = ''; if (!fixed.set) st.set = ''; }
       else {
         const k = b.dataset.f, v = b.dataset.v;
         const cur = new Set(st[k].split(',').filter(Boolean));
-        if (k === 'licence') st[k] = cur.has(v) ? '' : v;
+        if (k === 'license') st[k] = cur.has(v) ? '' : v;
         else { cur.has(v) ? cur.delete(v) : cur.add(v); st[k] = [...cur].join(','); }
       }
       syncUrl(); load(true);

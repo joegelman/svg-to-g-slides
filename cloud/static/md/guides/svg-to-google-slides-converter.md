@@ -30,7 +30,7 @@ _Free forever. Every feature, no daily cap, no account, no Pro tier._
 | SVG to Slides add-on | Editable shapes | Extensions menu inside Google Slides |
 | Convert to PNG, then Insert → Image | One flattened image that blurs when resized | Any image converter |
 | EMF or WMF via Google Drawings | Shapes, after several manual steps | A converter, Google Drive, Google Drawings |
-| Microsoft PowerPoint, then import | Shapes, after a round trip through Drive | A PowerPoint licence |
+| Microsoft PowerPoint, then import | Shapes, after a round trip through Drive | A PowerPoint license |
 
 ## What each converter keeps
 - Every surface converts paths, basic shapes, arcs, transforms and even-odd cut-outs into native shapes.

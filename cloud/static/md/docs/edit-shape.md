@@ -51,8 +51,8 @@ In version 1.3.0 a box surrounds the selection inside the editor. Dragging it tr
 
 | Drag | Result |
 |---|---|
-| A corner | Scale. Shift keeps the proportions. Option scales from the centre. |
-| An edge | Stretch in one direction. Option stretches from the centre. |
+| A corner | Scale. Shift keeps the proportions. Option scales from the center. |
+| An edge | Stretch in one direction. Option stretches from the center. |
 | Command + an edge | Skew. Shift snaps to 15°. |
 | Command + a corner, or just outside a corner | Rotate. Shift snaps to 15°. |
 
@@ -86,4 +86,4 @@ Edit Shape opens directly on shapes inserted by SVG to Slides. On Slides' own sh
 - [Keyboard shortcuts](https://svgslid.es/docs/keyboard-shortcuts.md#editor)
 - [Edit points and polylines](https://svgslid.es/docs/edit-points-and-polylines.md)
 
-Source: https://svgslid.es/docs/edit-shape (SVG to Slides Documentation, User's Guide). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/edit-shape (SVG to Slides Documentation, User's Guide). Last reviewed December 10, 2026.

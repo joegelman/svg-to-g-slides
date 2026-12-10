@@ -15,7 +15,7 @@ When a tool edits forty slides and then tells you what it did, the list you get 
 
 ## One prompt, many slides
 
-On October 30, Google announced that Gemini in Google Slides can edit multiple slides or an entire presentation at once (https://workspaceupdates.googleblog.com/2026/10/edit-entire-presentations-with-gemini-in-Google-Slides.html). You can refresh fonts, backgrounds and colour schemes across a deck, restyle it to match another file, or condense and expand slides. Gemini decides which slides need to change, and lists the changes in the side panel.
+On October 30, Google announced that Gemini in Google Slides can edit multiple slides or an entire presentation at once (https://workspaceupdates.googleblog.com/2026/10/edit-entire-presentations-with-gemini-in-Google-Slides.html). You can refresh fonts, backgrounds and color schemes across a deck, restyle it to match another file, or condense and expand slides. Gemini decides which slides need to change, and lists the changes in the side panel.
 For a pitch draft, that list is plenty. A solution brief is different. Its wording was approved line by line, its boxes carry slot tags that scripts depend on, and it goes to print. There you need to know exactly which objects moved and which words changed, and the only way to know is to record the deck before the edit and compare it with the deck after.
 
 ## Snapshot, edit, snapshot, diff

@@ -72,7 +72,7 @@ You cannot test the menu by running `onOpen` in the editor — it needs a real p
 2. Click **Install**, then **Done**
 
 (The older "Extensions → Add-ons → Manage add-ons → Test with latest code" path
-is gone/greyed out in current Slides — the Install button in the Test
+is gone/grayed out in current Slides — the Install button in the Test
 deployments dialog is the current mechanism and installs directly for your
 account.)
 
@@ -82,7 +82,7 @@ After pushing code changes (`clasp push`), re-open **Deploy → Test deployments
 and click **Install** again to pick up the latest version — no need to refresh
 the tab a second time unless the menu itself changed.
 
-### 7. Authorise scopes on first use
+### 7. Authorize scopes on first use
 
 The first time you click **Insert SVG…**, Google will ask you to approve
 permissions — external requests, plus `presentations.currentonly` (access to

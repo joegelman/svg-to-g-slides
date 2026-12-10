@@ -226,7 +226,7 @@ def guides_lobby(ctx, posts, feat=None, source="variant"):
            "hasPart": [{"@type": "Article", "headline": re.sub(r"<[^>]+>|&\w+;", "", p["h1"]), "url": f"{C.SITE}/guides/{p['slug']}"} for p in C.PAGES]},
           ctx["crumbs"]([("Guides", "/guides")])]
     doc = shell(title="Guides: SVGs in Google Slides | SVG to Slides",
-                desc="Practical guides to inserting, converting, recolouring and reusing SVGs in Google Slides as native, editable shapes.",
+                desc="Practical guides to inserting, converting, recoloring and reusing SVGs in Google Slides as native, editable shapes.",
                 path="/guides", body=body, md="/guides.md", extra_css=LOBBY_CSS, campaign="guides",
                 ld_block=ctx["ld_block"](ld), tail=ctx["lottie_js"], **ctx["common"])
     md = ["# SVG to Slides guides", "", f"Featured: [{re.sub(r'<[^>]+>|&\\w+;', '', fp['h1'])}]({C.SITE}/guides/{feat}.md)", ""]
@@ -341,7 +341,7 @@ def convert_page(ctx):
       <button id="submit" disabled>Convert</button>
       <div id="status" role="status"></div>
       <div id="result"><p id="result-message">Done. Your file is ready in Google Drive.</p><a id="result-link" href="#" target="_blank" rel="noopener">Open in Drive &#8599;</a>
-        <div class="pitch"><p><b>Next time, skip the upload.</b> The free Chrome extension converts SVGs inside your browser and drops them straight onto the slide. Nothing is uploaded, and you can edit points, recolour and combine the shapes right there.</p><a class="btn btn-primary" href="{cws('convert', 'success')}" data-cta="success"><img src="/static/chrome-glyph.svg" alt="">Add to Chrome, free</a></div></div>
+        <div class="pitch"><p><b>Next time, skip the upload.</b> The free Chrome extension converts SVGs inside your browser and drops them straight onto the slide. Nothing is uploaded, and you can edit points, recolor and combine the shapes right there.</p><a class="btn btn-primary" href="{cws('convert', 'success')}" data-cta="success"><img src="/static/chrome-glyph.svg" alt="">Add to Chrome, free</a></div></div>
     </div>
     <div class="xsell"><span><b>Working in a deck already?</b> The Chrome extension drops SVGs straight onto your slide.</span><a class="btn btn-primary" href="{cws('convert', 'xsell')}" data-cta="xsell"><img src="/static/chrome-glyph.svg" alt="">Add to Chrome</a></div>
   </section>
@@ -481,14 +481,14 @@ KEYS_13 = [
     ("Union, subtract, intersect, exclude", "<kbd>&#8997;&#8679;U</kbd>, <kbd>&#8997;&#8679;S</kbd>, <kbd>&#8997;&#8679;I</kbd>, <kbd>&#8997;&#8679;E</kbd>"),
     ("Outline stroke", "<kbd>&#8997;&#8984;O</kbd>"),
     ("Outline text, or restore it", "<kbd>&#8997;&#8984;T</kbd>"),
-    ("Align left, centre, right", "<kbd>&#8997;A</kbd>, <kbd>&#8997;H</kbd>, <kbd>&#8997;D</kbd>"),
+    ("Align left, center, right", "<kbd>&#8997;A</kbd>, <kbd>&#8997;H</kbd>, <kbd>&#8997;D</kbd>"),
     ("Align top, middle, bottom", "<kbd>&#8997;W</kbd>, <kbd>&#8997;V</kbd>, <kbd>&#8997;S</kbd>"),
     ("Distribute horizontally, vertically", "<kbd>&#8997;&#8679;H</kbd>, <kbd>&#8997;&#8679;V</kbd>"),
     ("Group, ungroup", "<kbd>&#8984;&#8997;G</kbd>, <kbd>&#8679;&#8984;&#8997;G</kbd>"),
     ("Bring forward, send backward; to front, to back", "<kbd>&#8984;&uarr;</kbd>, <kbd>&#8984;&darr;</kbd>; <kbd>&#8679;&#8984;&uarr;</kbd>, <kbd>&#8679;&#8984;&darr;</kbd>"),
     ("Rotate 15&deg; or 1&deg;", "<kbd>&#8997;&larr;</kbd> <kbd>&#8997;&rarr;</kbd>; add <kbd>&#8679;</kbd> for 1&deg;"),
     ("Larger, smaller", "<kbd>&#8984;&#8963;K</kbd>, <kbd>&#8984;&#8963;J</kbd>"),
-    ("Fill colour, stroke colour", "<kbd>&#8997;&#8679;F</kbd>, <kbd>&#8997;&#8679;L</kbd>"),
+    ("Fill color, stroke color", "<kbd>&#8997;&#8679;F</kbd>, <kbd>&#8997;&#8679;L</kbd>"),
     ("Stroke on or off, thinner, thicker", "<kbd>&#8997;&#8679;/</kbd>, <kbd>&#8997;&#8679;[</kbd>, <kbd>&#8997;&#8679;]</kbd>"),
     ("Undo or redo one of the extension&rsquo;s changes in one press", "<kbd>&#8984;Z</kbd>, <kbd>&#8679;&#8984;Z</kbd> or <kbd>&#8984;Y</kbd>"),
     ("Select inside a group", "<kbd>&#8984;</kbd>-click; <kbd>&#8679;&#8984;</kbd>-click adds"),
@@ -511,22 +511,22 @@ def whats_new_page(ctx):
     keys13 = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in KEYS_13)
     v14 = """  <article class="about wn" id="v14">
     <div class="rel">Version 1.4.0 &middot; November 2026</div>
-    <p>Version 1.4 puts colour in the toolbar. It has its own picker, a gradient builder, and a way to swap one colour for another across a slide or the whole deck. The slide shows each change while you pick. Image masks now keep their shape, and the picture under a mask can be moved.</p>
-    <h2 id="colour">A colour picker of its own</h2>
-    <p>Select a shape and press the paint bucket (<kbd>&#8997;&#8679;F</kbd>), or the stroke button (<kbd>&#8997;&#8679;L</kbd>). The panel has a spectrum, hue and opacity sliders, an eyedropper, a hex field, the colours already on the slide and the ones you used last.</p>
-    @@colour|Picking a new fill colour in the panel while the card on the slide changes with it|Open the panel, drag, and the shape follows.@@
-    <p>Highlight a stretch of text and the same panel becomes <b>Text colour</b>. It recolours those words and leaves the rest of the box alone.</p>
-    <p>A colour change is made on the object itself, so its animation and link stay.</p>
+    <p>Version 1.4 puts color in the toolbar. It has its own picker, a gradient builder, and a way to swap one color for another across a slide or the whole deck. The slide shows each change while you pick. Image masks now keep their shape, and the picture under a mask can be moved.</p>
+    <h2 id="color">A color picker of its own</h2>
+    <p>Select a shape and press the paint bucket (<kbd>&#8997;&#8679;F</kbd>), or the stroke button (<kbd>&#8997;&#8679;L</kbd>). The panel has a spectrum, hue and opacity sliders, an eyedropper, a hex field, the colors already on the slide and the ones you used last.</p>
+    @@color|Picking a new fill color in the panel while the card on the slide changes with it|Open the panel, drag, and the shape follows.@@
+    <p>Highlight a stretch of text and the same panel becomes <b>Text color</b>. It recolors those words and leaves the rest of the box alone.</p>
+    <p>A color change is made on the object itself, so its animation and link stay.</p>
     <h2 id="gradients">Gradients</h2>
     <p>Switch the panel to linear or radial. Add and drag stops on the bar, set the angle on the dial, and pick where a radial gradient starts. The result is a real Slides gradient.</p>
-    @@gradient|Switching the panel to Linear, adding a stop on the bar and turning the angle dial|Add a stop on the bar, colour it, turn the dial.@@
-    <h2 id="replace">Replace a colour</h2>
-    <p>With nothing selected, the paint bucket opens <b>Replace a colour</b>. Pick a colour that is in use, from the list or with the eyedropper, and choose what it becomes. It changes fills, strokes, gradient stops and text, including inside groups.</p>
-    <p>Turn on <b>All slides</b> and the list shows every colour in the deck. The change runs across every slide, with a progress bar, and one <kbd>&#8984;Z</kbd> undoes all of it.</p>
-    @@replace|Picking the card&rsquo;s teal in Replace a colour, choosing indigo, ticking All slides, then each slide and thumbnail in the deck changing in turn|Pick the colour, choose the new one, tick All slides. Every slide follows.@@
+    @@gradient|Switching the panel to Linear, adding a stop on the bar and turning the angle dial|Add a stop on the bar, color it, turn the dial.@@
+    <h2 id="replace">Replace a color</h2>
+    <p>With nothing selected, the paint bucket opens <b>Replace a color</b>. Pick a color that is in use, from the list or with the eyedropper, and choose what it becomes. It changes fills, strokes, gradient stops and text, including inside groups.</p>
+    <p>Turn on <b>All slides</b> and the list shows every color in the deck. The change runs across every slide, with a progress bar, and one <kbd>&#8984;Z</kbd> undoes all of it.</p>
+    @@replace|Picking the card&rsquo;s teal in Replace a color, choosing indigo, ticking All slides, then each slide and thumbnail in the deck changing in turn|Pick the color, choose the new one, tick All slides. Every slide follows.@@
     <h2 id="preview">Live preview</h2>
-    <p>While the panel is open, the slide shows the colour, opacity, gradient or stroke width in hand. &#10003; keeps it. &#10005; puts the slide back.</p>
-    @@preview|A highlighted word changing colour as the panel is dragged|Highlighted words take the colour while you are still picking.@@
+    <p>While the panel is open, the slide shows the color, opacity, gradient or stroke width in hand. &#10003; keeps it. &#10005; puts the slide back.</p>
+    @@preview|A highlighted word changing color as the panel is dragged|Highlighted words take the color while you are still picking.@@
     <h2 id="mask-adjust">Masks you can keep working with</h2>
     <p><b>Mask image with shape</b> (<kbd>&#8997;&#8679;K</kbd>) now keeps the shape. It sits on top as an outline with no fill, grouped with the masked picture, so you can restyle its stroke afterwards.</p>
     <p>Double-click the group, or press Mask again, to adjust the picture under its mask. Drag to move it, drag a corner to resize, nudge with the arrow keys, type a percentage, or press <b>Fit</b>. <kbd>&#8629;</kbd> keeps the change and <kbd>Esc</kbd> cancels.</p>
@@ -551,7 +551,7 @@ def whats_new_page(ctx):
     body = f"""  <div class="wrap"><p class="crumb"><a href="/">SVG to Slides</a> &rsaquo; What&rsquo;s new</p></div>
   <section class="wrap phero wnp">
     <h1>Draw, mask and combine inside Slides.</h1>
-    <p class="lede">1.4 adds a colour picker, gradients, replace a colour and masks you can adjust. 1.3 added the pen, masks, layers and shape combining. Free, and nothing is uploaded.</p>
+    <p class="lede">1.4 adds a color picker, gradients, replace a color and masks you can adjust. 1.3 added the pen, masks, layers and shape combining. Free, and nothing is uploaded.</p>
     <div class="ctas"><a class="btn btn-primary" href="{cws('whats-new', 'hero')}" data-cta="hero"><img src="/static/chrome-glyph.svg" alt="">Add to Chrome, free</a><a class="btn btn-ghost" href="#v14">New in 1.4</a></div>
   </section>
 {v14}
@@ -610,7 +610,7 @@ def whats_new_page(ctx):
     <p class="val">Clean geometry without eyeballing it: snap to points, whole pixels or a grid you size.</p>
     <p>The magnet button in the editor controls snapping for the pen, for dragged points and for curve handles.</p>
     <ul>
-      <li><b>Points:</b> other points, the horizontal and vertical lines through them, and the slide&rsquo;s edges and centre. Pink guides and a small &times; show what caught.</li>
+      <li><b>Points:</b> other points, the horizontal and vertical lines through them, and the slide&rsquo;s edges and center. Pink guides and a small &times; show what caught.</li>
       <li><b>Pixels:</b> rounds to whole pixels.</li>
       <li><b>Grid:</b> shows a grid from the slide&rsquo;s top-left corner and snaps to it. Type a size in pixels; typing one turns the grid on. <kbd>&#8984;'</kbd> shows or hides it. The grid hides itself when its lines would be less than 6 screen pixels apart.</li>
       <li>Points win when one is within 6 screen pixels; otherwise the grid or pixel rounding applies.</li>
@@ -622,10 +622,10 @@ def whats_new_page(ctx):
     {lot('stroke', 'Filling the wave, scrubbing its stroke weight from 2 to 14 pixels, moving the stroke inside and outside, then typing 8', 'Option-drag to scrub, type to be exact.')}
     <ul>
       <li><b>Weight in pixels.</b> The toolbar&rsquo;s weight field takes any value. Hold <kbd>&#8997;</kbd> and drag on it to scrub; add <kbd>&#8679;</kbd> to move in steps of 10.</li>
-      <li><b>Stroke position:</b> inside, centre or outside. Inside and outside move the outline in or out by half the weight, so the shape keeps its visual size. The setting is remembered on this computer.</li>
-      <li><b>Stroke on or off, thinner, thicker</b>, and fill and stroke colour all have shortcuts (see <a href="#keys">below</a>).</li>
+      <li><b>Stroke position:</b> inside, center or outside. Inside and outside move the outline in or out by half the weight, so the shape keeps its visual size. The setting is remembered on this computer.</li>
+      <li><b>Stroke on or off, thinner, thicker</b>, and fill and stroke color all have shortcuts (see <a href="#keys">below</a>).</li>
       <li><b>Exact geometry</b> in Edit Shape: type a width, height, rotation or corner radius in the pill under the shape, and scrub any of them with <kbd>&#8997;</kbd>-drag.</li>
-      <li><b>The box in Edit Shape</b> scales from its corners (<kbd>&#8679;</kbd> keeps proportions, <kbd>&#8997;</kbd> scales from the centre), stretches from its edges, rotates from just outside a corner, and skews with <kbd>&#8984;</kbd> on an edge. <kbd>&#8679;</kbd> snaps rotation and skew to 15&deg;.</li>
+      <li><b>The box in Edit Shape</b> scales from its corners (<kbd>&#8679;</kbd> keeps proportions, <kbd>&#8997;</kbd> scales from the center), stretches from its edges, rotates from just outside a corner, and skews with <kbd>&#8984;</kbd> on an edge. <kbd>&#8679;</kbd> snaps rotation and skew to 15&deg;.</li>
     </ul>
 
     <h2 id="outline">Outline text, then use it</h2>
@@ -660,7 +660,7 @@ def whats_new_page(ctx):
     <h2 id="align">Align and distribute, instantly</h2>
     <p class="val">Align a single photo to the slide edges. Objects move once, straight to the result.</p>
     {lot('align', 'Aligning a single photo to the left, top and bottom edges of the slide', 'One photo, three edges, no in-between frames.')}
-    <p>Align and distribute run Slides&rsquo; own commands behind a still copy of the slide, so objects move once, straight to the result. Because nothing is deleted or pasted, images stay intact. And a single object, image included, now aligns to the slide: left, centre, right, top, middle or bottom.</p>
+    <p>Align and distribute run Slides&rsquo; own commands behind a still copy of the slide, so objects move once, straight to the result. Because nothing is deleted or pasted, images stay intact. And a single object, image included, now aligns to the slide: left, center, right, top, middle or bottom.</p>
 
     <h2 id="layers">Layers and nested groups</h2>
     <p class="val">Select, rename and hide anything on the slide, even deep inside groups.</p>
@@ -677,8 +677,8 @@ def whats_new_page(ctx):
 
     <h2 id="theme">Theme objects and the theme builder</h2>
     <p class="val">Pick a theme object in Layers, or &#8984;-click it, and go straight to the editor that holds it.</p>
-    {lot('theme', 'Clicking a theme object twice to open it in the theme builder, recolouring it, and seeing every slide update', 'Click a theme object twice and the theme builder opens on it.')}
-    <p>Logos, footers and backgrounds that come from the theme can&rsquo;t be selected on a normal slide, which is why they seem stuck. Layers shows them greyed with an <b>M</b>. Click one: a note says it lives on the theme. Click again within five seconds and the theme builder opens on the layout or master that holds it, with the object selected. Change it there, press <kbd>&#8997;&#8679;M</kbd> (or close the builder) to go back, and every slide that uses that layout or master shows the change.</p>
+    {lot('theme', 'Clicking a theme object twice to open it in the theme builder, recoloring it, and seeing every slide update', 'Click a theme object twice and the theme builder opens on it.')}
+    <p>Logos, footers and backgrounds that come from the theme can&rsquo;t be selected on a normal slide, which is why they seem stuck. Layers shows them grayed with an <b>M</b>. Click one: a note says it lives on the theme. Click again within five seconds and the theme builder opens on the layout or master that holds it, with the object selected. Change it there, press <kbd>&#8997;&#8679;M</kbd> (or close the builder) to go back, and every slide that uses that layout or master shows the change.</p>
 
     <h2 id="palette">Command palette</h2>
     <p class="val">Every command, searchable, with its shortcut beside it.</p>
@@ -686,9 +686,9 @@ def whats_new_page(ctx):
     <p><kbd>&#8984;&#92;</kbd> opens a searchable list of every command, grouped the way the toolbar is, with its shortcut beside it. Type to filter, use the arrow keys, press <kbd>Enter</kbd> to run, and <kbd>Esc</kbd> or <kbd>&#8984;&#92;</kbd> again to close.</p>
 
     <h2 id="paste">Paste SVG code</h2>
-    <p class="val">Paste SVG code from any site and get shapes you can recolour and edit.</p>
+    <p class="val">Paste SVG code from any site and get shapes you can recolor and edit.</p>
     {lot('paste', 'Copying a logo&rsquo;s SVG element from browser developer tools and pasting it onto a slide as shapes', 'Copy element in DevTools, Command-V in Slides.')}
-    <p>You don&rsquo;t need a file. Copy SVG markup from anywhere (a site&rsquo;s logo via <b>Inspect &rsaquo; Copy &rsaquo; Copy element</b>, a code editor, an icon library&rsquo;s &ldquo;copy SVG&rdquo; button) and press <kbd>&#8984;V</kbd> on a slide. The extension recognises SVG code on the clipboard and sends it through the same converter as a dropped file, so it lands as native shapes you can recolour and edit. Use logos you have the right to use.</p>
+    <p>You don&rsquo;t need a file. Copy SVG markup from anywhere (a site&rsquo;s logo via <b>Inspect &rsaquo; Copy &rsaquo; Copy element</b>, a code editor, an icon library&rsquo;s &ldquo;copy SVG&rdquo; button) and press <kbd>&#8984;V</kbd> on a slide. The extension recognizes SVG code on the clipboard and sends it through the same converter as a dropped file, so it lands as native shapes you can recolor and edit. Use logos you have the right to use.</p>
 
     <h2 id="lossless">Small SVGs keep their detail</h2>
     <p class="val">Small icons keep their detail when you enlarge them.</p>
@@ -733,7 +733,7 @@ def whats_new_page(ctx):
     <h2 id="update">Getting 1.3</h2>
     <p>Chrome updates extensions on its own, usually within a few hours; check <b>chrome://extensions</b> for version 1.3.0. The update removes a permission, the converter server&rsquo;s address. What&rsquo;s left is access to Google Slides pages, where the tools run, and <b>storage</b>. It still has no access to your Google account.</p>
     <div class="rel">Version 1.2.0 &middot; November 2026</div>
-    <p>Slides lets you recolour and resize a shape, but not reshape it. Version 1.2 added a vector editor that opens right on the slide, so you can move the points and curves of any shape and put it back where it was.</p>
+    <p>Slides lets you recolor and resize a shape, but not reshape it. Version 1.2 added a vector editor that opens right on the slide, so you can move the points and curves of any shape and put it back where it was.</p>
     {video}
     <h2>Edit Shape</h2>
     <p>Double-click a shape, then click <b>Edit Shape</b>. The editor opens on top of the slide at the shape&rsquo;s exact size and position. Drag points and curve handles, add or remove points with the pen, and select several at once. Undo, redo and zoom work the way they do in Figma and Illustrator. Click <b>Done</b> and the shape updates in place, at the zoom you were editing at.</p>
@@ -747,7 +747,7 @@ def whats_new_page(ctx):
     <ul>
       <li>Shapes lose their adjustment handles (the small yellow diamonds).</li>
       <li>Lines lose their connection points, and arrowheads become separate shapes.</li>
-      <li>3D shapes like the cube and can keep their shading as flat colours.</li>
+      <li>3D shapes like the cube and can keep their shading as flat colors.</li>
       <li>WordArt becomes outlined letters, so you can reshape them but not retype them.</li>
     </ul>
     <p>Text inside a shape stays editable. Cancel puts the original back.</p>
@@ -774,18 +774,18 @@ def whats_new_page(ctx):
     ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": "What's new in SVG to Slides", "url": C.SITE + "/whats-new",
            "about": {"@id": C.SITE + "/#app"}, "dateModified": "2026-11-23"},
           ctx["crumbs"]([("What's new", "/whats-new")])]
-    doc = shell(title="What's New in 1.4: Colour Picker, Gradients and Replace Colour in Google Slides | SVG to Slides",
-                desc="SVG to Slides 1.4 adds a colour picker with opacity and eyedropper, a gradient builder, replace a colour across a slide or deck, live preview and adjustable image masks to Google Slides. 1.3 added the pen, layers and shape combining.",
+    doc = shell(title="What's New in 1.4: Color Picker, Gradients and Replace Color in Google Slides | SVG to Slides",
+                desc="SVG to Slides 1.4 adds a color picker with opacity and eyedropper, a gradient builder, replace a color across a slide or deck, live preview and adjustable image masks to Google Slides. 1.3 added the pen, layers and shape combining.",
                 path="/whats-new", body=body, md="/whats-new.md", extra_css=ABOUT_CSS + WHATS_NEW_CSS, campaign="whats-new",
                 ld_block=ctx["ld_block"](ld), tail=ctx["lottie_js"], **ctx["common"])
     md = f"""# What's new in SVG to Slides
 
 ## 1.4.0 (November 2026)
 
-- Colour picker in the toolbar (Option+Shift+F for fill, Option+Shift+L for stroke): spectrum, hue and opacity sliders, eyedropper, hex field, the slide's colours and recent ones. With text highlighted it sets the colour of those words only. Colour changes are made on the object itself, so animation and links stay.
+- Color picker in the toolbar (Option+Shift+F for fill, Option+Shift+L for stroke): spectrum, hue and opacity sliders, eyedropper, hex field, the slide's colors and recent ones. With text highlighted it sets the color of those words only. Color changes are made on the object itself, so animation and links stay.
 - Gradient builder: linear and radial, stops on a bar, an angle dial, a start point for radial. Results are native Slides gradients.
-- Replace a colour: with nothing selected, pick a colour in use and what it becomes. Changes fills, strokes, gradient stops and text, inside groups too. "All slides" lists the deck's colours and runs across every slide; one Cmd+Z undoes it.
-- Live preview: the slide shows the colour, opacity, gradient or stroke width while the panel is open.
+- Replace a color: with nothing selected, pick a color in use and what it becomes. Changes fills, strokes, gradient stops and text, inside groups too. "All slides" lists the deck's colors and runs across every slide; one Cmd+Z undoes it.
+- Live preview: the slide shows the color, opacity, gradient or stroke width while the panel is open.
 - Mask image with shape (Option+Shift+K) keeps the shape on top as an unfilled outline, grouped with the masked picture. Double-click the group, or press Mask again, to move or resize the picture under its mask.
 - SVG import: linear and radial gradients arrive as Slides gradients; opacity, fill-opacity and stroke-opacity come across.
 - From 1.3.1: icon sets drawn with strokes (Lucide, Feather, Heroicons outline, Tabler) import as shapes.
@@ -796,13 +796,13 @@ def whats_new_page(ctx):
 
 - One toolbar at the left of the slide canvas (Option+Backslash): Layers, Edit Shape, Pen, command palette, Arrange, Align, Combine, Group, Outline, fill and stroke. Tooltips show shortcuts.
 - Pen (Option+Shift+P): click for corners, drag for curves (Option breaks handles, Shift constrains to 45 degrees), click the first point to close, Enter or Esc to leave open, Delete removes the last point. New paths start as a 2 px dark stroke with no fill. Done adds them in one undo step.
-- Snapping in the editor: points, the lines through them, slide edges and centre (pink guides), whole pixels, and a grid of any size (Cmd+' toggles). Hold Cmd to ignore.
-- Exact strokes: weight field in px with Option-drag scrubbing (Shift x10), stroke inside/centre/outside, typed width, height, rotation and corner radius in Edit Shape; Edit Shape's box scales, stretches, rotates and skews.
+- Snapping in the editor: points, the lines through them, slide edges and center (pink guides), whole pixels, and a grid of any size (Cmd+' toggles). Hold Cmd to ignore.
+- Exact strokes: weight field in px with Option-drag scrubbing (Shift x10), stroke inside/center/outside, typed width, height, rotation and corner radius in Edit Shape; Edit Shape's box scales, stretches, rotates and skews.
 - Outline text (Option+Cmd+T, restores on the same computer) and outline stroke (Option+Cmd+O).
 - Mask image with shape (Option+Shift+K): any shape, group or outlined text over a picture. The picture keeps its exact position and size. Rotated images not yet supported.
 - Combine: union, subtract, intersect, exclude, on the slide or in Edit Shape. One-press undo/redo for multi-step changes.
 - Align and distribute are instant and keep images intact; a single object, image included, aligns to the slide edges.
-- Layers (Option+1): nested groups fold open, Cmd-click selects inside groups, rename, hide, restack, zoom to tiny objects. Theme objects are greyed with an M; a second click opens the theme builder on them (Option+Shift+M), where one change updates every slide using that layout or master.
+- Layers (Option+1): nested groups fold open, Cmd-click selects inside groups, rename, hide, restack, zoom to tiny objects. Theme objects are grayed with an M; a second click opens the theme builder on them (Option+Shift+M), where one change updates every slide using that layout or master.
 - Command palette (Cmd+Backslash): every command and shortcut, searchable.
 - Paste SVG code: SVG markup on the clipboard pastes as native shapes.
 - Small SVGs keep full detail when enlarged later.
@@ -877,7 +877,7 @@ def addon_page(ctx):
   <div class="wrap"><hr class="rule"></div>
   <section class="wrap sec"><h2>Good to know</h2><div class="facts">
     <div><b>Several at once</b>Select more than one file and they land side by side on the current slide.</div>
-    <div><b>Solid colours</b>A gradient comes through as its first colour. For full gradients, use the <a href="/convert">web uploader</a>.</div>
+    <div><b>Solid colors</b>A gradient comes through as its first color. For full gradients, use the <a href="/convert">web uploader</a>.</div>
     <div><b>Free</b>{C.FREE_LINE}</div>
   </div></section>"""
     ld = [ctx["software_ld"](), ctx["crumbs"]([("Workspace Add-on", "/google-slides-addon")])]
@@ -898,7 +898,7 @@ A Google Slides add-on that inserts SVG files as real, editable vector shapes. G
 
 ## Good to know
 - Select several files and they land side by side on the current slide.
-- A gradient comes through as its first colour. For full gradients use the web uploader: {site}/convert
+- A gradient comes through as its first color. For full gradients use the web uploader: {site}/convert
 - {free}
 
 ## Other ways in
@@ -916,7 +916,7 @@ def about_page(ctx):
     <h1>Crisp graphics belong in Google Slides&trade;.</h1>
   </section>
   <article class="about">
-    <p>SVG to Slides turns SVG files into native, editable shapes inside Google Slides. Every path becomes its own shape, so you can select it, recolour it with the standard fill picker, and resize it without losing quality.</p>
+    <p>SVG to Slides turns SVG files into native, editable shapes inside Google Slides. Every path becomes its own shape, so you can select it, recolor it with the standard fill picker, and resize it without losing quality.</p>
     <div class="facts3">
       <div><b>3 ways in</b>Chrome extension, web uploader and Slides add-on.</div>
       <div><b>0 Google permissions</b>The extension asks for no access to your Google account.</div>
@@ -947,7 +947,7 @@ def about_page(ctx):
                 ld_block=ctx["ld_block"](ld), **ctx["common"])
     md = f"""# About SVG to Slides
 
-SVG to Slides turns SVG files into native, editable shapes inside Google Slides. Every path becomes its own shape: select it, recolour it with the standard fill picker, resize it without losing quality.
+SVG to Slides turns SVG files into native, editable shapes inside Google Slides. Every path becomes its own shape: select it, recolor it with the standard fill picker, resize it without losing quality.
 
 - Three ways in: Chrome extension ({C.CWS}), web uploader ({C.SITE}/convert), Google Slides add-on ({C.SITE}/addon).
 - The extension asks for no access to your Google account.

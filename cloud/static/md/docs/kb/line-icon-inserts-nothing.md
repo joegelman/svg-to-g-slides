@@ -14,14 +14,14 @@ You drop a line icon and click to place it. Nothing lands on the slide. Icon set
 
 These icons do not put a stroke on each path. They set it once on the root `<svg>` element, often as `stroke="currentColor"`. Extension versions before 1.3.1 did not pick up a stroke set there and did not resolve `currentColor`, so they found nothing to draw.
 
-Strokes written on the elements themselves, with a stated colour, always converted. They land as filled outline shapes.
+Strokes written on the elements themselves, with a stated color, always converted. They land as filled outline shapes.
 
 ## Resolution
 
 Use any of these methods.
 
 - Update the extension to version 1.3.1 or later. Chrome does this on its own. To check, see [HOWTO: Find which version of the extension is installed](https://svgslid.es/docs/kb/which-version.md). Then insert the icon again: its strokes land as filled outline shapes.
-- Convert the icons with the [Web Uploader](https://svgslid.es/docs/web-uploader.md). It converts strokes set on the whole SVG into filled outline shapes. A `currentColor` stroke comes out black, and you can recolour it in Slides.
+- Convert the icons with the [Web Uploader](https://svgslid.es/docs/web-uploader.md). It converts strokes set on the whole SVG into filled outline shapes. A `currentColor` stroke comes out black, and you can recolor it in Slides.
 - In your design tool, outline the strokes, then export again.
 
 ## Status

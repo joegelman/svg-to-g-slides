@@ -5,8 +5,8 @@
 Every release breaks the screenshots in your decks. Simplified product UI built from native shapes and live text, and kept in one library deck, turns a renamed button into a find and replace.
 
 ## TL;DR
-- Screenshots go stale every release, blur in print, and can’t be searched, recoloured or translated.
-- A simplified UI mockup shows the one thing the slide is about, in your brand colours, at any size.
+- Screenshots go stale every release, blur in print, and can’t be searched, recolored or translated.
+- A simplified UI mockup shows the one thing the slide is about, in your brand colors, at any size.
 - Build components in Figma, export SVG, and drop them into Slides with SVG to Slides. Shapes land native, and labels go in as Slides text boxes.
 - Keep every component in one library deck with a searchable label, so anyone can copy the current version.
 
@@ -18,12 +18,12 @@ Consider what happens to a screenshot over a few months. The next release rename
 
 [Figure: Left: a screenshot. Right: the same screen as native shapes and text.]
 
-A simplified mockup fixes most of that. It shows only what the slide is about, built from shapes and live text, so it scales cleanly, takes your colours and translates like any text box, and a find and replace updates every label.
+A simplified mockup fixes most of that. It shows only what the slide is about, built from shapes and live text, so it scales cleanly, takes your colors and translates like any text box, and a find and replace updates every label.
 
 ## Simplify first
 
 The word that matters there is “simplified”. A mockup is a diagram of the product, not a copy of it, so for each slide, decide the one thing the viewer should see, and draw only that.
-Keep the layout, the element being talked about, and the labels that explain it. Drop the real data, the menus nobody looks at, avatars, timestamps and scroll bars. Grey everything except the element the slide is about, and colour that one. As a rough guide, aim for eight to twenty elements per mockup. Beyond that, it’s turning back into a screenshot.
+Keep the layout, the element being talked about, and the labels that explain it. Drop the real data, the menus nobody looks at, avatars, timestamps and scroll bars. Gray everything except the element the slide is about, and color that one. As a rough guide, aim for eight to twenty elements per mockup. Beyond that, it’s turning back into a screenshot.
 
 ## Build in Figma, bring in as SVG
 
@@ -39,17 +39,17 @@ The reason for keeping everything flat is what converts. SVG to Slides converts 
 
 ## One library deck
 
-Mockups only stay current if there’s one place to copy them from. Put every component on its own slide in a single deck, the UI library, and under each one add a small text label in white or light grey with its name, like `ui:button-primary`. Nobody sees the label in use, but **Ctrl+F** finds it.
+Mockups only stay current if there’s one place to copy them from. Put every component on its own slide in a single deck, the UI library, and under each one add a small text label in white or light gray with its name, like `ui:button-primary`. Nobody sees the label in use, but **Ctrl+F** finds it.
 
 [Figure: The UI library. Each slide holds one component and a searchable label. Mockup.]
 
-The library works because of two habits. When the product changes, update the component in the library and note the date on its slide. And when you need a component, copy it from the library, never from an old deck. The same deck can hold your icons too. Convert an open-licence set once, one icon per slide, each with its label, and you’ve answered “where do I get icons for Google Slides (https://svgslid.es/guides/svg-logos-icons-google-slides)?” for the whole team.
+The library works because of two habits. When the product changes, update the component in the library and note the date on its slide. And when you need a component, copy it from the library, never from an old deck. The same deck can hold your icons too. Convert an open-license set once, one icon per slide, each with its label, and you’ve answered “where do I get icons for Google Slides (https://svgslid.es/guides/svg-logos-icons-google-slides)?” for the whole team.
 
 ## A renamed button
 
 [Figure: One rename, every mockup in the deck. Mockup.]
 
-This is where native mockups pay for themselves. Labels are live text, so **Edit › Find and replace** updates every mockup in a deck at once. Colours are fills, so a rebrand is a recolour: change the colour of any shape or icon in Google Slides (https://svgslid.es/guides/recolor-svg-in-google-slides) with the fill picker, or, to swap one brand colour for another in every mockup at once, replace a colour throughout the deck (https://svgslid.es/guides/replace-color-google-slides). And because a mockup is native shapes, the same one works in Docs and Drawings.
+This is where native mockups pay for themselves. Labels are live text, so **Edit › Find and replace** updates every mockup in a deck at once. Colors are fills, so a rebrand is a recolor: change the color of any shape or icon in Google Slides (https://svgslid.es/guides/recolor-svg-in-google-slides) with the fill picker, or, to swap one brand color for another in every mockup at once, replace a color throughout the deck (https://svgslid.es/guides/replace-color-google-slides). And because a mockup is native shapes, the same one works in Docs and Drawings.
 That covers three of the four problems: a rename is a find and replace, the shapes stay sharp in print, and the labels translate like any text box. Finding every deck that uses a component is still manual. Tag mockups in their alt text, as in part 1 (https://svgslid.es/blog/google-slides-collateral-messaging-sheet-gemini), and a script can find and replace them.
 None of this is a new idea. Logo designers build marks as vectors so one file works at every size, and if you want to see that discipline up close, Will Paterson’s logo design channel (https://www.youtube.com/@WillPaterson) walks through it. Product visuals deserve the same treatment: one source, every size, no blur. That’s the SVG vs PNG (https://svgslid.es/guides/svg-vs-png-google-slides) argument in practice.
 
@@ -59,14 +59,14 @@ This is the visual side of the collateral system in part 1 (https://svgslid.es/b
 
 ## What we have tested
 
-We converted a 16-element UI mockup SVG to 12 native shapes and 2 text boxes with the SVG to Slides converter and our placement script, and the shapes recolour with the fill picker. One note: the Chrome extension doesn’t convert SVG text, so add labels as text boxes, as above.
+We converted a 16-element UI mockup SVG to 12 native shapes and 2 text boxes with the SVG to Slides converter and our placement script, and the shapes recolor with the fill picker. One note: the Chrome extension doesn’t convert SVG text, so add labels as text boxes, as above.
 
 ## Rules of thumb
 
 A mockup stays current when it’s simple, native and copied from one place:
 
-- **Draw the one thing the slide is about.** Grey the rest.
-- **Keep labels as text boxes.** They rename, recolour and translate.
+- **Draw the one thing the slide is about.** Gray the rest.
+- **Keep labels as text boxes.** They rename, recolor and translate.
 - **Copy from the library, never from an old deck.**
 
 The screens in this post are mockups, not captures of Google’s products. Google Slides, Google Sheets, Google Docs, Google Forms, Google Meet, Google Chat, Google Drive, Gemini and Google Workspace are trademarks of Google LLC.

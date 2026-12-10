@@ -2,9 +2,9 @@
 
 Each post is dated shortly after the Google feature it builds on. Body links only
 point back to posts dated earlier; links to later posts live in "related" (rendered
-as a Related posts block) or in a clearly labelled update note.
+as a Related posts block) or in a clearly labeled update note.
 
-Figures are mockups rendered by tools/workspace_images.py, coloured by the post's
+Figures are mockups rendered by tools/workspace_images.py, colored by the post's
 product (see PRODUCTS in build_site.py). Claims stay within the linked sources.
 Scripts are written against Google's Apps Script reference; each post says what
 we have and have not run.
@@ -311,7 +311,7 @@ post(
 <h2 id="heat">Finding the pattern</h2>
 <p>The log is only useful once you count it. On a Summary tab, list the slides and count the objections against each one:</p>
 <pre>=COUNTIFS(Objections!C:C, A2)</pre>
-<p>Add a colour scale to the count column and you have a heat map of the deck. After ten calls the pattern is usually obvious: one or two slides draw most of the pushback.</p>
+<p>Add a color scale to the count column and you have a heat map of the deck. After ten calls the pattern is usually obvious: one or two slides draw most of the pushback.</p>
 {fig:objection-heatmap|Grid of twelve slide thumbnails with objection counts; slide 7 Pricing has the most and is shaded darkest|Objections per slide after ten calls. Illustrative numbers.}
 <p>Then read the hot slides with the quotes next to them. More often than you&rsquo;d expect, the fix is a missing proof point or an unclear line rather than a missing feature, which makes it a product marketing fix.</p>
 
@@ -358,7 +358,7 @@ post(
 <p>None of that is unusual. Proof points are borrowed, and most teams treat them as if they were owned.</p>
 
 <h2 id="risk">Borrowed proof</h2>
-<p>The fix is to treat a logo or a quote like anything else with a licence: record the terms, and track the end date. It helps to know exactly what you&rsquo;re guarding against, because borrowed proof goes wrong in three ways:</p>
+<p>The fix is to treat a logo or a quote like anything else with a license: record the terms, and track the end date. It helps to know exactly what you&rsquo;re guarding against, because borrowed proof goes wrong in three ways:</p>
 <ul>
 <li>The permission ends, and nobody notices.</li>
 <li>The scope was narrower than the use. It was approved for the website and printed on a one-pager.</li>
@@ -371,7 +371,7 @@ post(
 <p>The row starts with the claim, in the exact words you use, like &ldquo;Cut file transfer tickets by 60%.&rdquo;, followed by the customer and the contact who approved it. The Scope column says what the approval covers: logo, name only, quote, case study, website, print, events. A dropdown keeps those values consistent. The Source column links to the approval itself, whether that&rsquo;s an email, a signed form or a comment in a doc.</p>
 <p>Then come the dates. Expires holds the date the permission ends, or a review date if it has none, and one year is a sensible default. Days left counts down to it:</p>
 <pre>=IF(G2="","No date",G2-TODAY())</pre>
-<p>Colour it red under 30 days and amber under 90. The last column, Used in, lists every asset that carries the proof point, and it&rsquo;s the one that makes expiry cheap to handle. When a quote ends, you already know which files to open.</p>
+<p>Color it red under 30 days and amber under 90. The last column, Used in, lists every asset that carries the proof point, and it&rsquo;s the one that makes expiry cheap to handle. When a quote ends, you already know which files to open.</p>
 
 <h2 id="flow">A warning before it expires</h2>
 <p>A sheet only helps if someone looks at it, so the next step is having it look at you. Workspace Studio builds flows from starters and steps, without code, and a weekly flow with two steps is enough here:</p>
@@ -386,7 +386,7 @@ post(
 
 <h2 id="assets">Making every use findable</h2>
 {fig:proof-on-asset|One-pager logo strip with five customer logos; one logo outlined in red with a note that permission expired|An expired logo, caught before the next print run.}
-<p>The library tells you which files carry a proof point. The files themselves should make it easy to find. Start with logos as vectors: a customer logo pasted as a PNG goes soft in print and can&rsquo;t be recoloured for a one-colour strip, so <a href="%G_LOGOS%">add the logo to Google Slides as an SVG</a> and <a href="%G_RECOLOR%">recolour it</a> to match the strip.</p>
+<p>The library tells you which files carry a proof point. The files themselves should make it easy to find. Start with logos as vectors: a customer logo pasted as a PNG goes soft in print and can&rsquo;t be recolored for a one-color strip, so <a href="%G_LOGOS%">add the logo to Google Slides as an SVG</a> and <a href="%G_RECOLOR%">recolor it</a> to match the strip.</p>
 <p>Then tag each logo in its alt text title with the key of its row in the library, such as <code>proof:acme-logo</code>. A search, by hand or by script, will then find every use. Quotes need less: they keep their attribution exactly as approved, with name, title and company.</p>
 <p>That closes all three gaps from the start. Days left and the weekly flow catch an ending permission. The Scope column stops a web-only quote reaching print. And Used in, together with the alt text tag, lists every file that carries it.</p>
 
@@ -462,7 +462,7 @@ post(
 <li>Gemini applies the skill&rsquo;s instructions and any reference files.</li>
 <li>Check the output against the fact. A skill sets the rules; it doesn&rsquo;t check the claim.</li>
 </ol>
-<p>Gemini can also recognise when a skill applies and use it without the @. That&rsquo;s convenient for writers, and it&rsquo;s also the reason to make each skill&rsquo;s &ldquo;when to use&rdquo; line precise. If skills don&rsquo;t appear at all, they may not be switched on yet. Admins do that in the Admin console, under Workspace Studio.</p>
+<p>Gemini can also recognize when a skill applies and use it without the @. That&rsquo;s convenient for writers, and it&rsquo;s also the reason to make each skill&rsquo;s &ldquo;when to use&rdquo; line precise. If skills don&rsquo;t appear at all, they may not be switched on yet. Admins do that in the Admin console, under Workspace Studio.</p>
 
 <h2 id="wrong">How skills go wrong</h2>
 <p>Skills fail in three predictable ways, and each has a simple fix. The first is a skill that does too much: one &ldquo;brand voice&rdquo; skill for headlines, proof lines and battlecards ends up following none of them well, so give each skill one job. The second is a vague &ldquo;when to use&rdquo;. Because Gemini picks skills on its own, a loose description gets applied where it shouldn&rsquo;t, so name the exact kind of line. The third is trusting the output. A skill sets the rules but doesn&rsquo;t check that the claim is true, so compare every line with the fact it came from.</p>
@@ -521,8 +521,8 @@ post(
     title="Workspace Studio Won't Run on Shared Files. Design Your Messaging Flow Around It.",
     h1="Workspace Studio won't run on shared files. Design around it.",
     dek="Studio flows fail on shared drives, shared folders and IMPORTRANGE, and messaging sheets are shared by definition. The way around it is two sheets: a shared one for people, and a private one for the flow.",
-    desc="Google Workspace Studio flows fail on shared drives, shared folders and IMPORTRANGE. A two-sheet pattern for product marketing: a shared messaging sheet mirrored to a private sheet that a Studio flow watches, summarising changes into Google Chat.",
-    hero=("hero-studio", "Workspace Studio flow: when a sheet changes, ask Gemini to summarise the changed messaging lines, notify the launch space in Chat"),
+    desc="Google Workspace Studio flows fail on shared drives, shared folders and IMPORTRANGE. A two-sheet pattern for product marketing: a shared messaging sheet mirrored to a private sheet that a Studio flow watches, summarizing changes into Google Chat.",
+    hero=("hero-studio", "Workspace Studio flow: when a sheet changes, ask Gemini to summarize the changed messaging lines, notify the launch space in Chat"),
     og="og-studio.png",
     tldr=[
         "Messaging sheets are shared by definition, and Studio flows fail on shared files, so point the flow at a private mirror instead.",
@@ -612,9 +612,9 @@ post(
     kicker="Data design",
     title="On-Brand Charts in Google Slides: From Sheets Data to Native Shapes",
     h1="Sheets keeps adding chart types. None of them look like your brand.",
-    dek="Sheets keeps adding chart types, and none of them look like your brand once they're in a deck. Drawing the chart as shapes instead means every bar takes your colours and type.",
+    dek="Sheets keeps adding chart types, and none of them look like your brand once they're in a deck. Drawing the chart as shapes instead means every bar takes your colors and type.",
     desc="Make charts in Google Slides match your brand: when to link a Sheets chart, and when to draw it as native shapes and text boxes, by script for bars or with SVG to Slides for lines, areas and donuts.",
-    hero=("hero-charts", "Slide with a bar chart built from native shapes in brand colours, one bar selected with the fill colour picker open"),
+    hero=("hero-charts", "Slide with a bar chart built from native shapes in brand colors, one bar selected with the fill color picker open"),
     og="og-charts.png",
     tldr=[
         "A linked Sheets chart is the one thing on a branded slide that isn&rsquo;t yours, so for final numbers, draw the chart as native shapes.",
@@ -628,37 +628,37 @@ post(
 
 <h2 id="look">More chart types, same look</h2>
 <p>Sheets has had a busy year for charts: <a href="%U_COMBO%">combo charts</a> and <a href="%U_SCATTER%">scatter charts with multiple x-series</a> in July, and <a href="%U_BOX%">native box and whisker charts</a> rolling out in October. All of them are useful for analysis.</p>
-<p>Paste one into Slides, though, and it still looks like Sheets, which causes three problems on a customer slide. The fonts aren&rsquo;t yours. The colours ignore your palette. And nothing about it can be changed from Slides: you restyle it in Sheets, within what the chart editor offers, or not at all. In a sales deck built on your own type and palette, a default chart is the one thing on the slide that isn&rsquo;t yours. (For why default type reads as default, <a href="%LINUS%">Linus Boman&rsquo;s video essays on typography</a> are a good watch.)</p>
-{fig:chart-default-vs-brand|Two versions of the same chart on a slide: a default linked Sheets chart, and the same data drawn as native shapes in brand colours and type|Same data. Left: linked chart. Right: native shapes.}
+<p>Paste one into Slides, though, and it still looks like Sheets, which causes three problems on a customer slide. The fonts aren&rsquo;t yours. The colors ignore your palette. And nothing about it can be changed from Slides: you restyle it in Sheets, within what the chart editor offers, or not at all. In a sales deck built on your own type and palette, a default chart is the one thing on the slide that isn&rsquo;t yours. (For why default type reads as default, <a href="%LINUS%">Linus Boman&rsquo;s video essays on typography</a> are a good watch.)</p>
+{fig:chart-default-vs-brand|Two versions of the same chart on a slide: a default linked Sheets chart, and the same data drawn as native shapes in brand colors and type|Same data. Left: linked chart. Right: native shapes.}
 
 <h2 id="when">Link or draw</h2>
 <p>That doesn&rsquo;t make linked charts wrong. It makes them right for a different job, and the choice comes down to whether the numbers will change and who will see them:</p>
 <table class="t"><tr><th>Use a linked chart when</th><th>Draw native shapes when</th></tr>
 <tr><td>The numbers change weekly and someone clicks Update</td><td>The numbers are final for this launch or print run</td></tr>
 <tr><td>It&rsquo;s an internal review deck</td><td>It&rsquo;s a customer-facing deck or one-pager</td></tr>
-<tr><td>Accuracy matters more than look</td><td>It must match your type, colours and spacing</td></tr></table>
+<tr><td>Accuracy matters more than look</td><td>It must match your type, colors and spacing</td></tr></table>
 <p>Linked charts update from <b>Tools &rsaquo; Linked objects</b>, and <a href="%U_LINKED%">Google&rsquo;s help page</a> covers how. Everything below is about the right-hand column.</p>
 
 <h2 id="bars">Bars, by script</h2>
-<p>A bar chart is only rectangles and labels, and Slides draws both natively. That means a script can build one on the current slide from a range in Sheets, and the result is ordinary Slides objects: every bar a shape you can recolour, and every label text in your font.</p>
+<p>A bar chart is only rectangles and labels, and Slides draws both natively. That means a script can build one on the current slide from a range in Sheets, and the result is ordinary Slides objects: every bar a shape you can recolor, and every label text in your font.</p>
 <pre>%BARS%</pre>
 <p>The script reads a two-column range of labels and values, scales every bar against the largest value, and draws one rectangle and two text boxes per row: the label to the left of the bar, aligned to it, and the value just after its end. To use it, open your deck, go to <b>Extensions &rsaquo; Apps Script</b>, paste the code, set the sheet ID and range, select a slide and run <code>drawBars</code>. Change <code>BAR</code>, <code>INK</code> and <code>FONT</code> to your brand values. The <a href="%U_SLIDESAPP%">SlidesApp reference</a> covers each call.</p>
 
 <h2 id="curves">Curves, as SVG</h2>
 <p>Bars are the easy case. Lines, areas and donuts need curves, and curves need custom geometry, which a script can&rsquo;t add to an existing deck. So draw them as SVG instead, in any tool that exports SVG, and bring them in with SVG to Slides.</p>
-{fig:chart-pipeline|Pipeline: Sheets data, a chart tool that exports SVG in brand colours, SVG to Slides, native shapes plus text box labels on the slide|Data to SVG to native shapes.}
+{fig:chart-pipeline|Pipeline: Sheets data, a chart tool that exports SVG in brand colors, SVG to Slides, native shapes plus text box labels on the slide|Data to SVG to native shapes.}
 <ol class="steps">
-<li>Style the chart in brand colours before export. Flat fills, no gradients or shadows.</li>
+<li>Style the chart in brand colors before export. Flat fills, no gradients or shadows.</li>
 <li>Export as SVG.</li>
 <li>Drag the file onto your Slides tab with SVG to Slides and press Cmd/Ctrl+V. Every path lands as a native shape. See <a href="%G_INSERT%">how to insert an SVG into Google Slides</a>.</li>
 <li>Add labels as Slides text boxes, in your type styles. SVG text is not converted, and live labels are easier to edit and translate anyway.</li>
 </ol>
 <p>Native shapes also stay sharp at any size, which matters when the same chart goes on a printed one-pager. The <a href="%G_VS%">SVG vs PNG comparison</a> shows the difference.</p>
 
-<h2 id="highlight">One bar in colour</h2>
-{fig:chart-recolor|A native-shape bar chart with one bar selected and recoloured with the fill colour picker to highlight it|Click a bar, pick a colour. It&rsquo;s a shape.}
-<p>The best reason to draw charts as shapes is that you can make the point of the chart obvious. Grey every bar, then recolour the one that matters. <a href="%G_RECOLOR%">Recolouring a shape in Google Slides</a> is one click in the fill picker. And if the brand colour changes later, the SVG to Slides extension can <a href="/guides/replace-color-google-slides">replace one colour across every slide</a> in one step.</p>
-<p>That handles all three problems from the start. The labels are your text boxes, the colours are fills you set, and every mark is a shape you can edit on the slide.</p>
+<h2 id="highlight">One bar in color</h2>
+{fig:chart-recolor|A native-shape bar chart with one bar selected and recolored with the fill color picker to highlight it|Click a bar, pick a color. It&rsquo;s a shape.}
+<p>The best reason to draw charts as shapes is that you can make the point of the chart obvious. Gray every bar, then recolor the one that matters. <a href="%G_RECOLOR%">Recoloring a shape in Google Slides</a> is one click in the fill picker. And if the brand color changes later, the SVG to Slides extension can <a href="/guides/replace-color-google-slides">replace one color across every slide</a> in one step.</p>
+<p>That handles all three problems from the start. The labels are your text boxes, the colors are fills you set, and every mark is a shape you can edit on the slide.</p>
 
 <h2 id="status">What we have tested</h2>
 <p>SVG to Slides converts rects, circles and paths, which is all a flat chart SVG contains. Text and gradients are the parts to check after import. We haven&rsquo;t run the <code>drawBars</code> script. It&rsquo;s written against the SlidesApp reference, so run it on a copy.</p>
@@ -668,7 +668,7 @@ post(
 <p>Whether a chart is linked or drawn, it should look like it belongs on the slide:</p>
 <ul>
 <li><b>Link charts whose numbers change.</b> Draw the ones that are final.</li>
-<li><b>Grey the context, colour the point.</b> One highlighted mark per chart.</li>
+<li><b>Gray the context, color the point.</b> One highlighted mark per chart.</li>
 <li><b>Keep labels as live text.</b> They take your type, and they translate.</li>
 </ul>
 """ + TM,
@@ -808,7 +808,7 @@ post(
 <p>When a tool edits forty slides and then tells you what it did, the list you get is a summary written by the tool. Usually it&rsquo;s right. On a deck with approved wording and a print layout, &ldquo;usually&rdquo; isn&rsquo;t the standard.</p>
 
 <h2 id="what">One prompt, many slides</h2>
-<p>On October 30, Google announced that <a href="%U_WHOLE%">Gemini in Google Slides can edit multiple slides or an entire presentation at once</a>. You can refresh fonts, backgrounds and colour schemes across a deck, restyle it to match another file, or condense and expand slides. Gemini decides which slides need to change, and lists the changes in the side panel.</p>
+<p>On October 30, Google announced that <a href="%U_WHOLE%">Gemini in Google Slides can edit multiple slides or an entire presentation at once</a>. You can refresh fonts, backgrounds and color schemes across a deck, restyle it to match another file, or condense and expand slides. Gemini decides which slides need to change, and lists the changes in the side panel.</p>
 <p>For a pitch draft, that list is plenty. A solution brief is different. Its wording was approved line by line, its boxes carry slot tags that scripts depend on, and it goes to print. There you need to know exactly which objects moved and which words changed, and the only way to know is to record the deck before the edit and compare it with the deck after.</p>
 
 <h2 id="loop">Snapshot, edit, snapshot, diff</h2>
@@ -866,8 +866,8 @@ post(
     hero=("hero-ui", "Google Slides with a simplified product UI mockup built from native shapes; one button is selected and its label is a live text box"),
     og="og-ui.png",
     tldr=[
-        "Screenshots go stale every release, blur in print, and can&rsquo;t be searched, recoloured or translated.",
-        "A <b>simplified UI mockup</b> shows the one thing the slide is about, in your brand colours, at any size.",
+        "Screenshots go stale every release, blur in print, and can&rsquo;t be searched, recolored or translated.",
+        "A <b>simplified UI mockup</b> shows the one thing the slide is about, in your brand colors, at any size.",
         "Build components in Figma, export SVG, and drop them into Slides with SVG to Slides. Shapes land native, and labels go in as Slides text boxes.",
         "Keep every component in one <b>library deck</b> with a searchable label, so anyone can copy the current version.",
     ],
@@ -877,11 +877,11 @@ post(
 <h2 id="stale">Why screenshots rot</h2>
 <p>Consider what happens to a screenshot over a few months. The next release renames a button, and now it&rsquo;s wrong. Printed on a one-pager, it&rsquo;s soft. Dropped into a German deck, the UI is still in English. And when it finally needs replacing, nobody can find the twelve decks that use it.</p>
 {fig:ui-screenshot-vs-native|Side by side: a product screenshot pasted as an image, blurry and showing an old Export label, and the same screen as a native mockup with crisp shapes and a live Share label|Left: a screenshot. Right: the same screen as native shapes and text.}
-<p>A simplified mockup fixes most of that. It shows only what the slide is about, built from shapes and live text, so it scales cleanly, takes your colours and translates like any text box, and a find and replace updates every label.</p>
+<p>A simplified mockup fixes most of that. It shows only what the slide is about, built from shapes and live text, so it scales cleanly, takes your colors and translates like any text box, and a find and replace updates every label.</p>
 
 <h2 id="simplify">Simplify first</h2>
 <p>The word that matters there is &ldquo;simplified&rdquo;. A mockup is a diagram of the product, not a copy of it, so for each slide, decide the one thing the viewer should see, and draw only that.</p>
-<p>Keep the layout, the element being talked about, and the labels that explain it. Drop the real data, the menus nobody looks at, avatars, timestamps and scroll bars. Grey everything except the element the slide is about, and colour that one. As a rough guide, aim for eight to twenty elements per mockup. Beyond that, it&rsquo;s turning back into a screenshot.</p>
+<p>Keep the layout, the element being talked about, and the labels that explain it. Drop the real data, the menus nobody looks at, avatars, timestamps and scroll bars. Gray everything except the element the slide is about, and color that one. As a rough guide, aim for eight to twenty elements per mockup. Beyond that, it&rsquo;s turning back into a screenshot.</p>
 
 <h2 id="build">Build in Figma, bring in as SVG</h2>
 <p>The components themselves are built once, in a design tool, and converted:</p>
@@ -895,13 +895,13 @@ post(
 <p>The reason for keeping everything flat is what converts. SVG to Slides converts paths, shapes, fills and strokes. Filters, clip paths, patterns and gradient transforms don&rsquo;t, as <a href="%G_SUPPORT%">what Google Slides supports from SVG</a> explains in detail.</p>
 
 <h2 id="library">One library deck</h2>
-<p>Mockups only stay current if there&rsquo;s one place to copy them from. Put every component on its own slide in a single deck, the UI library, and under each one add a small text label in white or light grey with its name, like <code>ui:button-primary</code>. Nobody sees the label in use, but <b>Ctrl+F</b> finds it.</p>
+<p>Mockups only stay current if there&rsquo;s one place to copy them from. Put every component on its own slide in a single deck, the UI library, and under each one add a small text label in white or light gray with its name, like <code>ui:button-primary</code>. Nobody sees the label in use, but <b>Ctrl+F</b> finds it.</p>
 {fig:ui-library-deck|A library deck in Google Slides: filmstrip of UI components, one slide showing a primary button with its search label ui:button-primary highlighted|The UI library. Each slide holds one component and a searchable label. Mockup.}
-<p>The library works because of two habits. When the product changes, update the component in the library and note the date on its slide. And when you need a component, copy it from the library, never from an old deck. The same deck can hold your icons too. Convert an open-licence set once, one icon per slide, each with its label, and you&rsquo;ve answered &ldquo;where do I get <a href="%G_LOGOS%">icons for Google Slides</a>?&rdquo; for the whole team.</p>
+<p>The library works because of two habits. When the product changes, update the component in the library and note the date on its slide. And when you need a component, copy it from the library, never from an old deck. The same deck can hold your icons too. Convert an open-license set once, one icon per slide, each with its label, and you&rsquo;ve answered &ldquo;where do I get <a href="%G_LOGOS%">icons for Google Slides</a>?&rdquo; for the whole team.</p>
 
 <h2 id="rename">A renamed button</h2>
 {fig:ui-rename-flow|Find and replace dialog in Google Slides replacing Export with Share across all slides, and three mockups updated|One rename, every mockup in the deck. Mockup.}
-<p>This is where native mockups pay for themselves. Labels are live text, so <b>Edit &rsaquo; Find and replace</b> updates every mockup in a deck at once. Colours are fills, so a rebrand is a recolour: <a href="%G_RECOLOR%">change the colour of any shape or icon in Google Slides</a> with the fill picker, or, to swap one brand colour for another in every mockup at once, <a href="/guides/replace-color-google-slides">replace a colour throughout the deck</a>. And because a mockup is native shapes, the same one works in Docs and Drawings.</p>
+<p>This is where native mockups pay for themselves. Labels are live text, so <b>Edit &rsaquo; Find and replace</b> updates every mockup in a deck at once. Colors are fills, so a rebrand is a recolor: <a href="%G_RECOLOR%">change the color of any shape or icon in Google Slides</a> with the fill picker, or, to swap one brand color for another in every mockup at once, <a href="/guides/replace-color-google-slides">replace a color throughout the deck</a>. And because a mockup is native shapes, the same one works in Docs and Drawings.</p>
 <p>That covers three of the four problems: a rename is a find and replace, the shapes stay sharp in print, and the labels translate like any text box. Finding every deck that uses a component is still manual. Tag mockups in their alt text, as in <a href="%P1%">part 1</a>, and a script can find and replace them.</p>
 <p>None of this is a new idea. Logo designers build marks as vectors so one file works at every size, and if you want to see that discipline up close, <a href="%WILL%">Will Paterson&rsquo;s logo design channel</a> walks through it. Product visuals deserve the same treatment: one source, every size, no blur. That&rsquo;s the <a href="%G_VS%">SVG vs PNG</a> argument in practice.</p>
 
@@ -909,13 +909,13 @@ post(
 <p>This is the visual side of the collateral system in <a href="%P1%">part 1</a> and <a href="%P2%">part 2</a>: copy comes from the messaging sheet, and visuals come from the library. Charts follow the same rule, so <a href="%S_CHARTS%">draw them as native shapes</a>. And after any Gemini restyle, <a href="%S_AUDIT%">diff the deck</a> to check the mockups weren&rsquo;t touched.</p>
 
 <h2 id="status">What we have tested</h2>
-<p>We converted a 16-element UI mockup SVG to 12 native shapes and 2 text boxes with the SVG to Slides converter and our placement script, and the shapes recolour with the fill picker. One note: the Chrome extension doesn&rsquo;t convert SVG text, so add labels as text boxes, as above.</p>
+<p>We converted a 16-element UI mockup SVG to 12 native shapes and 2 text boxes with the SVG to Slides converter and our placement script, and the shapes recolor with the fill picker. One note: the Chrome extension doesn&rsquo;t convert SVG text, so add labels as text boxes, as above.</p>
 
 <h2 id="rules">Rules of thumb</h2>
 <p>A mockup stays current when it&rsquo;s simple, native and copied from one place:</p>
 <ul>
-<li><b>Draw the one thing the slide is about.</b> Grey the rest.</li>
-<li><b>Keep labels as text boxes.</b> They rename, recolour and translate.</li>
+<li><b>Draw the one thing the slide is about.</b> Gray the rest.</li>
+<li><b>Keep labels as text boxes.</b> They rename, recolor and translate.</li>
 <li><b>Copy from the library, never from an old deck.</b></li>
 </ul>
 """ + TM,
@@ -1248,7 +1248,7 @@ post(
 </ol>
 
 <h2 id="status">What we have tested</h2>
-<p>We haven&rsquo;t tried Nano Banana 2.1 in Pics yet. The claims about it come from Google&rsquo;s announcement. That find and replace and font changes act on text and not on images is standard Slides behaviour. Per Google, the upgrade is available on Business and Enterprise Standard and Plus, Google AI Plus, Pro and Ultra, Google AI Pro for Education and AI Expanded Access.</p>
+<p>We haven&rsquo;t tried Nano Banana 2.1 in Pics yet. The claims about it come from Google&rsquo;s announcement. That find and replace and font changes act on text and not on images is standard Slides behavior. Per Google, the upgrade is available on Business and Enterprise Standard and Plus, Google AI Plus, Pro and Ultra, Google AI Pro for Education and AI Expanded Access.</p>
 
 <h2 id="rules">Rules of thumb</h2>
 <p>Better text in AI images is a reason to use them more, for the right layer of the slide:</p>
@@ -1386,7 +1386,7 @@ post(
 <p>And watch the cross-references. A client who types &ldquo;Figure 3&rdquo; by hand has put back exactly the problem captions solved, and the next renumber will break it. Replace it with a cross-reference before you accept the change.</p>
 
 <h2 id="status">What we have tested</h2>
-<p>We haven&rsquo;t tried captions, cross-references or .docx compare yet. The menu paths and behaviour above come from Google&rsquo;s announcements. Per Google, captions are available to all Workspace customers and personal accounts, and Word compare is on by default, with no admin setting.</p>
+<p>We haven&rsquo;t tried captions, cross-references or .docx compare yet. The menu paths and behavior above come from Google&rsquo;s announcements. Per Google, captions are available to all Workspace customers and personal accounts, and Word compare is on by default, with no admin setting.</p>
 
 <h2 id="rules">Rules of thumb</h2>
 <p>Both features remove a manual step, which only helps if nobody puts the manual step back:</p>
@@ -1444,7 +1444,7 @@ post(
 {fig:mcp-can-cant|Left: a slide an agent can build from preset shapes, connector lines, a bar chart of rectangles and a table. Right: an icon and a logo curve, which need arbitrary vector paths no request provides|Preset shapes on the left. Paths on the right. Mockup.}
 <table class="t"><tr><th>An agent can</th><th>No request for</th></tr>
 <tr><td>Preset shapes: rectangles, rounded rectangles, ellipses and the rest of the shape list</td><td>A custom path: an icon, a logo, a hand-drawn curve</td></tr>
-<tr><td>Lines: straight, bent or curved, with arrowheads</td><td>Gradient fills: shape fills take a solid colour</td></tr>
+<tr><td>Lines: straight, bent or curved, with arrowheads</td><td>Gradient fills: shape fills take a solid color</td></tr>
 <tr><td>Text, bullets, tables, solid fills and outlines</td><td>Combining or cutting shapes</td></tr>
 <tr><td>Images, fetched from a public URL</td><td>Converting an image into shapes</td></tr>
 <tr><td>Linked Sheets charts</td><td></td></tr></table>
@@ -1453,10 +1453,10 @@ post(
 <h2 id="split">Splitting the work</h2>
 <p>The practical answer is to give the agent structure and words, and give vectors to a tool that converts them. A prompt like this one keeps the agent inside what it does well, and leaves room for the part it can&rsquo;t do:</p>
 <pre>On slide 4, build a three-step flow: three rounded rectangles left to right, joined by straight lines with arrowheads. Labels from the Messages tab, keys step_1 to step_3. Leave the top-right 120 x 120 pt empty.</pre>
-<p>Then drop the logo or icon into that empty corner with SVG to Slides. It lands as native shapes you can recolour, like the <a href="%S_UI%">UI mockups</a> built the same way. If you haven&rsquo;t done that before, see <a href="%G_INSERT%">how to insert an SVG into Google Slides</a>.</p>
+<p>Then drop the logo or icon into that empty corner with SVG to Slides. It lands as native shapes you can recolor, like the <a href="%S_UI%">UI mockups</a> built the same way. If you haven&rsquo;t done that before, see <a href="%G_INSERT%">how to insert an SVG into Google Slides</a>.</p>
 
 <h2 id="safety">Before an agent touches real decks</h2>
-<p>Google&rsquo;s Slides MCP guide is direct about the main risk, which is <i>prompt injection</i>: a presentation from an untrusted source can hide instructions that make an agent change, leak or delete data. The defence starts with not connecting an agent to decks you didn&rsquo;t write.</p>
+<p>Google&rsquo;s Slides MCP guide is direct about the main risk, which is <i>prompt injection</i>: a presentation from an untrusted source can hide instructions that make an agent change, leak or delete data. The defense starts with not connecting an agent to decks you didn&rsquo;t write.</p>
 <p>Two habits cover most of the rest. Review every action the agent proposes, and know that admins can require confirmation for the sensitive ones. And work on a copy, then compare it with the original. The snapshot script from <a href="%S_AUDIT%">auditing Gemini&rsquo;s whole-deck edits</a> works the same way on an agent&rsquo;s changes as it does on Gemini&rsquo;s.</p>
 
 <h2 id="feb">The February 1 deadline</h2>
@@ -1490,12 +1490,12 @@ post(
     h1="Scatter lines now survive the trip from Excel",
     dek="Sheets now draws scatter charts with straight and smooth lines, styles each series on its own, and keeps the lines when an Excel file comes in. Before you use them, it helps to know what a line on a scatter chart claims.",
     desc="Google Sheets now has scatter charts with straight and smooth lines, per-series line and point styling, and Excel import that keeps the lines. When lines belong on a scatter, how to style a series to brand, and getting it into Google Slides.",
-    hero=("hero-scatter", "Scatter chart with straight lines and markers: one series in a solid brand colour, a comparison series dashed in grey"),
+    hero=("hero-scatter", "Scatter chart with straight lines and markers: one series in a solid brand color, a comparison series dashed in gray"),
     og="og-scatter.png",
     tldr=[
         "A line on a scatter chart says the points come in order. Use one only when they do.",
         "Since December 2, Sheets has four new scatter types with <b>straight or smooth lines</b>, with or without markers, alongside the marker-only type it already had.",
-        "Each series can now take its own dash type, colour, opacity, thickness and point size.",
+        "Each series can now take its own dash type, color, opacity, thickness and point size.",
         "Excel scatter charts with lines used to arrive in Sheets as markers only. All five types, and mixed styles per series, now survive import and export.",
         "For slides, link the chart when the numbers move and redraw it as native shapes when they&rsquo;re final.",
     ],
@@ -1504,26 +1504,26 @@ post(
 <p>Until now the question barely came up for Sheets users, because Sheets couldn&rsquo;t draw those lines and Excel files lost them on the way in. Both have changed.</p>
 
 <h2 id="what">What changed</h2>
-<p>Google <a href="%U_SCATTER_LINES%">added four scatter chart types to Sheets</a>: smooth lines and markers, smooth lines only, straight lines and markers, and straight lines only. At the same time, the chart editor gained per-series styling for dash type, colour, opacity, thickness and point size.</p>
+<p>Google <a href="%U_SCATTER_LINES%">added four scatter chart types to Sheets</a>: smooth lines and markers, smooth lines only, straight lines and markers, and straight lines only. At the same time, the chart editor gained per-series styling for dash type, color, opacity, thickness and point size.</p>
 <p>The import fix matters just as much if you work with analysts. An Excel scatter chart with lines used to lose them on the way into Sheets and keep only the markers. Now all five scatter types, and mixed styles across series, carry over on import and export. Rollout started on November 12 for Rapid Release domains and on November 26 for Scheduled Release, and it covers every Workspace customer and personal account.</p>
 {fig:scatter-subtypes|Five small scatter charts: markers only, straight lines and markers, straight lines, smooth lines and markers, smooth lines|The five scatter types. The four with lines are new.}
 
 <h2 id="when">What a line claims</h2>
-<p>Consider what a line between two points tells the reader: that they&rsquo;re neighbours, one coming after the other in time, size, price or dose. When the x values really are ordered like that, the line helps the eye follow the trend. When they aren&rsquo;t, the line invents an order that isn&rsquo;t in the data, and the chart is better as markers only.</p>
+<p>Consider what a line between two points tells the reader: that they&rsquo;re neighbors, one coming after the other in time, size, price or dose. When the x values really are ordered like that, the line helps the eye follow the trend. When they aren&rsquo;t, the line invents an order that isn&rsquo;t in the data, and the chart is better as markers only.</p>
 <p>Smooth lines claim more again. A curve says that values exist between your points and follow its shape. If you measured at five file sizes, you know five points and nothing in between, so a straight line is the honest choice unless the thing you measured really is continuous.</p>
 
-<h2 id="style">One series in colour</h2>
-<p>Per-series styling makes possible the same move we use for <a href="%S_CHARTS%">on-brand bar charts</a>: grey for context, colour for the point.</p>
-{fig:scatter-series-style|Sheets chart editor, Customize tab, series settings for line color, thickness, dash type, opacity and point size; the chart shows a thick solid brand-coloured series and a thin dashed grey series|Customize &rsaquo; Series. One series in colour, the rest in grey. Mockup.}
-<p>In practice that means three treatments. The series the slide is about gets the brand colour, a solid line, a heavier weight and larger points. Comparison series go grey, thinner and dashed. Anything that&rsquo;s only there as background gets a lower opacity, and it&rsquo;s worth asking whether it needs to be there at all.</p>
+<h2 id="style">One series in color</h2>
+<p>Per-series styling makes possible the same move we use for <a href="%S_CHARTS%">on-brand bar charts</a>: gray for context, color for the point.</p>
+{fig:scatter-series-style|Sheets chart editor, Customize tab, series settings for line color, thickness, dash type, opacity and point size; the chart shows a thick solid brand-colored series and a thin dashed gray series|Customize &rsaquo; Series. One series in color, the rest in gray. Mockup.}
+<p>In practice that means three treatments. The series the slide is about gets the brand color, a solid line, a heavier weight and larger points. Comparison series go gray, thinner and dashed. Anything that&rsquo;s only there as background gets a lower opacity, and it&rsquo;s worth asking whether it needs to be there at all.</p>
 <p>To set these, double-click the chart, open <b>Customize</b>, then <b>Series</b>, and pick the series to style. Google&rsquo;s <a href="%U_SCATTER_HELP%">scatter chart help page</a> covers the rest of the editor.</p>
 
 <h2 id="excel">Charts that start in Excel</h2>
-<p>If an analyst built the chart in Excel, upload the file and open it in Sheets, and the lines and per-series styles should now come with it. Google&rsquo;s post covers chart types and line styles, though, and says nothing about fonts or colours, so check those yourself after the import.</p>
+<p>If an analyst built the chart in Excel, upload the file and open it in Sheets, and the lines and per-series styles should now come with it. Google&rsquo;s post covers chart types and line styles, though, and says nothing about fonts or colors, so check those yourself after the import.</p>
 
 <h2 id="slides">Getting it into a deck</h2>
 <p>Which route you take depends on whether the numbers will move. For an internal review, paste the chart into Slides as a linked chart, and refresh it from <b>Tools &rsaquo; Linked objects</b> when the data changes.</p>
-<p>A customer deck is different, because there the chart has to look like the rest of the slide. Redraw it as native shapes so it takes your type and colours. Lines and curves need paths, which means exporting the chart from a tool that writes SVG, bringing it in with SVG to Slides, and adding the labels as text boxes. The <a href="%S_CHARTS%">on-brand charts post</a> walks through it. This is also one step an agent can&rsquo;t do for you, because <a href="/blog/google-slides-mcp-server-ai-agents-shapes">the Slides MCP server has no request for a custom path</a>.</p>
+<p>A customer deck is different, because there the chart has to look like the rest of the slide. Redraw it as native shapes so it takes your type and colors. Lines and curves need paths, which means exporting the chart from a tool that writes SVG, bringing it in with SVG to Slides, and adding the labels as text boxes. The <a href="%S_CHARTS%">on-brand charts post</a> walks through it. This is also one step an agent can&rsquo;t do for you, because <a href="/blog/google-slides-mcp-server-ai-agents-shapes">the Slides MCP server has no request for a custom path</a>.</p>
 
 <h2 id="status">What we have tested</h2>
 <p>We haven&rsquo;t tried the new scatter types or an Excel round trip yet. The details above come from Google&rsquo;s announcement.</p>
@@ -1533,7 +1533,7 @@ post(
 <ul>
 <li><b>Draw lines only when x has an order.</b> Time, size, price, dose.</li>
 <li><b>Use straight lines unless the data is continuous.</b> Smooth lines invent values between your points.</li>
-<li><b>Colour one series.</b> Grey and dash the rest.</li>
+<li><b>Color one series.</b> Gray and dash the rest.</li>
 </ul>
 """ + TM,
     sources=[("Create and import scatter charts with straight and smooth lines in Google Sheets (Google Workspace Updates, Dec 2, 2026)", U_SCATTER_LINES),

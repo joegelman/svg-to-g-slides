@@ -2,7 +2,7 @@
 """Render figures for the Workspace-for-PMM posts (tools/blog_workspace.py).
 
 Every figure is an HTML mockup screenshotted with headless Chrome. Each post's
-figures use its product colour (PRODUCTS in build_site.py) as the dominant accent.
+figures use its product color (PRODUCTS in build_site.py) as the dominant accent.
 They are illustrations, not captures of Google's UI.
 
 Usage: python3 tools/workspace_images.py [name ...]   (needs playwright, Chrome, Overpass + Roboto)
@@ -19,7 +19,7 @@ import collateral_images as CI  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "cloud" / "static" / "blog" / "img"
 
-PC = {  # dominant colour, darker tone, light tint, ink on dominant
+PC = {  # dominant color, darker tone, light tint, ink on dominant
     "slides": ("#F4B400", "#8A5A00", "#FEF4D6", "#1C1E22"),
     "sheets": ("#188038", "#0D652D", "#E3F3E8", "#FFFFFF"),
     "gemini": ("#3B5BDB", "#2A44B0", "#E6EBFC", "#FFFFFF"),
@@ -382,7 +382,7 @@ def chat_msg():
 @fig("hero-studio", "studio")
 def hero_studio():
     f = flow([("Starter", "When a sheet changes", "Messaging (private mirror) &middot; column: Approved line"),
-              ("Step &middot; Ask Gemini", "Summarise what changed", "Key, old and new line, and the assets in Used in"),
+              ("Step &middot; Ask Gemini", "Summarize what changed", "Key, old and new line, and the assets in Used in"),
               ("Step &middot; Notify in Chat", "Post to #launch", "Message: [Step 2: Gemini response]")], title="Messaging changes")
     return hero("studio", "Studio flows need private files", f'<div style="zoom:.95;">{f}</div>', foot="Mirror the shared sheet, watch the private copy")
 
@@ -411,11 +411,11 @@ def studio_chat():
 DATA = [("Relay", 92), ("Acme", 61), ("Northwind", 48), ("Globex", 35), ("Initech", 22)]
 
 
-def native_bars(w=420, hl=0, grey=True, font="Verdana,'DejaVu Sans',sans-serif", sel=None):
+def native_bars(w=420, hl=0, gray=True, font="Verdana,'DejaVu Sans',sans-serif", sel=None):
     mx = max(v for _, v in DATA)
     rows = []
     for i, (n, v) in enumerate(DATA):
-        c = "var(--pc)" if i == hl else ("#c4c7cc" if grey else "var(--pc)")
+        c = "var(--pc)" if i == hl else ("#c4c7cc" if gray else "var(--pc)")
         s = ' outline:2px solid #0b57d0;outline-offset:2px' if sel == i else ""
         rows.append(f'<div style="display:flex;align-items:center;gap:10px;margin:6px 0"><div style="width:90px;text-align:right;font:13px {font}">{n}</div>'
                     f'<div style="height:22px;width:{v/mx*w:.0f}px;background:{c};{s}"></div><div style="font:700 13px {font}">{v}%</div></div>')
@@ -447,12 +447,12 @@ def hero_charts():
 def chart_cmp():
     return f"""<div class="dia"><div class="cap">Same data, two charts</div><div style="display:flex;gap:30px;margin-top:18px;align-items:flex-start">
 <div><div class="b" style="font-size:12px;margin-bottom:8px"><b>Linked Sheets chart</b>: Sheets&rsquo; fonts, palette and gridlines</div>{slide_frame(default_chart(), 520)}</div>
-<div><div class="b" style="font-size:12px;margin-bottom:8px"><b>Native shapes</b>: your type, one accent colour, one point</div>{slide_frame(native_bars(270), 520)}</div></div></div>"""
+<div><div class="b" style="font-size:12px;margin-bottom:8px"><b>Native shapes</b>: your type, one accent color, one point</div>{slide_frame(native_bars(270), 520)}</div></div></div>"""
 
 
 @fig("chart-pipeline", "sheets")
 def chart_pipe():
-    st = [("Sheets range", "Label and value columns. The numbers are final."), ("Chart tool", "Brand colours, flat fills. Export as SVG."),
+    st = [("Sheets range", "Label and value columns. The numbers are final."), ("Chart tool", "Brand colors, flat fills. Export as SVG."),
           ("SVG to Slides", "Drag the file onto the Slides tab, Cmd/Ctrl+V."), ("On the slide", "Native shapes, plus labels as Slides text boxes.")]
     b = '<div class="arr"></div>'.join(f'<div class="box {"pcbox" if i == 2 else ""}" style="width:220px"><h6>{i+1}. {a}</h6><p>{c}</p></div>' for i, (a, c) in enumerate(st))
     return f'<div class="dia"><div class="cap">Lines, areas and donuts: data to SVG to shapes</div><div style="display:flex;align-items:center;gap:14px;margin-top:22px">{b}</div><div class="b" style="margin-top:16px;font-size:12px;color:#6b6f76">Bars skip the SVG step: a short Apps Script draws them as rectangles and text boxes.</div></div>'
@@ -460,7 +460,7 @@ def chart_pipe():
 
 @fig("chart-recolor", "sheets", 1000)
 def chart_recolor():
-    return f'<div class="dia"><div class="cap">Grey everything, colour the point</div><div style="display:flex;gap:30px;margin-top:18px">{slide_frame(native_bars(230, hl=-1), 430, "Before")}{slide_frame(native_bars(230, hl=0, sel=0), 430, "After: one click")}</div></div>'
+    return f'<div class="dia"><div class="cap">Gray everything, color the point</div><div style="display:flex;gap:30px;margin-top:18px">{slide_frame(native_bars(230, hl=-1), 430, "Before")}{slide_frame(native_bars(230, hl=0, sel=0), 430, "After: one click")}</div></div>'
 
 
 # ================================================================ 8. matrix (sheets)
@@ -587,7 +587,7 @@ def hero_ui():
 def ui_cmp():
     return f"""<div class="dia"><div class="cap">Screenshot vs native mockup</div><div style="display:flex;gap:40px;margin-top:18px;align-items:flex-start">
 <div><div class="b" style="font-size:12px;margin-bottom:8px"><b>Screenshot (PNG)</b>: old label, soft at print size, not searchable</div><div style="position:relative">{ui_mock(scale=1.2, blurry=True, old=True)}<div class="ring" style="right:6px;top:2px;width:128px;height:44px;border-color:#d93025!important"></div></div></div>
-<div><div class="b" style="font-size:12px;margin-bottom:8px"><b>Native shapes + text box</b>: current label, sharp, recolourable</div><div style="position:relative">{ui_mock(scale=1.2)}<div class="ring" style="right:6px;top:2px;width:128px;height:44px"></div></div></div></div></div>"""
+<div><div class="b" style="font-size:12px;margin-bottom:8px"><b>Native shapes + text box</b>: current label, sharp, recolorable</div><div style="position:relative">{ui_mock(scale=1.2)}<div class="ring" style="right:6px;top:2px;width:128px;height:44px"></div></div></div></div></div>"""
 
 
 @fig("ui-library-deck", "slides")

@@ -40,7 +40,7 @@ The list includes `createShape`, `createLine`, `createTable`, `insertText`, `cre
 
 | Preset shapes: rectangles, rounded rectangles, ellipses and the rest of the shape list | A custom path: an icon, a logo, a hand-drawn curve |
 
-| Lines: straight, bent or curved, with arrowheads | Gradient fills: shape fills take a solid colour |
+| Lines: straight, bent or curved, with arrowheads | Gradient fills: shape fills take a solid color |
 
 | Text, bullets, tables, solid fills and outlines | Combining or cutting shapes |
 
@@ -56,11 +56,11 @@ The practical answer is to give the agent structure and words, and give vectors 
 
     On slide 4, build a three-step flow: three rounded rectangles left to right, joined by straight lines with arrowheads. Labels from the Messages tab, keys step_1 to step_3. Leave the top-right 120 x 120 pt empty.
 
-Then drop the logo or icon into that empty corner with SVG to Slides. It lands as native shapes you can recolour, like the UI mockups (https://svgslid.es/blog/native-ui-mockups-google-slides) built the same way. If you haven’t done that before, see how to insert an SVG into Google Slides (https://svgslid.es/guides/insert-svg-into-google-slides).
+Then drop the logo or icon into that empty corner with SVG to Slides. It lands as native shapes you can recolor, like the UI mockups (https://svgslid.es/blog/native-ui-mockups-google-slides) built the same way. If you haven’t done that before, see how to insert an SVG into Google Slides (https://svgslid.es/guides/insert-svg-into-google-slides).
 
 ## Before an agent touches real decks
 
-Google’s Slides MCP guide is direct about the main risk, which is *prompt injection*: a presentation from an untrusted source can hide instructions that make an agent change, leak or delete data. The defence starts with not connecting an agent to decks you didn’t write.
+Google’s Slides MCP guide is direct about the main risk, which is *prompt injection*: a presentation from an untrusted source can hide instructions that make an agent change, leak or delete data. The defense starts with not connecting an agent to decks you didn’t write.
 Two habits cover most of the rest. Review every action the agent proposes, and know that admins can require confirmation for the sensitive ones. And work on a copy, then compare it with the original. The snapshot script from auditing Gemini’s whole-deck edits (https://svgslid.es/blog/audit-gemini-whole-deck-edits-google-slides) works the same way on an agent’s changes as it does on Gemini’s.
 
 ## The February 1 deadline

@@ -54,7 +54,7 @@ BODY = """
 <ol class="steps">
 <li>Open <b>File &rsaquo; Page setup</b>.</li>
 <li>Choose <b>Custom</b>.</li>
-<li>Enter width and height. Pick inches, centimetres, points or pixels.</li>
+<li>Enter width and height. Pick inches, centimeters, points or pixels.</li>
 <li>Click <b>Apply</b>.</li>
 </ol>
 {fig:page-setup-custom|Mockup of the Google Slides Page setup dialog set to Custom, 8.5 by 11 inches|Page setup, set to US Letter. Mockup.}
@@ -63,14 +63,14 @@ BODY = """
 <h2 id="bleed">Bleed, for print</h2>
 <p>If an asset goes to a printer, it needs <i>bleed</i>: artwork that runs past the trim line, so a slightly off cut doesn&rsquo;t leave a white edge. Slides has no bleed setting, so you make the page bigger instead and keep important content away from the edge.</p>
 {fig:bleed-trim-safe|Diagram of an 8.75 by 11.25 inch canvas with a red trim line at 8.5 by 11 and a blue safe margin 0.25 inch inside it|Bleed, trim and safe margin for a US Letter one-pager.}
-<p>Add the bleed to every side of the canvas. For Letter with 0.125 in bleed, that makes the canvas 8.75 &times; 11.25 in. Colour blocks and images that touch the edge then run all the way to the canvas edge, while text and logos stay 0.25 in inside the trim. It helps to draw the trim and safe lines as dashed rectangles while you work. Just delete them before you download the PDF.</p>
+<p>Add the bleed to every side of the canvas. For Letter with 0.125 in bleed, that makes the canvas 8.75 &times; 11.25 in. Color blocks and images that touch the edge then run all the way to the canvas edge, while text and logos stay 0.25 in inside the trim. It helps to draw the trim and safe lines as dashed rectangles while you work. Just delete them before you download the PDF.</p>
 <p>Ask the printer what bleed they want. 0.125 in (3 mm) is common.</p>
 
 <h2 id="patterns">Layouts that survive a copy change</h2>
-<p>Most collateral is built from the same few blocks. Reusing them across assets means a message has the same shape wherever it appears, which is half of what makes it recognisable.</p>
+<p>Most collateral is built from the same few blocks. Reusing them across assets means a message has the same shape wherever it appears, which is half of what makes it recognizable.</p>
 {fig:layout-patterns|Six wireframes: hero block, three up, proof strip, problem and answer, two columns with pull line, closing strip|The six blocks used in the starter templates.}
-<p>The text boxes inside those blocks need a few rules, because they&rsquo;re what the copy changes will hit. Use fixed boxes with room to spare, each sized for the longest line you&rsquo;ll allow rather than for today&rsquo;s copy. Give every box one job: a headline box holds a headline, and if a bold lead-in and body text share a box, split them. Give each role one style (eyebrow, headline, subhead, body, stat, label, legal), with the same font, size and colour wherever that role appears.</p>
-<p>Let colour blocks carry the layout. A dark band, a tinted strip and one accent colour are enough, and they don&rsquo;t move when the copy changes. And bring logos and icons in as vectors, dropped in as SVG with SVG to Slides, so they stay sharp at print size and can be recoloured.</p>
+<p>The text boxes inside those blocks need a few rules, because they&rsquo;re what the copy changes will hit. Use fixed boxes with room to spare, each sized for the longest line you&rsquo;ll allow rather than for today&rsquo;s copy. Give every box one job: a headline box holds a headline, and if a bold lead-in and body text share a box, split them. Give each role one style (eyebrow, headline, subhead, body, stat, label, legal), with the same font, size and color wherever that role appears.</p>
+<p>Let color blocks carry the layout. A dark band, a tinted strip and one accent color are enough, and they don&rsquo;t move when the copy changes. And bring logos and icons in as vectors, dropped in as SVG with SVG to Slides, so they stay sharp at print size and can be recolored.</p>
 
 <h2 id="sheet">The messaging sheet</h2>
 <p>The sheet is the only place copy is written. A person writes the brief, and Gemini writes the line from it.</p>
@@ -95,7 +95,7 @@ BODY = """
 %PRE%Update this presentation from the Line column of @Messaging sheet.
 Each row's Used in column says which asset it belongs to.
 Use the wording exactly. Do not rephrase, add or remove sentences.
-Keep every layout, font, colour and image as it is.
+Keep every layout, font, color and image as it is.
 Do not add or delete pages.</pre>
 {fig:gemini-side-panel-update|Mockup of the Gemini side panel in Google Slides with an update prompt referencing the messaging sheet and a summary of four changed text boxes|The prompt and the change summary. Mockup.}
 <p>When Gemini finishes, the side panel lists what it changed. The edits are applied as if you&rsquo;d made them yourself, so undo and version history both work.</p>
@@ -114,7 +114,7 @@ Do not add or delete pages.</pre>
 <ul>
 <li><b>Sync all</b> runs the next three items on every deck on the Assets tab.</li>
 <li><b>Sync copy to assets</b> writes each line into its tagged box.</li>
-<li><b>Apply style</b> sets font, size and colour by role, from the brand style sheet in <a href="/blog/messaging-workshop-brand-style-sheet-google-sheets">part 2</a>.</li>
+<li><b>Apply style</b> sets font, size and color by role, from the brand style sheet in <a href="/blog/messaging-workshop-brand-style-sheet-google-sheets">part 2</a>.</li>
 <li><b>Place icons and UIs</b> swaps tagged icons and mockups for shapes from a library deck. Part 2 covers the libraries.</li>
 <li><b>Dry run</b> reports which copy would change and writes nothing.</li>
 </ul>

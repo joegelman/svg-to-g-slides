@@ -31,11 +31,11 @@ Plugins → Manage plugins (or the plugin's menu in Development) → **Publish**
 
 **Name:** SVG to Slides
 
-**Tagline:** Copy Figma layers into Google Slides™ as native shapes you can recolour and resize.
+**Tagline:** Copy Figma layers into Google Slides™ as native shapes you can recolor and resize.
 
 **Description:**
 
-> Select a logo, an icon or a whole frame and click Copy for Google Slides. Then click a slide in Google Slides and press ⌘V (Ctrl+V on Windows). Every vector lands as a native Slides shape. Recolour it with Slides' own fill picker, resize it without blur, and edit it like a shape you drew.
+> Select a logo, an icon or a whole frame and click Copy for Google Slides. Then click a slide in Google Slides and press ⌘V (Ctrl+V on Windows). Every vector lands as a native Slides shape. Recolor it with Slides' own fill picker, resize it without blur, and edit it like a shape you drew.
 >
 > - Several layers at once: keep their arrangement, or lay them out in a grid.
 > - Actual size (1 px = 0.75 pt) or fit to the slide.

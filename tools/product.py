@@ -34,8 +34,8 @@ ADDED = {
     "1.2": "edits any shape's points and curves as SVG, directly on the slide",
     "1.3": ("adds drawing tools that work on any shape in the deck: a pen with grid snapping, exact stroke weights, "
             "outline text, image masks, union and subtract, a layers panel and a command palette"),
-    "1.4": ("adds a colour panel with opacity, an eyedropper and a gradient builder, text colour for highlighted words, "
-            "Replace a colour across one slide or the whole presentation, live preview, and image masks that keep "
+    "1.4": ("adds a color panel with opacity, an eyedropper and a gradient builder, text color for highlighted words, "
+            "Replace a color across one slide or the whole presentation, live preview, and image masks that keep "
             "their shape and let you move the picture under them. SVG gradients and opacity now come across on import"),
 }
 

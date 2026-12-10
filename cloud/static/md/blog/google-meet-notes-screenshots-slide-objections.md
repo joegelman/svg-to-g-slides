@@ -40,7 +40,7 @@ The log is only useful once you count it. On a Summary tab, list the slides and 
 
     =COUNTIFS(Objections!C:C, A2)
 
-Add a colour scale to the count column and you have a heat map of the deck. After ten calls the pattern is usually obvious: one or two slides draw most of the pushback.
+Add a color scale to the count column and you have a heat map of the deck. After ten calls the pattern is usually obvious: one or two slides draw most of the pushback.
 
 [Figure: Objections per slide after ten calls. Illustrative numbers.]
 

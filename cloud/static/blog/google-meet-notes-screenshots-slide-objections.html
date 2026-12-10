@@ -24,7 +24,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32.png">
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
   <meta property="og:site_name" content="SVG to Slides">
-  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Find the Slides That Draw Objections With Meet Notes">
   <meta property="og:description" content="Google Meet&#x27;s Take notes for me now embeds slide screenshots. Log sales call objections per slide in Google Sheets and find the slides that need work.">
   <meta property="og:image" content="https://svgslid.es/static/blog/img/og-meet.png">
@@ -34,7 +34,7 @@
   <meta property="og:url" content="https://svgslid.es/blog/google-meet-notes-screenshots-slide-objections">
   <meta property="og:type" content="article">
   <meta property="article:published_time" content="2026-08-12">
-  <meta property="article:modified_time" content="2026-12-06">
+  <meta property="article:modified_time" content="2026-12-10">
   <meta property="article:author" content="https://svgslid.es/about">
   <meta property="article:section" content="Deck feedback">
   <meta name="twitter:card" content="summary_large_image">
@@ -46,12 +46,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Every deck has a slide that loses the room. Find it.", "name": "Find Which Slide Draws Objections with Google Meet Notes Screenshots", "description": "Google Meet's Take notes for me now embeds screenshots of presented slides. Use them to log sales call objections per slide in Google Sheets and find which slides of a sales deck need work.", "url": "https://svgslid.es/blog/google-meet-notes-screenshots-slide-objections", "inLanguage": "en-GB", "datePublished": "2026-08-12", "dateModified": "2026-12-06", "image": {"@type": "ImageObject", "url": "https://svgslid.es/static/blog/img/og-meet.png", "width": 1200, "height": 630}, "author": {"@type": "Person", "name": "Joe Gelman", "url": "https://svgslid.es/about"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "articleSection": "Deck feedback", "wordCount": 753, "isPartOf": {"@type": "Blog", "@id": "https://svgslid.es/blog#blog", "name": "SVG to Slides blog", "url": "https://svgslid.es/blog"}, "citation": ["https://workspaceupdates.googleblog.com/2026/08/visual-screenshots-now-included-in-Google-Meet-meeting-notes.html", "https://support.google.com/meet/answer/14754724", "https://support.google.com/workspace-studio/answer/16765661"], "mainEntityOfPage": "https://svgslid.es/blog/google-meet-notes-screenshots-slide-objections"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Every deck has a slide that loses the room. Find it.", "name": "Find Which Slide Draws Objections with Google Meet Notes Screenshots", "description": "Google Meet's Take notes for me now embeds screenshots of presented slides. Use them to log sales call objections per slide in Google Sheets and find which slides of a sales deck need work.", "url": "https://svgslid.es/blog/google-meet-notes-screenshots-slide-objections", "inLanguage": "en-US", "datePublished": "2026-08-12", "dateModified": "2026-12-10", "image": {"@type": "ImageObject", "url": "https://svgslid.es/static/blog/img/og-meet.png", "width": 1200, "height": 630}, "author": {"@type": "Person", "name": "Joe Gelman", "url": "https://svgslid.es/about"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "articleSection": "Deck feedback", "wordCount": 753, "isPartOf": {"@type": "Blog", "@id": "https://svgslid.es/blog#blog", "name": "SVG to Slides blog", "url": "https://svgslid.es/blog"}, "citation": ["https://workspaceupdates.googleblog.com/2026/08/visual-screenshots-now-included-in-Google-Meet-meeting-notes.html", "https://support.google.com/meet/answer/14754724", "https://support.google.com/workspace-studio/answer/16765661"], "mainEntityOfPage": "https://svgslid.es/blog/google-meet-notes-screenshots-slide-objections"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "Every deck has a slide that loses the room. Find it.", "item": "https://svgslid.es/blog/google-meet-notes-screenshots-slide-objections"}]}</script>
   <!-- ld:end -->
 <style>
 html{scroll-behavior:smooth}
-/* Layout: one centred column, 2010-Apple cadence — headline, one product shot, hairline rules between quiet sections. */
+/* Layout: one centered column, 2010-Apple cadence — headline, one product shot, hairline rules between quiet sections. */
 :root{
   --bg:#ffffff; --fg:#1c1e22; --mute:#6b6f76; --rule:#e6e8eb; --tint:#fffbea;
   --yellow:#FFC700; --blue:#0066FF; --blue-ink:#0a57d0; --check:#4CCB3E;
@@ -305,7 +305,7 @@ a{color:inherit}
 <h2 id="heat">Finding the pattern</h2>
 <p>The log is only useful once you count it. On a Summary tab, list the slides and count the objections against each one:</p>
 <pre>=COUNTIFS(Objections!C:C, A2)</pre>
-<p>Add a colour scale to the count column and you have a heat map of the deck. After ten calls the pattern is usually obvious: one or two slides draw most of the pushback.</p>
+<p>Add a color scale to the count column and you have a heat map of the deck. After ten calls the pattern is usually obvious: one or two slides draw most of the pushback.</p>
 <figure><a href="/static/blog/img/objection-heatmap.png"><picture><source type="image/webp" srcset="/static/blog/img/objection-heatmap.webp"><img src="/static/blog/img/objection-heatmap.png" width="2400" height="1282" alt="Grid of twelve slide thumbnails with objection counts; slide 7 Pricing has the most and is shaded darkest" loading="lazy" decoding="async"></picture></a><figcaption>Objections per slide after ten calls. Illustrative numbers.</figcaption></figure>
 <p>Then read the hot slides with the quotes next to them. More often than you&rsquo;d expect, the fix is a missing proof point or an unclear line rather than a missing feature, which makes it a product marketing fix.</p>
 

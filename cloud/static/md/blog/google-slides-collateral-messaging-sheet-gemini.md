@@ -46,7 +46,7 @@ A one-pager made on a 16:9 slide and stretched at export looks like a slide, so 
 
 - Open **File › Page setup**.
 - Choose **Custom**.
-- Enter width and height. Pick inches, centimetres, points or pixels.
+- Enter width and height. Pick inches, centimeters, points or pixels.
 - Click **Apply**.
 
 [Figure: Page setup, set to US Letter. Mockup.]
@@ -59,17 +59,17 @@ If an asset goes to a printer, it needs *bleed*: artwork that runs past the trim
 
 [Figure: Bleed, trim and safe margin for a US Letter one-pager.]
 
-Add the bleed to every side of the canvas. For Letter with 0.125 in bleed, that makes the canvas 8.75 × 11.25 in. Colour blocks and images that touch the edge then run all the way to the canvas edge, while text and logos stay 0.25 in inside the trim. It helps to draw the trim and safe lines as dashed rectangles while you work. Just delete them before you download the PDF.
+Add the bleed to every side of the canvas. For Letter with 0.125 in bleed, that makes the canvas 8.75 × 11.25 in. Color blocks and images that touch the edge then run all the way to the canvas edge, while text and logos stay 0.25 in inside the trim. It helps to draw the trim and safe lines as dashed rectangles while you work. Just delete them before you download the PDF.
 Ask the printer what bleed they want. 0.125 in (3 mm) is common.
 
 ## Layouts that survive a copy change
 
-Most collateral is built from the same few blocks. Reusing them across assets means a message has the same shape wherever it appears, which is half of what makes it recognisable.
+Most collateral is built from the same few blocks. Reusing them across assets means a message has the same shape wherever it appears, which is half of what makes it recognizable.
 
 [Figure: The six blocks used in the starter templates.]
 
-The text boxes inside those blocks need a few rules, because they’re what the copy changes will hit. Use fixed boxes with room to spare, each sized for the longest line you’ll allow rather than for today’s copy. Give every box one job: a headline box holds a headline, and if a bold lead-in and body text share a box, split them. Give each role one style (eyebrow, headline, subhead, body, stat, label, legal), with the same font, size and colour wherever that role appears.
-Let colour blocks carry the layout. A dark band, a tinted strip and one accent colour are enough, and they don’t move when the copy changes. And bring logos and icons in as vectors, dropped in as SVG with SVG to Slides, so they stay sharp at print size and can be recoloured.
+The text boxes inside those blocks need a few rules, because they’re what the copy changes will hit. Use fixed boxes with room to spare, each sized for the longest line you’ll allow rather than for today’s copy. Give every box one job: a headline box holds a headline, and if a bold lead-in and body text share a box, split them. Give each role one style (eyebrow, headline, subhead, body, stat, label, legal), with the same font, size and color wherever that role appears.
+Let color blocks carry the layout. A dark band, a tinted strip and one accent color are enough, and they don’t move when the copy changes. And bring logos and icons in as vectors, dropped in as SVG with SVG to Slides, so they stay sharp at print size and can be recolored.
 
 ## The messaging sheet
 
@@ -104,7 +104,7 @@ This is the no-code route. Open the asset, open the Gemini side panel, reference
     Update this presentation from the Line column of @Messaging sheet.
     Each row's Used in column says which asset it belongs to.
     Use the wording exactly. Do not rephrase, add or remove sentences.
-    Keep every layout, font, colour and image as it is.
+    Keep every layout, font, color and image as it is.
     Do not add or delete pages.
 
 [Figure: The prompt and the change summary. Mockup.]
@@ -128,7 +128,7 @@ With the tags in place, a script can find each box by name and set its text to t
 
 - **Sync all** runs the next three items on every deck on the Assets tab.
 - **Sync copy to assets** writes each line into its tagged box.
-- **Apply style** sets font, size and colour by role, from the brand style sheet in part 2 (https://svgslid.es/blog/messaging-workshop-brand-style-sheet-google-sheets).
+- **Apply style** sets font, size and color by role, from the brand style sheet in part 2 (https://svgslid.es/blog/messaging-workshop-brand-style-sheet-google-sheets).
 - **Place icons and UIs** swaps tagged icons and mockups for shapes from a library deck. Part 2 covers the libraries.
 - **Dry run** reports which copy would change and writes nothing.
 

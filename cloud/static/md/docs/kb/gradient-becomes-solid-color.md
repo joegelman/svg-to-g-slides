@@ -1,18 +1,18 @@
-# FIX: A gradient arrives as one solid colour
+# FIX: A gradient arrives as one solid color
 
-Article ID: Q100102. Last reviewed: November 24, 2026.
+Article ID: Q100102. Last reviewed: December 10, 2026.
 
 Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.3.1; SVG to Slides Workspace Add-on for Google Slides.
 
-Versions of the Chrome extension before 1.4.0, and the add-on, fill each shape with the gradient's first colour. Version 1.4.0 of the extension keeps linear and radial gradients. The Web Uploader has always kept them.
+Versions of the Chrome extension before 1.4.0, and the add-on, fill each shape with the gradient's first color. Version 1.4.0 of the extension keeps linear and radial gradients. The Web Uploader has always kept them.
 
 ## Symptoms
 
-A shape that has a linear or radial gradient in the SVG lands with one flat colour. A radial gradient with a white centre lands white.
+A shape that has a linear or radial gradient in the SVG lands with one flat color. A radial gradient with a white center lands white.
 
 ## Cause
 
-Extension versions before 1.4.0 and the add-on write each shape with a single fill. They use the first colour stop of the gradient.
+Extension versions before 1.4.0 and the add-on write each shape with a single fill. They use the first color stop of the gradient.
 
 ## Resolution
 
@@ -25,7 +25,7 @@ If you use the add-on, or cannot update, convert the file with the [Web Uploader
 
 ## Status
 
-Fixed in version 1.4.0 of the Chrome extension. The add-on still fills with the first colour. A `gradientTransform` on the gradient is not applied.
+Fixed in version 1.4.0 of the Chrome extension. The add-on still fills with the first color. A `gradientTransform` on the gradient is not applied.
 
 ## See also
 
@@ -35,4 +35,4 @@ Fixed in version 1.4.0 of the Chrome extension. The add-on still fills with the 
 - [How conversion works](https://svgslid.es/docs/how-conversion-works.md#outputs)
 - [Version 1.4.0](https://svgslid.es/docs/release-notes/1-4-0.md)
 
-Source: https://svgslid.es/docs/kb/gradient-becomes-solid-colour (SVG to Slides Documentation, Knowledge Base). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/kb/gradient-becomes-solid-color (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.

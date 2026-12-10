@@ -11,7 +11,7 @@ Applies to: SVG to Slides Chrome extension, version 1.3.0 and later.
 1. Select a shape or line that has a stroke.
 2. Press Option+Command+O, or click **Outline stroke** on the toolbar.
 
-The stroke becomes a filled shape in the stroke's colour, as wide as the stroke was. A shape that had both a fill and a stroke becomes two shapes: the fill, and the outline that was its stroke. Use it when a border has to be reshaped, combined or used as a mask like any other shape.
+The stroke becomes a filled shape in the stroke's color, as wide as the stroke was. A shape that had both a fill and a stroke becomes two shapes: the fill, and the outline that was its stroke. Use it when a border has to be reshaped, combined or used as a mask like any other shape.
 
 ## Outline text
 
@@ -42,9 +42,9 @@ If no source works, the extension reports that it could not get the font. See [P
 
 ## Stroke position
 
-**Stroke position** on the toolbar sets whether a closed shape's stroke sits inside the outline, centred on it, or outside it. Slides always centres a stroke, so the extension moves the outline by half the stroke weight to get the other two.
+**Stroke position** on the toolbar sets whether a closed shape's stroke sits inside the outline, centered on it, or outside it. Slides always centers a stroke, so the extension moves the outline by half the stroke weight to get the other two.
 
-The extension remembers the original outline on this computer, so **Centre stroke** returns to it.
+The extension remembers the original outline on this computer, so **Center stroke** returns to it.
 
 ## Limits
 
@@ -54,10 +54,10 @@ The extension remembers the original outline on this computer, so **Centre strok
 
 ## See also
 
-- [Colour, gradients and stroke](https://svgslid.es/docs/fill-stroke.md)
+- [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md)
 - [Combining shapes](https://svgslid.es/docs/combine-shapes.md)
 - [Masking an image](https://svgslid.es/docs/mask-image.md)
 - [PRB: Outline text reports that it could not get the font](https://svgslid.es/docs/kb/outline-text-font.md)
 - [Permissions and data](https://svgslid.es/docs/permissions-privacy.md#network)
 
-Source: https://svgslid.es/docs/outline-stroke-text (SVG to Slides Documentation, User's Guide). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/outline-stroke-text (SVG to Slides Documentation, User's Guide). Last reviewed December 10, 2026.

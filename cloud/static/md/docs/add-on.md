@@ -17,7 +17,7 @@ Figure 1. The add-on dialog. *Illustration.*
 ## Good to know
 
 - Select more than one file and they land side by side on the current slide.
-- A gradient comes through as its first colour. For full gradients use the [Web Uploader](https://svgslid.es/docs/web-uploader.md).
+- A gradient comes through as its first color. For full gradients use the [Web Uploader](https://svgslid.es/docs/web-uploader.md).
 - The add-on is installed from the Google Workspace Marketplace: [svgslid.es/addon](https://svgslid.es/addon).
 
 ## What the add-on can access
@@ -37,4 +37,4 @@ The add-on has no access to Google Drive and does not read or change the content
 - [How shapes reach the slide](https://svgslid.es/docs/how-shapes-reach-the-slide.md)
 - [Permissions and data](https://svgslid.es/docs/permissions-privacy.md)
 
-Source: https://svgslid.es/docs/add-on (SVG to Slides Documentation, Web Uploader and Add-on). Last reviewed November 20, 2026.
+Source: https://svgslid.es/docs/add-on (SVG to Slides Documentation, Web Uploader and Add-on). Last reviewed December 10, 2026.

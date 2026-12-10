@@ -21,7 +21,7 @@ Files from one drop are laid out in a grid on the current slide. Past 25 files t
 
 ## Status
 
-This behaviour is by design.
+This behavior is by design.
 
 ## See also
 

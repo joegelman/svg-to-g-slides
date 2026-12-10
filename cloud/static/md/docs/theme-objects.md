@@ -2,7 +2,7 @@
 
 Applies to: SVG to Slides Chrome extension, version 1.3.0 and later.
 
-Objects that come from the slide's layout or master are drawn on the slide but cannot be changed there. The Layers panel greys them and marks them **M**. A second click opens Slides' theme builder on the layout or master that holds the object.
+Objects that come from the slide's layout or master are drawn on the slide but cannot be changed there. The Layers panel grays them and marks them **M**. A second click opens Slides' theme builder on the layout or master that holds the object.
 
 ## What a theme object is
 
@@ -10,7 +10,7 @@ A logo in the corner of every slide, a footer line, a background shape: these us
 
 ## How they are marked
 
-In the [Layers panel](https://svgslid.es/docs/layers.md), theme objects are listed at the bottom, greyed, with an **M** badge. With Command held over the slide, a theme object gets a dashed amber outline in place of the blue one.
+In the [Layers panel](https://svgslid.es/docs/layers.md), theme objects are listed at the bottom, grayed, with an **M** badge. With Command held over the slide, a theme object gets a dashed amber outline in place of the blue one.
 
 **To edit a theme object**
 
@@ -30,7 +30,7 @@ Option+Shift+M opens the theme builder from any slide and returns from it. It is
 ## See also
 
 - [The Layers panel](https://svgslid.es/docs/layers.md)
-- [INFO: An object in Layers is greyed and marked M](https://svgslid.es/docs/kb/object-greyed-with-m.md)
+- [INFO: An object in Layers is grayed and marked M](https://svgslid.es/docs/kb/object-grayed-with-m.md)
 - [Keyboard shortcuts](https://svgslid.es/docs/keyboard-shortcuts.md#anytime)
 
-Source: https://svgslid.es/docs/theme-objects (SVG to Slides Documentation, User's Guide). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/theme-objects (SVG to Slides Documentation, User's Guide). Last reviewed December 10, 2026.

@@ -53,7 +53,7 @@ The trick is to generate the image for the slide it will sit on, with the space 
 
 ## What we have tested
 
-We haven’t tried Nano Banana 2.1 in Pics yet. The claims about it come from Google’s announcement. That find and replace and font changes act on text and not on images is standard Slides behaviour. Per Google, the upgrade is available on Business and Enterprise Standard and Plus, Google AI Plus, Pro and Ultra, Google AI Pro for Education and AI Expanded Access.
+We haven’t tried Nano Banana 2.1 in Pics yet. The claims about it come from Google’s announcement. That find and replace and font changes act on text and not on images is standard Slides behavior. Per Google, the upgrade is available on Business and Enterprise Standard and Plus, Google AI Plus, Pro and Ultra, Google AI Pro for Education and AI Expanded Access.
 
 ## Rules of thumb
 

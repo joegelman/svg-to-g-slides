@@ -1,6 +1,6 @@
 # A vector editor inside Google Slides
 
-SVG to Slides adds the drawing tools Slides leaves out: point editing, a pen, shape combining, image masks, outline text, layers, and a colour panel with gradients. They work on any shape in the deck, not only SVGs you bring in.
+SVG to Slides adds the drawing tools Slides leaves out: point editing, a pen, shape combining, image masks, outline text, layers, and a color panel with gradients. They work on any shape in the deck, not only SVGs you bring in.
 
 _Free forever. Every feature, no daily cap, no account, no Pro tier._ Install: https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi
 
@@ -51,11 +51,11 @@ Outline stroke turns lines and borders into filled shapes. Outline text turns te
 - Outline text: Option+Command+T
 - Reference: https://svgslid.es/docs/outline-stroke-text.md
 
-## Colour, gradients and Replace a colour
-The paint bucket opens a colour panel with opacity, an eyedropper and a gradient builder, for the fill or the stroke. With words highlighted it sets their colour. With nothing selected it becomes Replace a colour: pick a colour in use and choose what it becomes, on one slide or every slide. The slide shows each change while you pick.
+## Color, gradients and Replace a color
+The paint bucket opens a color panel with opacity, an eyedropper and a gradient builder, for the fill or the stroke. With words highlighted it sets their color. With nothing selected it becomes Replace a color: pick a color in use and choose what it becomes, on one slide or every slide. The slide shows each change while you pick.
 
-- Fill colour, or Replace a colour: Option+Shift+F
-- Stroke colour: Option+Shift+L
+- Fill color, or Replace a color: Option+Shift+F
+- Stroke color: Option+Shift+L
 - Reference: https://svgslid.es/docs/fill-stroke.md
 - Guide: https://svgslid.es/guides/replace-color-google-slides.md
 

@@ -94,7 +94,7 @@ Converted shapes are inserted by writing data to your device's own clipboard, wh
 
 - The Chrome extension (version 1.3.0) transmits no SVG data anywhere. Files never reach our servers, so there is nothing for us to store or protect.
 
-- The Chrome extension keeps its settings in Chrome's local extension storage on your computer: whether the toolbar and the Layers panel are open, your snapping settings, layer names you typed, the colours you used recently (since version 1.4.0), and a flag so the “what’s new” note after an update shows once. So that Outline text and stroke position can be reversed later, it also keeps a record of up to 400 of those changes, which includes the original text of text boxes you outlined. All of this stays on your computer. It is not synced to other devices and is never sent to us or to anyone else. Removing the extension deletes it.
+- The Chrome extension keeps its settings in Chrome's local extension storage on your computer: whether the toolbar and the Layers panel are open, your snapping settings, layer names you typed, the colors you used recently (since version 1.4.0), and a flag so the “what’s new” note after an update shows once. So that Outline text and stroke position can be reversed later, it also keeps a record of up to 400 of those changes, which includes the original text of text boxes you outlined. All of this stays on your computer. It is not synced to other devices and is never sent to us or to anyone else. Removing the extension deletes it.
 
 - We do not maintain a separate database of user data, so there is no additional data store to secure beyond the Drive folder and Cloud Run's transient request handling.
 
@@ -116,7 +116,7 @@ Converted shapes are inserted by writing data to your device's own clipboard, wh
 
 - The Chrome extension and the add-on do not use cookies or analytics tracking. The svgslid.es website does — see Website analytics & advertising (https://svgslid.es/privacy#website-analytics).
 
-- We do not sell or monetise any data, and we do not share your files or any Google account data with anyone.
+- We do not sell or monetize any data, and we do not share your files or any Google account data with anyone.
 
 - We do not use your files to train models or improve any AI system.
 
@@ -130,7 +130,7 @@ Converted shapes are inserted by writing data to your device's own clipboard, wh
 
 - This applies only to the website. The Chrome extension and the add-on contain no analytics or advertising code and send nothing to these services.
 
-- Google processes this data under its own privacy policy (https://policies.google.com/privacy); see how Google uses information from sites that use its services (https://policies.google.com/technologies/partner-sites). You can opt out of Google Analytics with the Google Analytics opt-out browser add-on (https://tools.google.com/dlpage/gaoptout) and manage ad personalisation at My Ad Center (https://myadcenter.google.com/), or block cookies in your browser settings.
+- Google processes this data under its own privacy policy (https://policies.google.com/privacy); see how Google uses information from sites that use its services (https://policies.google.com/technologies/partner-sites). You can opt out of Google Analytics with the Google Analytics opt-out browser add-on (https://tools.google.com/dlpage/gaoptout) and manage ad personalization at My Ad Center (https://myadcenter.google.com/), or block cookies in your browser settings.
 
 ## Third-party services
 

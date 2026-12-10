@@ -19,23 +19,23 @@ PAGES = [
         "slug": "svg-vs-png-google-slides",
         "nav": "SVG vs PNG in Google Slides",
         "title": "SVG vs PNG in Google Slides: Keep It an Editable Vector",
-        "desc": "Google Slides flattens SVGs into images. See what you lose, and how to keep every path as a native, editable, recolourable Slides shape instead. Free.",
+        "desc": "Google Slides flattens SVGs into images. See what you lose, and how to keep every path as a native, editable, recolorable Slides shape instead. Free.",
         "h1": "SVG vs PNG in Google Slides&trade;",
         "lede": "Drop an SVG onto a Slides canvas the normal way and Google flattens it into a raster image. Here's what that costs you, and how to avoid it.",
-        "answer": "When Google Slides flattens an SVG it becomes a single image that blurs when resized and can't be recoloured or edited. SVG to Slides converts every path into Slides' own native shape format instead, so the result behaves like a shape you drew yourself.",
+        "answer": "When Google Slides flattens an SVG it becomes a single image that blurs when resized and can't be recolored or edited. SVG to Slides converts every path into Slides' own native shape format instead, so the result behaves like a shape you drew yourself.",
         "img_alt": "SVG vs PNG in Google Slides: a flattened PNG that blurs when resized next to an SVG converted into sharp, editable vector shapes",
         "lottie": "svgslides_recolor.json",
         "compare": [
             ("Blurs or pixelates when resized", "Resizes at any size, always crisp"),
             ("One flattened image, single object", "Every path is its own selectable shape"),
-            ("Can't recolour without re-exporting", "Recolour any shape directly in Slides"),
+            ("Can't recolor without re-exporting", "Recolor any shape directly in Slides"),
             ("Can't animate individual elements", "Animate each shape independently"),
             ("Can't edit points or paths", "Double-click &rarr; Edit Shape to move points and curves on the slide"),
         ],
         "sections": [
             ("How it stays a vector", [
                 "Every <code>&lt;path&gt;</code> in your SVG is converted directly into Google Slides' own native shape format. It isn't re-rendered as an image and it isn't a third-party embed.",
-                "The result behaves exactly like a shape you drew in Slides yourself: resizable, recolourable, editable.",
+                "The result behaves exactly like a shape you drew in Slides yourself: resizable, recolorable, editable.",
             ]),
         ],
         "cards": [
@@ -44,8 +44,8 @@ PAGES = [
             ("Google Slides add-on", "Insert SVGs into a presentation you're already editing, from a dialog inside Slides itself.", "/addon", "Get the add-on"),
         ],
         "faq": [
-            ("Does Google Slides support SVG natively?", "Not as an editable format. Slides rasterizes an inserted SVG into a flattened image, so you lose the ability to edit individual paths or recolour parts of it. SVG to Slides converts it into Slides' native shape format instead, so it stays fully editable."),
-            ("What happens to gradients and complex curves?", "Solid fills and strokes convert cleanly. Arc commands are converted into smooth curves. Gradients come through in the online converter and, since version 1.4.0, in the Chrome extension. In the add-on they collapse to a single solid colour. Tested results are on the <a href=\"/specs#compatibility\">specs page</a>."),
+            ("Does Google Slides support SVG natively?", "Not as an editable format. Slides rasterizes an inserted SVG into a flattened image, so you lose the ability to edit individual paths or recolor parts of it. SVG to Slides converts it into Slides' native shape format instead, so it stays fully editable."),
+            ("What happens to gradients and complex curves?", "Solid fills and strokes convert cleanly. Arc commands are converted into smooth curves. Gradients come through in the online converter and, since version 1.4.0, in the Chrome extension. In the add-on they collapse to a single solid color. Tested results are on the <a href=\"/specs#compatibility\">specs page</a>."),
             ("Is my file uploaded anywhere?", "Depends on the surface. The Chrome extension converts every file inside your browser, and nothing is uploaded. The online converter and add-on send the file to our backend for conversion. See the <a href=\"/privacy\">privacy policy</a> for specifics."),
             ("Is it free?", "Yes. " + FREE_LINE),
         ],
@@ -57,7 +57,7 @@ PAGES = [
         "title": "How to Insert an SVG into Google Slides, Step by Step",
         "desc": "Insert or import an SVG into Google Slides as editable vector shapes. Drag it in with a free Chrome extension, or use the PowerPoint or Google Drawings route.",
         "h1": "How to insert an SVG into Google Slides&trade;",
-        "lede": "Drag the SVG file onto your slide. SVG to Slides converts every path into a native Google Slides shape you can select, recolour, and resize. Below: the extension, the online uploader, and the two manual workarounds.",
+        "lede": "Drag the SVG file onto your slide. SVG to Slides converts every path into a native Google Slides shape you can select, recolor, and resize. Below: the extension, the online uploader, and the two manual workarounds.",
         "answer": "Google Slides doesn't support SVG files, so you can't upload one as an editable graphic. To insert an SVG into Google Slides, install the free SVG to Slides Chrome extension, open your presentation, and drag the .svg file onto a slide. Each path becomes its own native Slides shape.",
         "img_alt": "Inserting an SVG into Google Slides: an SVG file dragged onto a slide with the SVG to Slides Chrome extension, placed, clicked into place",
         "lottie": "svgslides_drop.json",
@@ -77,7 +77,7 @@ PAGES = [
             ]),
             ("Insert SVG icons into Google Slides", [
                 "Download icons as SVG files from any icon library and drag them onto your slide, up to 25 per drop.",
-                "Each icon arrives as native shapes with no background box, so you can recolour it with the fill picker to match your theme.",
+                "Each icon arrives as native shapes with no background box, so you can recolor it with the fill picker to match your theme.",
                 "For a whole icon set, upload it at <a href=\"/convert\">svgslid.es/convert</a> and get one slide per icon, ready to copy from.",
             ]),
             ("The manual workaround: EMF and Google Drawings", [
@@ -91,12 +91,12 @@ PAGES = [
                 "Right-click the graphic and choose Convert to Shape.",
                 "Save the presentation as .pptx and upload it to Google Drive.",
                 "Open it with Google Slides and copy the shapes into your deck.",
-            ], "ol", "It needs a PowerPoint licence and a round trip through Drive for every graphic."),
+            ], "ol", "It needs a PowerPoint license and a round trip through Drive for every graphic."),
         ],
         "faq": [
             ("How do I import an SVG into Google Slides?", "Install the free SVG to Slides Chrome extension and drag the SVG file onto a slide, or upload it at svgslid.es/convert. Both turn every path into a native, editable Slides shape."),
             ("Can I upload an SVG to Google Slides directly?", "Not as an editable graphic. Without a converter, your options are to flatten it into a PNG or take the long way through EMF conversion, Google Drawings, and copy-paste. SVG to Slides converts the file into native Slides shapes instead."),
-            ("Can I insert SVG icons into Google Slides?", "Yes. Drag up to 25 SVG icons onto a slide at once. Each one becomes editable shapes you can recolour and resize without losing quality."),
+            ("Can I insert SVG icons into Google Slides?", "Yes. Drag up to 25 SVG icons onto a slide at once. Each one becomes editable shapes you can recolor and resize without losing quality."),
             ("How many SVGs can I insert at once?", "Up to 25 per drop with the Chrome extension. For larger batches, use the bulk converter at svgslid.es/convert."),
             ("Does it cost anything?", FREE_LINE),
             ("Is my file uploaded anywhere?", "The Chrome extension converts every file inside your browser, and nothing is uploaded. The web converter and add-on send the file to our backend for conversion."),
@@ -116,20 +116,20 @@ PAGES = [
         "compare": [
             ("Blurs or pixelates when resized", "Resizes at any size, always crisp"),
             ("One flattened image, single object", "Every path is its own selectable shape"),
-            ("Can't recolour without re-exporting", "Recolour any shape directly in Slides"),
+            ("Can't recolor without re-exporting", "Recolor any shape directly in Slides"),
             ("Can't animate individual elements", "Animate each shape independently"),
             ("Can't edit points or paths", "Double-click &rarr; Edit Shape to move points and curves on the slide"),
         ],
         "sections": [
             ("Why Google Slides can't keep an SVG", [
                 "Slides builds everything from its own shapes, text boxes and images. It has no SVG import, so an SVG can only arrive as an image.",
-                "An image is one object. You can't select its parts, recolour them, or edit their points.",
+                "An image is one object. You can't select its parts, recolor them, or edit their points.",
                 "Resizing an image resizes its pixels, so edges blur.",
                 "To stay editable, the SVG's paths have to become Slides' own shape format. That's the conversion SVG to Slides does.",
             ]),
             ("Which SVG features survive conversion", [
                 "Paths, basic shapes, arcs, transforms and even-odd cut-outs convert everywhere.",
-                "Gradients come through in the web uploader and, since version 1.4.0, in the Chrome extension, which also keeps transparency. The add-on fills a gradient with its first colour.",
+                "Gradients come through in the web uploader and, since version 1.4.0, in the Chrome extension, which also keeps transparency. The add-on fills a gradient with its first color.",
                 "Text is outlined into shapes by the web uploader. The extension and the add-on don't convert it.",
                 "Masks, pattern fills and filters don't convert anywhere. <a href=\"/specs#compatibility\">Full results for 20 tested SVG features</a>.",
             ]),
@@ -137,7 +137,7 @@ PAGES = [
         "faq": [
             ("Can you import an SVG into Google Slides?", "Not as editable vector shapes. Install the SVG to Slides Chrome extension and drag the file onto a slide, or upload it at svgslid.es/convert. Both turn every path into a native Slides shape."),
             ("Why does my SVG look blurry in Google Slides?", "It's been flattened into a raster image, so it pixelates when you resize it. Converted with SVG to Slides, it stays a vector and every edge stays sharp."),
-            ("What happens to gradients and complex curves?", "Solid fills and strokes convert cleanly. Arc commands are converted into smooth curves. Gradients come through in the online converter and, since version 1.4.0, in the Chrome extension. In the add-on they collapse to a single solid colour. Tested results are on the <a href=\"/specs#compatibility\">specs page</a>."),
+            ("What happens to gradients and complex curves?", "Solid fills and strokes convert cleanly. Arc commands are converted into smooth curves. Gradients come through in the online converter and, since version 1.4.0, in the Chrome extension. In the add-on they collapse to a single solid color. Tested results are on the <a href=\"/specs#compatibility\">specs page</a>."),
             ("Do the converted shapes work in Google Drawings?", "Yes. The native shapes also work in Google Drawings."),
         ],
         "related": ["insert-svg-into-google-slides", "svg-to-google-slides-converter", "svg-logos-icons-google-slides"],
@@ -170,7 +170,7 @@ PAGES = [
             ("SVG to Slides add-on", "Editable shapes", "Extensions menu inside Google Slides"),
             ("Convert to PNG, then Insert &rarr; Image", "One flattened image that blurs when resized", "Any image converter"),
             ("EMF or WMF via Google Drawings", "Shapes, after several manual steps", "A converter, Google Drive, Google Drawings"),
-            ("Microsoft PowerPoint, then import", "Shapes, after a round trip through Drive", "A PowerPoint licence"),
+            ("Microsoft PowerPoint, then import", "Shapes, after a round trip through Drive", "A PowerPoint license"),
             ]),
         ],
         "sections": [
@@ -194,21 +194,21 @@ PAGES = [
         "title": "Edit and Recolor SVGs in Google Slides | SVG to Slides",
         "desc": "Recolor individual SVG elements, edit points, and animate shapes in Google Slides. SVG to Slides turns every path into a native shape. Free Chrome extension.",
         "h1": "Edit and recolor SVGs in Google Slides&trade;",
-        "lede": "Every SVG path becomes its own Slides shape. Select the palm without touching the wordmark, then recolour it with the standard fill picker.",
+        "lede": "Every SVG path becomes its own Slides shape. Select the palm without touching the wordmark, then recolor it with the standard fill picker.",
         "answer": "Once converted with SVG to Slides, every path in your SVG is a separate native Slides shape. Select one element and change its fill with the standard picker, edit its points, or animate it on its own.",
-        "img_alt": "Recolor an SVG in Google Slides: one element of a converted SVG selected and recoloured with the fill picker",
+        "img_alt": "Recolor an SVG in Google Slides: one element of a converted SVG selected and recolored with the fill picker",
         "lottie": "svgslides_recolor.json",
         "points": [
             ("Select individual elements.", "Every path is its own selectable shape, not one flattened image."),
-            ("Recolour with the fill picker.", "Change any shape's colour directly in Slides. No re-exporting."),
+            ("Recolor with the fill picker.", "Change any shape's color directly in Slides. No re-exporting."),
             ("Edit points.", "Double-click a shape and click Edit Shape to drag its points and curve handles on the slide. <a href=\"/docs/edit-shape\">How Edit Shape works</a>."),
             ("Animate each shape.", "Build transitions element by element instead of animating one image."),
         ],
         "faq": [
-            ("Can I change the color of an SVG in Google Slides?", "Yes, once it's converted. SVG to Slides turns each path into a native shape, so you can recolour any element with the standard fill picker."),
-            ("How do I change the colour of part of an icon in Google Slides?", "It depends on how the icon got there. A PNG or JPG is one flat picture, so only an image editor can change part of it. An SVG inserted with SVG to Slides arrives as one shape per path: click the part you want (double-click to reach inside a group) and change its fill."),
+            ("Can I change the color of an SVG in Google Slides?", "Yes, once it's converted. SVG to Slides turns each path into a native shape, so you can recolor any element with the standard fill picker."),
+            ("How do I change the color of part of an icon in Google Slides?", "It depends on how the icon got there. A PNG or JPG is one flat picture, so only an image editor can change part of it. An SVG inserted with SVG to Slides arrives as one shape per path: click the part you want (double-click to reach inside a group) and change its fill."),
             ("Can I edit the points of an SVG shape?", "Yes, with the Chrome extension. Double-click a converted shape and click Edit Shape to move its points and curve handles in place. Slides&rsquo; own Edit points works only on shapes with straight segments."),
-            ("What about gradients?", "Solid fills and strokes convert cleanly. Gradients come through in the online converter and, since version 1.4.0, in the Chrome extension. In the add-on they collapse to a single solid colour."),
+            ("What about gradients?", "Solid fills and strokes convert cleanly. Gradients come through in the online converter and, since version 1.4.0, in the Chrome extension. In the add-on they collapse to a single solid color."),
         ],
         "related": ["edit-points-google-slides", "replace-color-google-slides", "svg-logos-icons-google-slides"],
     },
@@ -273,7 +273,7 @@ PAGES += [
             ], "ul", 'Every key is in the <a href="/docs/edit-shape#points">Edit Shape reference</a>.'),
             ("Slides&rsquo; own shapes, lines and WordArt", [
                 "Edit Shape also opens on shapes from Slides&rsquo; shape menu, arrows, callouts, lines, text boxes and WordArt. It converts the object into custom shapes first.",
-                "Beside the Edit Shape button, a grey note says what the conversion costs, for example &ldquo;text becomes outlines&rdquo;. Cancel puts the original back.",
+                "Beside the Edit Shape button, a gray note says what the conversion costs, for example &ldquo;text becomes outlines&rdquo;. Cancel puts the original back.",
                 "A preset shape loses its adjustment handles. Text inside a shape stays editable. WordArt becomes letter outlines you can reshape but not retype.",
             ], "ul", '<a href="/docs/convert-slides-shapes">What each object becomes</a>.'),
             ("More than points", [
@@ -377,22 +377,22 @@ PAGES += [
     },
     {
         "slug": "replace-color-google-slides",
-        "nav": "Replace a colour across Google Slides",
+        "nav": "Replace a color across Google Slides",
         "title": "How to Replace a Color Throughout Google Slides | SVG to Slides",
-        "desc": "Replace one colour everywhere it is used in Google Slides, on one slide or every slide: fills, strokes, gradient stops and text, inside groups too. Undo in one step. Free Chrome extension.",
-        "h1": "How to replace a colour throughout Google Slides&trade;",
-        "lede": "Change one colour everywhere it is used, on one slide or every slide in the deck. Fills, strokes, gradient stops and text change, inside groups too.",
-        "answer": "Install SVG to Slides. Click an empty part of the slide and press Option+Shift+F (Alt+Shift+F on Windows). Pick the colour to change, set the new one, tick <b>All slides</b> for the whole deck, and click the tick. One Command+Z undoes the whole run.",
-        "img_alt": "Replacing a teal with indigo across every slide of a Google Slides deck with Replace a colour",
+        "desc": "Replace one color everywhere it is used in Google Slides, on one slide or every slide: fills, strokes, gradient stops and text, inside groups too. Undo in one step. Free Chrome extension.",
+        "h1": "How to replace a color throughout Google Slides&trade;",
+        "lede": "Change one color everywhere it is used, on one slide or every slide in the deck. Fills, strokes, gradient stops and text change, inside groups too.",
+        "answer": "Install SVG to Slides. Click an empty part of the slide and press Option+Shift+F (Alt+Shift+F on Windows). Pick the color to change, set the new one, tick <b>All slides</b> for the whole deck, and click the tick. One Command+Z undoes the whole run.",
+        "img_alt": "Replacing a teal with indigo across every slide of a Google Slides deck with Replace a color",
         "lottie": "svgslides_14_replace.json",
         "alt": _EDIT_ALT,
         "close": _EDIT_CLOSE,
         "howto": [
             ("Clear the selection.", "Click an empty part of the slide so that nothing is selected."),
-            ("Open Replace a colour.", "Press Option+Shift+F, or click the paint bucket on the toolbar."),
-            ("Pick the old colour.", "Click it in the list, or pick it from the slide with the eyedropper."),
-            ("Set the new colour.", "The slide shows it in every place the old colour is used."),
-            ("Choose the scope and apply.", "Tick <b>All slides</b> to change it on every slide; the list then shows the colours of the whole presentation. Click the tick."),
+            ("Open Replace a color.", "Press Option+Shift+F, or click the paint bucket on the toolbar."),
+            ("Pick the old color.", "Click it in the list, or pick it from the slide with the eyedropper."),
+            ("Set the new color.", "The slide shows it in every place the old color is used."),
+            ("Choose the scope and apply.", "Tick <b>All slides</b> to change it on every slide; the list then shows the colors of the whole presentation. Click the tick."),
         ],
         "sections": [
             ("What changes, and what is kept", [
@@ -401,13 +401,13 @@ PAGES += [
                 "Most changes are made on the object itself, so its animation and link stay. <a href=\"/docs/fill-stroke#applied\">When an object is replaced instead</a>.",
             ]),
             ("Long presentations", [
-                "The colours of other slides are read from the filmstrip. Slides far down the filmstrip may not be listed until you scroll to them.",
-            ], "ul", '<a href="/docs/fill-stroke#replace">Replace a colour reference</a> &middot; <a href="/docs/fill-stroke#panel">The colour panel</a>'),
+                "The colors of other slides are read from the filmstrip. Slides far down the filmstrip may not be listed until you scroll to them.",
+            ], "ul", '<a href="/docs/fill-stroke#replace">Replace a color reference</a> &middot; <a href="/docs/fill-stroke#panel">The color panel</a>'),
         ],
         "faq": [
-            ("Does it change text colour too?", "Yes. Fills, strokes, gradient stops and text all change."),
+            ("Does it change text color too?", "Yes. Fills, strokes, gradient stops and text all change."),
             ("Does it reach shapes inside groups?", "Yes."),
-            ("Can I see the result before I apply it?", "Yes. While the panel is open, the slide shows the new colour in every place the old one is used. The cross puts the slide back."),
+            ("Can I see the result before I apply it?", "Yes. While the panel is open, the slide shows the new color in every place the old one is used. The cross puts the slide back."),
             ("Can I undo it?", "Yes. One Command+Z undoes the whole run, even across every slide."),
             ("Is it free?", "Yes. " + FREE_LINE),
         ],
@@ -419,7 +419,7 @@ PAGES += [
 # Answer pages (Dec 7, 2026). Each answers one question people ask AI assistants and
 # search, says first what Slides does on its own, then the extension's way. Facts come
 # from the docs topics each page links to, and from Google's own Slides help for the
-# built-in behaviour.
+# built-in behavior.
 PAGES += [
     {
         "slug": "layers-panel-google-slides",
@@ -429,7 +429,7 @@ PAGES += [
         "h1": "A layers panel for Google Slides&trade;",
         "lede": "Slides has no layers panel. Stacking order lives in Arrange &gt; Order, and objects buried in groups or under other objects are hard to click. SVG to Slides adds a panel that lists everything on the slide.",
         "answer": "Google Slides has no built-in layers panel. Install SVG to Slides and press Option+1 (Alt+1 on Windows), or click <b>Layers</b> on the toolbar. Every object on the slide is listed, front first. Click a row to select it, drag rows to restack, double-click to rename, and click the eye to hide an object while you work.",
-        "img_alt": "The Layers panel docked at the left of Google Slides, listing text, a group with two shapes inside, an image and greyed theme objects",
+        "img_alt": "The Layers panel docked at the left of Google Slides, listing text, a group with two shapes inside, an image and grayed theme objects",
         "lottie": "svgslides_13_layers.json",
         "alt": ("/vector-editor", "See every editing tool"),
         "close": "Draw in Google Slides&trade;.",
@@ -442,7 +442,7 @@ PAGES += [
         "sections": [
             ("What the panel shows", [
                 "Groups fold open and closed. Selecting an object inside a group opens the groups around it.",
-                "Objects that belong to the theme&rsquo;s layout or master are greyed and marked <b>M</b>. <a href=\"/docs/theme-objects\">Theme objects</a>.",
+                "Objects that belong to the theme&rsquo;s layout or master are grayed and marked <b>M</b>. <a href=\"/docs/theme-objects\">Theme objects</a>.",
                 "An object smaller than 6 pixels on screen: a second click on its row zooms in and selects it.",
                 "On the slide, Command-click (Ctrl-click on Windows) selects the innermost object under the pointer, however deep it sits in groups.",
             ]),
@@ -511,7 +511,7 @@ PAGES += [
         ],
         "sections": [
             ("Outline stroke", [
-                "Option+Command+O turns a line or border into a filled shape in the stroke&rsquo;s colour, as wide as the stroke was.",
+                "Option+Command+O turns a line or border into a filled shape in the stroke&rsquo;s color, as wide as the stroke was.",
                 "A shape with both a fill and a stroke becomes two shapes: the fill, and the outline that was its stroke.",
             ]),
             ("Fonts and restoring", [
@@ -565,10 +565,10 @@ PAGES += [
         "slug": "figma-to-google-slides",
         "nav": "Figma to Google Slides",
         "title": "Copy Figma Designs into Google Slides as Editable Shapes | SVG to Slides",
-        "desc": "Copy a Figma frame or icon as SVG and paste it into Google Slides as native, editable shapes, not a flat picture. Recolour and reshape in Slides. Free Chrome extension.",
+        "desc": "Copy a Figma frame or icon as SVG and paste it into Google Slides as native, editable shapes, not a flat picture. Recolor and reshape in Slides. Free Chrome extension.",
         "h1": "How to get Figma designs into Google Slides&trade; as editable shapes",
         "lede": "Paste a PNG from Figma and Slides gets a flat picture. Paste the SVG code instead, with SVG to Slides installed, and every path lands as its own native shape.",
-        "answer": "Install SVG to Slides. In Figma, right-click the frame or layer and choose <b>Copy/Paste as &gt; Copy as SVG</b>. In Google Slides, click the slide and press Command+V (Ctrl+V on Windows). A preview appears; click to place it. Each path becomes a native Slides shape you can recolour and reshape.",
+        "answer": "Install SVG to Slides. In Figma, right-click the frame or layer and choose <b>Copy/Paste as &gt; Copy as SVG</b>. In Google Slides, click the slide and press Command+V (Ctrl+V on Windows). A preview appears; click to place it. Each path becomes a native Slides shape you can recolor and reshape.",
         "img_alt": "SVG code pasted onto a Google Slides slide and placed as editable shapes",
         "lottie": "svgslides_13_paste.json",
         "howto": [
@@ -590,7 +590,7 @@ PAGES += [
         "faq": [
             ("Is there a Figma plugin?", "Yes. <a href=\"/figma-plugin\">SVG to Slides for Figma</a> copies selected layers in Slides&rsquo; own format. Paste on the slide and they land as native shapes, no extension needed."),
             ("Can I paste from Figma into Google Slides?", "A normal paste gives a flat picture. With SVG to Slides installed, Copy as SVG in Figma and paste on the slide to get native, editable shapes."),
-            ("Can I recolour the design after pasting?", "Yes. Every path is its own shape, so the Slides fill picker works on each one."),
+            ("Can I recolor the design after pasting?", "Yes. Every path is its own shape, so the Slides fill picker works on each one."),
             ("Does it upload my design?", "No. The extension converts inside the browser, and nothing is uploaded."),
             ("Is it free?", "Yes. " + FREE_LINE),
         ],
@@ -600,25 +600,25 @@ PAGES += [
         "slug": "editable-icons-google-slides",
         "nav": "Editable icons in Google Slides",
         "title": "Add Icons You Can Recolor in Google Slides | SVG to Slides",
-        "desc": "Add Lucide, Feather, Heroicons or Tabler icons to Google Slides as native shapes you can recolour, resize and reshape. Drag the SVG or paste its code. Free Chrome extension.",
-        "h1": "How to add icons you can recolour in Google Slides&trade;",
-        "lede": "Icons inserted as PNGs are flat pictures in one colour. Inserted as SVG with SVG to Slides, each icon is a native shape: recolour it with the fill picker and it stays sharp at any size.",
-        "answer": "Install SVG to Slides. Download the icon as an .svg file and drag it onto the slide, or copy its SVG code and press Command+V (Ctrl+V on Windows) on the slide, then click to place it. Change its colour with the Slides fill picker.",
-        "img_alt": "SVG icons dropped into Google Slides and recoloured as native shapes",
+        "desc": "Add Lucide, Feather, Heroicons or Tabler icons to Google Slides as native shapes you can recolor, resize and reshape. Drag the SVG or paste its code. Free Chrome extension.",
+        "h1": "How to add icons you can recolor in Google Slides&trade;",
+        "lede": "Icons inserted as PNGs are flat pictures in one color. Inserted as SVG with SVG to Slides, each icon is a native shape: recolor it with the fill picker and it stays sharp at any size.",
+        "answer": "Install SVG to Slides. Download the icon as an .svg file and drag it onto the slide, or copy its SVG code and press Command+V (Ctrl+V on Windows) on the slide, then click to place it. Change its color with the Slides fill picker.",
+        "img_alt": "SVG icons dropped into Google Slides and recolored as native shapes",
         "lottie": "svgslides_14_icons.json",
         "howto": [
             ("Get the SVG.", "Download the .svg file, or copy the icon&rsquo;s SVG code."),
             ("Put it on the slide.", "Drag the files onto the slide (up to 25 at once), or click the slide and paste the code."),
             ("Click to place.", "Each icon lands as native shapes, sized and placed where you click."),
-            ("Recolour.", "Select the icon and pick a fill colour. To change one colour on every slide, use <a href=\"/guides/replace-color-google-slides\">Replace a colour</a>."),
+            ("Recolor.", "Select the icon and pick a fill color. To change one color on every slide, use <a href=\"/guides/replace-color-google-slides\">Replace a color</a>."),
         ],
         "sections": [
             ("Line icon sets", [
                 "Since version 1.3.1, icon sets drawn with strokes, such as Lucide, Feather, Heroicons outline and Tabler, import as shapes. Their strokes become filled outline shapes.",
-                "An icon whose stroke is set to <code>currentColor</code> arrives black. Pick the colour you want after placing it.",
+                "An icon whose stroke is set to <code>currentColor</code> arrives black. Pick the color you want after placing it.",
             ], "ul", '<a href="/docs/svg-compatibility">SVG feature support</a>'),
             ("Free icons, ready to paste", [
-                "<a href=\"/icons\">svgslid.es/icons</a> has more than 500,000 open-licence icons, logos, emoji and flags. Click one, press Copy for Slides and paste it into your slide: it lands as editable shapes, with no extension needed.",
+                "<a href=\"/icons\">svgslid.es/icons</a> has more than 500,000 open-license icons, logos, emoji and flags. Click one, press Copy for Slides and paste it into your slide: it lands as editable shapes, with no extension needed.",
                 "Tick several and copy them together: up to 48 land in a neat grid. Sets under CC BY show the credit line to use.",
             ]),
             ("A whole set at once", [
@@ -627,10 +627,10 @@ PAGES += [
             ]),
         ],
         "faq": [
-            ("How do I add icons to Google Slides that I can recolour?", "Insert them as SVG with SVG to Slides. Each icon becomes a native shape, and the fill picker recolours it."),
-            ("Where can I get free icons for Google Slides?", "At <a href=\"/icons\">svgslid.es/icons</a>: more than 500,000 open-licence icons. Click one, press Copy for Slides and paste it into your slide as editable shapes."),
+            ("How do I add icons to Google Slides that I can recolor?", "Insert them as SVG with SVG to Slides. Each icon becomes a native shape, and the fill picker recolors it."),
+            ("Where can I get free icons for Google Slides?", "At <a href=\"/icons\">svgslid.es/icons</a>: more than 500,000 open-license icons. Click one, press Copy for Slides and paste it into your slide as editable shapes."),
             ("Do Lucide or Heroicons work?", "Yes. Since version 1.3.1, stroke-drawn sets including Lucide, Feather, Heroicons outline and Tabler import as shapes."),
-            ("Why did my icon come in black?", "Its stroke is set to currentColor, which has no colour outside a web page. Select it and pick a colour."),
+            ("Why did my icon come in black?", "Its stroke is set to currentColor, which has no color outside a web page. Select it and pick a color."),
             ("Is it free?", "Yes. " + FREE_LINE),
         ],
         "related": ["recolor-svg-in-google-slides", "svg-logos-icons-google-slides", "figma-to-google-slides"],
@@ -673,7 +673,7 @@ PAGES += [
         "faq": [
             ("Can I install SVG to Slides for everyone in my Google Workspace domain?", "Yes. In the Google Admin console, add it under Devices &gt; Chrome &gt; Apps &amp; extensions &gt; Users &amp; browsers and set it to Force install for the organizational units you choose."),
             ("What is the extension ID?", "<code>bdhhnakellmdnbgbdokiojipaebdeioi</code>."),
-            ("Does it need a licence per user?", "No. It is free for any number of users, with every feature."),
+            ("Does it need a license per user?", "No. It is free for any number of users, with every feature."),
             ("Does it send our slides anywhere?", "No. SVG conversion happens in the browser, and the extension runs only on Google Slides pages."),
         ],
         "related": ["insert-svg-into-google-slides", "editable-icons-google-slides", "svg-logos-icons-google-slides"],
@@ -720,11 +720,11 @@ Free forever. Every feature, no daily cap, no account, no Pro tier.
 Google Slides doesn't support SVG files. Your options are to flatten them into PNGs or take the long way through EMF conversion, Google Drawings, and copy-paste.
 
 ## What it does
-- **Edit individual elements.** Every SVG path becomes its own Slides shape. Recolour any element with the standard fill picker.
+- **Edit individual elements.** Every SVG path becomes its own Slides shape. Recolor any element with the standard fill picker.
 - **Resize without losing quality.** From a small footer icon to a full-slide graphic, every edge stays sharp.
 - **Use SVGs in your themes.** Add converted graphics to theme layouts and reuse them across slides.
 - **Edit any shape as SVG.** Double-click a shape and move its points and curve handles right on the slide. Works on Slides' own shapes, lines and WordArt too.
-- **Draw and colour inside Slides.** A pen with grid snapping, union and subtract, image masks, outline text, a Layers panel, a colour panel with gradients, and Replace a colour across the deck. ({site}/vector-editor)
+- **Draw and color inside Slides.** A pen with grid snapping, union and subtract, image masks, outline text, a Layers panel, a color panel with gradients, and Replace a color across the deck. ({site}/vector-editor)
 
 ## How it works
 1. Install the extension from the Chrome Web Store. No account required.
@@ -732,7 +732,7 @@ Google Slides doesn't support SVG files. Your options are to flatten them into P
 3. Double-click any shape to edit its points as SVG.
 
 ## Limits
-- Gradients come through in the online converter and, since version 1.4.0, in the extension, which also keeps opacity. The add-on fills a gradient with its first colour.
+- Gradients come through in the online converter and, since version 1.4.0, in the extension, which also keeps opacity. The add-on fills a gradient with its first color.
 - Arc commands (A/a) are converted into smooth curves.
 - Up to 25 files per drop in the extension; use the online converter for larger batches.
 
@@ -749,9 +749,9 @@ The Chrome extension converts every file inside your browser; nothing is uploade
 HOME_FAQ_H2 = "SVG in Google Slides: common questions"
 HOME_FAQ = [
     ("Can you upload or import an SVG file into Google Slides?", "Not as an editable graphic. Google Slides doesn't support SVG files. Install SVG to Slides and drag the file onto a slide, or convert it online at <a href=\"/convert\">svgslid.es/convert</a>. Every path arrives as a native Slides shape."),
-    ("How is this different from Microsoft PowerPoint?", "PowerPoint can insert an SVG file and convert it to shapes. Google Slides can't. SVG to Slides gives Slides the same result: vector graphics you can select, recolour, and resize."),
+    ("How is this different from Microsoft PowerPoint?", "PowerPoint can insert an SVG file and convert it to shapes. Google Slides can't. SVG to Slides gives Slides the same result: vector graphics you can select, recolor, and resize."),
     ("Can you edit the points of a shape in Google Slides?", "Only for lines and polylines you draw yourself. With SVG to Slides, double-click any shape, including Slides&rsquo; own shapes and WordArt, and click Edit Shape to move its points and curves in place. <a href=\"/vector-editor\">See the editing tools</a>."),
-    ("Can I add SVG icons to Google Slides?", "Yes. Drag up to 25 SVG icons onto a slide at once. Each one becomes editable shapes with no background box, so you can recolour it to match your theme."),
+    ("Can I add SVG icons to Google Slides?", "Yes. Drag up to 25 SVG icons onto a slide at once. Each one becomes editable shapes with no background box, so you can recolor it to match your theme."),
     ("Do the shapes stay sharp when I resize them?", "Yes. They're vector graphics, so a small footer icon and a full-slide graphic both keep crisp edges."),
     ("Can I use SVG logos in my Google Slides theme?", "Yes. Add converted logos and icons to your theme layouts and reuse them across slides. The shapes also work in Google Drawings."),
     ("Is it free?", "Yes. " + FREE_LINE),
@@ -766,15 +766,15 @@ HOME_GUIDE_LINKS = [
     ("edit-points-google-slides", "Edit points in Google Slides"),
     ("combine-shapes-google-slides", "Combine shapes in Google Slides"),
     ("pen-tool-google-slides", "Pen tool for Google Slides"),
-    ("replace-color-google-slides", "Replace a colour across Google Slides"),
+    ("replace-color-google-slides", "Replace a color across Google Slides"),
 ]
 
 
 # Guides lobby: groups (display order) and per-guide card metadata.
 GUIDE_GROUPS = [
     ("start", "Start here", "What Slides does with SVGs, and how to get them in."),
-    ("workflow", "Design workflows", "Recolouring, logos, icon sets and themes."),
-    ("editing", "Editing tools", "Reshape, draw, combine and recolour any shape in Slides."),
+    ("workflow", "Design workflows", "Recoloring, logos, icon sets and themes."),
+    ("editing", "Editing tools", "Reshape, draw, combine and recolor any shape in Slides."),
 ]
 GUIDE_META = {
     "does-google-slides-support-svg": ("start", "🤔", 3),
@@ -798,5 +798,15 @@ GUIDE_META = {
 DEFAULT_FEATURED = "does-google-slides-support-svg"
 
 # Old URL -> new URL (301s in cloud/main.py are generated from this).
-LEGACY = {"/guide": "/guides/insert-svg-into-google-slides"}
+LEGACY = {"/guide": "/guides/insert-svg-into-google-slides",
+          # US spelling, Dec 2026
+          "/docs/kb/colours-arrive-black": "/docs/kb/colors-arrive-black",
+          "/docs/kb/gradient-becomes-solid-colour": "/docs/kb/gradient-becomes-solid-color",
+          "/docs/kb/object-greyed-with-m": "/docs/kb/object-grayed-with-m",
+          "/static/specs/samples/02-multi-colour-logo.svg": "/static/specs/samples/02-multi-color-logo.svg",
+          "/static/specs/samples/20-colour-formats.svg": "/static/specs/samples/20-color-formats.svg",
+          "/static/docs/img/replace-colour.webp": "/static/docs/img/replace-color.webp",
+          "/static/docs/img/replace-colour.jpg": "/static/docs/img/replace-color.jpg",
+          "/static/docs/img/colour-panel.webp": "/static/docs/img/color-panel.webp",
+          "/static/docs/img/colour-panel.jpg": "/static/docs/img/color-panel.jpg"}
 LEGACY.update({f"/{p['slug']}": f"/guides/{p['slug']}" for p in PAGES })

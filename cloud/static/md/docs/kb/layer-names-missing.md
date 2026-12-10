@@ -1,6 +1,6 @@
 # PRB: Layer names are missing on another computer
 
-Article ID: Q100110. Last reviewed: November 24, 2026.
+Article ID: Q100110. Last reviewed: December 10, 2026.
 
 Applies to: SVG to Slides Chrome extension, version 1.3.0 and later.
 
@@ -20,7 +20,7 @@ There is none. Rename the layers on the other computer if you need the names the
 
 ## Status
 
-This behaviour is by design.
+This behavior is by design.
 
 ## More information
 
@@ -32,4 +32,4 @@ The same applies to snapping settings, the memory that restores outlined text, a
 - [Permissions and data](https://svgslid.es/docs/permissions-privacy.md#storage)
 - [Limits and known issues](https://svgslid.es/docs/limits.md#local)
 
-Source: https://svgslid.es/docs/kb/layer-names-missing (SVG to Slides Documentation, Knowledge Base). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/kb/layer-names-missing (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.

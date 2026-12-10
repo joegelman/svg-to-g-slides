@@ -24,7 +24,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32.png">
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
   <meta property="og:site_name" content="SVG to Slides">
-  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Audit Gemini&#x27;s Whole-Deck Edits in Google Slides">
   <meta property="og:description" content="Gemini can now edit a whole Google Slides deck from one prompt. An Apps Script snapshots every object before and after, and diffs the two in Google Sheets.">
   <meta property="og:image" content="https://svgslid.es/static/blog/img/og-audit.png">
@@ -34,7 +34,7 @@
   <meta property="og:url" content="https://svgslid.es/blog/audit-gemini-whole-deck-edits-google-slides">
   <meta property="og:type" content="article">
   <meta property="article:published_time" content="2026-11-03">
-  <meta property="article:modified_time" content="2026-12-06">
+  <meta property="article:modified_time" content="2026-12-10">
   <meta property="article:author" content="https://svgslid.es/about">
   <meta property="article:section" content="Quality control">
   <meta name="twitter:card" content="summary_large_image">
@@ -46,12 +46,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Gemini tells you what it changed. Check anyway.", "name": "Audit Gemini's Whole-Deck Edits in Google Slides: Snapshot, Edit, Diff", "description": "Gemini in Google Slides can now edit a whole deck from one prompt. An Apps Script that snapshots every object (text, font, size, position, alt text tag) before and after, and diffs the two in Google Sheets.", "url": "https://svgslid.es/blog/audit-gemini-whole-deck-edits-google-slides", "inLanguage": "en-GB", "datePublished": "2026-11-03", "dateModified": "2026-12-06", "image": {"@type": "ImageObject", "url": "https://svgslid.es/static/blog/img/og-audit.png", "width": 1200, "height": 630}, "author": {"@type": "Person", "name": "Joe Gelman", "url": "https://svgslid.es/about"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "articleSection": "Quality control", "wordCount": 1121, "isPartOf": {"@type": "Blog", "@id": "https://svgslid.es/blog#blog", "name": "SVG to Slides blog", "url": "https://svgslid.es/blog"}, "citation": ["https://workspaceupdates.googleblog.com/2026/10/edit-entire-presentations-with-gemini-in-Google-Slides.html", "https://developers.google.com/apps-script/reference/slides"], "mainEntityOfPage": "https://svgslid.es/blog/audit-gemini-whole-deck-edits-google-slides"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Gemini tells you what it changed. Check anyway.", "name": "Audit Gemini's Whole-Deck Edits in Google Slides: Snapshot, Edit, Diff", "description": "Gemini in Google Slides can now edit a whole deck from one prompt. An Apps Script that snapshots every object (text, font, size, position, alt text tag) before and after, and diffs the two in Google Sheets.", "url": "https://svgslid.es/blog/audit-gemini-whole-deck-edits-google-slides", "inLanguage": "en-US", "datePublished": "2026-11-03", "dateModified": "2026-12-10", "image": {"@type": "ImageObject", "url": "https://svgslid.es/static/blog/img/og-audit.png", "width": 1200, "height": 630}, "author": {"@type": "Person", "name": "Joe Gelman", "url": "https://svgslid.es/about"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "articleSection": "Quality control", "wordCount": 1121, "isPartOf": {"@type": "Blog", "@id": "https://svgslid.es/blog#blog", "name": "SVG to Slides blog", "url": "https://svgslid.es/blog"}, "citation": ["https://workspaceupdates.googleblog.com/2026/10/edit-entire-presentations-with-gemini-in-Google-Slides.html", "https://developers.google.com/apps-script/reference/slides"], "mainEntityOfPage": "https://svgslid.es/blog/audit-gemini-whole-deck-edits-google-slides"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "Gemini tells you what it changed. Check anyway.", "item": "https://svgslid.es/blog/audit-gemini-whole-deck-edits-google-slides"}]}</script>
   <!-- ld:end -->
 <style>
 html{scroll-behavior:smooth}
-/* Layout: one centred column, 2010-Apple cadence — headline, one product shot, hairline rules between quiet sections. */
+/* Layout: one centered column, 2010-Apple cadence — headline, one product shot, hairline rules between quiet sections. */
 :root{
   --bg:#ffffff; --fg:#1c1e22; --mute:#6b6f76; --rule:#e6e8eb; --tint:#fffbea;
   --yellow:#FFC700; --blue:#0066FF; --blue-ink:#0a57d0; --check:#4CCB3E;
@@ -288,7 +288,7 @@ a{color:inherit}
 <p>When a tool edits forty slides and then tells you what it did, the list you get is a summary written by the tool. Usually it&rsquo;s right. On a deck with approved wording and a print layout, &ldquo;usually&rdquo; isn&rsquo;t the standard.</p>
 
 <h2 id="what">One prompt, many slides</h2>
-<p>On October 30, Google announced that <a href="https://workspaceupdates.googleblog.com/2026/10/edit-entire-presentations-with-gemini-in-Google-Slides.html">Gemini in Google Slides can edit multiple slides or an entire presentation at once</a>. You can refresh fonts, backgrounds and colour schemes across a deck, restyle it to match another file, or condense and expand slides. Gemini decides which slides need to change, and lists the changes in the side panel.</p>
+<p>On October 30, Google announced that <a href="https://workspaceupdates.googleblog.com/2026/10/edit-entire-presentations-with-gemini-in-Google-Slides.html">Gemini in Google Slides can edit multiple slides or an entire presentation at once</a>. You can refresh fonts, backgrounds and color schemes across a deck, restyle it to match another file, or condense and expand slides. Gemini decides which slides need to change, and lists the changes in the side panel.</p>
 <p>For a pitch draft, that list is plenty. A solution brief is different. Its wording was approved line by line, its boxes carry slot tags that scripts depend on, and it goes to print. There you need to know exactly which objects moved and which words changed, and the only way to know is to record the deck before the edit and compare it with the deck after.</p>
 
 <h2 id="loop">Snapshot, edit, snapshot, diff</h2>

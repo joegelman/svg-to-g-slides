@@ -11,7 +11,7 @@ Google Slides has no SVG import, so an SVG placed on a slide is flattened into a
 An SVG placed on a slide without SVG to Slides behaves as one picture:
 
 - It blurs or shows pixels when enlarged.
-- Its parts cannot be selected or recoloured.
+- Its parts cannot be selected or recolored.
 - Slides offers it picture options only.
 
 ## Cause

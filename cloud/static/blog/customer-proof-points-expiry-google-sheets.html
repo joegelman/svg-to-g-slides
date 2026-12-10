@@ -24,7 +24,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32.png">
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
   <meta property="og:site_name" content="SVG to Slides">
-  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Customer Proof Points Expire. Track Them in Google Sheets.">
   <meta property="og:description" content="A Google Sheets proof library for customer logos, quotes and case studies, with permission scope, expiry dates and a flow that warns before one expires.">
   <meta property="og:image" content="https://svgslid.es/static/blog/img/og-proof.png">
@@ -34,7 +34,7 @@
   <meta property="og:url" content="https://svgslid.es/blog/customer-proof-points-expiry-google-sheets">
   <meta property="og:type" content="article">
   <meta property="article:published_time" content="2026-09-09">
-  <meta property="article:modified_time" content="2026-12-06">
+  <meta property="article:modified_time" content="2026-12-10">
   <meta property="article:author" content="https://svgslid.es/about">
   <meta property="article:section" content="Proof library">
   <meta name="twitter:card" content="summary_large_image">
@@ -46,12 +46,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ld:start -->
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Customer proof points expire. Track them.", "name": "Customer Proof Points Expire. Track Them in Google Sheets.", "description": "A Google Sheets proof library for customer logos, quotes and case studies, with permission scope and expiry dates, plus a Workspace Studio flow that warns you before a proof point expires.", "url": "https://svgslid.es/blog/customer-proof-points-expiry-google-sheets", "inLanguage": "en-GB", "datePublished": "2026-09-09", "dateModified": "2026-12-06", "image": {"@type": "ImageObject", "url": "https://svgslid.es/static/blog/img/og-proof.png", "width": 1200, "height": 630}, "author": {"@type": "Person", "name": "Joe Gelman", "url": "https://svgslid.es/about"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "articleSection": "Proof library", "wordCount": 878, "isPartOf": {"@type": "Blog", "@id": "https://svgslid.es/blog#blog", "name": "SVG to Slides blog", "url": "https://svgslid.es/blog"}, "citation": ["https://workspaceupdates.googleblog.com/2026/09/automate-drive-gmail-and-google-chat-actions-with-new-steps-in-Workspace-Studio.html", "https://support.google.com/workspace-studio/answer/16444479", "https://support.google.com/workspace-studio/answer/16765661"], "mainEntityOfPage": "https://svgslid.es/blog/customer-proof-points-expiry-google-sheets"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Customer proof points expire. Track them.", "name": "Customer Proof Points Expire. Track Them in Google Sheets.", "description": "A Google Sheets proof library for customer logos, quotes and case studies, with permission scope and expiry dates, plus a Workspace Studio flow that warns you before a proof point expires.", "url": "https://svgslid.es/blog/customer-proof-points-expiry-google-sheets", "inLanguage": "en-US", "datePublished": "2026-09-09", "dateModified": "2026-12-10", "image": {"@type": "ImageObject", "url": "https://svgslid.es/static/blog/img/og-proof.png", "width": 1200, "height": 630}, "author": {"@type": "Person", "name": "Joe Gelman", "url": "https://svgslid.es/about"}, "publisher": {"@type": "Organization", "@id": "https://svgslid.es/#org", "name": "SVG to Slides", "url": "https://svgslid.es/", "logo": {"@type": "ImageObject", "url": "https://svgslid.es/static/favicon.png"}}, "articleSection": "Proof library", "wordCount": 878, "isPartOf": {"@type": "Blog", "@id": "https://svgslid.es/blog#blog", "name": "SVG to Slides blog", "url": "https://svgslid.es/blog"}, "citation": ["https://workspaceupdates.googleblog.com/2026/09/automate-drive-gmail-and-google-chat-actions-with-new-steps-in-Workspace-Studio.html", "https://support.google.com/workspace-studio/answer/16444479", "https://support.google.com/workspace-studio/answer/16765661"], "mainEntityOfPage": "https://svgslid.es/blog/customer-proof-points-expiry-google-sheets"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": "https://svgslid.es/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://svgslid.es/blog"}, {"@type": "ListItem", "position": 3, "name": "Customer proof points expire. Track them.", "item": "https://svgslid.es/blog/customer-proof-points-expiry-google-sheets"}]}</script>
   <!-- ld:end -->
 <style>
 html{scroll-behavior:smooth}
-/* Layout: one centred column, 2010-Apple cadence — headline, one product shot, hairline rules between quiet sections. */
+/* Layout: one centered column, 2010-Apple cadence — headline, one product shot, hairline rules between quiet sections. */
 :root{
   --bg:#ffffff; --fg:#1c1e22; --mute:#6b6f76; --rule:#e6e8eb; --tint:#fffbea;
   --yellow:#FFC700; --blue:#0066FF; --blue-ink:#0a57d0; --check:#4CCB3E;
@@ -289,7 +289,7 @@ a{color:inherit}
 <p>None of that is unusual. Proof points are borrowed, and most teams treat them as if they were owned.</p>
 
 <h2 id="risk">Borrowed proof</h2>
-<p>The fix is to treat a logo or a quote like anything else with a licence: record the terms, and track the end date. It helps to know exactly what you&rsquo;re guarding against, because borrowed proof goes wrong in three ways:</p>
+<p>The fix is to treat a logo or a quote like anything else with a license: record the terms, and track the end date. It helps to know exactly what you&rsquo;re guarding against, because borrowed proof goes wrong in three ways:</p>
 <ul>
 <li>The permission ends, and nobody notices.</li>
 <li>The scope was narrower than the use. It was approved for the website and printed on a one-pager.</li>
@@ -302,7 +302,7 @@ a{color:inherit}
 <p>The row starts with the claim, in the exact words you use, like &ldquo;Cut file transfer tickets by 60%.&rdquo;, followed by the customer and the contact who approved it. The Scope column says what the approval covers: logo, name only, quote, case study, website, print, events. A dropdown keeps those values consistent. The Source column links to the approval itself, whether that&rsquo;s an email, a signed form or a comment in a doc.</p>
 <p>Then come the dates. Expires holds the date the permission ends, or a review date if it has none, and one year is a sensible default. Days left counts down to it:</p>
 <pre>=IF(G2="","No date",G2-TODAY())</pre>
-<p>Colour it red under 30 days and amber under 90. The last column, Used in, lists every asset that carries the proof point, and it&rsquo;s the one that makes expiry cheap to handle. When a quote ends, you already know which files to open.</p>
+<p>Color it red under 30 days and amber under 90. The last column, Used in, lists every asset that carries the proof point, and it&rsquo;s the one that makes expiry cheap to handle. When a quote ends, you already know which files to open.</p>
 
 <h2 id="flow">A warning before it expires</h2>
 <p>A sheet only helps if someone looks at it, so the next step is having it look at you. Workspace Studio builds flows from starters and steps, without code, and a weekly flow with two steps is enough here:</p>
@@ -317,7 +317,7 @@ a{color:inherit}
 
 <h2 id="assets">Making every use findable</h2>
 <figure><a href="/static/blog/img/proof-on-asset.png"><picture><source type="image/webp" srcset="/static/blog/img/proof-on-asset.webp"><img src="/static/blog/img/proof-on-asset.png" width="2400" height="734" alt="One-pager logo strip with five customer logos; one logo outlined in red with a note that permission expired" loading="lazy" decoding="async"></picture></a><figcaption>An expired logo, caught before the next print run.</figcaption></figure>
-<p>The library tells you which files carry a proof point. The files themselves should make it easy to find. Start with logos as vectors: a customer logo pasted as a PNG goes soft in print and can&rsquo;t be recoloured for a one-colour strip, so <a href="/guides/svg-logos-icons-google-slides">add the logo to Google Slides as an SVG</a> and <a href="/guides/recolor-svg-in-google-slides">recolour it</a> to match the strip.</p>
+<p>The library tells you which files carry a proof point. The files themselves should make it easy to find. Start with logos as vectors: a customer logo pasted as a PNG goes soft in print and can&rsquo;t be recolored for a one-color strip, so <a href="/guides/svg-logos-icons-google-slides">add the logo to Google Slides as an SVG</a> and <a href="/guides/recolor-svg-in-google-slides">recolor it</a> to match the strip.</p>
 <p>Then tag each logo in its alt text title with the key of its row in the library, such as <code>proof:acme-logo</code>. A search, by hand or by script, will then find every use. Quotes need less: they keep their attribution exactly as approved, with name, title and company.</p>
 <p>That closes all three gaps from the start. Days left and the weekly flow catch an ending permission. The Scope column stops a web-only quote reaching print. And Used in, together with the alt text tag, lists every file that carries it.</p>
 

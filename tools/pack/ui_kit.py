@@ -3,7 +3,7 @@ Each function returns SVG text. vec.place_svg turns them into native shapes and 
 import re
 from pathlib import Path
 ICONS = Path("/home/claude/work/icons/node_modules/@phosphor-icons/core/assets/fill")
-INK, GREY, WHITE, AMBER, BLUE, TINT, RULE, GREEN = "#1C1E22", "#6B6F76", "#FFFFFF", "#F9C80E", "#0066FF", "#F4F5F7", "#E3E5E8", "#1E8E3E"
+INK, GRAY, WHITE, AMBER, BLUE, TINT, RULE, GREEN = "#1C1E22", "#6B6F76", "#FFFFFF", "#F9C80E", "#0066FF", "#F4F5F7", "#E3E5E8", "#1E8E3E"
 
 def R(x, y, w, h, fill, rx=0): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{fill}"/>'
 def O(x, y, w, h, color, sw=2, rx=0): return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="none" stroke="{color}" stroke-width="{sw}"/>'
@@ -54,18 +54,18 @@ def ui_paste_pill():
     return svg(960, 540, p)
 def ui_fill_picker():
     p = slides_frame("Brand icons") + I("seal-check", 250, 180, 220, AMBER) + handles(242, 172, 236, 236)
-    p += R(560, 130, 300, 330, RULE, 12) + R(562, 132, 296, 326, WHITE, 10) + T(582, 166, "Fill colour", 15, INK, bold=True)
-    cols = [INK, GREY, BLUE, "#0A57D0", AMBER, "#FDB707", GREEN, "#D93025", "#8E24AA", "#00897B", RULE, TINT]
+    p += R(560, 130, 300, 330, RULE, 12) + R(562, 132, 296, 326, WHITE, 10) + T(582, 166, "Fill color", 15, INK, bold=True)
+    cols = [INK, GRAY, BLUE, "#0A57D0", AMBER, "#FDB707", GREEN, "#D93025", "#8E24AA", "#00897B", RULE, TINT]
     for i, c in enumerate(cols):
         p += C(600 + (i % 4) * 66, 215 + (i // 4) * 62, 20, c)
     p += O(644, 255, 44, 44, BLUE, 3, 22) + R(582, 400, 256, 36, TINT, 8) + T(596, 423, "#F9C80E", 13, INK) + T(824, 423, "Custom", 12, BLUE, "end", True)
     return svg(960, 540, p)
 def ui_png_vs_shapes():
     p = card(960, 420) + R(480, 30, 2, 360, RULE)
-    p += T(60, 70, "Pasted SVG", 18, INK, bold=True) + T(60, 96, "One flat picture", 13, GREY)
+    p += T(60, 70, "Pasted SVG", 18, INK, bold=True) + T(60, 96, "One flat picture", 13, GRAY)
     px = [(0,1),(1,0),(2,0),(3,1),(4,2),(3,3),(2,4),(1,3),(0,2),(2,2),(1,1),(3,2),(2,1),(1,2),(2,3)]
-    p += "".join(R(160 + x * 34, 150 + y * 34, 34, 34, GREY if (x + y) % 2 else "#8D9198") for x, y in px) + O(150, 140, 190, 190, RULE, 2)
-    p += T(540, 70, "With SVG to Slides", 18, INK, bold=True) + T(540, 96, "Separate shapes you can select", 13, GREY)
+    p += "".join(R(160 + x * 34, 150 + y * 34, 34, 34, GRAY if (x + y) % 2 else "#8D9198") for x, y in px) + O(150, 140, 190, 190, RULE, 2)
+    p += T(540, 70, "With SVG to Slides", 18, INK, bold=True) + T(540, 96, "Separate shapes you can select", 13, GRAY)
     p += C(700, 245, 86, AMBER) + R(655, 205, 90, 30, INK, 6) + R(655, 255, 90, 30, BLUE, 6) + handles(645, 245, 110, 50)
     return svg(960, 420, p)
 def ui_reuse():
@@ -91,18 +91,18 @@ def ui_addon_dialog():
     return svg(760, 480, p)
 def ui_web_converter():
     p = card(760, 480) + T(36, 54, "svgslid.es/convert", 16, INK, bold=True) + R(3, 76, 754, 2, RULE)
-    p += R(36, 100, 688, 150, TINT, 12) + I("upload-simple", 356, 122, 48, GREY) + T(380, 200, "Drop SVG files here", 16, INK, "middle", True) + T(380, 224, "One slide per file", 12, GREY, "middle")
+    p += R(36, 100, 688, 150, TINT, 12) + I("upload-simple", 356, 122, 48, GRAY) + T(380, 200, "Drop SVG files here", 16, INK, "middle", True) + T(380, 224, "One slide per file", 12, GRAY, "middle")
     for i, n in enumerate(["logo.svg", "icon-rocket.svg", "icon-shield.svg"]):
         y = 270 + i * 44
-        p += R(36, y, 688, 36, WHITE) + R(36, y + 36, 688, 2, RULE) + I("file-text", 44, y + 6, 24, GREY) + T(80, y + 24, n, 13, INK) + I("check-circle", 690, y + 6, 24, GREEN)
+        p += R(36, y, 688, 36, WHITE) + R(36, y + 36, 688, 2, RULE) + I("file-text", 44, y + 6, 24, GRAY) + T(80, y + 24, n, 13, INK) + I("check-circle", 690, y + 6, 24, GREEN)
     p += R(36, 414, 688, 40, TINT, 8) + I("link", 48, 422, 24, BLUE) + T(84, 440, "Drive link to your PPTX", 13, BLUE, bold=True)
     return svg(760, 480, p)
 def ui_permissions():
-    p = card(640, 400) + R(36, 36, 48, 48, AMBER, 10) + I("puzzle-piece", 46, 46, 28, INK) + T(100, 58, "SVG to Slides", 18, INK, bold=True) + T(100, 80, "Chrome extension", 12, GREY)
+    p = card(640, 400) + R(36, 36, 48, 48, AMBER, 10) + I("puzzle-piece", 46, 46, 28, INK) + T(100, 58, "SVG to Slides", 18, INK, bold=True) + T(100, 80, "Chrome extension", 12, GRAY)
     rows = [("Google permissions", "None"), ("Conversion", "In your browser"), ("Sign-up", "None"), ("Price", "Free")]
     for i, (k, v) in enumerate(rows):
         y = 120 + i * 62
-        p += R(36, y, 568, 2, RULE) + T(36, y + 38, k, 14, GREY) + T(604, y + 38, v, 14, INK, "end", True)
+        p += R(36, y, 568, 2, RULE) + T(36, y + 38, k, 14, GRAY) + T(604, y + 38, v, 14, INK, "end", True)
     return svg(640, 400, p)
 def ui_batch_grid():
     names = "rocket seal-check lightning palette chart-bar globe shield-check sparkle star heart lock key eye gear cube cloud database code folder image bell flag tag link users".split()
@@ -123,7 +123,7 @@ UIS = {
     "slides-editor": (ui_slides_editor, "Slides editor with one converted icon selected", "slides editor canvas filmstrip selected icon handles"),
     "drag-ghost": (ui_drag_ghost, "Step 1 and 2: ghost preview, green plus badge, Double Click to Place pill", "drag drop ghost place pill step"),
     "paste-pill": (ui_paste_pill, "Step 3: placed outline and the Cmd + V to Confirm pill", "paste confirm pill step"),
-    "fill-picker": (ui_fill_picker, "A converted shape recoloured with the fill picker", "fill colour color picker recolour swatches"),
+    "fill-picker": (ui_fill_picker, "A converted shape recolored with the fill picker", "fill color color picker recolor swatches"),
     "png-vs-shapes": (ui_png_vs_shapes, "Flat pasted picture next to separate native shapes", "before after png raster comparison shapes"),
     "reuse": (ui_reuse, "The same mark in a Slides theme, Docs and Drawings", "reuse theme docs drawings everywhere"),
     "letterhead": (ui_letterhead, "Letterhead, slide template and a motion panel built on vector shapes", "letterhead template motion animate"),

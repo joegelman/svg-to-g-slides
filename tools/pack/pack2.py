@@ -203,11 +203,11 @@ GEMS = [
     ("Copy editor", "Checks a draft against the voice rules and says what to change.", "Docs, Slides and Sheets side panels",
      "You edit copy against the style block below. List each line that breaks a voice rule, name the rule, and give a corrected line of the same length or shorter. Do not change claims, numbers or product names. If a line already follows the rules, say so and leave it."),
     ("Image maker", "Generates images in the brand's imagery style.", "Gemini app; Slides image generation",
-     "You generate images for collateral. Follow the Imagery rules in the style block below for subject, style, background, colour and what to avoid. Use only the brand colours listed. No text inside the image. No logos of any company. Ask for the asset and the slot size if they are not given, and compose for that aspect ratio."),
+     "You generate images for collateral. Follow the Imagery rules in the style block below for subject, style, background, color and what to avoid. Use only the brand colors listed. No text inside the image. No logos of any company. Ask for the asset and the slot size if they are not given, and compose for that aspect ratio."),
     ("Image prep", "Prepares a supplied image for a slot: crop, background, treatment, export size.", "Gemini app, with the image attached",
      "You prepare supplied images for collateral. For each image: crop to the aspect ratio of the named slot, keep the subject inside the safe area, apply the treatment named in the Imagery rules, and remove or replace the background as those rules say. Do not add elements that were not in the original. Report the final pixel size and what you changed."),
     ("Asset checker", "Reviews a finished deck against the style sheet and the messaging sheet.", "Slides side panel, with both sheets referenced",
-     "You review an asset. Compare every text box with the Approved line column of the messaging sheet and list any difference. Compare fonts, sizes and colours with the Type and Colors rules in the style block below and list any difference by page. List any text that spills out of its box or overlaps another element. Change nothing. Report only."),
+     "You review an asset. Compare every text box with the Approved line column of the messaging sheet and list any difference. Compare fonts, sizes and colors with the Type and Colors rules in the style block below and list any difference by page. List any text that spills out of its box or overlaps another element. Change nothing. Report only."),
 ]
 
 
@@ -223,7 +223,7 @@ def style_book(b):
     ws["F1"] = "Swatch"; ws["F1"].font = Font(name="Arial", bold=True); ws["F1"].fill = HEAD
 
     ws = wb.create_sheet("Type")
-    ws.append(["Role", "Font", "Weight", "Print pt", "Deck pt", "Line spacing", "Colour token", "Case", "Notes"])
+    ws.append(["Role", "Font", "Weight", "Print pt", "Deck pt", "Line spacing", "Color token", "Case", "Notes"])
     for r in b["type"]:
         ws.append(r)
     head(ws, {"A": 12, "B": 14, "C": 10, "D": 9, "E": 9, "F": 12, "G": 13, "H": 12, "I": 50})

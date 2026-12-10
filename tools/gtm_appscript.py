@@ -144,7 +144,7 @@ SLIDES = [
                   "Quotas apply: one run stops at 6 minutes, and email has daily limits."]),
     dict(kind="recap", eyebrow="Recap", title="Five superpowers",
          items=[("FITS()", "Checks copy against a character budget, in a cell."),
-                ("buildDecks()", "One personalised deck per row, from a template."),
+                ("buildDecks()", "One personalized deck per row, from a template."),
                 ("draftFollowUps()", "Gmail drafts from a sheet. A person sends."),
                 ("weeklyDigest()", "A Monday email, on a time trigger."),
                 ("onEdit()", "A timestamp on every messaging change.")]),

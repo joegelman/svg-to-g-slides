@@ -29,7 +29,7 @@ The full list, with both columns, is in [Keyboard shortcuts](https://svgslid.es/
 | `Monospace` | File names, addresses, SVG code and text you type. |
 | CAPITALS in a box | Keys. |
 
-Spelling follows the product: colour, centre.
+Spelling follows the product: color, center.
 
 ## Versions
 
@@ -52,7 +52,7 @@ A procedure starts with a line that begins "To", followed by numbered steps. Do 
 
 Screen pictures show the extension's own interface running over a sample deck, the Vacay.com pitch deck. Numbered yellow markers on a figure match the numbered list under it.
 
-Figures labelled *Illustration* are frames from the release animations. They show the result on the slide and draw the toolbar in simplified form.
+Figures labeled *Illustration* are frames from the release animations. They show the result on the slide and draw the toolbar in simplified form.
 
 ## Knowledge Base articles
 
@@ -60,7 +60,7 @@ Knowledge Base articles are numbered Q100101 and up. The first word of the title
 
 | Prefix | Kind of article |
 |---|---|
-| PRB | A problem and its cause. The behaviour may be by design. |
+| PRB | A problem and its cause. The behavior may be by design. |
 | FIX | A problem that a later version corrects. |
 | INFO | Background on how something behaves. |
 | HOWTO | A procedure. |
@@ -72,4 +72,4 @@ Knowledge Base articles are numbered Q100101 and up. The first word of the title
 - [Glossary](https://svgslid.es/docs/glossary.md)
 - [Index](https://svgslid.es/docs/a-z-index.md)
 
-Source: https://svgslid.es/docs/conventions (SVG to Slides Documentation, Getting Started). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/conventions (SVG to Slides Documentation, Getting Started). Last reviewed December 10, 2026.

@@ -31,11 +31,11 @@ FACTS = [
     ("Chrome permissions", f"Extension {PR.VERSION}: {PR.PERMISSIONS}"),
     ("Extension size", f"Version {PR.VERSION}: {PR.DOWNLOAD_SIZE} to download, {PR.INSTALLED_SIZE} installed."),
     ("File retention", "Web uploader files are deleted after 7 days. Make a copy in Drive to keep one."),
-    ("Gradients", "Kept by the web uploader and, since version 1.4.0, by the extension. The add-on fills the shape with the gradient's first colour."),
-    ("Colour tools", "Extension, since version 1.4.0: a colour panel with opacity, an eyedropper and a gradient builder, text colour for highlighted words, and Replace a colour across one slide or the whole presentation."),
+    ("Gradients", "Kept by the web uploader and, since version 1.4.0, by the extension. The add-on fills the shape with the gradient's first color."),
+    ("Color tools", "Extension, since version 1.4.0: a color panel with opacity, an eyedropper and a gradient builder, text color for highlighted words, and Replace a color across one slide or the whole presentation."),
     ("Text", "Web uploader: converted to outlined shapes, not editable text. Extension and add-on: not converted."),
     ("Transparency", "Kept by the extension since version 1.4.0. Lost in the web uploader and the add-on."),
-    ("Placement", "The extension fits each SVG to about a fifth of the slide, centred where you click. The add-on fits it to the current slide."),
+    ("Placement", "The extension fits each SVG to about a fifth of the slide, centered where you click. The add-on fits it to the current slide."),
     ("Editing", "Chrome extension: double-click any shape and click Edit Shape to move its points and curve handles on the slide, or round its corners by dragging or typing a radius. Works on Slides' own shapes, lines and WordArt by converting them to custom shapes first. SVG shapes made only of straight lines also support Slides' own Edit points. Version 1.3 adds a toolbar on the slide with a pen, snapping, exact strokes, outline stroke and outline text, image masks, union, subtract, intersect and exclude, align and distribute, a Layers panel and a command palette. Each tool has a topic in the <a href=\"/docs\">documentation</a>."),
     ("Also works in", "Google Drawings"),
     ("Current versions", f'Chrome extension {PR.VERSION} (<a href="/whats-new">what&rsquo;s new</a>, <a href="/docs/release-notes">release notes</a>)'),
@@ -47,7 +47,7 @@ OK, PART, NO = "ok", "part", "no"
 # (file stem, what it tests, (web status, web note), (extension status, extension note))
 COMPAT = [
     ("01-single-path-icon", "One filled path", (OK, ""), (OK, "")),
-    ("02-multi-colour-logo", "Circle, rounded rectangle and path in three colours", (OK, ""), (OK, "")),
+    ("02-multi-color-logo", "Circle, rounded rectangle and path in three colors", (OK, ""), (OK, "")),
     ("03-basic-shapes", "rect, circle, ellipse, polygon, polyline, line", (OK, "Lines and polylines become filled outline shapes"), (OK, "Lines and polylines become filled outline shapes")),
     ("04-stroked-line-icon", "Line icon with the stroke set on the root &lt;svg&gt; (Lucide and Feather style)", (OK, "Strokes become filled outline shapes"), (OK, "Strokes become filled outline shapes")),
     ("05-arcs", "Arc commands (A and a)", (OK, ""), (OK, "")),
@@ -56,16 +56,16 @@ COMPAT = [
     ("08-linear-gradient", "Linear gradient fill", (OK, "Kept as a gradient"), (OK, "Kept as a gradient")),
     ("09-radial-gradient", "Radial gradient fill", (OK, "Kept as a gradient"), (OK, "Kept as a gradient")),
     ("10-text", "&lt;text&gt; element", (OK, "Outlined into shapes, not editable text"), (NO, "Not converted")),
-    ("11-css-classes-illustrator", "Colours set by CSS classes in a &lt;style&gt; block (Illustrator style)", (PART, "Shapes kept, colours become black"), (OK, "")),
+    ("11-css-classes-illustrator", "Colors set by CSS classes in a &lt;style&gt; block (Illustrator style)", (PART, "Shapes kept, colors become black"), (OK, "")),
     ("12-figma-clip-path", "Figma-style frame clip and white background", (OK, "Frame clip and background skipped"), (OK, "Frame clip and background skipped")),
     ("13-clip-path-crop", "clip-path that crops a shape", (PART, "Clip ignored; the full shape shows"), (OK, "Cropped to the clip shape")),
     ("14-mask", "mask that cuts a hole", (PART, "Mask ignored"), (PART, "Mask ignored")),
     ("15-use-symbol-sprite", "&lt;use&gt; referencing a &lt;symbol&gt; (icon sprites)", (NO, "Not converted"), (OK, "")),
     ("16-opacity", "fill-opacity", (PART, "Shapes kept, transparency lost"), (OK, "Transparency kept")),
-    ("17-current-color", "stroke=&quot;currentColor&quot;", (PART, "Converted, but black instead of the inherited colour"), (OK, "Strokes become filled outline shapes")),
+    ("17-current-color", "stroke=&quot;currentColor&quot;", (PART, "Converted, but black instead of the inherited color"), (OK, "Strokes become filled outline shapes")),
     ("18-pattern-fill", "Pattern fill", (PART, "Shape kept, filled black"), (PART, "Shape kept, filled black")),
     ("19-filter-shadow", "Drop-shadow filter", (PART, "Shape kept, shadow dropped"), (PART, "Shape kept, shadow dropped")),
-    ("20-colour-formats", "rgb(), named, short hex and hsl() colours", (PART, "hsl() becomes black; the rest are exact"), (OK, "")),
+    ("20-color-formats", "rgb(), named, short hex and hsl() colors", (PART, "hsl() becomes black; the rest are exact"), (OK, "")),
 ]
 
 LABEL = {OK: "Works", PART: "Partly", NO: "Not converted"}
@@ -115,7 +115,7 @@ def specs_page(ctx):
     <table class="facts-t"><tbody>{facts}</tbody></table>
 
     <h2 id="compatibility">SVG compatibility</h2>
-    <p>{len(COMPAT)} small SVGs, one feature each. Fully supported: {n_ok_web} of {len(COMPAT)} on the web uploader, {n_ok_ext} of {len(COMPAT)} in the Chrome extension. The web uploader column was tested {TESTED_ON}. The extension column is for version {EXT_VERSION}, run {EXT_TESTED_ON}. The Workspace Add-on runs an earlier converter: it fills a gradient with its first colour and loses transparency. Each file name links to the file.</p>
+    <p>{len(COMPAT)} small SVGs, one feature each. Fully supported: {n_ok_web} of {len(COMPAT)} on the web uploader, {n_ok_ext} of {len(COMPAT)} in the Chrome extension. The web uploader column was tested {TESTED_ON}. The extension column is for version {EXT_VERSION}, run {EXT_TESTED_ON}. The Workspace Add-on runs an earlier converter: it fills a gradient with its first color and loses transparency. Each file name links to the file.</p>
     <table class="compat-t"><thead><tr><th>Test file</th><th>Web uploader</th><th>Chrome extension {EXT_VERSION}</th></tr></thead><tbody>{rows}</tbody></table>
     <a class="btn btn-ghost dl" href="/static/specs/svg-to-slides-test-files.zip" download>Download all {len(COMPAT)} test files (.zip)</a>
 

@@ -54,12 +54,12 @@ POST = {
 <p>If kerning had been lost, AV would have jumped by more than 3 pt. It didn&rsquo;t, in any font.</p>
 
 <h2 id="match">Line breaks stay put</h2>
-<p>The third failure was the subtlest, so we checked it visually as well. We laid a screenshot of the editor over a render of the PDF, with the editor in red and the PDF in cyan. Wherever both put ink in the same place, the overlay is grey.</p>
-{fig:pdf-editor-overlay|Screenshot of the Slides editor in red overlaid on the PDF render in cyan; nearly all text is grey where they coincide|Editor in red, PDF in cyan. Almost all grey.}
+<p>The third failure was the subtlest, so we checked it visually as well. We laid a screenshot of the editor over a render of the PDF, with the editor in red and the PDF in cyan. Wherever both put ink in the same place, the overlay is gray.</p>
+{fig:pdf-editor-overlay|Screenshot of the Slides editor in red overlaid on the PDF render in cyan; nearly all text is gray where they coincide|Editor in red, PDF in cyan. Almost all gray.}
 <p>Line breaks match too. At +3, the 11 pt line got too long for its box and wrapped, and it wrapped after the same word in both.</p>
 
 <h2 id="watch">What does change</h2>
-<p>None of the three failures happened, but the test did turn up three behaviours worth knowing about.</p>
+<p>None of the three failures happened, but the test did turn up three behaviors worth knowing about.</p>
 <p>The first is the unit. The dialog shows none, but the value is in points, not a share of the font size. So +3 is barely visible on a 64 pt headline and very loose on 8 pt type, which means the value should be chosen per text style rather than once for the whole deck.</p>
 {fig:pdf-points-not-em|+3 letter spacing shown on 64 pt WAVY and on 8 pt text scaled to the same height, with a bar chart of 3 pt as a share of each font size|Same setting, very different results.}
 <p>The second is ligatures. At 0, fonts like Libre Baskerville join ff and fi into single glyphs, and at +3 or &minus;1.5 they come apart. Opened up, that reads fine. Pulled in, the f&rsquo;s can crowd each other.</p>

@@ -105,7 +105,7 @@ class Deck:
 
 
 def ink_only(img, color=INK):
-    """Recolour the grey slide text to a solid ink on white."""
+    """Recolor the gray slide text to a solid ink on white."""
     g = img.convert("L")
     a = g.point(lambda v: max(0, min(255, int((255 - v) * 255 / (255 - 89)))))
     out = Image.new("RGB", img.size, WHITE)
@@ -145,7 +145,7 @@ def overlay(deck, editor):
     h = int(ed.height * 0.74)
     W = W - 10
     ed = ed.crop((0, 0, W, h)); pdf = pdf.crop((0, 0, W, h))
-    # editor in red, PDF in cyan; where both have ink the result is dark grey
+    # editor in red, PDF in cyan; where both have ink the result is dark gray
     r = pdf; g = ed; b = ed
     img = Image.merge("RGB", (r, g, b))
     img = ImageChops.multiply(img, Image.new("RGB", img.size, WHITE))
@@ -155,7 +155,7 @@ def overlay(deck, editor):
     d = ImageDraw.Draw(canvas)
     x = pill(d, 0, 10, "EDITOR", bg=(255, 214, 210), fg=(170, 30, 20))
     x = pill(d, x + 14, 10, "PDF", bg=(200, 240, 248), fg=(0, 110, 130))
-    d.text((x + 24, 34), "Grey where they agree. The thin colour fringes are screenshot alignment, under 1 px.", font=font(30, "SemiBold"), fill=MUTE, anchor="lm")
+    d.text((x + 24, 34), "Gray where they agree. The thin color fringes are screenshot alignment, under 1 px.", font=font(30, "SemiBold"), fill=MUTE, anchor="lm")
     card(canvas).save(OUT / "pdf-editor-overlay.png")
 
 
