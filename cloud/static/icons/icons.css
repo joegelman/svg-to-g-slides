@@ -107,3 +107,5 @@ body:has(.bulk:not([hidden])) .sfoot{padding-bottom:110px}
 .ipactions{max-width:420px;margin:0 0 6px;min-height:236px}
 .ipd .how,.ipd .meta{font-size:14px;color:var(--mute);max-width:40em}
 body:has(.bulk:not([hidden])) .toast{bottom:96px}
+.toast .tpitch{display:block;margin-top:4px;color:rgba(255,255,255,.85)}
+.toast a{color:#9ecbff}

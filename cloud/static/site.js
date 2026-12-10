@@ -91,7 +91,10 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-cta]');
     if (!a) return;
-    track('cws_click', { cta_position: a.dataset.cta, cta_page: page, link_url: a.href });
+    // Only Chrome Web Store links count as store clicks; other CTAs (the Figma
+    // Community listing, the Marketplace) get their own event.
+    var ev = /chromewebstore\.google\.com/.test(a.href) ? 'cws_click' : 'cta_click';
+    track(ev, { cta_position: a.dataset.cta, cta_page: page, link_url: a.href });
   }, true);
 })();
 

@@ -102,18 +102,32 @@
     <button type="button" data-a="social">Social media or a forum</button>
     <button type="button" data-a="other">Somewhere else</button>
   </div>
-  <div class="thanks" role="status">Thank you. Questions or ideas: <a href="mailto:shares@svgslid.es">shares@svgslid.es</a>.</div>
+  <div class="thanks" role="status"><p style="margin:0 0 8px"><b>Thank you.</b> Questions or ideas: <a href="mailto:shares@svgslid.es">shares@svgslid.es</a>.</p>
+    <p class="team" hidden style="margin:0 0 8px">Rolling it out to more people? <a href="/guides/install-for-your-team">Install it for your whole team</a> from the Google Admin console.</p>
+    <p style="margin:0">Know someone who makes slides? <button type="button" class="share" style="font:inherit;color:#0b57d0;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline">Copy a link to share</button></p></div>
   <p><a href="/guides">Guides</a> &middot; <a href="/docs">Documentation</a> &middot; <a href="/vector-editor">Every editing tool</a></p>
 <script>
 (function(){
   var box=document.querySelector('[data-q]'), done=document.querySelector('.thanks'), ev=box.getAttribute('data-q'), sent=false;
   var v=new URLSearchParams(location.search).get('v')||'';
-  box.addEventListener('click',function(e){
-    var b=e.target.closest('button'); if(!b||sent) return; sent=true;
+  function pick(b){
+    if(!b||sent) return; sent=true;
     [].forEach.call(box.querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b);x.disabled=true;});
-    var p={answer:b.getAttribute('data-a')}; if(v) p.ext_version=v.slice(0,12);
+    var a=b.getAttribute('data-a'), p={answer:a}; if(v) p.ext_version=v.slice(0,12);
     if(window.gtag) gtag('event',ev,p);
+    var t=done.querySelector('.team'); if(t) t.hidden=(a!=='team_admin');
     done.style.display='block';
+  }
+  box.addEventListener('click',function(e){ pick(e.target.closest('button')); });
+  // The extension's first-run card links straight to an answer (?a=colleague):
+  // that tap is the answer, so record it once and show the thanks.
+  var pre=new URLSearchParams(location.search).get('a');
+  if(pre){ var hit=box.querySelector('button[data-a="'+pre.replace(/[^a-z_]/g,'')+'"]'); if(hit) pick(hit); }
+  var sh=done.querySelector('.share'), SHARE='https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi?utm_source=svgslid.es&utm_medium=share';
+  if(sh) sh.addEventListener('click',function(){
+    var ok=function(){ sh.textContent='Link copied'; if(window.gtag) gtag('event','share_copy',{cta_page:location.pathname}); };
+    if(navigator.clipboard) navigator.clipboard.writeText(SHARE).then(ok,function(){ prompt('Copy this link:',SHARE); });
+    else prompt('Copy this link:',SHARE);
   });
 })();
 </script>

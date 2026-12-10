@@ -266,6 +266,10 @@ CONVERT_CSS = """
 #result{display:none;margin-top:18px;padding:18px 20px;border-radius:14px;background:#eaf7ee;border:1px solid #bfe3c9}
 #result p{margin:0 0 12px;font-size:14.5px;line-height:1.5}
 #result a{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:999px;background:#1e8e3e;color:#fff;text-decoration:none;font:800 15px var(--display)}
+#result .pitch{margin-top:16px;padding-top:16px;border-top:1px solid #bfe3c9}
+#result .pitch p{font-size:14px}
+#result .pitch a{background:var(--blue);gap:8px}
+#result .pitch img{width:18px;height:18px}
 .xsell{max-width:640px;margin:18px auto 0;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:16px 20px;border-radius:16px;background:var(--tint);text-align:left;font-size:14.5px;line-height:1.45;flex-wrap:wrap}
 .xsell b{font-family:var(--display)}
 .xsell .btn{height:40px;font-size:14px;padding:0 16px}
@@ -336,7 +340,8 @@ def convert_page(ctx):
       <p class="hint">If you add an address, the file is shared straight to that account. Either way, the link stays active for 7 days.</p>
       <button id="submit" disabled>Convert</button>
       <div id="status" role="status"></div>
-      <div id="result"><p id="result-message">Done. Your file is ready in Google Drive.</p><a id="result-link" href="#" target="_blank" rel="noopener">Open in Drive &#8599;</a></div>
+      <div id="result"><p id="result-message">Done. Your file is ready in Google Drive.</p><a id="result-link" href="#" target="_blank" rel="noopener">Open in Drive &#8599;</a>
+        <div class="pitch"><p><b>Next time, skip the upload.</b> The free Chrome extension converts SVGs inside your browser and drops them straight onto the slide. Nothing is uploaded, and you can edit points, recolour and combine the shapes right there.</p><a class="btn btn-primary" href="{cws('convert', 'success')}" data-cta="success"><img src="/static/chrome-glyph.svg" alt="">Add to Chrome, free</a></div></div>
     </div>
     <div class="xsell"><span><b>Working in a deck already?</b> The Chrome extension drops SVGs straight onto your slide.</span><a class="btn btn-primary" href="{cws('convert', 'xsell')}" data-cta="xsell"><img src="/static/chrome-glyph.svg" alt="">Add to Chrome</a></div>
   </section>

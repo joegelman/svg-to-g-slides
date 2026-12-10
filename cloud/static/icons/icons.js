@@ -56,7 +56,7 @@
     const ok = writeClipboard(bundle);
     if (ok) {
       const mac = /Mac|iPhone|iPad/.test(navigator.platform);
-      toast(`Copied. Click your slide and press <kbd>${mac ? '⌘' : 'Ctrl'}</kbd>+<kbd>V</kbd>.` + (ic.credit ? ' Add the credit line too.' : ''), 5000);
+      toast(`Copied. Click your slide and press <kbd>${mac ? '⌘' : 'Ctrl'}</kbd>+<kbd>V</kbd>.` + (ic.credit ? ' Add the credit line too.' : '') + (pt = pitch()), pt ? 9000 : 5000);
       track('icon_copy', { icon_set: ic.set, icon_name: ic.name });
     } else toast('Your browser blocked the copy. Try again, or download the SVG.');
     return ok;
@@ -81,7 +81,7 @@
     if (!writeClipboard(bundle)) { toast('Your browser blocked the copy. Try again.'); return false; }
     const mac = /Mac|iPhone|iPad/.test(navigator.platform);
     const need = items.filter((i) => i.credit).length;
-    toast(`Copied ${items.length} icons. Click your slide and press <kbd>${mac ? '⌘' : 'Ctrl'}</kbd>+<kbd>V</kbd>. They land in a grid.` + (need ? ` ${need} need a credit line.` : ''), 5000);
+    toast(`Copied ${items.length} icons. Click your slide and press <kbd>${mac ? '⌘' : 'Ctrl'}</kbd>+<kbd>V</kbd>. They land in a grid.` + (need ? ` ${need} need a credit line.` : '') + (pt = pitch()), pt ? 9000 : 5000);
     track('icon_copy_many', { count: items.length });
     return true;
   }
@@ -119,6 +119,15 @@
 
   async function copyText(text, msg) {
     try { await navigator.clipboard.writeText(text); toast(msg); } catch (_) { writeClipboard({ 'text/plain': text }) && toast(msg); }
+  }
+  // Once per visit, the first successful copy also mentions the extension,
+  // which edits the pasted shapes inside Slides. site.js tracks the click.
+  const CWS = 'https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi?utm_source=svgslid.es&utm_medium=web&utm_campaign=icons&utm_content=copy';
+  let pitched = false, pt = '';
+  function pitch() {
+    if (pitched) return '';
+    pitched = true;
+    return ` <span class="tpitch">To edit points, recolour or combine them inside Slides, <a href="${CWS}" target="_blank" rel="noopener" data-cta="copy">get the free extension</a>.</span>`;
   }
   let toastT;
   function toast(html, ms = 2600) {
