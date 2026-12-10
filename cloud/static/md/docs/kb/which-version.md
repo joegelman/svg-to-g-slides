@@ -1,6 +1,6 @@
 # HOWTO: Find which version of the extension is installed
 
-Article ID: Q100117. Last reviewed: November 24, 2026.
+Article ID: Q100117. Last reviewed: December 10, 2026.
 
 Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0.
 
@@ -29,4 +29,4 @@ Chrome installs new versions on its own, usually within a few hours of their rel
 - [Installing and updating](https://svgslid.es/docs/install.md#check-version)
 - [Version history](https://svgslid.es/docs/release-notes.md)
 
-Source: https://svgslid.es/docs/kb/which-version (SVG to Slides Documentation, Knowledge Base). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/kb/which-version (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.

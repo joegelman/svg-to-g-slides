@@ -8,7 +8,7 @@ Tested November 11, 2026 on 20 sample files. Per-file table and sample files: ht
 
 ## Converts
 
-| SVG feature | Chrome extension and add-on | Web Uploader |
+| SVG feature | Chrome extension 1.4.0 | Web Uploader |
 |---|---|---|
 | One filled path | Converts. | Works |
 | Circle, rounded rectangle and path in three colours | Converts. | Works |
@@ -29,7 +29,7 @@ Tested November 11, 2026 on 20 sample files. Per-file table and sample files: ht
 
 ## Converts in part
 
-| SVG feature | Chrome extension and add-on | Web Uploader |
+| SVG feature | Chrome extension 1.4.0 | Web Uploader |
 |---|---|---|
 | mask that cuts a hole | Mask ignored | Partly. Mask ignored |
 | Pattern fill | Shape kept, filled black | Partly. Shape kept, filled black |
@@ -37,7 +37,7 @@ Tested November 11, 2026 on 20 sample files. Per-file table and sample files: ht
 
 ## Does not convert
 
-| SVG feature | Chrome extension and add-on | Web Uploader |
+| SVG feature | Chrome extension 1.4.0 | Web Uploader |
 |---|---|---|
 | <text> element | Not converted | Works. Outlined into shapes, not editable text |
 
@@ -52,7 +52,7 @@ The extension column is for version 1.4.0. Version 1.3.1 added outline icon sets
 |---|---|
 | A gradient arrives as one colour | Update the extension to version 1.4.0, which keeps gradients, or use the [Web Uploader](https://svgslid.es/docs/web-uploader.md). See [FIX: A gradient arrives as one solid colour](https://svgslid.es/docs/kb/gradient-becomes-solid-colour.md). |
 | Text is missing | Convert the text to outlines in your design tool before exporting, or use the [Web Uploader](https://svgslid.es/docs/web-uploader.md). |
-| A line icon inserts nothing | Update the extension to version 1.3.1 or later. See [PRB: A line icon inserts nothing](https://svgslid.es/docs/kb/line-icon-inserts-nothing.md). |
+| A line icon inserts nothing | Update the extension to version 1.3.1 or later. See [FIX: A line icon inserts nothing](https://svgslid.es/docs/kb/line-icon-inserts-nothing.md). |
 | Colours arrive black | Export with colours written on each element. See [PRB: Shapes arrive black](https://svgslid.es/docs/kb/colours-arrive-black.md). |
 | A masked shape shows in full | Apply the mask in your design tool before exporting, or mask it on the slide with [Masking an image](https://svgslid.es/docs/mask-image.md) and [Combining shapes](https://svgslid.es/docs/combine-shapes.md). |
 

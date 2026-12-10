@@ -206,7 +206,7 @@ def compat_html(cx):
         trs = "".join(
             f"<tr><td>{D.text(what)}</td><td>{D.text(note) or 'Converts.'}</td><td>{S.LABEL[w]}{'. ' + D.text(wn) if wn else ''}</td></tr>"
             for what, note, w, wn in g[key])
-        out.append('<div class="tw"><table class="t"><thead><tr><th>SVG feature</th><th>Chrome extension and add-on</th><th>Web Uploader</th></tr></thead><tbody>' + trs + "</tbody></table></div>")
+        out.append(f'<div class="tw"><table class="t"><thead><tr><th>SVG feature</th><th>Chrome extension {PR.VERSION}</th><th>Web Uploader</th></tr></thead><tbody>' + trs + "</tbody></table></div>")
     return "\n".join(out)
 
 
@@ -214,7 +214,7 @@ def compat_md(cx):
     S, g = _compat()
     out = [f"Tested {S.TESTED_ON} on {len(S.COMPAT)} sample files. Per-file table and sample files: {C.SITE}/specs.md", ""]
     for key, title in ((S.OK, "Converts"), (S.PART, "Converts in part"), (S.NO, "Does not convert")):
-        out += [f"## {title}", "", "| SVG feature | Chrome extension and add-on | Web Uploader |", "|---|---|---|"]
+        out += [f"## {title}", "", f"| SVG feature | Chrome extension {PR.VERSION} | Web Uploader |", "|---|---|---|"]
         out += [f"| {what} | {note or 'Converts.'} | {S.LABEL[w]}{'. ' + wn if wn else ''} |" for what, note, w, wn in g[key]]
         out.append("")
     return "\n".join(out)

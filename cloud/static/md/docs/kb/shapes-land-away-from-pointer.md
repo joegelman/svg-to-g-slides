@@ -1,6 +1,6 @@
 # FIX: Inserted shapes landed away from the pointer in versions 1.0.0 and 1.0.1
 
-Article ID: Q100115. Last reviewed: November 20, 2026.
+Article ID: Q100115. Last reviewed: December 10, 2026.
 
 Applies to: SVG to Slides Chrome extension, versions 1.0.0 and 1.0.1.
 
@@ -31,4 +31,4 @@ Version 1.2.0 also corrects a related fault in which visiting another slide firs
 - [Version 1.2.0](https://svgslid.es/docs/release-notes/1-2-0.md)
 - [Inserting SVG files](https://svgslid.es/docs/insert-svg.md#size)
 
-Source: https://svgslid.es/docs/kb/shapes-land-away-from-pointer (SVG to Slides Documentation, Knowledge Base). Last reviewed November 20, 2026.
+Source: https://svgslid.es/docs/kb/shapes-land-away-from-pointer (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.

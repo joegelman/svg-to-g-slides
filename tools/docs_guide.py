@@ -57,7 +57,7 @@ SVG to Slides is free. There is no account, no daily cap and no paid tier. The e
 
 ## What does not convert {#not-converted}
 
-Some SVG features have no Slides equivalent or are not handled yet. Clip paths, masks, pattern fills, filters and transparency are examples. The tested list is in [[svg-compatibility]].
+Some SVG features have no Slides equivalent or are not handled yet. Masks, pattern fills and filters do not convert in any product, and text converts only in the Web Uploader, as outlines. The Web Uploader and the add-on also drop transparency. The tested list is in [[svg-compatibility]].
 """,
         see=["install", "quick-start", "how-conversion-works", ("Specs: product facts", "/specs#facts"), ("Guide: Does Google Slides support SVG?", "/guides/does-google-slides-support-svg")],
     ),
@@ -1049,11 +1049,13 @@ The copy belongs to your account and does not expire.
 | Where the result goes | A new file, one slide per SVG | The slide you have open |
 | Gradients | Kept as gradients | Kept as gradients since version 1.4.0. First colour only before that |
 | SVG text | Outlined into shapes. Not editable as text. | Not converted |
-| Line icons that set the stroke on the whole SVG | Converted. Strokes become filled outline shapes. | Not converted |
+| Line icons that set the stroke on the whole SVG | Converted. Strokes become filled outline shapes. | Converted since version 1.3.1. Strokes become filled outline shapes. |
+| Transparency | Lost | Kept since version 1.4.0 |
+| Clip paths that crop a shape | Ignored. The full shape shows. | Cropped since version 1.3.1 |
 | Where conversion runs | On the svgslid.es server | In your browser |
 | Batch size | A batch | Up to 25 files per drop |
 
-Clip paths, masks, patterns, filters and transparency do not come through on either. See [[svg-compatibility]].
+Masks, pattern fills and filters do not come through on either. See [[svg-compatibility]].
 
 ## What happens to your files {#data}
 

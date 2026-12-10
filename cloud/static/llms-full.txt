@@ -211,8 +211,9 @@ _Free forever. Every feature, no daily cap, no account, no Pro tier._
 
 ## Which SVG features survive conversion
 - Paths, basic shapes, arcs, transforms and even-odd cut-outs convert everywhere.
-- Gradients and text convert on the web uploader, not in the extension or add-on.
-- Clip paths, masks, patterns, filters and transparency are dropped. Full results for 20 tested SVG features.
+- Gradients come through in the web uploader and, since version 1.4.0, in the Chrome extension, which also keeps transparency. The add-on fills a gradient with its first colour.
+- Text is outlined into shapes by the web uploader. The extension and the add-on don't convert it.
+- Masks, pattern fills and filters don't convert anywhere. Full results for 20 tested SVG features.
 
 ## Questions
 
@@ -267,8 +268,8 @@ _Free forever. Every feature, no daily cap, no account, no Pro tier._
 
 ## What each converter keeps
 - Every surface converts paths, basic shapes, arcs, transforms and even-odd cut-outs into native shapes.
-- Gradients and text come through on the web uploader only.
-- Clip paths, masks, patterns, filters and transparency don't come through on any surface. See the tested results for 20 SVG features.
+- Gradients come through on the web uploader and, since version 1.4.0, in the Chrome extension. Text comes through, outlined into shapes, on the web uploader only.
+- Clip paths and transparency come through in the Chrome extension only. Masks, pattern fills and filters don't come through on any surface. See the tested results for 20 SVG features.
 
 ## Questions
 
@@ -4029,6 +4030,344 @@ Joe Gelman, independently. Contact: joe@glmn.co
 
 ---
 
+# SVG to Slides: product facts and SVG compatibility
+
+Web uploader tested November 11, 2026. Chrome extension 1.4.0 run November 24, 2026.
+
+## Product facts
+
+- **Product:** SVG to Slides
+- **What it does:** Converts SVG files into native, editable Google Slides shapes. Every SVG path becomes its own shape.
+- **Ways to use it:** Chrome extension (drag and drop onto a slide, or paste SVG code), web uploader (returns a Google Drive file), Google Slides add-on (dialog inside Slides)
+- **Price:** Free. No daily cap, no Pro tier.
+- **Account:** None for the extension. The web uploader takes an optional Google account email to share the file to.
+- **Google permissions:** Chrome extension: none. Add-on: reads the current presentation's page size, shows a dialog, and calls the converter.
+- **Files per drop:** Up to 25 SVGs per drop in the extension. The web uploader takes a batch and makes one slide per SVG.
+- **Where conversion runs:** Extension: inside your browser, with a JavaScript converter. Nothing is uploaded. Web uploader and add-on: on the svgslid.es backend.
+- **Chrome permissions:** Extension 1.4.0: access to Google Slides pages, where its tools run, and storage, to remember your settings. No access to other sites.
+- **Extension size:** Version 1.4.0: 434 KB to download, 1.3 MB installed.
+- **File retention:** Web uploader files are deleted after 7 days. Make a copy in Drive to keep one.
+- **Gradients:** Kept by the web uploader and, since version 1.4.0, by the extension. The add-on fills the shape with the gradient's first colour.
+- **Colour tools:** Extension, since version 1.4.0: a colour panel with opacity, an eyedropper and a gradient builder, text colour for highlighted words, and Replace a colour across one slide or the whole presentation.
+- **Text:** Web uploader: converted to outlined shapes, not editable text. Extension and add-on: not converted.
+- **Transparency:** Kept by the extension since version 1.4.0. Lost in the web uploader and the add-on.
+- **Placement:** The extension fits each SVG to about a fifth of the slide, centred where you click. The add-on fits it to the current slide.
+- **Editing:** Chrome extension: double-click any shape and click Edit Shape to move its points and curve handles on the slide, or round its corners by dragging or typing a radius. Works on Slides' own shapes, lines and WordArt by converting them to custom shapes first. SVG shapes made only of straight lines also support Slides' own Edit points. Version 1.3 adds a toolbar on the slide with a pen, snapping, exact strokes, outline stroke and outline text, image masks, union, subtract, intersect and exclude, align and distribute, a Layers panel and a command palette. Each tool has a topic in the documentation.
+- **Also works in:** Google Drawings
+- **Current versions:** Chrome extension 1.4.0 (what’s new, release notes)
+- **Source code:** github.com/joegelman/svg-to-g-slides (source-available, PolyForm Strict 1.0.0)
+- **Built by:** Joe Gelman. Contact: joe@glmn.co
+
+## SVG compatibility
+
+| Test file | What it tests | Web uploader | Chrome extension 1.4.0 |
+|---|---|---|---|
+| 01-single-path-icon.svg | One filled path | Works | Works |
+| 02-multi-colour-logo.svg | Circle, rounded rectangle and path in three colours | Works | Works |
+| 03-basic-shapes.svg | rect, circle, ellipse, polygon, polyline, line | Works: Lines and polylines become filled outline shapes | Works: Lines and polylines become filled outline shapes |
+| 04-stroked-line-icon.svg | Line icon with the stroke set on the root <svg> (Lucide and Feather style) | Works: Strokes become filled outline shapes | Works: Strokes become filled outline shapes |
+| 05-arcs.svg | Arc commands (A and a) | Works | Works |
+| 06-nested-transforms.svg | translate, rotate and scale on nested groups | Works | Works |
+| 07-even-odd-holes.svg | fill-rule="evenodd" cut-outs | Works | Works |
+| 08-linear-gradient.svg | Linear gradient fill | Works: Kept as a gradient | Works: Kept as a gradient |
+| 09-radial-gradient.svg | Radial gradient fill | Works: Kept as a gradient | Works: Kept as a gradient |
+| 10-text.svg | <text> element | Works: Outlined into shapes, not editable text | Not converted: Not converted |
+| 11-css-classes-illustrator.svg | Colours set by CSS classes in a <style> block (Illustrator style) | Partly: Shapes kept, colours become black | Works |
+| 12-figma-clip-path.svg | Figma-style frame clip and white background | Works: Frame clip and background skipped | Works: Frame clip and background skipped |
+| 13-clip-path-crop.svg | clip-path that crops a shape | Partly: Clip ignored; the full shape shows | Works: Cropped to the clip shape |
+| 14-mask.svg | mask that cuts a hole | Partly: Mask ignored | Partly: Mask ignored |
+| 15-use-symbol-sprite.svg | <use> referencing a <symbol> (icon sprites) | Not converted: Not converted | Works |
+| 16-opacity.svg | fill-opacity | Partly: Shapes kept, transparency lost | Works: Transparency kept |
+| 17-current-color.svg | stroke="currentColor" | Partly: Converted, but black instead of the inherited colour | Works: Strokes become filled outline shapes |
+| 18-pattern-fill.svg | Pattern fill | Partly: Shape kept, filled black | Partly: Shape kept, filled black |
+| 19-filter-shadow.svg | Drop-shadow filter | Partly: Shape kept, shadow dropped | Partly: Shape kept, shadow dropped |
+| 20-colour-formats.svg | rgb(), named, short hex and hsl() colours | Partly: hsl() becomes black; the rest are exact | Works |
+
+Test files: https://svgslid.es/static/specs/svg-to-slides-test-files.zip
+
+
+---
+
+# SVG add-on for Google Slides
+
+A Google Slides add-on that inserts SVG files as real, editable vector shapes. Get it from the Google Workspace Marketplace: https://svgslid.es/addon
+
+## How it works
+1. In Slides, choose Insert SVGs from the Extensions menu, or click the add-on's icon in the side panel.
+2. Pick your SVG files. They convert as you select them. Click Copy or press Enter.
+3. Press Cmd/Ctrl+V. The shapes land on the slide you have open.
+
+## Good to know
+- Select several files and they land side by side on the current slide.
+- A gradient comes through as its first colour. For full gradients use the web uploader: https://svgslid.es/convert
+- Free forever. Every feature, no daily cap, no account, no Pro tier.
+
+## Other ways in
+- Chrome extension (drag and drop onto the slide): https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi
+- Web uploader (one slide per SVG, as a Drive file): https://svgslid.es/convert
+
+Google Slides is a trademark of Google LLC.
+
+
+---
+
+# SVG → Slides
+
+## True vector graphics. Native to Google Workspace.
+
+Bring the flexibility of SVGs into Slides, Docs, and shared templates.
+
+Resize without losing quality. Recolor instantly. Edit every element.
+
+## Import once. Use everywhere.
+
+Upload SVGs once, then copy, paste, share, and reuse them across your organization.
+
+Import multiple files with the Slides add-on, or bulk-upload complete icon libraries with the standalone svgslid.es utility.
+
+## Build beyond basic Slides
+
+Break graphics into editable shapes. Animate individual elements. Create polished transitions, product illustrations, templates, and letterheads.
+
+Even upload and animate entire product marketing UIs into crisp, lightweight visuals — without relying on GIFs or video embeds.
+
+## Keep every team on-brand
+
+Publish shared icon and vector libraries for consistent, high-quality design across your workspace.
+
+Or let anyone upload and edit their own SVGs in a single click.
+
+**One simple add-on. Better graphics across your entire organization.**
+
+See exactly how SVG-to-vector insertion compares to a flattened PNG paste → (https://svgslid.es/guides/svg-vs-png-google-slides)
+
+Source: https://svgslid.es/features
+
+
+---
+
+# Privacy Policy
+
+Effective: December 7, 2026  ·  Contact: shares@svgslid.es (mailto:shares@svgslid.es)
+
+## What svgslid.es does
+
+svgslid.es converts SVG files into Google Slides format. It is available as a web app, a Google Slides add-on, and a Chrome extension. This policy describes, for each surface, exactly what data is accessed, how it is used, whether it is shared, how it is stored and protected, and how long it is retained.
+
+## Chrome extension: private by design
+
+Since version 1.3 the Chrome extension converts every file inside your browser. Nothing is uploaded. Chrome access is limited to Google Slides™ pages, where the tools run, plus storage, to remember your settings.
+
+From version 1.4.1, two more things happen on your computer only. The extension counts successful inserts in storage so that, after it has been useful for a few days, it can ask for a Chrome Web Store rating (at most twice, and never again once you rate it or close the card); the count never leaves your computer. And when you remove the extension, Chrome opens svgslid.es/uninstalled (https://svgslid.es/uninstalled), a page with one optional question. Links from the extension to svgslid.es and the Chrome Web Store carry the extension’s version number or a fixed label for which card they came from, and nothing about you. Answers on that page, and on svgslid.es/hello (https://svgslid.es/hello), are recorded in the site’s analytics described under Website analytics (https://svgslid.es/privacy#website-analytics).
+
+The sections below give the detail for the web app, the add-on and the extension in turn.
+
+## Data accessed
+
+**Web app (svgslid.es):**
+
+- The SVG files you upload for conversion.
+
+- Your Google account email address, only if you choose to enter it so the output can be shared directly with you.
+
+- Standard web server logs (IP address, timestamp, HTTP status) generated by Google Cloud Run.
+
+**Google Slides add-on:**
+
+- The current presentation's page dimensions, so converted content is sized to fit — read via presentations.currentonly, which is scoped to the single presentation the add-on is running in and cannot access any other file.
+
+- The SVG files you select from within the dialog.
+
+- No Google Drive access of any kind, and no other content in your presentation is read or modified via the Slides API. The add-on never creates, reads, or deletes any file in your Drive.
+
+OAuth scopes requested by the add-on:
+
+- presentations.currentonly — read the active presentation's page dimensions only, so inserted content is sized correctly. Cannot access any other presentation or file.
+
+- script.external_request — call the svgslid.es backend to convert your selected SVG files.
+
+- script.container.ui — display the add-on's dialog.
+
+Converted shapes are inserted by writing data to your device's own clipboard, which you then paste into the slide yourself (Cmd/Ctrl+V) — this happens entirely in your browser and does not involve any Google API call or server-side write to your presentation or Drive.
+
+**Chrome extension (version 1.3.0):**
+
+- The SVG files you drag onto an open Google Slides tab, and SVG code you paste onto a slide. Both are converted inside your browser.
+
+- The objects on the open slide that you use its tools on: their outline geometry, fill, stroke, text and stacking order, read from the page in your browser so that Edit Shape, the Layers panel, and commands such as mask, combine, align and outline can work on them. This never leaves your browser.
+
+- Fonts, only when you use **Outline text**: the font file for that text’s font family, downloaded from Google Fonts. If the family is not on Google Fonts, Chrome asks once whether the fonts installed on your computer may be read, and the font is read locally if you allow it.
+
+- No Google account data of any kind, and **no Google OAuth scope is requested**. The extension cannot access your Drive, your presentations via the Slides API, or any other Google data.
+
+- Chrome access is limited to two things. The extension runs only on Google Slides editor pages, where its tools appear. It holds one Chrome permission, storage, which keeps your settings on your computer (see what the extension stores (https://svgslid.es/privacy#extension-storage)). It holds no host permission, so it has no access to any other site. These are browser permissions, not Google ones.
+
+- Versions before 1.3.0 also held a single host permission, for the svgslid.es converter fallback described below. Version 1.3.0 removed the fallback and the permission.
+
+## Data usage
+
+- **SVG content** is used solely to perform the requested conversion (to PPTX/Slides format for the web app, or to Google Slides' own clipboard format for the add-on and the extension). It is not analyzed, indexed, or used for any purpose other than fulfilling your conversion request.
+
+- **Email address** (web app, optional) is used only as the recipient address for a one-time Drive sharing permission on the output file.
+
+- **Slide dimensions** (add-on) are used only to scale and center inserted elements to match your presentation.
+
+- **Chrome extension:** SVG content is converted to Google Slides' shape format by a JavaScript converter inside the extension. Every file is converted in your browser, and no file is uploaded. The extension makes one kind of network request: when you use Outline text, it downloads the font for that text from Google Fonts. The request names the font family, weight and style, is sent without cookies, and contains none of your text, files or slide content.
+
+- **Chrome extension, versions before 1.3.0:** conversion also ran in your browser, using an embedded Python-in-WebAssembly runtime. Only if that runtime was not available yet did the extension send the SVG to the svgslid.es backend for conversion, handled identically to the add-on's request-scoped processing described throughout this policy.
+
+- We do not use any data accessed through Google APIs, or any file you convert, to train or improve machine-learning or AI models, ours or anyone else's.
+
+- We do not build profiles of users. The Chrome extension and the add-on do not track behavior at all; the svgslid.es website uses Google tags to measure visits and ad performance, as described in Website analytics & advertising (https://svgslid.es/privacy#website-analytics) below.
+
+## Data sharing
+
+- We do not sell, rent, or share Google user data with advertisers, data brokers, or any other third party.
+
+- Apart from the website tags described in Website analytics & advertising (https://svgslid.es/privacy#website-analytics), the only data transmitted to a third party is the SVG/PPTX file content sent to Google Cloud Run (our hosting provider) and Google Drive (for the web app's output storage) — both are Google infrastructure, not an external third party. The Chrome extension also sends a font request to Google Fonts when you use Outline text. See Third-party services (https://svgslid.es/privacy#third-party-services) below.
+
+- The web app's output PPTX is shared via Drive's "anyone with the link" viewer permission so you can access it without signing in, plus a direct share to your email if you provided one. It is not made discoverable or indexed, and no one else is given access by us.
+
+- The add-on never creates, shares, or touches any Drive file — the converted result is written only to your device's own clipboard, which never leaves your browser except for the SVG-to-shape-data conversion request described above.
+
+- The Chrome extension hands the converted result to the open Slides tab in your browser, the same way a paste does, and falls back to your device's own clipboard if Slides refuses. Edits made with Edit Shape and its other tools are applied the same way. It never creates, shares, or touches any Drive file, and never calls any Google API.
+
+## Data storage & protection
+
+- Uploaded SVG files are written only to an ephemeral temporary directory on the Cloud Run instance handling your request and are deleted as soon as that request finishes. They are never written to a database or other persistent storage.
+
+- The add-on's /insert-svg-clip endpoint (and the equivalent /insert-svg-clip-at fallback used by extension versions before 1.3.0) holds your SVG and the resulting shape data only in memory for the duration of the request; nothing is persisted server-side, and nothing is written to Drive or any other Google service.
+
+- The web app's output PPTX is stored in a single Google Drive folder owned by the service's Google Cloud service account, protected by Google Drive's standard infrastructure security (encryption at rest and in transit) and access controls. Anyone with the share link can view that specific file, per the sharing model described above.
+
+- The Chrome extension (version 1.3.0) transmits no SVG data anywhere. Files never reach our servers, so there is nothing for us to store or protect.
+
+- The Chrome extension keeps its settings in Chrome's local extension storage on your computer: whether the toolbar and the Layers panel are open, your snapping settings, layer names you typed, the colours you used recently (since version 1.4.0), and a flag so the “what’s new” note after an update shows once. So that Outline text and stroke position can be reversed later, it also keeps a record of up to 400 of those changes, which includes the original text of text boxes you outlined. All of this stays on your computer. It is not synced to other devices and is never sent to us or to anyone else. Removing the extension deletes it.
+
+- We do not maintain a separate database of user data, so there is no additional data store to secure beyond the Drive folder and Cloud Run's transient request handling.
+
+## Data retention & deletion
+
+- Uploaded SVG files and in-progress conversion data are deleted automatically within seconds, as soon as the request that created them completes.
+
+- Output PPTX files in the web app's Drive folder are automatically deleted after 7 days by a scheduled daily cleanup job. To keep a file beyond that window, use Drive's **File → Save to Drive → File → Make a copy** — the copy belongs entirely to your own Google account and is unaffected by our cleanup.
+
+- The add-on has nothing to retain or delete on our end beyond the transient in-memory conversion request — no file is ever created anywhere by the add-on.
+
+- The Chrome extension has nothing to retain or delete on our end either. From version 1.3.0 no file reaches our servers at all. In earlier versions, the rare fallback request was handled the same transient, in-memory-only way as the add-on. Settings the extension keeps on your computer stay there until you remove the extension.
+
+- **To request deletion** of any file, at any time, email shares@svgslid.es (mailto:shares@svgslid.es) with the Drive link or filename — we will delete it promptly, typically within 2 business days. You may also delete any file you were shared with directly from your own Google Drive.
+
+## What we do not do
+
+- We do not create user accounts or store personal profiles.
+
+- The Chrome extension and the add-on do not use cookies or analytics tracking. The svgslid.es website does — see Website analytics & advertising (https://svgslid.es/privacy#website-analytics).
+
+- We do not sell or monetise any data, and we do not share your files or any Google account data with anyone.
+
+- We do not use your files to train models or improve any AI system.
+
+- The Chrome extension requests no Google account access or OAuth permission of any kind.
+
+- The Chrome extension (version 1.3.0) does not send your files, your slides or your text to any server.
+
+## Website analytics & advertising
+
+- The svgslid.es website (these web pages) loads Google Tag Manager, which runs Google Analytics and Google Ads tags. These tags set cookies and send Google information about your visit — such as pages viewed, referring link or ad, approximate location, and device and browser type — so we can see how visitors find the site and whether our ads work.
+
+- This applies only to the website. The Chrome extension and the add-on contain no analytics or advertising code and send nothing to these services.
+
+- Google processes this data under its own privacy policy (https://policies.google.com/privacy); see how Google uses information from sites that use its services (https://policies.google.com/technologies/partner-sites). You can opt out of Google Analytics with the Google Analytics opt-out browser add-on (https://tools.google.com/dlpage/gaoptout) and manage ad personalisation at My Ad Center (https://myadcenter.google.com/), or block cookies in your browser settings.
+
+## Third-party services
+
+svgslid.es runs on **Google Cloud Run** (compute) and stores output files in **Google Drive**. The website also uses **Google Analytics** and **Google Ads** through Google Tag Manager, as described above. The Chrome extension downloads fonts from **Google Fonts** when you use Outline text. Google's own privacy policy governs these services. No other third-party services receive your data.
+
+## Changes to this policy
+
+If we make material changes, the effective date above will be updated. Continued use of the service after that date constitutes acceptance.
+
+## Contact
+
+Questions or requests, including data deletion requests: shares@svgslid.es (mailto:shares@svgslid.es)
+
+Source: https://svgslid.es/privacy
+
+
+---
+
+# Support
+
+Questions, bug reports, or anything not working as expected — reach out directly.
+
+✉
+
+shares@svgslid.es (mailto:shares@svgslid.es)
+Typically answered within 2 business days.
+
+## Before you email
+
+Common questions (gradients, arc curves, whether your file gets uploaded anywhere, pricing) are answered on the guide page (https://svgslid.es/guides/svg-vs-png-google-slides) — worth a quick check first.
+
+Known problems and their fixes are in the Knowledge Base (https://svgslid.es/docs/kb). Every tool has a topic in the documentation (https://svgslid.es/docs).
+
+## What to include
+
+If something isn't converting correctly, attaching the actual .svg file to your email is the fastest way to get it diagnosed — most issues are specific to how a particular file was exported.
+
+Source: https://svgslid.es/support
+
+
+---
+
+# Terms of Service
+
+Effective: June 2026  ·  Contact: shares@svgslid.es (mailto:shares@svgslid.es)
+
+## The service
+
+svgslid.es converts SVG files to Google Slides format. It is provided free of charge, as-is, with no guarantees of uptime, conversion accuracy, or continued availability.
+
+## Your content
+
+- You retain full ownership of the SVG files you upload and the converted output.
+
+- You are responsible for ensuring you have the rights to upload and convert the content in your SVG files.
+
+- Do not upload files containing unlawful, harmful, or infringing content.
+
+## What we provide
+
+- Conversion of SVG files to PPTX/Google Slides format using open vector standards (DrawingML). Conversion fidelity depends on the complexity of the SVG — not all SVG features have exact equivalents in the Slides format.
+
+- A Google Slides add-on that inserts converted SVG content directly into your presentation.
+
+## No warranty
+
+The service is provided **"as is"** without warranty of any kind, express or implied. We do not guarantee that conversions will be pixel-perfect, that the service will be available at any given time, or that output files will be free of errors.
+
+## Limitation of liability
+
+To the fullest extent permitted by law, svgslid.es is not liable for any direct, indirect, incidental, or consequential damages arising from your use of the service, including but not limited to data loss or conversion errors.
+
+## Changes and availability
+
+We may modify, suspend, or discontinue the service at any time without notice. If we make material changes to these terms, the effective date above will be updated.
+
+## Governing law
+
+These terms are governed by the laws of the State of California, without regard to conflict of law principles.
+
+## Contact
+
+Questions: shares@svgslid.es (mailto:shares@svgslid.es)
+
+Source: https://svgslid.es/terms
+
+
+---
+
 # What SVG to Slides does
 
 Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on for Google Slides.
@@ -4068,7 +4407,7 @@ SVG to Slides is free. There is no account, no daily cap and no paid tier. The e
 
 ## What does not convert
 
-Some SVG features have no Slides equivalent or are not handled yet. Clip paths, masks, pattern fills, filters and transparency are examples. The tested list is in [SVG feature support](https://svgslid.es/docs/svg-compatibility.md).
+Some SVG features have no Slides equivalent or are not handled yet. Masks, pattern fills and filters do not convert in any product, and text converts only in the Web Uploader, as outlines. The Web Uploader and the add-on also drop transparency. The tested list is in [SVG feature support](https://svgslid.es/docs/svg-compatibility.md).
 
 ## See also
 
@@ -4078,7 +4417,7 @@ Some SVG features have no Slides equivalent or are not handled yet. Clip paths, 
 - [Specs: product facts](https://svgslid.es/specs#facts)
 - [Guide: Does Google Slides support SVG?](https://svgslid.es/guides/does-google-slides-support-svg)
 
-Source: https://svgslid.es/docs/overview (SVG to Slides Documentation, Getting Started). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/overview (SVG to Slides Documentation, Getting Started). Last reviewed December 10, 2026.
 
 
 ---
@@ -5299,11 +5638,13 @@ The copy belongs to your account and does not expire.
 | Where the result goes | A new file, one slide per SVG | The slide you have open |
 | Gradients | Kept as gradients | Kept as gradients since version 1.4.0. First colour only before that |
 | SVG text | Outlined into shapes. Not editable as text. | Not converted |
-| Line icons that set the stroke on the whole SVG | Converted. Strokes become filled outline shapes. | Not converted |
+| Line icons that set the stroke on the whole SVG | Converted. Strokes become filled outline shapes. | Converted since version 1.3.1. Strokes become filled outline shapes. |
+| Transparency | Lost | Kept since version 1.4.0 |
+| Clip paths that crop a shape | Ignored. The full shape shows. | Cropped since version 1.3.1 |
 | Where conversion runs | On the svgslid.es server | In your browser |
 | Batch size | A batch | Up to 25 files per drop |
 
-Clip paths, masks, patterns, filters and transparency do not come through on either. See [SVG feature support](https://svgslid.es/docs/svg-compatibility.md).
+Masks, pattern fills and filters do not come through on either. See [SVG feature support](https://svgslid.es/docs/svg-compatibility.md).
 
 ## What happens to your files
 
@@ -5317,7 +5658,7 @@ Uploaded SVG files are held only while the request runs and are deleted when it 
 - [PRB: A Web Uploader link stops working after 7 days](https://svgslid.es/docs/kb/web-uploader-link-expired.md)
 - [Guide: SVG to Google Slides converter](https://svgslid.es/guides/svg-to-google-slides-converter)
 
-Source: https://svgslid.es/docs/web-uploader (SVG to Slides Documentation, Web Uploader and Add-on). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/web-uploader (SVG to Slides Documentation, Web Uploader and Add-on). Last reviewed December 10, 2026.
 
 
 ---
@@ -5612,7 +5953,7 @@ Tested November 11, 2026 on 20 sample files. Per-file table and sample files: ht
 
 ## Converts
 
-| SVG feature | Chrome extension and add-on | Web Uploader |
+| SVG feature | Chrome extension 1.4.0 | Web Uploader |
 |---|---|---|
 | One filled path | Converts. | Works |
 | Circle, rounded rectangle and path in three colours | Converts. | Works |
@@ -5633,7 +5974,7 @@ Tested November 11, 2026 on 20 sample files. Per-file table and sample files: ht
 
 ## Converts in part
 
-| SVG feature | Chrome extension and add-on | Web Uploader |
+| SVG feature | Chrome extension 1.4.0 | Web Uploader |
 |---|---|---|
 | mask that cuts a hole | Mask ignored | Partly. Mask ignored |
 | Pattern fill | Shape kept, filled black | Partly. Shape kept, filled black |
@@ -5641,7 +5982,7 @@ Tested November 11, 2026 on 20 sample files. Per-file table and sample files: ht
 
 ## Does not convert
 
-| SVG feature | Chrome extension and add-on | Web Uploader |
+| SVG feature | Chrome extension 1.4.0 | Web Uploader |
 |---|---|---|
 | <text> element | Not converted | Works. Outlined into shapes, not editable text |
 
@@ -5656,7 +5997,7 @@ The extension column is for version 1.4.0. Version 1.3.1 added outline icon sets
 |---|---|
 | A gradient arrives as one colour | Update the extension to version 1.4.0, which keeps gradients, or use the [Web Uploader](https://svgslid.es/docs/web-uploader.md). See [FIX: A gradient arrives as one solid colour](https://svgslid.es/docs/kb/gradient-becomes-solid-colour.md). |
 | Text is missing | Convert the text to outlines in your design tool before exporting, or use the [Web Uploader](https://svgslid.es/docs/web-uploader.md). |
-| A line icon inserts nothing | Update the extension to version 1.3.1 or later. See [PRB: A line icon inserts nothing](https://svgslid.es/docs/kb/line-icon-inserts-nothing.md). |
+| A line icon inserts nothing | Update the extension to version 1.3.1 or later. See [FIX: A line icon inserts nothing](https://svgslid.es/docs/kb/line-icon-inserts-nothing.md). |
 | Colours arrive black | Export with colours written on each element. See [PRB: Shapes arrive black](https://svgslid.es/docs/kb/colours-arrive-black.md). |
 | A masked shape shows in full | Apply the mask in your design tool before exporting, or mask it on the slide with [Masking an image](https://svgslid.es/docs/mask-image.md) and [Combining shapes](https://svgslid.es/docs/combine-shapes.md). |
 
@@ -5928,7 +6269,7 @@ Every tool, command and term in this library, in alphabetical order. Each entry 
 - crop to shape: [Masking an image](https://svgslid.es/docs/mask-image.md)
 - CSS classes: [SVG feature support](https://svgslid.es/docs/svg-compatibility.md#partly), [PRB: Shapes arrive black](https://svgslid.es/docs/kb/colours-arrive-black.md)
 - CTRL+V prompt: [INFO: The extension asks you to press COMMAND+V](https://svgslid.es/docs/kb/press-command-v-prompt.md)
-- currentColor: [SVG feature support](https://svgslid.es/docs/svg-compatibility.md#not-converted), [PRB: A line icon inserts nothing](https://svgslid.es/docs/kb/line-icon-inserts-nothing.md)
+- currentColor: [SVG feature support](https://svgslid.es/docs/svg-compatibility.md#not-converted), [FIX: A line icon inserts nothing](https://svgslid.es/docs/kb/line-icon-inserts-nothing.md)
 - curve handles: [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md#points)
 - curves, why not polylines: [Edit points and polylines](https://svgslid.es/docs/edit-points-and-polylines.md#why)
 - custom shape: [Edit points and polylines](https://svgslid.es/docs/edit-points-and-polylines.md)
@@ -5954,7 +6295,7 @@ Every tool, command and term in this library, in alphabetical order. Each entry 
 - expired link: [PRB: A Web Uploader link stops working after 7 days](https://svgslid.es/docs/kb/web-uploader-link-expired.md)
 - eye: [The Layers panel](https://svgslid.es/docs/layers.md#hide)
 - eyedropper: [Colour, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#panel)
-- Feather: [PRB: A line icon inserts nothing](https://svgslid.es/docs/kb/line-icon-inserts-nothing.md)
+- Feather: [FIX: A line icon inserts nothing](https://svgslid.es/docs/kb/line-icon-inserts-nothing.md)
 - feature availability: [Version history](https://svgslid.es/docs/release-notes.md#matrix)
 - figures: [Document conventions](https://svgslid.es/docs/conventions.md#figures)
 - fill colour: [Colour, gradients and stroke](https://svgslid.es/docs/fill-stroke.md)
@@ -6015,11 +6356,11 @@ Every tool, command and term in this library, in alphabetical order. Each entry 
 - Layers panel: [The Layers panel](https://svgslid.es/docs/layers.md)
 - layout: [Theme objects](https://svgslid.es/docs/theme-objects.md)
 - limits: [Limits and known issues](https://svgslid.es/docs/limits.md)
-- line icon: [PRB: A line icon inserts nothing](https://svgslid.es/docs/kb/line-icon-inserts-nothing.md)
+- line icon: [FIX: A line icon inserts nothing](https://svgslid.es/docs/kb/line-icon-inserts-nothing.md)
 - linear gradient: [Colour, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#gradients), [FIX: A gradient arrives as one solid colour](https://svgslid.es/docs/kb/gradient-becomes-solid-colour.md)
 - lines and connectors: [Editing Slides' own shapes](https://svgslid.es/docs/convert-slides-shapes.md#table)
 - live preview: [Colour, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#preview)
-- Lucide: [PRB: A line icon inserts nothing](https://svgslid.es/docs/kb/line-icon-inserts-nothing.md)
+- Lucide: [FIX: A line icon inserts nothing](https://svgslid.es/docs/kb/line-icon-inserts-nothing.md)
 - M badge: [Theme objects](https://svgslid.es/docs/theme-objects.md), [INFO: An object in Layers is greyed and marked M](https://svgslid.es/docs/kb/object-greyed-with-m.md)
 - Mac keys: [Document conventions](https://svgslid.es/docs/conventions.md#keys)
 - Mac shortcuts: [Keyboard shortcuts](https://svgslid.es/docs/keyboard-shortcuts.md)
@@ -6040,7 +6381,7 @@ Every tool, command and term in this library, in alphabetical order. Each entry 
 - new shapes, paint of: [Drawing with the pen](https://svgslid.es/docs/pen.md#result)
 - no toolbar: [PRB: The toolbar does not appear](https://svgslid.es/docs/kb/toolbar-does-not-appear.md)
 - notes, kinds of: [Document conventions](https://svgslid.es/docs/conventions.md#notes)
-- nothing is inserted: [PRB: A line icon inserts nothing](https://svgslid.es/docs/kb/line-icon-inserts-nothing.md)
+- nothing is inserted: [FIX: A line icon inserts nothing](https://svgslid.es/docs/kb/line-icon-inserts-nothing.md)
 - objects that cannot be selected: [Theme objects](https://svgslid.es/docs/theme-objects.md)
 - one-step undo: [Undo and redo](https://svgslid.es/docs/undo-redo.md)
 - online converter: [Web Uploader](https://svgslid.es/docs/web-uploader.md)
@@ -6118,7 +6459,7 @@ Every tool, command and term in this library, in alphabetical order. Each entry 
 - storage permission: [Permissions and data](https://svgslid.es/docs/permissions-privacy.md#storage)
 - Straighten the image first: [PRB: Mask image with shape shows a message and does not mask](https://svgslid.es/docs/kb/cannot-mask-image.md)
 - stroke colour: [Colour, gradients and stroke](https://svgslid.es/docs/fill-stroke.md)
-- stroke icons: [PRB: A line icon inserts nothing](https://svgslid.es/docs/kb/line-icon-inserts-nothing.md)
+- stroke icons: [FIX: A line icon inserts nothing](https://svgslid.es/docs/kb/line-icon-inserts-nothing.md)
 - stroke on / off: [Colour, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#weight)
 - stroke position: [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#position)
 - stroke weight: [Colour, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#weight)
@@ -6431,7 +6772,7 @@ Each article covers one symptom: what you see, why it happens, and what to do. A
 - Q100101: [PRB: An SVG placed in Google Slides becomes a flat image](https://svgslid.es/docs/kb/svg-becomes-a-flat-image.md)
 - Q100102: [FIX: A gradient arrives as one solid colour](https://svgslid.es/docs/kb/gradient-becomes-solid-colour.md)
 - Q100103: [PRB: Text in an SVG does not appear on the slide](https://svgslid.es/docs/kb/text-missing-after-insert.md)
-- Q100104: [PRB: A line icon inserts nothing](https://svgslid.es/docs/kb/line-icon-inserts-nothing.md)
+- Q100104: [FIX: A line icon inserts nothing](https://svgslid.es/docs/kb/line-icon-inserts-nothing.md)
 - Q100105: [PRB: Shapes arrive black](https://svgslid.es/docs/kb/colours-arrive-black.md)
 - Q100106: [INFO: The extension asks you to press COMMAND+V](https://svgslid.es/docs/kb/press-command-v-prompt.md)
 - Q100107: [PRB: Nothing is inserted when more than 25 files are dropped](https://svgslid.es/docs/kb/more-than-25-files.md)
@@ -6473,7 +6814,7 @@ Source: https://svgslid.es/docs/kb (SVG to Slides Documentation, Knowledge Base)
 
 # PRB: An SVG placed in Google Slides becomes a flat image
 
-Article ID: Q100101. Last reviewed: November 24, 2026.
+Article ID: Q100101. Last reviewed: December 10, 2026.
 
 Applies to: Google Slides; SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on for Google Slides.
 
@@ -6517,7 +6858,7 @@ There are two manual routes that need no extension: convert the SVG to EMF, open
 - [Guide: Does Google Slides support SVG?](https://svgslid.es/guides/does-google-slides-support-svg)
 - [Guide: SVG vs PNG in Google Slides](https://svgslid.es/guides/svg-vs-png-google-slides)
 
-Source: https://svgslid.es/docs/kb/svg-becomes-a-flat-image (SVG to Slides Documentation, Knowledge Base). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/kb/svg-becomes-a-flat-image (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.
 
 
 ---
@@ -6604,13 +6945,13 @@ Source: https://svgslid.es/docs/kb/text-missing-after-insert (SVG to Slides Docu
 
 ---
 
-# PRB: A line icon inserts nothing
+# FIX: A line icon inserts nothing
 
-Article ID: Q100104. Last reviewed: November 24, 2026.
+Article ID: Q100104. Last reviewed: December 10, 2026.
 
-Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0; SVG to Slides Workspace Add-on for Google Slides.
+Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.3.0; SVG to Slides Workspace Add-on for Google Slides.
 
-Icons that set their stroke once on the root svg element, or use stroke="currentColor", are not converted by the extension. Convert them with the Web Uploader, or outline the strokes in your design tool before exporting.
+Extension versions before 1.3.1 did not convert icons that set their stroke once on the root svg element, often as stroke="currentColor". Update the extension to 1.3.1 or later, which turns those strokes into filled outline shapes, or convert the icons with the Web Uploader.
 
 ## Symptoms
 
@@ -6618,20 +6959,21 @@ You drop a line icon and click to place it. Nothing lands on the slide. Icon set
 
 ## Cause
 
-These icons do not put a stroke on each path. They set it once on the root `<svg>` element, often as `stroke="currentColor"`. The extension's converter does not pick up a stroke set there, and it does not resolve `currentColor`, so it finds nothing to draw.
+These icons do not put a stroke on each path. They set it once on the root `<svg>` element, often as `stroke="currentColor"`. Extension versions before 1.3.1 did not pick up a stroke set there and did not resolve `currentColor`, so they found nothing to draw.
 
-Strokes written on the elements themselves, with a stated colour, do convert. They land as filled outline shapes.
+Strokes written on the elements themselves, with a stated colour, always converted. They land as filled outline shapes.
 
 ## Resolution
 
-Use either method.
+Use any of these methods.
 
+- Update the extension to version 1.3.1 or later. Chrome does this on its own. To check, see [HOWTO: Find which version of the extension is installed](https://svgslid.es/docs/kb/which-version.md). Then insert the icon again: its strokes land as filled outline shapes.
 - Convert the icons with the [Web Uploader](https://svgslid.es/docs/web-uploader.md). It converts strokes set on the whole SVG into filled outline shapes. A `currentColor` stroke comes out black, and you can recolour it in Slides.
 - In your design tool, outline the strokes, then export again.
 
 ## Status
 
-This is a known limit of the extension and the add-on. Test files 04 and 17 on the [Specs page](https://svgslid.es/specs#compatibility) cover it.
+Fixed in version 1.3.1 of the Chrome extension. The add-on runs the earlier converter; if an icon inserts nothing there, use the extension or the Web Uploader. Test files 04 and 17 on the [Specs page](https://svgslid.es/specs#compatibility) cover it.
 
 ## See also
 
@@ -6640,18 +6982,18 @@ This is a known limit of the extension and the add-on. Test files 04 and 17 on t
 - [How conversion works](https://svgslid.es/docs/how-conversion-works.md#stages)
 - [Guide: SVG logos and icons in Slides themes](https://svgslid.es/guides/svg-logos-icons-google-slides)
 
-Source: https://svgslid.es/docs/kb/line-icon-inserts-nothing (SVG to Slides Documentation, Knowledge Base). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/kb/line-icon-inserts-nothing (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.
 
 
 ---
 
 # PRB: Shapes arrive black
 
-Article ID: Q100105. Last reviewed: November 24, 2026.
+Article ID: Q100105. Last reviewed: December 10, 2026.
 
 Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0; SVG to Slides Workspace Add-on for Google Slides; SVG to Slides Web Uploader.
 
-Colours set by CSS classes in a style block, colours written as hsl(), and pattern fills are not read by the converter, so those shapes arrive black. Export with colours written on each element, or recolour the shapes in Slides.
+Pattern fills arrive black in every product. Colours set by CSS classes in a style block, or written as hsl(), arrive black in the Web Uploader and in extension versions before 1.3.1; extension 1.3.1 and later read them. Export with colours written on each element, or recolour the shapes in Slides.
 
 ## Symptoms
 
@@ -6659,11 +7001,11 @@ The shapes land with the right outlines but filled black.
 
 ## Cause
 
-| In the SVG | Result |
-|---|---|
-| Colours set by CSS classes in a `<style>` block, as some Illustrator exports write them | Shapes kept, colours black. |
-| Colours written as `hsl()` | Black. `rgb()`, named colours and short hex values are exact. |
-| A pattern fill | Shape kept, filled black. |
+| In the SVG | Chrome extension 1.3.1 and later | Web Uploader, and extension versions before 1.3.1 |
+|---|---|---|
+| Colours set by CSS classes in a `<style>` block, as some Illustrator exports write them | Colours kept. | Shapes kept, colours black. |
+| Colours written as `hsl()` | Exact. | Black. `rgb()`, named colours and short hex values are exact. |
+| A pattern fill | Shape kept, filled black. | Shape kept, filled black. |
 
 ## Resolution
 
@@ -6672,7 +7014,7 @@ The shapes land with the right outlines but filled black.
 
 ## Status
 
-This is a known limit in all three products.
+Pattern fills are a known limit in all three products. Colours from CSS classes and `hsl()` were fixed in version 1.3.1 of the Chrome extension.
 
 ## See also
 
@@ -6680,7 +7022,7 @@ This is a known limit in all three products.
 - [Quick start](https://svgslid.es/docs/quick-start.md#next)
 - [Guide: Recolor SVGs in Google Slides](https://svgslid.es/guides/recolor-svg-in-google-slides)
 
-Source: https://svgslid.es/docs/kb/colours-arrive-black (SVG to Slides Documentation, Knowledge Base). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/kb/colours-arrive-black (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.
 
 
 ---
@@ -6722,7 +7064,7 @@ Source: https://svgslid.es/docs/kb/press-command-v-prompt (SVG to Slides Documen
 
 # PRB: Nothing is inserted when more than 25 files are dropped
 
-Article ID: Q100107. Last reviewed: November 24, 2026.
+Article ID: Q100107. Last reviewed: December 10, 2026.
 
 Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0.
 
@@ -6751,14 +7093,14 @@ This behaviour is by design.
 - [Web Uploader](https://svgslid.es/docs/web-uploader.md)
 - [Limits and known issues](https://svgslid.es/docs/limits.md#inserting)
 
-Source: https://svgslid.es/docs/kb/more-than-25-files (SVG to Slides Documentation, Knowledge Base). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/kb/more-than-25-files (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.
 
 
 ---
 
 # INFO: Slides' own Edit points is offered for some inserted shapes only
 
-Article ID: Q100108. Last reviewed: November 24, 2026.
+Article ID: Q100108. Last reviewed: December 10, 2026.
 
 Applies to: SVG to Slides Chrome extension, version 1.2.0 and later.
 
@@ -6781,14 +7123,14 @@ The tests behind this rule are described in [Edit points and polylines](https://
 - [Edit points and polylines](https://svgslid.es/docs/edit-points-and-polylines.md)
 - [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md)
 
-Source: https://svgslid.es/docs/kb/edit-points-missing (SVG to Slides Documentation, Knowledge Base). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/kb/edit-points-missing (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.
 
 
 ---
 
 # PRB: COMMAND+Z undoes only part of a combine or outline
 
-Article ID: Q100109. Last reviewed: November 24, 2026.
+Article ID: Q100109. Last reviewed: December 10, 2026.
 
 Applies to: SVG to Slides Chrome extension, version 1.3.0 and later.
 
@@ -6819,7 +7161,7 @@ In version 1.2.0, which had no one-press undo, undoing an Edit Shape session alw
 - [Undo and redo](https://svgslid.es/docs/undo-redo.md)
 - [Multi-step changes and undo](https://svgslid.es/docs/undo-and-still-copy.md#undo)
 
-Source: https://svgslid.es/docs/kb/undo-takes-several-presses (SVG to Slides Documentation, Knowledge Base). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/kb/undo-takes-several-presses (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.
 
 
 ---
@@ -6899,7 +7241,7 @@ Source: https://svgslid.es/docs/kb/object-greyed-with-m (SVG to Slides Documenta
 
 # PRB: Mask image with shape shows a message and does not mask
 
-Article ID: Q100112. Last reviewed: November 24, 2026.
+Article ID: Q100112. Last reviewed: December 10, 2026.
 
 Applies to: SVG to Slides Chrome extension, version 1.3.0 and later.
 
@@ -6932,14 +7274,14 @@ Masking rotated images is not supported in version 1.3.0.
 - [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#text)
 - [Limits and known issues](https://svgslid.es/docs/limits.md#shape-tools)
 
-Source: https://svgslid.es/docs/kb/cannot-mask-image (SVG to Slides Documentation, Knowledge Base). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/kb/cannot-mask-image (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.
 
 
 ---
 
 # PRB: Outline text reports that it could not get the font
 
-Article ID: Q100113. Last reviewed: November 24, 2026.
+Article ID: Q100113. Last reviewed: December 10, 2026.
 
 Applies to: SVG to Slides Chrome extension, version 1.3.0 and later.
 
@@ -6969,14 +7311,14 @@ For some system fonts that cannot be downloaded, the extension outlines the text
 - [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#fonts)
 - [Permissions and data](https://svgslid.es/docs/permissions-privacy.md#network)
 
-Source: https://svgslid.es/docs/kb/outline-text-font (SVG to Slides Documentation, Knowledge Base). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/kb/outline-text-font (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.
 
 
 ---
 
 # PRB: A Web Uploader link stops working after 7 days
 
-Article ID: Q100114. Last reviewed: November 20, 2026.
+Article ID: Q100114. Last reviewed: December 10, 2026.
 
 Applies to: SVG to Slides Web Uploader.
 
@@ -7008,14 +7350,14 @@ This behaviour is by design.
 - [Web Uploader](https://svgslid.es/docs/web-uploader.md#keep)
 - [Permissions and data](https://svgslid.es/docs/permissions-privacy.md#web-uploader)
 
-Source: https://svgslid.es/docs/kb/web-uploader-link-expired (SVG to Slides Documentation, Knowledge Base). Last reviewed November 20, 2026.
+Source: https://svgslid.es/docs/kb/web-uploader-link-expired (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.
 
 
 ---
 
 # FIX: Inserted shapes landed away from the pointer in versions 1.0.0 and 1.0.1
 
-Article ID: Q100115. Last reviewed: November 20, 2026.
+Article ID: Q100115. Last reviewed: December 10, 2026.
 
 Applies to: SVG to Slides Chrome extension, versions 1.0.0 and 1.0.1.
 
@@ -7046,7 +7388,7 @@ Version 1.2.0 also corrects a related fault in which visiting another slide firs
 - [Version 1.2.0](https://svgslid.es/docs/release-notes/1-2-0.md)
 - [Inserting SVG files](https://svgslid.es/docs/insert-svg.md#size)
 
-Source: https://svgslid.es/docs/kb/shapes-land-away-from-pointer (SVG to Slides Documentation, Knowledge Base). Last reviewed November 20, 2026.
+Source: https://svgslid.es/docs/kb/shapes-land-away-from-pointer (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.
 
 
 ---
@@ -7088,7 +7430,7 @@ Source: https://svgslid.es/docs/kb/toolbar-does-not-appear (SVG to Slides Docume
 
 # HOWTO: Find which version of the extension is installed
 
-Article ID: Q100117. Last reviewed: November 24, 2026.
+Article ID: Q100117. Last reviewed: December 10, 2026.
 
 Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0.
 
@@ -7117,7 +7459,7 @@ Chrome installs new versions on its own, usually within a few hours of their rel
 - [Installing and updating](https://svgslid.es/docs/install.md#check-version)
 - [Version history](https://svgslid.es/docs/release-notes.md)
 
-Source: https://svgslid.es/docs/kb/which-version (SVG to Slides Documentation, Knowledge Base). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/kb/which-version (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.
 
 
 ---

@@ -25,8 +25,9 @@ _Free forever. Every feature, no daily cap, no account, no Pro tier._
 
 ## Which SVG features survive conversion
 - Paths, basic shapes, arcs, transforms and even-odd cut-outs convert everywhere.
-- Gradients and text convert on the web uploader, not in the extension or add-on.
-- Clip paths, masks, patterns, filters and transparency are dropped. Full results for 20 tested SVG features.
+- Gradients come through in the web uploader and, since version 1.4.0, in the Chrome extension, which also keeps transparency. The add-on fills a gradient with its first colour.
+- Text is outlined into shapes by the web uploader. The extension and the add-on don't convert it.
+- Masks, pattern fills and filters don't convert anywhere. Full results for 20 tested SVG features.
 
 ## Questions
 

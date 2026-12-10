@@ -7,7 +7,7 @@ Each article covers one symptom: what you see, why it happens, and what to do. A
 - Q100101: [PRB: An SVG placed in Google Slides becomes a flat image](https://svgslid.es/docs/kb/svg-becomes-a-flat-image.md)
 - Q100102: [FIX: A gradient arrives as one solid colour](https://svgslid.es/docs/kb/gradient-becomes-solid-colour.md)
 - Q100103: [PRB: Text in an SVG does not appear on the slide](https://svgslid.es/docs/kb/text-missing-after-insert.md)
-- Q100104: [PRB: A line icon inserts nothing](https://svgslid.es/docs/kb/line-icon-inserts-nothing.md)
+- Q100104: [FIX: A line icon inserts nothing](https://svgslid.es/docs/kb/line-icon-inserts-nothing.md)
 - Q100105: [PRB: Shapes arrive black](https://svgslid.es/docs/kb/colours-arrive-black.md)
 - Q100106: [INFO: The extension asks you to press COMMAND+V](https://svgslid.es/docs/kb/press-command-v-prompt.md)
 - Q100107: [PRB: Nothing is inserted when more than 25 files are dropped](https://svgslid.es/docs/kb/more-than-25-files.md)

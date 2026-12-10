@@ -34,8 +34,8 @@ _Free forever. Every feature, no daily cap, no account, no Pro tier._
 
 ## What each converter keeps
 - Every surface converts paths, basic shapes, arcs, transforms and even-odd cut-outs into native shapes.
-- Gradients and text come through on the web uploader only.
-- Clip paths, masks, patterns, filters and transparency don't come through on any surface. See the tested results for 20 SVG features.
+- Gradients come through on the web uploader and, since version 1.4.0, in the Chrome extension. Text comes through, outlined into shapes, on the web uploader only.
+- Clip paths and transparency come through in the Chrome extension only. Masks, pattern fills and filters don't come through on any surface. See the tested results for 20 SVG features.
 
 ## Questions
 

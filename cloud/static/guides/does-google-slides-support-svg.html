@@ -15,20 +15,27 @@
   <link rel="canonical" href="https://svgslid.es/guides/does-google-slides-support-svg">
   <link rel="alternate" type="text/markdown" href="/guides/does-google-slides-support-svg.md">
   <meta name="color-scheme" content="light only">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Does Google Slides Support SVG? What Happens to Your File</title>
   <meta name="description" content="Google Slides doesn&#x27;t keep SVGs as editable vectors. Here&#x27;s what happens to your file, and how to insert SVGs as native, recolorable shapes instead.">
   <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32.png">
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <meta property="og:site_name" content="SVG to Slides">
+  <meta property="og:locale" content="en_GB">
   <meta property="og:title" content="Does Google Slides Support SVG? What Happens to Your File">
   <meta property="og:description" content="Google Slides doesn&#x27;t keep SVGs as editable vectors. Here&#x27;s what happens to your file, and how to insert SVGs as native, recolorable shapes instead.">
   <meta property="og:image" content="https://svgslid.es/static/guides/img/does-google-slides-support-svg.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Does Google Slides Support SVG? What Happens to Your File">
   <meta property="og:url" content="https://svgslid.es/guides/does-google-slides-support-svg">
   <meta property="og:type" content="article">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Does Google Slides Support SVG? What Happens to Your File">
   <meta name="twitter:description" content="Google Slides doesn&#x27;t keep SVGs as editable vectors. Here&#x27;s what happens to your file, and how to insert SVGs as native, recolorable shapes instead.">
   <meta name="twitter:image" content="https://svgslid.es/static/guides/img/does-google-slides-support-svg.png">
+  <meta name="twitter:image:alt" content="Does Google Slides Support SVG? What Happens to Your File">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;700;800&display=swap" rel="stylesheet">
@@ -202,7 +209,7 @@ a{color:inherit}
   <div class="wrap"><hr class="rule"></div>
   <section class="wrap sec"><h2>Why Google Slides can't keep an SVG</h2><ul class="list"><li>Slides builds everything from its own shapes, text boxes and images. It has no SVG import, so an SVG can only arrive as an image.</li><li>An image is one object. You can't select its parts, recolour them, or edit their points.</li><li>Resizing an image resizes its pixels, so edges blur.</li><li>To stay editable, the SVG's paths have to become Slides' own shape format. That's the conversion SVG to Slides does.</li></ul></section>
   <div class="wrap"><hr class="rule"></div>
-  <section class="wrap sec"><h2>Which SVG features survive conversion</h2><ul class="list"><li>Paths, basic shapes, arcs, transforms and even-odd cut-outs convert everywhere.</li><li>Gradients and text convert on the web uploader, not in the extension or add-on.</li><li>Clip paths, masks, patterns, filters and transparency are dropped. <a href="/specs#compatibility">Full results for 20 tested SVG features</a>.</li></ul></section>
+  <section class="wrap sec"><h2>Which SVG features survive conversion</h2><ul class="list"><li>Paths, basic shapes, arcs, transforms and even-odd cut-outs convert everywhere.</li><li>Gradients come through in the web uploader and, since version 1.4.0, in the Chrome extension, which also keeps transparency. The add-on fills a gradient with its first colour.</li><li>Text is outlined into shapes by the web uploader. The extension and the add-on don't convert it.</li><li>Masks, pattern fills and filters don't convert anywhere. <a href="/specs#compatibility">Full results for 20 tested SVG features</a>.</li></ul></section>
   <div class="wrap"><hr class="rule"></div>
   <section class="wrap sec"><h2>Questions</h2><div class="faq"><details><summary>Can you import an SVG into Google Slides?</summary><p>Not as editable vector shapes. Install the SVG to Slides Chrome extension and drag the file onto a slide, or upload it at svgslid.es/convert. Both turn every path into a native Slides shape.</p></details><details><summary>Why does my SVG look blurry in Google Slides?</summary><p>It's been flattened into a raster image, so it pixelates when you resize it. Converted with SVG to Slides, it stays a vector and every edge stays sharp.</p></details><details><summary>What happens to gradients and complex curves?</summary><p>Solid fills and strokes convert cleanly. Arc commands are converted into smooth curves. Gradients come through in the online converter and, since version 1.4.0, in the Chrome extension. In the add-on they collapse to a single solid colour. Tested results are on the <a href="/specs#compatibility">specs page</a>.</p></details><details><summary>Do the converted shapes work in Google Drawings?</summary><p>Yes. The native shapes also work in Google Drawings.</p></details></div></section>
   <div class="wrap"><hr class="rule"></div>

@@ -424,12 +424,6 @@ LOTTIE_JS = """<script>
 })();
 </script>"""
 
-GUIDE_FAQ = [
-    ("Does Google Slides support SVG natively?", "Not as an editable format. Slides will accept a pasted or inserted SVG, but it rasterizes it into a flattened image on the way in, so you lose the ability to edit individual paths or recolor parts of it. svgslid.es converts it into Slides' native shape format instead, so it stays fully editable."),
-    ("What happens to gradients and complex curves?", "Solid fills and strokes convert cleanly. Gradients currently collapse to a solid approximate color, and arc commands (A/a) in paths are approximated as straight line segments. Re-exporting with more path segments avoids visibly angular curves."),
-    ("Is my file uploaded anywhere?", "Depends on the surface. The Chrome extension converts every file inside your browser, and nothing is uploaded. The web app and add-on send the file to our backend for conversion, which discards it immediately afterward."),
-    ("Is it free?", "Yes. " + C.FREE_LINE),
-]
 
 GUIDE_MD = """# SVG in Google Slides: vector vs. flattened PNG
 
@@ -756,7 +750,8 @@ def blog_index_html(css, head_icons):
     {cards}
   </section>"""
     ld = [{"@context": "https://schema.org", "@type": "Blog", "@id": C.SITE + "/blog#blog", "name": "SVG to Slides blog", "url": C.SITE + "/blog", "inLanguage": "en-GB", "publisher": org_ld(),
-           "blogPost": [{"@type": "BlogPosting", "headline": p["h1"], "url": f"{C.SITE}/blog/{p['slug']}", "datePublished": p["date"]} for p in B.POSTS]}]
+           "blogPost": [{"@type": "BlogPosting", "headline": plain(p["h1"]), "url": f"{C.SITE}/blog/{p['slug']}", "datePublished": p["date"]} for p in B.POSTS]},
+          crumbs_multi([("Blog", "/blog")])]
     return blog_shell("Blog: Google Slides Design and Product Marketing | SVG to Slides",
                       "Two lanes: graphics, type and layout in Google Slides, and Sheets, Slides, Forms and Gemini setups for product marketing in Google Workspace.",
                       "/blog", f"blog/img/{B.POSTS[0]['og']}", ld, body, css, head_icons, "blog", "/blog.md", og_type="website")
@@ -806,6 +801,114 @@ def sw_css():
             + '</style>')
 
 HAND_PAGES = {"index.html", "privacy.html", "terms.html", "support.html", "features.html"}
+MD_HAND = {"features.html", "privacy.html", "support.html", "terms.html"}
+# Search titles and descriptions for pages whose generated ones run past what Google shows (~60 / ~155 characters).
+SNIPPET_FIX = {
+    "/docs": ("SVG to Slides Docs: User's Guide, Reference, Release Notes", None),
+    "/docs/kb/edit-points-missing": ("Slides' Edit points offered for some inserted shapes only", None),
+    "/docs/kb/shapes-land-away-from-pointer": ("Shapes landed away from the pointer in 1.0.0 and 1.0.1", None),
+    "/guides/install-for-your-team": ("Install SVG to Slides for a Team or School | Google Admin", None),
+    "/guides/svg-to-google-slides-converter": ("SVG to Google Slides Converter: Free Online and Extension", None),
+    "/teachers": ("SVG to Slides for Teachers: Clipart and Shapes in Slides",
+                  "Recolour clipart to class colours, make shapes the menu lacks, put photos in any shape, and change a colour across a template in Google Slides. Free."),
+    "/whats-new": ("What's New in 1.4: Colour Picker and Gradients in Slides",
+                   "SVG to Slides 1.4 adds a colour picker with eyedropper, a gradient builder, replace a colour across a deck, live preview and adjustable image masks."),
+    "/docs/add-on": (None, "Insert SVG files into Google Slides with the SVG to Slides Workspace Add-on: pick files in a dialog, copy, and paste them as editable vector shapes."),
+    "/docs/edit-points-and-polylines": (None, "Why Slides' own Edit points works on some inserted SVG shapes: straight-line shapes land as polylines; curved shapes need SVG to Slides' Edit Shape."),
+    "/docs/keyboard-shortcuts": (None, "Every SVG to Slides keyboard shortcut on Mac and Windows: toolbar, Layers, pen, align, combine, mask, outline, stroke and the Edit Shape editor."),
+    "/docs/limits": (None, "Known limits of SVG to Slides in one list: files per drop, text, masks, combine and outline, colour and gradients, rotated masks, undo, 7-day links."),
+    "/docs/permissions-privacy": (None, "What the SVG to Slides extension, Web Uploader and add-on can access: Chrome permissions by version, what's stored locally, and what's sent."),
+    "/docs/release-notes": (None, "SVG to Slides version history: what each Chrome extension release added, package sizes, permissions by version, and features from 1.0 to 1.4."),
+    "/docs/snapping": (None, "Snapping in the SVG to Slides editor: snap points to other points, slide edges and centre, whole pixels, or a grid of any size in Google Slides."),
+    "/guides/layers-panel-google-slides": (None, "Google Slides has no layers panel. SVG to Slides adds one: list every object, select inside groups, restack, rename and hide. Free Chrome extension."),
+    "/vector-editor": (None, "Edit points and curves, draw with a pen, combine shapes, mask images, outline text, manage layers and replace colours, all inside Google Slides. Free."),
+}
+ROBOTS_META = '<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">'
+_IMG_SIZE = {}
+
+def _img_size(url):
+    if url not in _IMG_SIZE:
+        size = None
+        if url.startswith(C.SITE + "/static/"):
+            f = STATIC / url[len(C.SITE + "/static/"):]
+            if f.is_file() and f.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"):
+                try:
+                    size = Image.open(f).size
+                except Exception:
+                    size = None
+        _IMG_SIZE[url] = size
+    return _IMG_SIZE[url]
+
+def _trim_desc(d, limit=158):
+    """Cut a long description at the last full sentence that fits; leave it if none does."""
+    if len(d) <= 160:
+        return d
+    cut = max(d.rfind(". ", 0, limit), d.rfind("? ", 0, limit))
+    return d[:cut + 1] if cut > 70 else d
+
+def seo_polish(text):
+    """Search and social tags every indexable page should carry. Adds what's missing; never removes."""
+    head_end = text.find("</head>")
+    if head_end < 0:
+        return text
+    head, rest = text[:head_end], text[head_end:]
+    noindex = re.search(r'<meta name="robots" content="[^"]*noindex', head)
+    if not noindex and 'name="robots"' not in head:
+        head = head.replace('  <meta name="viewport"', f"  {ROBOTS_META}\n  <meta name=\"viewport\"", 1)
+    canon = re.search(r'<link rel="canonical" href="([^"]*)">', head)
+    fix_t, fix_d = SNIPPET_FIX.get(canon.group(1)[len(C.SITE):] if canon else "", (None, None))
+    if fix_d:
+        for attr, prop in (("name", "description"), ("property", "og:description"), ("name", "twitter:description")):
+            head = re.sub(rf'<meta {attr}="{prop}" content="[^"]*">', f'<meta {attr}="{prop}" content="{html.escape(fix_d, quote=True)}">', head)
+    m = re.search(r"<title>(.*?)</title>", head, re.S)
+    if m:
+        t = fix_t or html.unescape(m.group(1))
+        for suf in (" | SVG to Slides Docs", " | SVG to Slides", " — svgslid.es", " | svgslid.es"):
+            if len(t) > 60 and t.endswith(suf):
+                t = t[: -len(suf)]
+        head = head[:m.start()] + f"<title>{html.escape(t, quote=False)}</title>" + head[m.end():]
+    for attr, prop in (("name", "description"), ("property", "og:description"), ("name", "twitter:description")):
+        head = re.sub(rf'<meta {attr}="{prop}" content="([^"]*)">',
+                      lambda mm: f'<meta {attr}="{prop}" content="{html.escape(_trim_desc(html.unescape(mm.group(1))), quote=True)}">', head)
+    og = re.search(r'  <meta property="og:[a-z]', head)
+    if og and "og:site_name" not in head:
+        head = head[:og.start()] + '  <meta property="og:site_name" content="SVG to Slides">\n  <meta property="og:locale" content="en_GB">\n' + head[og.start():]
+    ot = re.search(r'<meta property="og:title" content="([^"]*)">', head)
+    alt = ot.group(1) if ot else ""
+    img = re.search(r'(  <meta property="og:image" content="([^"]*)">\n)', head)
+    if img and alt:
+        add = ""
+        size = _img_size(html.unescape(img.group(2)))
+        if size and "og:image:width" not in head:
+            add += f'  <meta property="og:image:width" content="{size[0]}">\n  <meta property="og:image:height" content="{size[1]}">\n'
+        if "og:image:alt" not in head:
+            add += f'  <meta property="og:image:alt" content="{alt}">\n'
+        head = head.replace(img.group(1), img.group(1) + add, 1)
+    tw = re.search(r'(  <meta name="twitter:image" content="[^"]*">\n)', head)
+    if tw and alt and "twitter:image:alt" not in head:
+        head = head.replace(tw.group(1), tw.group(1) + f'  <meta name="twitter:image:alt" content="{alt}">\n', 1)
+    return head + rest
+
+def html_to_md(doc, title, path):
+    """Markdown twin of a hand-built page: the <main> content as plain Markdown."""
+    m = re.search(r"<main[^>]*>(.*?)</main>", doc, re.S)
+    b = m.group(1) if m else ""
+    b = re.sub(r"<(script|style|svg|nav|button|form)[^>]*>.*?</\1>", "", b, flags=re.S)
+    b = re.sub(r'<a [^>]*?href="([^"]+)"[^>]*>(.*?)</a>', lambda mm: f"{mm.group(2)} ({mm.group(1) if mm.group(1).startswith(('http', 'mailto')) else C.SITE + (path if mm.group(1).startswith('#') else '') + mm.group(1)})", b, flags=re.S)
+    for n in (1, 2, 3, 4):
+        b = re.sub(rf"<h{n}[^>]*>(.*?)</h{n}>", lambda mm, n=n: "\n" + "#" * n + " " + mm.group(1) + "\n", b, flags=re.S)
+    b = re.sub(r"<li[^>]*>", "\n- ", b)
+    b = re.sub(r"</(p|div|section|ul|ol|li|tr)>", "\n", b)
+    b = re.sub(r"<tr[^>]*>(.*?)</tr>", lambda mm: "| " + " | ".join(re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", mm.group(1), re.S)) + " |", b, flags=re.S)
+    b = re.sub(r"</?(b|strong)>", "**", b)
+    b = re.sub(r"</?(i|em)>", "*", b)
+    b = re.sub(r"<[^>]+>", "", b)
+    b = html.unescape(b)
+    b = "\n".join(l.strip() for l in b.split("\n"))
+    b = re.sub(r"\n{3,}", "\n\n", b).strip()
+    if not b.startswith("# "):
+        b = f"# {title}\n\n" + b
+    return b + f"\n\nSource: {C.SITE}{path}\n"
 
 def sitewide_polish(text):
     text = DARK_RE.sub("", text)
@@ -841,7 +944,7 @@ def polish_all():
     idx.write_text(re.sub(r"<!-- latest:start -->.*?<!-- latest:end -->", lambda m: latest_block(), t, flags=re.S))
     for f in list(STATIC.glob("*.html")) + list((STATIC / "blog").glob("*.html")) + list((STATIC / "guides").glob("*.html")) + list((STATIC / "_lobby").glob("*.html")) + list((STATIC / "docs").rglob("*.html")):
         t = f.read_text()
-        n = sitewide_polish(t)
+        n = seo_polish(sitewide_polish(t))
         if f.parent == STATIC and f.name in HAND_PAGES:
             n = with_footer(n)
             if f.name == "index.html":  # hand-built nav -> shared nav
@@ -932,7 +1035,15 @@ def main():
         doc = f.read_text()
         doc = set_analytics(doc)
         doc = set_meta(doc, meta["path"], meta.get("title"), meta.get("desc"), meta.get("noindex", False),
-                       "/index.md" if fname == "index.html" else None)
+                       "/index.md" if fname == "index.html" else (f"/{fname[:-5]}.md" if fname in MD_HAND else None))
+        if fname in MD_HAND:
+            pname = plain(meta.get("title") or fname).split(" | ")[0].split(" — ")[0]
+            if "application/ld+json" not in doc:
+                doc = set_ld(doc, [{"@context": "https://schema.org", "@type": "WebPage", "name": pname, "url": C.SITE + meta["path"],
+                                    "description": plain(meta.get("desc") or ""), "inLanguage": "en-GB",
+                                    "isPartOf": {"@type": "WebSite", "name": "SVG to Slides", "url": C.SITE + "/"}, "publisher": org_ld()},
+                                   crumbs_multi([(pname, meta["path"])])])
+            (MD / f"{fname[:-5]}.md").write_text(html_to_md(doc, pname, meta["path"]))
         if fname == "index.html":
             doc = set_home_faq(doc)
             doc = set_ld(doc, [software_ld(), org_ld(full=True),
@@ -986,7 +1097,8 @@ def main():
     robots = ["# svgslid.es: all public pages are open to search engines and AI agents.",
               f"# Documentation: {C.SITE}/docs",
               f"# Plain-text index for agents: {C.SITE}/llms.txt (every page also answers at <url>.md)",
-              "User-agent: *", "Allow: /",
+              f"# Full text of every guide, doc and post: {C.SITE}/llms-full.txt",
+              "User-agent: *", "Content-Signal: search=yes, ai-input=yes", "Allow: /",
               "Disallow: /cleanup", "Disallow: /insert-svg-clip", "Disallow: /insert-svg-clip-at", "Disallow: /static/_lobby/", "Disallow: /static/_icons/", ""]
     for b in bots:
         robots += [f"User-agent: {b}", "Allow: /", ""]
@@ -1014,6 +1126,16 @@ def main():
         f"Product documentation (user's guide, shortcut and command reference, Knowledge Base, release notes): {C.SITE}/docs.md", "",
         f"- Install (Chrome Web Store): {C.CWS}",
         f"- Web uploader, no install: {C.SITE}/convert", "",
+        "## Key facts",
+        f"- Current Chrome extension version: {PR.VERSION} (released {PR.RELEASED}). Download {PR.DOWNLOAD_SIZE}, {PR.INSTALLED_SIZE} installed.",
+        f"- Price: {C.FREE_LINE}",
+        f"- Chrome permissions: {PR.PERMISSIONS} No Google account permission; the extension never calls a Google API.",
+        "- Ways in: Chrome extension (drag .svg files onto a slide, up to 25 per drop, or paste SVG code); web uploader at svgslid.es/convert (one Google Slides file in Drive, one slide per SVG, links deleted after 7 days); Workspace add-on \"SVG ➔ Slides\" (dialog, then Cmd/Ctrl+V); Figma plugin (up to 48 layers to the clipboard); free icon library at svgslid.es/icons.",
+        "- Where conversion runs: extension, in the browser (nothing uploaded); web uploader and add-on, on the svgslid.es server (files not kept after the request).",
+        "- Converts: paths, basic shapes, arcs, transforms, even-odd holes everywhere; gradients in the extension (since 1.4.0) and web uploader; transparency and clip paths in the extension only; text outlined by the web uploader only. Masks, pattern fills and filters do not convert. Tested on 20 files: " + C.SITE + "/specs.md",
+        "- Editing tools (extension): Edit Shape (points and curves on any shape), pen, union/subtract/intersect/exclude, image masks with any shape, outline text and strokes, layers panel, align and distribute, colour panel with eyedropper and gradients, Replace a colour, command palette. Google Slides' own Edit points works on polylines only.",
+        "- What Google Slides lacks on its own: SVG import, a layers panel, merge/boolean shape commands, text-to-shapes, point editing on curved shapes.",
+        f"- Maker: Joe Gelman. Contact and support: {C.SITE}/support. Source: {C.GITHUB}", "",
         "## Docs",
         f"- [Overview]({C.SITE}/index.md): what it does, how it works, limits",
         f"- [Vector editor]({C.SITE}/vector-editor.md): every editing tool on one page: points, pen, combine, mask, outline, colour, layers",
@@ -1027,16 +1149,32 @@ def main():
     llms += ICONS_LLMS + ["## Product documentation"]
     llms += [f"- [{t}]({C.SITE}{u}.md): {d}" for u, t, d, _m in docs_listing]
     llms += ["", "## Common questions",
-             "Short answers from the blog, each linked to the post that explains it."]
-    llms += [f"- {plain(q)} {plain(a)} ({C.SITE}/blog/{p['slug']}#faq)" for p in B.POSTS for q, a in p.get("faq", [])]
+             "Short answers, each linked to the page that explains it."]
+    seen_q = set()
+    def _qa(q, a, url):
+        k = re.sub(r"[^a-z]", "", plain(q).lower())
+        if k in seen_q:
+            return []
+        seen_q.add(k)
+        return [f"- {plain(q)} {plain(a)} ({url})"]
+    for q, a in C.HOME_FAQ:
+        llms += _qa(q, a, C.SITE + "/")
+    for p in C.PAGES:
+        for q, a in p.get("faq", []):
+            llms += _qa(q, a, f"{C.SITE}/guides/{p['slug']}")
+    for p in B.POSTS:
+        for q, a in p.get("faq", []):
+            llms += _qa(q, a, f"{C.SITE}/blog/{p['slug']}#faq")
     llms += ["",
              "## Blog"] + [f"- [{plain(p['h1'])}]({C.SITE}/blog/{p['slug']}.md): {plain(p['dek'])}" for p in B.POSTS] + ["",
              "## Optional",
              f"- [Specs: product facts and tested SVG compatibility]({C.SITE}/specs.md)",
              f"- [What's new: release notes]({C.SITE}/whats-new.md)",
              f"- [About]({C.SITE}/about.md)",
-             f"- [Privacy policy]({C.SITE}/privacy): per-surface data handling",
-             f"- [Support]({C.SITE}/support)",
+             f"- [Features]({C.SITE}/features.md): every feature on one page",
+             f"- [Privacy policy]({C.SITE}/privacy.md): per-surface data handling",
+             f"- [Support]({C.SITE}/support.md): contact and common fixes",
+             f"- [Terms]({C.SITE}/terms.md)",
              f"- [Full text of all docs]({C.SITE}/llms-full.txt)", ""]
     (STATIC / "llms.txt").write_text("\n".join(llms))
 
@@ -1082,6 +1220,7 @@ def main():
     full += [(MD / "guides" / f"{p['slug']}.md").read_text() for p in C.PAGES]
     full += [(MD / "blog" / f"{p['slug']}.md").read_text() for p in B.POSTS]
     full += [(MD / "vector-editor.md").read_text(), (MD / "teachers.md").read_text(), (MD / "figma-plugin.md").read_text(), (MD / "whats-new.md").read_text(), (MD / "about.md").read_text()]
+    full += [(MD / n).read_text() for n in ("specs.md", "google-slides-addon.md", "features.md", "privacy.md", "support.md", "terms.md") if (MD / n).exists()]
     full += [m for _u, _t, _d, m in docs_listing[1:]]
     full += ["# Free icons for Google Slides\n\n" + "\n".join(ICONS_LLMS[1:])]
     (STATIC / "llms-full.txt").write_text("\n\n---\n\n".join(full))

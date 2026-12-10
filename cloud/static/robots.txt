@@ -1,7 +1,9 @@
 # svgslid.es: all public pages are open to search engines and AI agents.
 # Documentation: https://svgslid.es/docs
 # Plain-text index for agents: https://svgslid.es/llms.txt (every page also answers at <url>.md)
+# Full text of every guide, doc and post: https://svgslid.es/llms-full.txt
 User-agent: *
+Content-Signal: search=yes, ai-input=yes
 Allow: /
 Disallow: /cleanup
 Disallow: /insert-svg-clip

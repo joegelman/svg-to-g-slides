@@ -1,6 +1,6 @@
 # PRB: An SVG placed in Google Slides becomes a flat image
 
-Article ID: Q100101. Last reviewed: November 24, 2026.
+Article ID: Q100101. Last reviewed: December 10, 2026.
 
 Applies to: Google Slides; SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on for Google Slides.
 
@@ -44,4 +44,4 @@ There are two manual routes that need no extension: convert the SVG to EMF, open
 - [Guide: Does Google Slides support SVG?](https://svgslid.es/guides/does-google-slides-support-svg)
 - [Guide: SVG vs PNG in Google Slides](https://svgslid.es/guides/svg-vs-png-google-slides)
 
-Source: https://svgslid.es/docs/kb/svg-becomes-a-flat-image (SVG to Slides Documentation, Knowledge Base). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/kb/svg-becomes-a-flat-image (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.

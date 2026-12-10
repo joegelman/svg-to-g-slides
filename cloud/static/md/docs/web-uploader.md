@@ -32,11 +32,13 @@ The copy belongs to your account and does not expire.
 | Where the result goes | A new file, one slide per SVG | The slide you have open |
 | Gradients | Kept as gradients | Kept as gradients since version 1.4.0. First colour only before that |
 | SVG text | Outlined into shapes. Not editable as text. | Not converted |
-| Line icons that set the stroke on the whole SVG | Converted. Strokes become filled outline shapes. | Not converted |
+| Line icons that set the stroke on the whole SVG | Converted. Strokes become filled outline shapes. | Converted since version 1.3.1. Strokes become filled outline shapes. |
+| Transparency | Lost | Kept since version 1.4.0 |
+| Clip paths that crop a shape | Ignored. The full shape shows. | Cropped since version 1.3.1 |
 | Where conversion runs | On the svgslid.es server | In your browser |
 | Batch size | A batch | Up to 25 files per drop |
 
-Clip paths, masks, patterns, filters and transparency do not come through on either. See [SVG feature support](https://svgslid.es/docs/svg-compatibility.md).
+Masks, pattern fills and filters do not come through on either. See [SVG feature support](https://svgslid.es/docs/svg-compatibility.md).
 
 ## What happens to your files
 
@@ -50,4 +52,4 @@ Uploaded SVG files are held only while the request runs and are deleted when it 
 - [PRB: A Web Uploader link stops working after 7 days](https://svgslid.es/docs/kb/web-uploader-link-expired.md)
 - [Guide: SVG to Google Slides converter](https://svgslid.es/guides/svg-to-google-slides-converter)
 
-Source: https://svgslid.es/docs/web-uploader (SVG to Slides Documentation, Web Uploader and Add-on). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/web-uploader (SVG to Slides Documentation, Web Uploader and Add-on). Last reviewed December 10, 2026.

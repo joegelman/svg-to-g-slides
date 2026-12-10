@@ -1,6 +1,6 @@
 # PRB: A Web Uploader link stops working after 7 days
 
-Article ID: Q100114. Last reviewed: November 20, 2026.
+Article ID: Q100114. Last reviewed: December 10, 2026.
 
 Applies to: SVG to Slides Web Uploader.
 
@@ -32,4 +32,4 @@ This behaviour is by design.
 - [Web Uploader](https://svgslid.es/docs/web-uploader.md#keep)
 - [Permissions and data](https://svgslid.es/docs/permissions-privacy.md#web-uploader)
 
-Source: https://svgslid.es/docs/kb/web-uploader-link-expired (SVG to Slides Documentation, Knowledge Base). Last reviewed November 20, 2026.
+Source: https://svgslid.es/docs/kb/web-uploader-link-expired (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.

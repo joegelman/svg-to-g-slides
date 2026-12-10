@@ -18,7 +18,7 @@ def kb(num, slug, prefix, title, desc, applies, q, a, body, see, keys):
     return dict(slug="kb/" + slug, book="kb", kind="Article", nav=f"{prefix}: {title}",
                 title=f"{prefix}: {title}", desc=desc, applies=applies, summary=a,
                 kb=dict(id=f"Q{num}", q=q, a=a), body=body, see=see, keys=keys, howto=prefix == "HOWTO",
-                head=f"{title} | SVG to Slides")
+                head=f"{title} | SVG to Slides" if len(title) <= 43 else title)
 
 
 ARTICLES = [
@@ -120,11 +120,11 @@ This is a known limit of the extension and the add-on.
        ["svg-compatibility#not-converted", "web-uploader", "outline-stroke-text"],
        ["text missing", "SVG text", "fonts in SVG"]),
 
-    kb(100104, "line-icon-inserts-nothing", "PRB", "A line icon inserts nothing",
-       "Stroke-based SVG icons in the Lucide and Feather style insert nothing into Google Slides with the SVG to Slides extension. Cause and resolution.",
-       [AALL, AADD],
+    kb(100104, "line-icon-inserts-nothing", "FIX", "A line icon inserts nothing",
+       "Stroke-based SVG icons in the Lucide and Feather style inserted nothing into Google Slides with SVG to Slides extension versions before 1.3.1. Fixed in version 1.3.1.",
+       ["SVG to Slides Chrome extension, versions 1.0.0 through 1.3.0", AADD],
        "Why does my line icon SVG insert nothing in Google Slides?",
-       "Icons that set their stroke once on the root svg element, or use stroke=\"currentColor\", are not converted by the extension. Convert them with the Web Uploader, or outline the strokes in your design tool before exporting.",
+       "Extension versions before 1.3.1 did not convert icons that set their stroke once on the root svg element, often as stroke=\"currentColor\". Update the extension to 1.3.1 or later, which turns those strokes into filled outline shapes, or convert the icons with the Web Uploader.",
        """
 ## Symptoms {#symptoms}
 
@@ -132,29 +132,30 @@ You drop a line icon and click to place it. Nothing lands on the slide. Icon set
 
 ## Cause {#cause}
 
-These icons do not put a stroke on each path. They set it once on the root `<svg>` element, often as `stroke="currentColor"`. The extension's converter does not pick up a stroke set there, and it does not resolve `currentColor`, so it finds nothing to draw.
+These icons do not put a stroke on each path. They set it once on the root `<svg>` element, often as `stroke="currentColor"`. Extension versions before 1.3.1 did not pick up a stroke set there and did not resolve `currentColor`, so they found nothing to draw.
 
-Strokes written on the elements themselves, with a stated colour, do convert. They land as filled outline shapes.
+Strokes written on the elements themselves, with a stated colour, always converted. They land as filled outline shapes.
 
 ## Resolution {#resolution}
 
-Use either method.
+Use any of these methods.
 
+- Update the extension to version 1.3.1 or later. Chrome does this on its own. To check, see [[kb/which-version]]. Then insert the icon again: its strokes land as filled outline shapes.
 - Convert the icons with the [[web-uploader]]. It converts strokes set on the whole SVG into filled outline shapes. A `currentColor` stroke comes out black, and you can recolour it in Slides.
 - In your design tool, outline the strokes, then export again.
 
 ## Status {#status}
 
-This is a known limit of the extension and the add-on. Test files 04 and 17 on the [Specs page](/specs#compatibility) cover it.
+Fixed in version 1.3.1 of the Chrome extension. The add-on runs the earlier converter; if an icon inserts nothing there, use the extension or the Web Uploader. Test files 04 and 17 on the [Specs page](/specs#compatibility) cover it.
 """,
        ["svg-compatibility", "web-uploader", "how-conversion-works#stages", ("Guide: SVG logos and icons in Slides themes", "/guides/svg-logos-icons-google-slides")],
        ["line icon", "stroke icons", "Lucide", "Feather", "currentColor", "nothing is inserted"]),
 
     kb(100105, "colours-arrive-black", "PRB", "Shapes arrive black",
-       "SVG shapes arrive black in Google Slides when their colours come from CSS classes, hsl() values or pattern fills. Causes and how to export so colours convert.",
+       "SVG shapes arrive black in Google Slides when their colours come from pattern fills, or from CSS classes and hsl() values in the Web Uploader. Causes and how to export so colours convert.",
        [AALL, AADD, AWEB],
        "Why are my SVG shapes black after inserting them into Google Slides?",
-       "Colours set by CSS classes in a style block, colours written as hsl(), and pattern fills are not read by the converter, so those shapes arrive black. Export with colours written on each element, or recolour the shapes in Slides.",
+       "Pattern fills arrive black in every product. Colours set by CSS classes in a style block, or written as hsl(), arrive black in the Web Uploader and in extension versions before 1.3.1; extension 1.3.1 and later read them. Export with colours written on each element, or recolour the shapes in Slides.",
        """
 ## Symptoms {#symptoms}
 
@@ -162,11 +163,11 @@ The shapes land with the right outlines but filled black.
 
 ## Cause {#cause}
 
-| In the SVG | Result |
-|---|---|
-| Colours set by CSS classes in a `<style>` block, as some Illustrator exports write them | Shapes kept, colours black. |
-| Colours written as `hsl()` | Black. `rgb()`, named colours and short hex values are exact. |
-| A pattern fill | Shape kept, filled black. |
+| In the SVG | Chrome extension 1.3.1 and later | Web Uploader, and extension versions before 1.3.1 |
+|---|---|---|
+| Colours set by CSS classes in a `<style>` block, as some Illustrator exports write them | Colours kept. | Shapes kept, colours black. |
+| Colours written as `hsl()` | Exact. | Black. `rgb()`, named colours and short hex values are exact. |
+| A pattern fill | Shape kept, filled black. | Shape kept, filled black. |
 
 ## Resolution {#resolution}
 
@@ -175,7 +176,7 @@ The shapes land with the right outlines but filled black.
 
 ## Status {#status}
 
-This is a known limit in all three products.
+Pattern fills are a known limit in all three products. Colours from CSS classes and `hsl()` were fixed in version 1.3.1 of the Chrome extension.
 """,
        ["svg-compatibility#partly", "quick-start#next", ("Guide: Recolor SVGs in Google Slides", "/guides/recolor-svg-in-google-slides")],
        ["black shapes", "CSS classes", "Illustrator export", "hsl()", "pattern fill"]),

@@ -37,7 +37,7 @@ SVG to Slides is free. There is no account, no daily cap and no paid tier. The e
 
 ## What does not convert
 
-Some SVG features have no Slides equivalent or are not handled yet. Clip paths, masks, pattern fills, filters and transparency are examples. The tested list is in [SVG feature support](https://svgslid.es/docs/svg-compatibility.md).
+Some SVG features have no Slides equivalent or are not handled yet. Masks, pattern fills and filters do not convert in any product, and text converts only in the Web Uploader, as outlines. The Web Uploader and the add-on also drop transparency. The tested list is in [SVG feature support](https://svgslid.es/docs/svg-compatibility.md).
 
 ## See also
 
@@ -47,4 +47,4 @@ Some SVG features have no Slides equivalent or are not handled yet. Clip paths, 
 - [Specs: product facts](https://svgslid.es/specs#facts)
 - [Guide: Does Google Slides support SVG?](https://svgslid.es/guides/does-google-slides-support-svg)
 
-Source: https://svgslid.es/docs/overview (SVG to Slides Documentation, Getting Started). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/overview (SVG to Slides Documentation, Getting Started). Last reviewed December 10, 2026.

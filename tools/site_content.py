@@ -129,8 +129,9 @@ PAGES = [
             ]),
             ("Which SVG features survive conversion", [
                 "Paths, basic shapes, arcs, transforms and even-odd cut-outs convert everywhere.",
-                "Gradients and text convert on the web uploader, not in the extension or add-on.",
-                "Clip paths, masks, patterns, filters and transparency are dropped. <a href=\"/specs#compatibility\">Full results for 20 tested SVG features</a>.",
+                "Gradients come through in the web uploader and, since version 1.4.0, in the Chrome extension, which also keeps transparency. The add-on fills a gradient with its first colour.",
+                "Text is outlined into shapes by the web uploader. The extension and the add-on don't convert it.",
+                "Masks, pattern fills and filters don't convert anywhere. <a href=\"/specs#compatibility\">Full results for 20 tested SVG features</a>.",
             ]),
         ],
         "faq": [
@@ -175,8 +176,8 @@ PAGES = [
         "sections": [
             ("What each converter keeps", [
                 "Every surface converts paths, basic shapes, arcs, transforms and even-odd cut-outs into native shapes.",
-                "Gradients and text come through on the web uploader only.",
-                "Clip paths, masks, patterns, filters and transparency don't come through on any surface. <a href=\"/specs#compatibility\">See the tested results for 20 SVG features</a>.",
+                "Gradients come through on the web uploader and, since version 1.4.0, in the Chrome extension. Text comes through, outlined into shapes, on the web uploader only.",
+                "Clip paths and transparency come through in the Chrome extension only. Masks, pattern fills and filters don't come through on any surface. <a href=\"/specs#compatibility\">See the tested results for 20 SVG features</a>.",
             ]),
         ],
         "faq": [
