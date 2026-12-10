@@ -3,8 +3,8 @@
 // One toolbar, two modes. The Shape tools rail (shape-tools.js) and the
 // Edit Shape rail (svg-editor.js) are built from these parts so they share
 // a spot, a size, a grid and the same buttons in the same places: a two-
-// column rail (like Illustrator's tool panel) in Slides' own GM3 colours,
-// with flyouts for the groups of commands and a colour popover.
+// column rail (like Illustrator's tool panel) in Slides' own GM3 colors,
+// with flyouts for the groups of commands and a color popover.
 //
 // Everything is built with DOM calls (Slides enforces Trusted Types).
 
@@ -36,7 +36,7 @@ const RK = (() => {
 
   // ── Icons: 20px grid. Undo/redo/plus/minus are Slides' own glyphs. ──────
   const RING = (d, w = '1.5') => [d, { fill: 'none', stroke: 'currentColor', 'stroke-width': w }];
-  const BAR = '__bar__'; // a colour bar under the glyph (fill / stroke buttons)
+  const BAR = '__bar__'; // a color bar under the glyph (fill / stroke buttons)
   const P = {
     select: [['M5.5 2.5v13.3l3.4-3.2 2.3 5 1.9-.9-2.3-4.9h4.6Z']],
     maskAdjust: [RING('M10 3.25a6.75 6.75 0 1 1 0 13.5 6.75 6.75 0 0 1 0-13.5Z'), ['M10 5.2 12.1 7.6H10.75V9.25H12.4V7.9L14.8 10 12.4 12.1V10.75H10.75V12.4H12.1L10 14.8 7.9 12.4H9.25V10.75H7.6V12.1L5.2 10 7.6 7.9V9.25H9.25V7.6H7.9Z']],
@@ -123,7 +123,7 @@ const RK = (() => {
         { act: 'front', tip: 'Bring to front' }, { act: 'forward', tip: 'Bring forward' },
         { act: 'backward', tip: 'Send backward' }, { act: 'back', tip: 'Send to back' }] },
       { act: 'align', tip: 'Align and distribute', fly: [
-        { act: 'alignLeft', tip: 'Align left' }, { act: 'alignHCenter', tip: 'Align centres horizontally' }, { act: 'alignRight', tip: 'Align right' },
+        { act: 'alignLeft', tip: 'Align left' }, { act: 'alignHCenter', tip: 'Align centers horizontally' }, { act: 'alignRight', tip: 'Align right' },
         { sep: true },
         { act: 'alignTop', tip: 'Align top' }, { act: 'alignVMiddle', tip: 'Align middles vertically' }, { act: 'alignBottom', tip: 'Align bottom' },
         { sep: true },
@@ -135,10 +135,10 @@ const RK = (() => {
       { act: 'mask', tip: 'Mask image with shape (the shape on top cuts out the picture under it)' }] },
     { id: 'outline', fold: { act: 'outline', tip: 'Outline' }, items: [{ act: 'outlineStroke', tip: 'Outline stroke' }, { act: 'outlineText', tip: 'Outline text' }] },
     { id: 'paint', items: [
-      { act: 'fill', tip: 'Fill colour', key: L('fillColor') }, { act: 'stroke', icon: 'strokeColor', tip: 'Stroke colour', key: L('strokeColor') },
+      { act: 'fill', tip: 'Fill color', key: L('fillColor') }, { act: 'stroke', icon: 'strokeColor', tip: 'Stroke color', key: L('strokeColor') },
       { act: 'weight', field: true, icon: 'weight', unit: 'px', tip: 'Stroke weight (0 = none) · ⌥-drag to scrub', key: L('strokeThinner') + ' ' + L('strokeThicker') },
       { act: 'strokeAlign', icon: 'strokeCenter', tip: 'Stroke position', key: '', fly: [
-        { act: 'strokeCenter', tip: 'Centre stroke' }, { act: 'strokeInside', tip: 'Inside stroke' }, { act: 'strokeOutside', tip: 'Outside stroke' }] },
+        { act: 'strokeCenter', tip: 'Center stroke' }, { act: 'strokeInside', tip: 'Inside stroke' }, { act: 'strokeOutside', tip: 'Outside stroke' }] },
       { act: 'strokeToggle', tip: 'Stroke on / off' }] },
   ];
   const FOLD_ORDER = ['combine', 'outline'];
@@ -227,7 +227,7 @@ const RK = (() => {
     .pop .chip.cur { background: ${GM.selected}; border-color: ${GM.selected}; color: #1f1f1f; }
     .pop .wts { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 8px; }`;
 
-  // Slides' standard palette (same order as its colour menus).
+  // Slides' standard palette (same order as its color menus).
   const PALETTE = [
     '#000000', '#434343', '#666666', '#999999', '#b7b7b7', '#cccccc', '#d9d9d9', '#efefef', '#f3f3f3', '#ffffff',
     '#980000', '#ff0000', '#ff9900', '#ffff00', '#00ff00', '#00ffff', '#4a86e8', '#0000ff', '#9900ff', '#ff00ff',
@@ -567,7 +567,7 @@ const RK = (() => {
     return { close };
   }
 
-  // ── Colour popover ─────────────────────────────────────────────────────
+  // ── Color popover ─────────────────────────────────────────────────────
   // opts: { title, key, value (hex or null for none), noneLabel, doc (hex[]),
   //         weights (px[] ) , weight (px) }. onPick({ color } | { none } |
   //         { weight }). Returns { el, close }.
@@ -596,7 +596,7 @@ const RK = (() => {
     doc.forEach((c) => grid.append(sw(c)));
     for (let i = doc.length; i < 9; i++) grid.append(el('div'));
     PALETTE.forEach((c) => grid.append(sw(c)));
-    const hex = el('input', { type: 'text', value: opts.value || '', placeholder: '#RRGGBB', 'aria-label': 'Hex colour', maxlength: '7', spellcheck: 'false' });
+    const hex = el('input', { type: 'text', value: opts.value || '', placeholder: '#RRGGBB', 'aria-label': 'Hex color', maxlength: '7', spellcheck: 'false' });
     hex.addEventListener('keydown', (e) => {
       e.stopPropagation();
       if (e.key === 'Enter') {
@@ -632,16 +632,16 @@ const RK = (() => {
   }
 
   // ── Paint panel ────────────────────────────────────────────────────────
-  // The fill / stroke / text colour panel shared by the Shape tools rail and
+  // The fill / stroke / text color panel shared by the Shape tools rail and
   // Edit Shape. Laid out like Figma's: a saturation-and-brightness square,
   // hue and opacity sliders with an eyedropper beside them, a hex field and
-  // an opacity field, then the colours already on the slide and recent ones.
+  // an opacity field, then the colors already on the slide and recent ones.
   // Fills add Linear and Radial: a stop bar (click adds, drag moves, drag
   // away or Delete removes), angle, where a radial starts, Reverse.
   // opts: { which, title, modes [[mode, label]], state { mode, hex, alpha,
-  //   stops, angle, centre }, slide [hex], recent [hex], anchor (rect),
+  //   stops, angle, center }, slide [hex], recent [hex], anchor (rect),
   //   live (call onChange as things move), replace (nothing selected: pick a
-  //   colour on the slide, then what it becomes; { deck } offers the whole
+  //   color on the slide, then what it becomes; { deck } offers the whole
   //   presentation), onChange(st), onDone(keep, st), onMenu(), tips(node) }.
   const normHex = (raw) => {
     let h = String(raw || '').trim().replace(/^#/, '');
@@ -733,7 +733,7 @@ const RK = (() => {
     .cpop[data-mode="none"] .sv, .cpop[data-mode="none"] .mix, .cpop[data-mode="none"] .prow.c, .cpop[data-wait="1"] .sv, .cpop[data-wait="1"] .mix, .cpop[data-wait="1"] .prow.c { opacity: .35; pointer-events: none; }
   `;
   function paintPanel(root, opts) {
-    const st = Object.assign({ mode: 'solid', hex: '#4285F4', alpha: 1, stops: null, angle: 90, centre: 0, sel: 0, from: null, deck: false }, JSON.parse(JSON.stringify(opts.state || {})));
+    const st = Object.assign({ mode: 'solid', hex: '#4285F4', alpha: 1, stops: null, angle: 90, center: 0, sel: 0, from: null, deck: false }, JSON.parse(JSON.stringify(opts.state || {})));
     if (!st.stops) st.stops = [{ hex: st.hex, pos: 0 }, { hex: mixHex(st.hex, '#000000', 0.45), pos: 1 }];
     const start = JSON.stringify(st);
     const startMode = st.mode;
@@ -748,21 +748,21 @@ const RK = (() => {
     const sv2 = el('div', { class: 'sv', 'aria-label': 'Saturation and brightness' }, svKnob);
     const hue = el('div', { class: 'sl hue', 'aria-label': 'Hue' }, hueKnob);
     const al = el('div', { class: 'sl al', 'aria-label': 'Opacity' }, alFill, alKnob);
-    const drop = el('button', { type: 'button', class: 'ib', 'aria-label': 'Pick a colour from the screen', 'data-tip': opts.replace ? 'Pick the colour to change from the slide' : 'Pick a colour from the screen' },
+    const drop = el('button', { type: 'button', class: 'ib', 'aria-label': 'Pick a color from the screen', 'data-tip': opts.replace ? 'Pick the color to change from the slide' : 'Pick a color from the screen' },
       icon('dropper'));
     if (!('EyeDropper' in window)) drop.style.visibility = 'hidden';
     const bar = el('div', { class: 'gbar', 'data-tip': 'Click to add a stop · drag to move · drag away or Delete to remove' });
-    const hexIn = el('input', { type: 'text', class: 'hex', spellcheck: 'false', maxlength: '9', 'aria-label': 'Hex colour', 'data-tip': 'Hex: 3, 6 or 8 digits (8 sets opacity too)' });
+    const hexIn = el('input', { type: 'text', class: 'hex', spellcheck: 'false', maxlength: '9', 'aria-label': 'Hex color', 'data-tip': 'Hex: 3, 6 or 8 digits (8 sets opacity too)' });
     const alphaIn = el('input', { type: 'number', min: '0', max: '100', step: '1', 'aria-label': 'Opacity, percent' });
     const posIn = el('input', { type: 'number', min: '0', max: '100', step: '1', 'aria-label': 'Stop position, percent' });
     const angIn = el('input', { type: 'number', step: '1', 'aria-label': 'Angle in degrees' });
     const dial = el('div', { class: 'dial', 'data-tip': 'Drag to turn · ⇧ snaps to 15°' }, el('i'));
     const rev = el('button', { type: 'button', class: 'tx', 'data-tip': 'Reverse the stops' }, 'Reverse');
     const delStop = el('button', { type: 'button', class: 'tx', 'data-tip': 'Remove the selected stop', 'data-key': 'Delete' }, 'Remove stop');
-    const centre = el('div', { class: 'cgrid', role: 'radiogroup', 'aria-label': 'Where the gradient starts' },
+    const center = el('div', { class: 'cgrid', role: 'radiogroup', 'aria-label': 'Where the gradient starts' },
       ...[[1, 'Top left'], [2, 'Top right'], [0, 'Middle'], [3, 'Bottom left'], [4, 'Bottom right']].map(([v, label]) => el('button', { type: 'button', 'data-c': v, 'aria-label': label, 'data-tip': 'Starts: ' + label.toLowerCase() })));
     const swSlide = el('div', { class: 'sws' }), swRecent = el('div', { class: 'sws' });
-    const capSlide = el('div', { class: 'cap' }, opts.replace ? 'On this slide: pick the colour to change' : 'On this slide'), capRecent = el('div', { class: 'cap' }, 'Recent');
+    const capSlide = el('div', { class: 'cap' }, opts.replace ? 'On this slide: pick the color to change' : 'On this slide'), capRecent = el('div', { class: 'cap' }, 'Recent');
     const mkPb = (cls, tipText, key, d) => {
       const b = el('button', { type: 'button', class: 'pb ' + cls, 'aria-label': tipText, 'data-tip': tipText, 'data-key': key });
       const g = sv('svg', { viewBox: '0 0 20 20', 'aria-hidden': 'true' });
@@ -771,7 +771,7 @@ const RK = (() => {
       return b;
     };
     const bNo = mkPb('no', 'Cancel', 'Esc', 'M5.5 5.5l9 9M14.5 5.5l-9 9'), bOk = mkPb('ok', opts.replace ? 'Replace' : 'Apply', '↵', 'M4.5 10.5l3.6 3.6 7.4-8');
-    const more = el('button', { type: 'button', class: 'tx', 'data-tip': 'Open Slides’ own colour menu (theme colours live there)' }, 'Slides menu');
+    const more = el('button', { type: 'button', class: 'tx', 'data-tip': 'Open Slides’ own color menu (theme colors live there)' }, 'Slides menu');
     if (!opts.onMenu) more.style.display = 'none';
     const fromChip = el('i'), toChip = el('i'), repText = el('span', {}, '');
     const deckBox = el('input', { type: 'checkbox' });
@@ -786,7 +786,7 @@ const RK = (() => {
     const rowStop = el('div', { class: 'prow g' }, el('label', { class: 'f', 'data-tip': 'Position of the selected stop · ⌥-drag to scrub' }, el('span', {}, 'Stop'), posIn, el('span', {}, '%')), delStop, rev);
     const rowLin = el('div', { class: 'prow g lin' }, dial, el('label', { class: 'f', 'data-tip': 'Angle: 0° runs left to right, 90° top to bottom · ⌥-drag to scrub' }, angIn, el('span', {}, '°')),
       ...[0, 45, 90, 180].map((a) => el('button', { type: 'button', class: 'tx', 'data-ang': a }, a + '°')));
-    const rowRad = el('div', { class: 'prow g rad' }, el('span', { class: 'cap', style: 'margin:0' }, 'Starts from'), centre);
+    const rowRad = el('div', { class: 'prow g rad' }, el('span', { class: 'cap', style: 'margin:0' }, 'Starts from'), center);
     const node = el('div', { class: 'cpop', role: 'dialog', 'aria-label': opts.title, tabindex: '-1' },
       el('div', { class: 'hd' }, el('span', {}, opts.title), tabs),
       rep, bar, rowStop, rowLin, rowRad, sv2, el('div', { class: 'mix' }, drop, el('div', { class: 'bars' }, hue, al)), rowColour,
@@ -823,7 +823,7 @@ const RK = (() => {
         if (root.activeElement !== angIn) angIn.value = String(st.angle);
         dial.firstChild.style.transform = `rotate(${st.angle}deg)`;
         delStop.disabled = st.stops.length <= 2;
-        centre.querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', String(+b.dataset.c === st.centre)));
+        center.querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', String(+b.dataset.c === st.center)));
         bar.style.background = `linear-gradient(to right, ${cssStops()})`;
         bar.replaceChildren(...st.stops.map((x, i) => {
           const h = el('button', { type: 'button', class: 'st' + (i === st.sel ? ' on' : ''), 'data-i': i, 'aria-label': `Stop at ${Math.round(x.pos * 100)}%` });
@@ -869,7 +869,7 @@ const RK = (() => {
       if (!b) return;
       const was = st.mode;
       st.mode = b.dataset.mode;
-      // Going solid ↔ gradient carries the colour in hand across.
+      // Going solid ↔ gradient carries the color in hand across.
       if (isGrad() && was === 'solid' && st.stops.length === 2 && startMode !== 'linear' && startMode !== 'radial') { st.stops[0].hex = st.hex; st.stops[1].hex = mixHex(st.hex, '#000000', 0.45); }
       if (st.mode === 'solid' && (was === 'linear' || was === 'radial')) st.hex = st.stops[st.sel].hex;
       if (st.mode !== 'none') hsv = hexToHsv(cur().hex);
@@ -885,7 +885,7 @@ const RK = (() => {
     scrub(posIn.parentNode, posIn, { step: 1, min: 0, max: 100 });
     scrub(angIn.parentNode, angIn, { step: 1 });
     rowLin.addEventListener('click', (e) => { const b = e.target.closest('[data-ang]'); if (b) { st.angle = +b.dataset.ang; sync(); } });
-    centre.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.centre = +b.dataset.c; sync(); } });
+    center.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.center = +b.dataset.c; sync(); } });
     rev.addEventListener('click', () => { st.stops.forEach((x) => { x.pos = Math.round((1 - x.pos) * 1e4) / 1e4; }); sync(); });
     const removeStop = () => { if (st.stops.length <= 2) return; st.stops.splice(st.sel, 1); st.sel = Math.min(st.sel, st.stops.length - 1); hsv = hexToHsv(cur().hex); sync(); };
     delStop.addEventListener('click', removeStop);
@@ -935,19 +935,19 @@ const RK = (() => {
         const c = normHex(r && r.sRGBHex);
         if (!c) return;
         if (opts.replace && !st.from) {
-          // The nearest colour that is really on the slide (the screen's pixel can be a shade off).
+          // The nearest color that is really on the slide (the screen's pixel can be a shade off).
           const dist = (a, b) => [1, 3, 5].reduce((t, i) => t + (parseInt(a.slice(i, i + 2), 16) - parseInt(b.slice(i, i + 2), 16)) ** 2, 0);
           const near = (opts.slide || []).map((h) => [dist(h, c.hex), h]).sort((a, b) => a[0] - b[0])[0];
           setFrom(near && near[0] < 1200 ? near[1] : c.hex);
         } else setColour(c.hex);
       } catch { /* closed without a pick */ }
     });
-    // All slides: the list becomes every colour in the presentation.
+    // All slides: the list becomes every color in the presentation.
     deckBox.addEventListener('change', () => {
       st.deck = deckBox.checked;
       const list = st.deck && opts.replace.deckColours ? opts.replace.deckColours() : (opts.slide || []);
       fillSlide(list);
-      capSlide.textContent = st.deck ? 'In this presentation: pick the colour to change' : 'On this slide: pick the colour to change';
+      capSlide.textContent = st.deck ? 'In this presentation: pick the color to change' : 'On this slide: pick the color to change';
       if (st.from && !list.map((h) => (normHex(h) || {}).hex).includes(st.from)) st.from = null;
       sync(true);
     });

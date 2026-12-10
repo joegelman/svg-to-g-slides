@@ -188,7 +188,7 @@ const SB = (() => {
       let t = id;
       // A gradient fill is url(#gradient-N), and N changes whenever Slides
       // redraws: read the gradient itself. Opacity, a text run's style
-      // (its colour lives there) and where a picture sits under its mask
+      // (its color lives there) and where a picture sits under its mask
       // count too, or a change to only those looks like no change.
       const paintOf = (v) => {
         const m = /^url\(["']?#([^"')]+)/.exec(v || '');
@@ -210,7 +210,7 @@ const SB = (() => {
   }
   function tick() { if (macro && !replaying) macro.steps++; }
   function untick() { if (macro && !replaying && macro.steps > 0) macro.steps--; }
-  // The slide is wearing a colour preview (not a real change): no picture
+  // The slide is wearing a color preview (not a real change): no picture
   // of it may be kept as a place in the undo stack meanwhile.
   let sigHold = false;
   function holdSig(v) { sigHold = !!v; }
@@ -252,7 +252,7 @@ const SB = (() => {
     const m = macro;
     macro = null;
     m.s1 = slideSig();
-    // m.force: the change is on other slides (a colour replaced through the
+    // m.force: the change is on other slides (a color replaced through the
     // deck), so this slide can look the same before and after.
     if (!m.s0 || !m.s1 || (m.s0 === m.s1 && !m.force)) return; // nothing changed
     lastOursAt = Date.now();
@@ -1004,7 +1004,7 @@ const SB = (() => {
   const KIND_NOTE = {
     wordart: 'Text becomes outlines',
     line: 'Arrowheads become separate shapes',
-    shaded: 'Shading becomes flat colours',
+    shaded: 'Shading becomes flat colors',
     preset: 'Shape handles go away',
   };
 
@@ -1115,7 +1115,7 @@ const SB = (() => {
 
   // ── Paint props (fill / stroke) ───────────────────────────────────────
   // 14 = filled (1/0), 15 = fill hex. Stroke: our shapes and converted
-  // ones use 18 = 1 with 19 = colour and 22 = weight (page units, 381 =
+  // ones use 18 = 1 with 19 = color and 22 = weight (page units, 381 =
   // 1 px), and 18 = 0 + 23 = 0 for none (verified live, Nov 2026). Slides'
   // own polylines carry 19/22 with no 18 at all.
   function removeProp(props, key) {
@@ -1135,7 +1135,7 @@ const SB = (() => {
       fillAlpha: typeof getProp(props, 16) === 'number' ? getProp(props, 16) : 1,
       strokeAlpha: typeof getProp(props, 20) === 'number' ? getProp(props, 20) : 1,
       grad: (getProp(props, 60) === 1 || getProp(props, 60) === 2) && Array.isArray(getProp(props, 61)) && getProp(props, 61).length >= 2
-        ? { kind: getProp(props, 60), stops: getProp(props, 61).map((x) => [String(x[0]), +x[1] || 0]), angle: +getProp(props, 62) || 0, centre: getProp(props, 73) || 0 } : null,
+        ? { kind: getProp(props, 60), stops: getProp(props, 61).map((x) => [String(x[0]), +x[1] || 0]), angle: +getProp(props, 62) || 0, center: getProp(props, 73) || 0 } : null,
     };
   }
   // The SVG gradient that draws the way Slides draws `grad` in a w × h frame
@@ -1147,7 +1147,7 @@ const SB = (() => {
       return { tag: 'linearGradient', attrs: { x1: cx - L / 2 * c, y1: cy - L / 2 * sn, x2: cx + L / 2 * c, y2: cy + L / 2 * sn } };
     }
     const D = Math.hypot(w, h);
-    const [cx, cy, r] = [[x + w / 2, y + h / 2, D / 2], [x, y, D], [x + w, y, D], [x, y + h, D], [x + w, y + h, D]][grad.centre || 0];
+    const [cx, cy, r] = [[x + w / 2, y + h / 2, D / 2], [x, y, D], [x + w, y, D], [x, y + h, D], [x + w, y + h, D]][grad.center || 0];
     return { tag: 'radialGradient', attrs: { cx, cy, r } };
   }
   function applyPaint(props, p) {
@@ -1160,7 +1160,7 @@ const SB = (() => {
       if (p.grad && p.filled) {
         setProp(props, 145, 1); setProp(props, 15, p.grad.stops[0][0]);
         setProp(props, 60, p.grad.kind); setProp(props, 61, p.grad.stops); setProp(props, 62, p.grad.kind === 1 ? Math.round(p.grad.angle * 1e4) / 1e4 : 1.5708);
-        if (p.grad.kind === 2) setProp(props, 73, p.grad.centre || 0);
+        if (p.grad.kind === 2) setProp(props, 73, p.grad.center || 0);
       }
     }
     if (p.strokeOn) {
@@ -1238,7 +1238,7 @@ const SB = (() => {
 
   // A stable id for a path's geometry, independent of object ids (Slides
   // reassigns those on paste) and position (the transform isn't included).
-  // Used to recognise our own results later: outlined text, offset strokes.
+  // Used to recognize our own results later: outlined text, offset strokes.
   function pathFingerprint(entry) {
     const rec = pathRecord(entry);
     if (!rec) return null;

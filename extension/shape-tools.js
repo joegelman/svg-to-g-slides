@@ -570,7 +570,7 @@ console.log('[svg2slides] shape-tools.js loaded');
   }
 
   // Outline every rendered text run of one object. Returns
-  // [{ fill, subs }] grouped by colour, in page units.
+  // [{ fill, subs }] grouped by color, in page units.
   async function textOutlines(id, inv, includeHidden) {
     const byFill = new Map();
     for (const t of textElements(id, includeHidden)) {
@@ -909,7 +909,7 @@ console.log('[svg2slides] shape-tools.js loaded');
   const userError = (msg) => Object.assign(new Error(msg), { userMessage: msg });
   // The loading bar: a label and a track at the top of the slide area.
   // frac null = no known length (the bar slides); 0..1 = how far along.
-  const PROGRESS_LABEL = { fill: 'Changing the fill…', 'stroke colour': 'Changing the stroke…', 'text colour': 'Changing the text colour…', 'replace colour': 'Replacing the colour…',
+  const PROGRESS_LABEL = { fill: 'Changing the fill…', 'stroke color': 'Changing the stroke…', 'text color': 'Changing the text color…', 'replace color': 'Replacing the color…',
     group: 'Grouping…', mask: 'Masking…', maskAdjust: 'Saving the picture…', 'outline text': 'Outlining text…', 'outline stroke': 'Outlining stroke…' };
   let pbar = null;
   const pbarShown = () => !!(pbar && pbar.classList.contains('show'));
@@ -1096,8 +1096,8 @@ console.log('[svg2slides] shape-tools.js loaded');
     });
   }
 
-  // ── Stroke position (centre / inside / outside) ─────────────────────────
-  // Slides only draws centred strokes, so inside and outside are drawn by
+  // ── Stroke position (center / inside / outside) ─────────────────────────
+  // Slides only draws centered strokes, so inside and outside are drawn by
   // moving the outline: half the weight in for inside, out for outside. The
   // shape's own outline is remembered so the stroke can move back, change
   // weight, or open in Edit Shape as the original.
@@ -1247,7 +1247,7 @@ console.log('[svg2slides] shape-tools.js loaded');
         if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) deltas.set(b.id, { x: dx, y: dy });
       });
       if (!deltas.size) return;
-      // Slides' own Align (two or more) or Center on page (one, centre or
+      // Slides' own Align (two or more) or Center on page (one, center or
       // middle): one Slides step, nothing pasted, so images stay intact.
       // Its menus are made invisible while they're used.
       const native = boxes.length >= 2 ? ['Align', ALIGN_LABEL[act]]
@@ -1256,7 +1256,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       // One object to a slide edge: Slides has no command for that, so give
       // its Align something to align with for a moment (see alignToSlide).
       if (!native && boxes.length === 1 && await frozenWhile(deltas, () => alignToSlide(boxes[0].id, act))) return;
-      if (hasImage(boxes.map((b) => b.id))) throw userError('Couldn’t align that image to the slide’s edge. Select something to align it with, or use centre or middle.');
+      if (hasImage(boxes.map((b) => b.id))) throw userError('Couldn’t align that image to the slide’s edge. Select something to align it with, or use center or middle.');
       await replaceSelection(sel, moveUnits(sel, deltas), { srcOf: {}, moves: deltas });
     });
   }
@@ -1530,7 +1530,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       b.append(ic);
       return b;
     };
-    const bFit = el('button', { class: 'tx', type: 'button', 'data-tip': 'Size the picture so it just covers the mask, centred' }, 'Fit');
+    const bFit = el('button', { class: 'tx', type: 'button', 'data-tip': 'Size the picture so it just covers the mask, centered' }, 'Fit');
     const bNo = pbtn('no', 'Cancel', 'Esc', 'M5.5 5.5l9 9M14.5 5.5l-9 9');
     const bOk = pbtn('ok', 'Keep', '↵', 'M4.5 10.5l3.6 3.6 7.4-8');
     const pill = el('div', { class: 'apill', role: 'group', 'aria-label': 'Picture under the mask' },
@@ -1916,7 +1916,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     return probing;
   }
 
-  // A point that clicks nothing: the grey margin around the slide, else a
+  // A point that clicks nothing: the gray margin around the slide, else a
   // bare part of the slide's background.
   function emptyCanvasPoint() {
     const page = SB.currentPageGroup();
@@ -2212,7 +2212,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       if (want === 'group' && ids.length < 2) throw userError('Select two or more objects to group');
       if (want === 'group') {
         // Slides won't group a layout placeholder (title, subtitle, body):
-        // Arrange › Group stays grey. A copy pasted from the resolved data
+        // Arrange › Group stays gray. A copy pasted from the resolved data
         // is the same box with the same text and no tie to the layout, so
         // swap each placeholder for that first (checked live).
         const ph = SB.placeholderIds(SB.readSelectionRaw()).filter((id) => ids.includes(id));
@@ -2281,7 +2281,7 @@ console.log('[svg2slides] shape-tools.js loaded');
 
   // ── Slides' own commands ───────────────────────────────────────────────
   // Rotate, resize, arrange: Slides' shortcuts, sent as synthetic keys
-  // (verified live, Nov 19 2026). Fill, stroke colour and weight: Slides'
+  // (verified live, Nov 19 2026). Fill, stroke color and weight: Slides'
   // own toolbar menus, opened and picked from with synthetic clicks.
   const NATIVE = {
     rotL15: ['ArrowLeft', 'ArrowLeft', 37, { altKey: true }], rotR15: ['ArrowRight', 'ArrowRight', 39, { altKey: true }],
@@ -2335,11 +2335,11 @@ console.log('[svg2slides] shape-tools.js loaded');
       return true;
     } finally { hide.remove(); }
   }
-  // ── Fill, stroke and text colour ────────────────────────────────────────
+  // ── Fill, stroke and text color ────────────────────────────────────────
   // The panel itself is RK.paintPanel (shared with Edit Shape). This is
   // what it reads from and writes to the slide. Nothing is deleted to
-  // change a colour:
-  //   solid colour, opacity   Slides' own custom colour dialog, driven
+  // change a color:
+  //   solid color, opacity   Slides' own custom color dialog, driven
   //                           unseen (toolbar button → "+" → hex field,
   //                           which takes #rrggbbaa → OK). The object
   //                           stays the object: same id, animation, link.
@@ -2353,11 +2353,11 @@ console.log('[svg2slides] shape-tools.js loaded');
   //                           one style is replaced the old way instead
   //                           (delete and paste; that loses an animation),
   //                           and the panel says so.
-  // All checked live, Nov 22 2026. What Slides stores: fill on 14, colour
-  // 15, opacity 16; stroke on 18, colour 19, opacity 20, weight 22;
+  // All checked live, Nov 22 2026. What Slides stores: fill on 14, color
+  // 15, opacity 16; stroke on 18, color 19, opacity 20, weight 22;
   // gradient kind 60 (1 linear, 2 radial), stops 61 [[hex, 0..1], …] which
   // must start at 0 and end at 1, angle 62 in radians clockwise from
-  // left→right, radial start 73 (0 middle, 1–4 the corners); text colour is
+  // left→right, radial start 73 (0 middle, 1–4 the corners); text color is
   // prop 4 of a run's style record [17, id, null, from, to, [], props].
   let cpop = null;
   const RECENT_KEY = 'paintRecent';
@@ -2392,7 +2392,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       out.mode = kind === 1 ? 'linear' : 'radial';
       out.stops = raw.map((x) => ({ hex: String(x[0]).toUpperCase(), pos: +x[1] || 0 }));
       out.angle = Math.round(((SB.getProp(p, 62) || 0) * 180 / Math.PI) * 10) / 10;
-      out.centre = SB.getProp(p, 73) || 0;
+      out.center = SB.getProp(p, 73) || 0;
     }
     return out;
   }
@@ -2418,10 +2418,10 @@ console.log('[svg2slides] shape-tools.js loaded');
     props.push(14, 1, 145, 1, 15, stops[0][0]);
     if (st.alpha < 0.995) props.push(16, Math.round(st.alpha * 100) / 100);
     props.push(60, st.mode === 'linear' ? 1 : 2, 61, stops, 62, st.mode === 'linear' ? Math.round((((st.angle % 360) + 360) % 360) * Math.PI / 180 * 1e4) / 1e4 : 1.5708);
-    if (st.mode === 'radial') props.push(73, st.centre || 0);
+    if (st.mode === 'radial') props.push(73, st.center || 0);
   }
-  // The colours a slide draws with, most used first, read object by
-  // object (so a picture's hidden base colour and selection marks stay out).
+  // The colors a slide draws with, most used first, read object by
+  // object (so a picture's hidden base color and selection marks stay out).
   function coloursUnder(roots, cap) {
     const seen = new Map();
     const add = (h) => { if (h) seen.set(h, (seen.get(h) || 0) + 1); };
@@ -2440,13 +2440,13 @@ console.log('[svg2slides] shape-tools.js loaded');
     const page = SB.currentPageGroup();
     return page ? coloursUnder([[page, 'page']], 27) : [];
   }
-  // Every slide's colours without opening any: the filmstrip draws them all.
+  // Every slide's colors without opening any: the filmstrip draws them all.
   function deckColours() {
     const page = SB.currentPageGroup();
     return coloursUnder([...(page ? [[page, 'page']] : []), ...[...document.querySelectorAll('.punch-filmstrip-thumbnail')].map((t) => [t, 'film'])], 45);
   }
   // ── Live preview ────────────────────────────────────────────────────────
-  // While the panel is open the slide shows the colour in hand: the drawn
+  // While the panel is open the slide shows the color in hand: the drawn
   // paths are repainted in place (Slides draws each shape as a path with
   // fill, fill-opacity, stroke and stroke-opacity attributes). Nothing in
   // the deck changes until ✓; ✕ puts the attributes back. The one-step
@@ -2502,7 +2502,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       try { bb = p.getBBox(); } catch { bb = null; }
       if (!bb || !(bb.width > 0) || !(bb.height > 0)) return;
       const stops = slidesStops(st.stops);
-      const geo = SB.gradientGeometry({ kind: st.mode === 'linear' ? 1 : 2, angle: (((st.angle % 360) + 360) % 360) * Math.PI / 180, centre: st.centre || 0 }, bb.x, bb.y, bb.width, bb.height);
+      const geo = SB.gradientGeometry({ kind: st.mode === 'linear' ? 1 : 2, angle: (((st.angle % 360) + 360) % 360) * Math.PI / 180, center: st.center || 0 }, bb.x, bb.y, bb.width, bb.height);
       const gid = 'svg2s-preview-' + i;
       const old = preview && preview.defs.find((d) => d.id === gid);
       if (old) { old.remove(); preview.defs.splice(preview.defs.indexOf(old), 1); }
@@ -2513,7 +2513,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       preview.defs.push(gr);
     });
   }
-  // Replace a colour: every drawn use of `from` on this slide wears the new one.
+  // Replace a color: every drawn use of `from` on this slide wears the new one.
   function previewReplace(st) {
     clearPreview();
     const page = SB.currentPageGroup();
@@ -2528,7 +2528,7 @@ console.log('[svg2slides] shape-tools.js loaded');
   }
   // Highlighted text: Slides draws the highlight as rects inside the
   // paragraph's group, beside the words (each run of words is a <text>).
-  // The words under a highlight wear the colour. A word only partly
+  // The words under a highlight wear the color. A word only partly
   // highlighted is shown whole or not at all (more than half decides).
   function previewText(st) {
     clearPreview();
@@ -2588,7 +2588,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     return !dt.getData(SB.MIME) && dt.getData('text/plain').replace(/\n$/, '').length > 0;
   }
 
-  // Slides' own custom colour dialog, unseen: `which` is fill, stroke or
+  // Slides' own custom color dialog, unseen: `which` is fill, stroke or
   // text. Acts on whatever is selected (objects, or a highlighted stretch
   // of text). The fill dialog's hex field takes #rrggbbaa; the border and
   // text ones take #rrggbb only (no opacity there). Returns true once the
@@ -2596,15 +2596,15 @@ console.log('[svg2slides] shape-tools.js loaded');
   const COLOUR_BUTTON = { fill: 'fillColorMenuButton', stroke: 'lineColorMenuButton', text: 'textColorButton' };
   async function nativeColour(which, st) {
     const b = toolbarButton(COLOUR_BUTTON[which]);
-    if (!b) { dbg('colour dialog:', which, 'toolbar button not showing'); return false; }
+    if (!b) { dbg('color dialog:', which, 'toolbar button not showing'); return false; }
     const hide = document.createElement('style');
     hide.textContent = '.goog-menu, .goog-menu *, .docs-material-gm-dialog, .docs-material-gm-dialog *, .modal-dialog-bg, .docs-material-gm-dialog-bg { opacity: 0 !important; transition: none !important; }';
     document.documentElement.appendChild(hide);
     const shown = (n) => n && n.getBoundingClientRect().width > 0 && getComputedStyle(n).display !== 'none' && getComputedStyle(n).visibility !== 'hidden';
     const until = async (f, ms) => { const t = performance.now(); let v; while (!(v = f()) && performance.now() - t < ms) await sleep(16); return v; };
     const field = () => [...document.querySelectorAll('input.docs-material-hex-input')].filter(shown).pop(); // earlier dialogs stay in the page, hidden
-    // A colour menu still up from the step before would be taken for this
-    // button's (seen live: a text colour went on as a fill). A press on
+    // A color menu still up from the step before would be taken for this
+    // button's (seen live: a text color went on as a fill). A press on
     // the page closes any that are open; this button's own menu is the one
     // showing once the button reports itself expanded.
     const shownMenus = () => [...document.querySelectorAll('.goog-menu')].filter(shown);
@@ -2619,7 +2619,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       await closeMenus();
       pressEl(b);
       const menu = await until(() => b.getAttribute('aria-expanded') === 'true' && shownMenus().find((m) => m.querySelector('.docs-customcolorpalette-add-custom-color-button')), 700);
-      if (!menu) { dbg('colour dialog:', which, 'menu did not open'); return false; }
+      if (!menu) { dbg('color dialog:', which, 'menu did not open'); return false; }
       // The fill menu opens on whichever of Solid / Gradient was used last.
       const solid = [...menu.querySelectorAll('[role="tab"]')].find((t) => /^\s*Solid\s*$/.test(t.textContent || ''));
       if (solid && solid.getAttribute('aria-selected') !== 'true') { pressEl(solid); await sleep(60); }
@@ -2697,11 +2697,11 @@ console.log('[svg2slides] shape-tools.js loaded');
   function applyPaintState(which, st) {
     // The in-between states (menus, a copy pasted and removed, the
     // selection moving) happen under a still copy of the slide.
-    return run(which === 'text' ? 'text colour' : which === 'fill' ? 'fill' : 'stroke colour', () => frozenWhile(null, async () => {
+    return run(which === 'text' ? 'text color' : which === 'fill' ? 'fill' : 'stroke color', () => frozenWhile(null, async () => {
       touched = true;
       if (which === 'text') {
         SB.focusTextbox();
-        if (!(await nativeColour('text', st))) throw userError('Couldn’t reach Slides’ text colour here. Use the Slides menu.');
+        if (!(await nativeColour('text', st))) throw userError('Couldn’t reach Slides’ text color here. Use the Slides menu.');
         noteRecent([st.hex]);
         return;
       }
@@ -2722,7 +2722,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       };
       // Slides' border dialog has no opacity, so a see-through stroke goes the paint-format way below.
       if (st.mode === 'solid' && (which === 'fill' || st.alpha >= 0.995)) {
-        if (!(await onEach(() => nativeColour(which, st)))) throw userError('Couldn’t reach Slides’ colour dialog here (is its toolbar button hidden under ⋮?). Use the Slides menu.');
+        if (!(await onEach(() => nativeColour(which, st)))) throw userError('Couldn’t reach Slides’ color dialog here (is its toolbar button hidden under ⋮?). Use the Slides menu.');
         noteRecent([st.hex]);
         return;
       }
@@ -2756,25 +2756,25 @@ console.log('[svg2slides] shape-tools.js loaded');
     }));
   }
 
-  // ── Replace a colour everywhere on the slide (or the deck) ─────────────
-  // With nothing selected the panel asks which colour to change and what
+  // ── Replace a color everywhere on the slide (or the deck) ─────────────
+  // With nothing selected the panel asks which color to change and what
   // to. Every use of it changes: fills, strokes, gradient stops and text.
   //
-  // What uses a colour is read from the drawing, not by selecting
+  // What uses a color is read from the drawing, not by selecting
   // everything and copying it: Slides draws each object as a group with
   // the object's id, on the open slide (g#editor-<id>) and, for every
   // slide in the deck, in the filmstrip (#filmstrip-slide-<n>-<id> inside
   // a thumbnail that carries data-slide-page-id). So which slides use a
-  // colour, and which objects on them, is known before anything is
+  // color, and which objects on them, is known before anything is
   // touched; slides that don't use it are never opened, and on a slide
   // only the objects that do are selected. (Checked live, Nov 22 2026.)
   const sameHex = (a, b) => typeof a === 'string' && typeof b === 'string' && a.toUpperCase() === b.toUpperCase();
   const hexOf = (raw) => { const c = raw && !/^url\(/.test(raw) ? normHex(hex(raw) || '') : null; return c ? c.hex : null; };
-  // One object's colours. `objSel` matches object groups under `root`.
+  // One object's colors. `objSel` matches object groups under `root`.
   function coloursOfObject(g, objSel) {
     const mine = (n) => { let p = n.parentNode.closest(objSel); while (p && /-paragraph-\d+$/.test(p.id)) p = p.parentNode.closest(objSel); return p === g; };
     const out = { fill: null, stroke: null, texts: [], stops: [] };
-    // A picture (plain or masked) has a base colour under it that never shows: not a use.
+    // A picture (plain or masked) has a base color under it that never shows: not a use.
     if ([...g.querySelectorAll('image')].some(mine)) return out;
     const paths = [...g.querySelectorAll('path')].filter(mine).filter((p) => !(p.getAttribute('fill-opacity') === '0' && p.getAttribute('stroke-opacity') === '0') && p.getAttribute('opacity') !== '0' && !SELECTION_BLUE.test(p.getAttribute('stroke') || ''));
     const p = paths.filter((x) => x.hasAttribute('fill') || x.hasAttribute('stroke')).pop();
@@ -2871,7 +2871,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     await each(u.wholeText, 'text');
     const swapStops = (props) => SB.setProp(props, 61, SB.getProp(props, 61).map((x) => (sameHex(x[0], from) ? [st.hex, x[1]] : x)));
     // Gradients by paint format, unless something here has to be replaced
-    // anyway (text in several colours): then they go with it, so one run
+    // anyway (text in several colors): then they go with it, so one run
     // has one kind of undo.
     const viaReplace = [...u.partText];
     for (const id of u.grads) {
@@ -2893,7 +2893,7 @@ console.log('[svg2slides] shape-tools.js loaded');
           if (e[0] === 3 && viaReplace.includes(e[1]) && SB.getProp(e[4], 60) && Array.isArray(SB.getProp(e[4], 61))) { const c = clone(e); swapStops(c[4]); return c; }
           return e;
         });
-        if (await replaceSelectionNow(part, out, { reselect: false })) { n += viaReplace.length; notes.add('Objects with text in several colours were replaced to change part of it (animations on them are lost)'); }
+        if (await replaceSelectionNow(part, out, { reselect: false })) { n += viaReplace.length; notes.add('Objects with text in several colors were replaced to change part of it (animations on them are lost)'); }
       }
     }
     await clearSel();
@@ -2920,14 +2920,14 @@ console.log('[svg2slides] shape-tools.js loaded');
     return cover;
   }
   function replaceColour(st) {
-    return run('replace colour', () => frozenWhile(null, async () => {
+    return run('replace color', () => frozenWhile(null, async () => {
       touched = true;
       let n = 0, slides = 1;
       if (!st.deck) {
         n = await replaceOnSlide(st.from, st);
       } else {
         // This slide first so its steps are the last to be undone, then
-        // every other slide the filmstrip shows using the colour.
+        // every other slide the filmstrip shows using the color.
         SB.forceMacro();
         SB.exactMacro();
         const home = currentPageId();
@@ -2936,17 +2936,17 @@ console.log('[svg2slides] shape-tools.js loaded');
         dbg('replace deck: home', home, 'other slides to open', plan.map((x) => x.pageId + ':' + (x.uses.known ? x.uses.count : '?')).join(' '));
         const cover = freezeFilmstrip();
         try {
-          progress(`Replacing the colour: slide 1 of ${total}`, 0);
+          progress(`Replacing the color: slide 1 of ${total}`, 0);
           n += await replaceOnSlide(st.from, st);
           let done = 1;
           for (const x of plan) {
-            progress(`Replacing the colour: slide ${done + 1} of ${total}`, done / total);
+            progress(`Replacing the color: slide ${done + 1} of ${total}`, done / total);
             if (await openSlide(x.pageId)) n += await replaceOnSlide(st.from, st);
             else dbg('replace deck: could not open', x.pageId);
             done++;
           }
           slides = total;
-          progress('Replacing the colour: finishing', 1);
+          progress('Replacing the color: finishing', 1);
           await openSlide(home);
         } finally {
           if (cover) cover.remove();
@@ -2966,10 +2966,10 @@ console.log('[svg2slides] shape-tools.js loaded');
     const base = { anchor: { left: br.left, right: br.right, top: br.top }, slide: slideColours(), recent: recentColours, act: which,
       tips: (n) => rk.attachTips(n, 'right'), onClose: () => { cpop = null; rk.setOn(which, false); SB.focusTextbox(); } };
     const open = (o) => { cpop = Object.assign(RK.paintPanel(root, Object.assign({}, base, o)), { act: which }); rk.setOn(which, true); };
-    // Highlighted text: the colour goes to the text, not its box.
+    // Highlighted text: the color goes to the text, not its box.
     if (textRangeSelected()) {
       if (which === 'stroke') { showSlidesMenu('stroke'); return; }
-      open({ which: 'text', title: 'Text colour', modes: [['solid', 'Solid']], noAlpha: true, state: { mode: 'solid', hex: '#000000', alpha: 1 },
+      open({ which: 'text', title: 'Text color', modes: [['solid', 'Solid']], noAlpha: true, state: { mode: 'solid', hex: '#000000', alpha: 1 },
         live: true, onChange: (st) => previewText(st),
         onMenu: () => { const b = toolbarButton(COLOUR_BUTTON.text); if (b) pressEl(b); },
         onDone: (keep, st) => { if (keep) commitWithPreview(() => applyPaintState('text', st)); else clearPreview(); } });
@@ -2979,8 +2979,8 @@ console.log('[svg2slides] shape-tools.js loaded');
     const sel = SB.readSelection();
     const shapes = (sel || []).filter(paintable);
     if (!topIdsOf(sel).length) {
-      // Nothing selected: change a colour wherever the slide uses it.
-      open({ which: 'replace', title: 'Replace a colour', modes: [['solid', 'Solid']], state: { mode: 'solid', hex: '#4285F4', alpha: 1 },
+      // Nothing selected: change a color wherever the slide uses it.
+      open({ which: 'replace', title: 'Replace a color', modes: [['solid', 'Solid']], state: { mode: 'solid', hex: '#4285F4', alpha: 1 },
         live: true, onChange: (st) => previewReplace(st),
         replace: { deck: document.querySelectorAll('.punch-filmstrip-thumbnail').length > 1, deckColours },
         onDone: (keep, st) => { if (keep && st.from) commitWithPreview(() => replaceColour(st)); else clearPreview(); } });
@@ -2994,7 +2994,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       onMenu: () => showSlidesMenu(which), onDone: (keep, st) => { if (keep) commitWithPreview(() => applyPaintState(which, st)); else clearPreview(); } });
   }
 
-  let lastStroke = null; // colour to bring back when stroke goes on again
+  let lastStroke = null; // color to bring back when stroke goes on again
   function selectionStroke() {
     const inv = pageInv() || [1, 0, 0, 1, 0, 0];
     let best = null;
@@ -3371,7 +3371,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     set('outline', paths.some((p) => p.hasStroke) || ids.some((id) => hasRenderedText(id)));
     ['arrange', 'forward', 'backward', 'front', 'back'].forEach((a2) => set(a2, ids.length > 0));
     const fillBtn = !!toolbarButton(MENU_IDS.fill), strokeBtn = !!toolbarButton(MENU_IDS.stroke);
-    set('fill', true); // nothing selected: it replaces a colour across the slide
+    set('fill', true); // nothing selected: it replaces a color across the slide
     void fillBtn;
     ['stroke', 'strokeColor', 'strokeToggle', 'strokeThinner', 'strokeThicker', 'strokeAlign'].forEach((a2) => set(a2, strokeBtn));
     set('align', ids.length > 0);
