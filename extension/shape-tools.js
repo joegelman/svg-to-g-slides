@@ -1187,18 +1187,6 @@ console.log('[svg2slides] shape-tools.js loaded');
       if (kind === 'join') rk.setIcon('strokeStyle', styleIcon(val));
     });
   }
-  // Slides' own menu turns a stroke on with round corners: make them sharp.
-  async function sharpenSelection() {
-    const sel = SB.readSelection() || [];
-    const out = clone(sel);
-    let n = 0;
-    out.forEach((e) => {
-      if (e[0] !== 3 || !Array.isArray(e[4]) || !SB.paintFromProps(e[4]).strokeOn || SB.JOIN_NAME[SB.getProp(e[4], SB.JOIN_KEY)]) return;
-      SB.sharpen(e[4]);
-      n++;
-    });
-    if (n) await replaceSelection(sel, out, { srcOf: {} });
-  }
 
   // ── Align and distribute ────────────────────────────────────────────────
   // Ours, not Slides' Arrange › Align menu: two or more objects align to
@@ -3054,9 +3042,9 @@ console.log('[svg2slides] shape-tools.js loaded');
     const want = (lastStroke || '').toLowerCase();
     const ok = (want && await pickFromMenu('stroke', (n) => (n.getAttribute('aria-label') || '').toLowerCase().includes(want)))
       || await pickFromMenu('stroke', (n) => (n.getAttribute('aria-label') || '') === 'black');
-    if (!ok) { toast('Select a shape or line to change its stroke'); return; }
-    await SB.sleep(150);
-    await sharpenSelection();
+    // Slides' menu keeps the object (its animation and link), so its corners
+    // stay as Slides draws them; Sharp corners in the toolbar changes them.
+    if (!ok) toast('Select a shape or line to change its stroke');
   }
   async function strokeStep(dir) {
     const cur = selectionStroke();

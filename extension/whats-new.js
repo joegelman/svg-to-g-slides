@@ -61,7 +61,7 @@
       el('div', { class: 'v' }, 'Version ' + version),
       el('ul', {},
         el('li', {}, el('b', {}, 'Move it out of the way. '), 'Drag the toolbar or any panel by an empty spot or the bar at the top. Double-click to put it back.'),
-        el('li', {}, el('b', {}, 'Sharp corners. '), 'Strokes get square corners instead of Slides’ rounded ones. Round or beveled corners and line ends are in the toolbar.'),
+        el('li', {}, el('b', {}, 'Sharp corners. '), 'Strokes the extension draws get square corners, not Slides’ rounded ones. A new toolbar button sets corners and line ends on any shape.'),
         el('li', {}, el('b', {}, 'Outline text in bold. '), 'Fonts with no bold of their own, like Anton, keep their square corners.')),
       el('div', { class: 'also' }, 'New in 1.4: a color picker, gradients, Replace a color and masks you can adjust. ', key('fillColor')),
       el('div', { class: 'row' }, more, ok));
