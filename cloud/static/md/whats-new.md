@@ -1,5 +1,13 @@
 # What's new in SVG to Slides
 
+## 1.4.2 (December 2026)
+
+- Drag the toolbar by the bar at its top, or any panel by an empty spot (Layers, color panel, command palette, editing bars, cards). Option-drag works from anywhere, buttons included. Double-click puts a window back. The toolbar and Layers panel positions are remembered on this computer.
+- Sharp corners: shapes drawn with the pen or saved from Edit Shape get square stroke corners instead of Slides' default rounded ones.
+- Stroke corners and ends (toolbar): sharp, round or beveled corners; flat, round or square line ends; on any shape or line, Slides' own included. It replaces the object, so animation and link are not kept.
+- Outline text on bold text in a font with no bold face (such as Anton) keeps square corners, as Chrome draws it.
+- Permissions unchanged: access to Google Slides pages, where the tools run, and storage.
+
 ## 1.4.0 (November 2026)
 
 - Color picker in the toolbar (Option+Shift+F for fill, Option+Shift+L for stroke): spectrum, hue and opacity sliders, eyedropper, hex field, the slide's colors and recent ones. With text highlighted it sets the color of those words only. Color changes are made on the object itself, so animation and links stay.

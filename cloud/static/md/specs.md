@@ -1,6 +1,6 @@
 # SVG to Slides: product facts and SVG compatibility
 
-Web uploader tested November 11, 2026. Chrome extension 1.4.0 run November 24, 2026.
+Web uploader tested November 11, 2026. Chrome extension 1.4.2 run November 24, 2026, on 1.4.0, whose converter 1.4.2 keeps unchanged.
 
 ## Product facts
 
@@ -12,8 +12,8 @@ Web uploader tested November 11, 2026. Chrome extension 1.4.0 run November 24, 2
 - **Google permissions:** Chrome extension: none. Add-on: reads the current presentation's page size, shows a dialog, and calls the converter.
 - **Files per drop:** Up to 25 SVGs per drop in the extension. The web uploader takes a batch and makes one slide per SVG.
 - **Where conversion runs:** Extension: inside your browser, with a JavaScript converter. Nothing is uploaded. Web uploader and add-on: on the svgslid.es backend.
-- **Chrome permissions:** Extension 1.4.0: access to Google Slides pages, where its tools run, and storage, to remember your settings. No access to other sites.
-- **Extension size:** Version 1.4.0: 434 KB to download, 1.3 MB installed.
+- **Chrome permissions:** Extension 1.4.2: access to Google Slides pages, where its tools run, and storage, to remember your settings. No access to other sites.
+- **Extension size:** Version 1.4.2: 436 KB to download, 1.3 MB installed.
 - **File retention:** Web uploader files are deleted after 7 days. Make a copy in Drive to keep one.
 - **Gradients:** Kept by the web uploader and, since version 1.4.0, by the extension. The add-on fills the shape with the gradient's first color.
 - **Color tools:** Extension, since version 1.4.0: a color panel with opacity, an eyedropper and a gradient builder, text color for highlighted words, and Replace a color across one slide or the whole presentation.
@@ -22,13 +22,13 @@ Web uploader tested November 11, 2026. Chrome extension 1.4.0 run November 24, 2
 - **Placement:** The extension fits each SVG to about a fifth of the slide, centered where you click. The add-on fits it to the current slide.
 - **Editing:** Chrome extension: double-click any shape and click Edit Shape to move its points and curve handles on the slide, or round its corners by dragging or typing a radius. Works on Slides' own shapes, lines and WordArt by converting them to custom shapes first. SVG shapes made only of straight lines also support Slides' own Edit points. Version 1.3 adds a toolbar on the slide with a pen, snapping, exact strokes, outline stroke and outline text, image masks, union, subtract, intersect and exclude, align and distribute, a Layers panel and a command palette. Each tool has a topic in the documentation.
 - **Also works in:** Google Drawings
-- **Current versions:** Chrome extension 1.4.0 (what’s new, release notes)
+- **Current versions:** Chrome extension 1.4.2 (what’s new, release notes)
 - **Source code:** github.com/joegelman/svg-to-g-slides (source-available, PolyForm Strict 1.0.0)
 - **Built by:** Joe Gelman. Contact: joe@glmn.co
 
 ## SVG compatibility
 
-| Test file | What it tests | Web uploader | Chrome extension 1.4.0 |
+| Test file | What it tests | Web uploader | Chrome extension 1.4.2 |
 |---|---|---|---|
 | 01-single-path-icon.svg | One filled path | Works | Works |
 | 02-multi-color-logo.svg | Circle, rounded rectangle and path in three colors | Works | Works |

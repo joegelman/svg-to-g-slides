@@ -9,17 +9,21 @@ import site_docs as D
 
 A13 = "SVG to Slides Chrome extension, version 1.3.0"
 A14 = "SVG to Slides Chrome extension, version 1.4.0"
+A142 = "SVG to Slides Chrome extension, version 1.4.2"
 
 # Wording that depends on whether the Chrome Web Store has published the current version
 # (site_docs.STORE). The %...% tokens in the topics below are filled in at the end of this module.
 _ADDS = ("adds a color panel with opacity and an eyedropper, a gradient builder, Replace a color across a slide or "
          "the whole presentation, live preview, and image masks that keep their shape. SVG gradients and transparency "
          "now come across on import. Each release has a technical changelog below.")
+_ADDS142 = ("Version 1.4.2 lets you drag the toolbar and panels out of the way, gives strokes sharp corners, and adds "
+            "a toolbar button for stroke corners and line ends.")
 TOKENS = {
-    "%SUMMARY%": (f"Version 1.4.0 is the newest version of the Chrome extension. It is not in the Chrome Web Store yet, "
-                  f"and the store installs version {D.STORE}. Version 1.4.0 {_ADDS}") if D.PENDING
-                 else f"Version 1.4.0 is the current release of the Chrome extension. It {_ADDS}",
-    "%DATE140%": "Not in the Chrome Web Store yet" if D.PENDING else "November 24, 2026",
+    "%SUMMARY%": (f"Version 1.4.2 is the newest version of the Chrome extension. It is not in the Chrome Web Store yet, "
+                  f"and the store installs version {D.STORE}. {_ADDS142} Version 1.4.0 {_ADDS}") if D.PENDING
+                 else f"Version 1.4.2 is the current release of the Chrome extension. {_ADDS142} Version 1.4.0 {_ADDS}",
+    "%DATE142%": "Not in the Chrome Web Store yet" if D.PENDING else D.CURRENT_DATE,
+    "%DATE140%": "November 24, 2026",
     "%DATE130%": "November 2026",
 }
 
@@ -37,16 +41,18 @@ TOPICS = [
         slug="release-notes", book="release", kind="Version history", nav="Version history",
         title="Release notes and version history",
         desc="SVG to Slides version history: what each Chrome extension release added, package sizes, permissions by version, and a feature availability table for versions 1.0 to 1.4.",
-        applies=["SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0", "SVG to Slides Web Uploader", "SVG to Slides Workspace Add-on"],
+        applies=["SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2", "SVG to Slides Web Uploader", "SVG to Slides Workspace Add-on"],
         summary="%SUMMARY%",
         keys=["release notes", "version history", "changelog", "what's new", "versions#versions", "feature availability#matrix", "package size#versions"],
         howto=False,
-        version="1.4.0",
+        version="1.4.2",
         body="""
 ## Chrome extension versions {#versions}
 
 | Version | Date | What it added | Download | Installed | Chrome permissions |
 |---|---|---|---|---|---|
+| [[release-notes/1-4-2|1.4.2]] | %DATE142% | Drag the toolbar and panels out of the way, sharp stroke corners, Stroke corners and ends, square corners on outlined text in a font with no bold, a one-time question after the first insert, a share link on the rating card | 436 KB | 1.3 MB | storage |
+| 1.4.1 | December 2026 | Asks for a Chrome Web Store rating after a few days of use, at most twice; opens a feedback page when removed | | | storage |
 | [[release-notes/1-4-0|1.4.0]] | %DATE140% | Color panel, gradient builder, text color, Replace a color, live preview, masks that keep their shape, the picture adjustable under its mask, gradients and transparency on import | 434 KB | 1.3 MB | storage |
 | 1.3.1 | November 2026 | Outline icon sets convert (strokes set on the root element), round caps and joins, colors from CSS classes, currentColor, hsl(), clip paths, use and symbol | 399 KB | 1.1 MB | storage |
 | [[release-notes/1-3-0|1.3.0]] | %DATE130% | Toolbar, pen, snapping, image masks, combine, one-press undo, instant align, Layers, outline stroke and text, command palette, full-precision points, JavaScript converter | 392 KB | 1.1 MB | storage |
@@ -91,6 +97,8 @@ Version 1.1.0 was an internal build and was not released. Its changes shipped in
 | [[mask-image#result|Mask keeps the shape as an outline]] | | | | Yes |
 | [[mask-image#adjust|Move the picture under its mask]] | | | | Yes |
 | [[insert-svg#converts|Gradients and transparency on import]] | | | | Yes |
+| [[toolbar#move|Drag the toolbar and panels aside]] | | | | 1.4.2 |
+| [[fill-stroke#corners|Stroke corners and ends]] | | | | 1.4.2 |
 
 ## Web Uploader and Workspace Add-on {#other}
 
@@ -107,7 +115,70 @@ Both are updated in place and carry no version number in these notes.
 
 The illustrated release posts, with animations of each feature, are on the [What's new](/whats-new) page.
 """,
-        see=["release-notes/1-4-0", "release-notes/1-3-0", "release-notes/1-2-0", "release-notes/1-0", "install#updates", ("What's new: release posts", "/whats-new")],
+        see=["release-notes/1-4-2", "release-notes/1-4-0", "release-notes/1-3-0", "release-notes/1-2-0", "release-notes/1-0", "install#updates", ("What's new: release posts", "/whats-new")],
+    ),
+    dict(
+        slug="release-notes/1-4-2", book="release", kind="Technical changelog", nav="Version 1.4.2",
+        title="Version 1.4.2: technical changelog",
+        desc="SVG to Slides 1.4.2 changelog: drag the toolbar and panels aside, sharp stroke corners, a Stroke corners and ends button, square corners on outlined bold text.",
+        applies=[A142],
+        summary="Version 1.4.2 lets you drag every window the extension shows out of the way, draws the strokes it makes with sharp corners, and adds a toolbar button that sets stroke corners and line ends on any shape. Outlined text in a font with no bold face keeps its square corners.",
+        keys=["version 1.4.2", "1.4.2", "moving panels#windows", "sharp corners#strokes"],
+        howto=False,
+        version="1.4.2",
+        body="""
+| Item | Detail |
+|---|---|
+| Version | 1.4.2 |
+| Date | %DATE142% |
+| Download size | 436 KB (1.4.0: 434 KB) |
+| Installed size | 1.3 MB (unchanged) |
+| Chrome permissions | storage (unchanged) |
+
+## Windows {#windows}
+
+| Mark | Change | Topic |
+|---|---|---|
+| NEW | The toolbar, the Layers panel, the color panel, pop-out menus, the command palette, the editing bars and the cards can be dragged out of the way. Drag an empty part, or the bar at the top of the toolbar. <<Option>>-drag works from anywhere on a window. Double-click puts it back. | [[toolbar#move]] |
+| NEW | The extension remembers where you put the toolbar and the Layers panel, on this computer. | [[permissions-privacy#storage]] |
+
+## Strokes {#strokes}
+
+| Mark | Change | Topic |
+|---|---|---|
+| FIX | Shapes drawn with the Pen and shapes saved from Edit Shape get sharp stroke corners. Before 1.4.2 Slides drew them with slightly rounded corners, which showed when zoomed in. | [[fill-stroke#corners]] |
+| NEW | **Stroke corners and ends** on the toolbar: sharp, round or beveled corners, and flat, round or square line ends, on any shape or line, Slides' own included. | [[fill-stroke#corners]] |
+| CHG | Edit Shape draws corners and line ends as Slides will. | [[edit-shape]] |
+| CHG | **Outline stroke** follows the shape's corners and line ends. | [[outline-stroke-text]] |
+
+## Text {#text}
+
+| Mark | Change | Topic |
+|---|---|---|
+| FIX | **Outline text** on bold text in a font with no bold face, such as Anton, keeps square corners. Chrome draws that bold with square corners, and the outline now matches it. | [[outline-stroke-text]] |
+
+## Other {#other}
+
+| Mark | Change | Topic |
+|---|---|---|
+| NEW | A new install shows one card after its first insert, asking how you found the extension. Nothing is sent unless you pick an answer. | [[permissions-privacy]] |
+| NEW | The rating card has a link to copy the extension's store address. | [[permissions-privacy]] |
+| CHG | The extension's wording uses US spelling: Replace a color, Color, grayed. | |
+| NEW | After an update, a card lists what changed. | [[install#updates]] |
+
+## Limits in this version {#limits}
+
+| Limit | Detail |
+|---|---|
+| Corner and end commands | Replace the object, so its animation and link are not kept. |
+| Slides' own shapes | Keep Slides' rounded corners until you choose **Sharp corners**. **Stroke on / off** leaves them as they are. |
+| Workspace Add-on and Web Uploader | Unchanged by this release. |
+
+## Release post {#post}
+
+The release post is on the [What's new](/whats-new#v142) page.
+""",
+        see=["release-notes", "toolbar", "fill-stroke", "release-notes/1-4-0"],
     ),
     dict(
         slug="release-notes/1-4-0", book="release", kind="Technical changelog", nav="Version 1.4.0",

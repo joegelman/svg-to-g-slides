@@ -37,7 +37,7 @@ Figure 2. The toolbar when open, with the logo selected. Buttons that do not app
 | Combine | Union, Subtract, Intersect, Exclude | Option+Shift+U, Option+Shift+S, Option+Shift+I, Option+Shift+E |
 | Group | Group, Ungroup, Mask image with shape | Command+Option+G, Shift+Command+Option+G, Option+Shift+K |
 | Outline | Outline stroke, Outline text | Option+Command+O, Option+Command+T |
-| Paint | Fill color, Stroke color, weight, Stroke position, Stroke on / off | Option+Shift+F, Option+Shift+L, Option+Shift+[ and Option+Shift+], Option+Shift+/ |
+| Paint | Fill color, Stroke color, weight, Stroke position, Stroke corners and ends (version 1.4.2), Stroke on / off | Option+Shift+F, Option+Shift+L, Option+Shift+[ and Option+Shift+], Option+Shift+/ |
 
 ## Tooltips
 
@@ -48,10 +48,24 @@ Figure 3. A tooltip. Every control has one.
 
 ## Pop-out menus
 
-Buttons with a small mark in the corner open a row of commands beside the toolbar. Arrange, Align and distribute, and Stroke position work this way.
+Buttons with a small mark in the corner open a row of commands beside the toolbar. Arrange, Align and distribute, Stroke position, and Stroke corners and ends work this way.
 
 ![The Align and distribute button open, showing eight align and distribute buttons in a row, with a tooltip on Align centers horizontally](https://svgslid.es/static/docs/img/align-flyout.jpg)
 Figure 4. The Align and distribute pop-out, with three objects selected.
+
+## Moving the toolbar and panels
+
+In version 1.4.2 and later, every window the extension shows can be dragged out of the way: the toolbar, the Layers panel, the color panel, the pop-out menus, the command palette, the bars that appear while you edit, and the cards.
+
+| To | Do this |
+|---|---|
+| Move a window | Drag an empty part of it, such as its title or margin. On the toolbar, drag the short bar at the top. |
+| Move it from anywhere on it | Hold Option and drag, even from a button. |
+| Put it back | Double-click an empty part of it. |
+
+Buttons, fields, sliders and swatches work as before. Dragging inside the color square picks a color and does not move the panel. A window cannot be dragged fully off the screen, and it stays on screen when the browser window gets smaller.
+
+The extension remembers where you put the toolbar and the Layers panel, on this computer. Other windows open in their usual place each time. See [Permissions and data](https://svgslid.es/docs/permissions-privacy.md#storage).
 
 ## Dimmed buttons
 

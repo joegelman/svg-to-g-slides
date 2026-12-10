@@ -265,7 +265,7 @@ Paths, basic shapes, arcs, transforms and cut-outs convert. Strokes, including o
         desc="The SVG to Slides toolbar in Google Slides: where it is, how to open it, and what each button does: Layers, Edit Shape, Pen, Align, Combine, Outline.",
         applies=[A13],
         summary="The toolbar sits at the left edge of the slide canvas. Closed, it is one round button. Click the button or press <<Option+\\>> to open it. It holds every tool the extension adds to Slides.",
-        keys=["toolbar", "svgslid.es button#closed", "opening the toolbar#closed", "hiding the toolbar#closed", "tooltips#tooltips", "dimmed buttons#dimmed", "pop-out menus#pop-outs", "stroke weight field#parts", "short screens#short"],
+        keys=["toolbar", "svgslid.es button#closed", "opening the toolbar#closed", "hiding the toolbar#closed", "tooltips#tooltips", "dimmed buttons#dimmed", "pop-out menus#pop-outs", "stroke weight field#parts", "short screens#short", "moving the toolbar#move", "dragging panels#move", "toolbar position#move"],
         howto=False,
         body="""
 ## The toolbar, closed {#closed}
@@ -285,7 +285,7 @@ The toolbar starts closed. Once you open or close it, the extension remembers th
 | Combine | Union, Subtract, Intersect, Exclude | <<Option+Shift+U>>, <<Option+Shift+S>>, <<Option+Shift+I>>, <<Option+Shift+E>> |
 | Group | Group, Ungroup, Mask image with shape | <<Command+Option+G>>, <<Shift+Command+Option+G>>, <<Option+Shift+K>> |
 | Outline | Outline stroke, Outline text | <<Option+Command+O>>, <<Option+Command+T>> |
-| Paint | Fill color, Stroke color, weight, Stroke position, Stroke on / off | <<Option+Shift+F>>, <<Option+Shift+L>>, <<Option+Shift+[>> and <<Option+Shift+]>>, <<Option+Shift+/>> |
+| Paint | Fill color, Stroke color, weight, Stroke position, Stroke corners and ends (version 1.4.2), Stroke on / off | <<Option+Shift+F>>, <<Option+Shift+L>>, <<Option+Shift+[>> and <<Option+Shift+]>>, <<Option+Shift+/>> |
 
 ## Tooltips {#tooltips}
 
@@ -295,9 +295,23 @@ Point at any button, pop-out item or field to see its name and shortcut.
 
 ## Pop-out menus {#pop-outs}
 
-Buttons with a small mark in the corner open a row of commands beside the toolbar. Arrange, Align and distribute, and Stroke position work this way.
+Buttons with a small mark in the corner open a row of commands beside the toolbar. Arrange, Align and distribute, Stroke position, and Stroke corners and ends work this way.
 
 @fig align-flyout | The Align and distribute button open, showing eight align and distribute buttons in a row, with a tooltip on Align centers horizontally | The Align and distribute pop-out, with three objects selected.
+
+## Moving the toolbar and panels {#move}
+
+In version 1.4.2 and later, every window the extension shows can be dragged out of the way: the toolbar, the Layers panel, the color panel, the pop-out menus, the command palette, the bars that appear while you edit, and the cards.
+
+| To | Do this |
+|---|---|
+| Move a window | Drag an empty part of it, such as its title or margin. On the toolbar, drag the short bar at the top. |
+| Move it from anywhere on it | Hold <<Option>> and drag, even from a button. |
+| Put it back | Double-click an empty part of it. |
+
+Buttons, fields, sliders and swatches work as before. Dragging inside the color square picks a color and does not move the panel. A window cannot be dragged fully off the screen, and it stays on screen when the browser window gets smaller.
+
+The extension remembers where you put the toolbar and the Layers panel, on this computer. Other windows open in their usual place each time. See [[permissions-privacy#storage]].
 
 ## Dimmed buttons {#dimmed}
 
@@ -796,7 +810,7 @@ The extension remembers the original outline on this computer, so **Center strok
         desc="The SVG to Slides color panel for Google Slides: fill and stroke color with opacity, gradients, text color, replacing a color across a deck, stroke weight.",
         applies=[A13 + ". The color panel, gradients, text color, Replace a color and live preview: version 1.4.0."],
         summary="The Paint section of the toolbar opens a color panel for the fill or the stroke of the selection, with opacity, an eyedropper and a gradient builder. With text highlighted it sets the color of those words. With nothing selected it replaces one color across the slide or the whole presentation. The slide shows each change while you pick.",
-        keys=["fill color", "stroke color", "color panel#panel", "color picker#panel", "opacity#panel", "eyedropper#panel", "hex color#panel", "gradients#gradients", "linear gradient#gradients", "radial gradient#gradients", "gradient stops#gradients", "text color#text", "Replace a color#replace", "All slides#replace", "live preview#preview", "stroke weight#weight", "stroke on / off#weight", "scrubbing a number#scrub", "rotate shortcuts#transform", "resize shortcuts#transform"],
+        keys=["fill color", "stroke color", "stroke corners#corners", "sharp corners#corners", "line ends#corners", "line caps#corners", "line joins#corners", "color panel#panel", "color picker#panel", "opacity#panel", "eyedropper#panel", "hex color#panel", "gradients#gradients", "linear gradient#gradients", "radial gradient#gradients", "gradient stops#gradients", "text color#text", "Replace a color#replace", "All slides#replace", "live preview#preview", "stroke weight#weight", "stroke on / off#weight", "scrubbing a number#scrub", "rotate shortcuts#transform", "resize shortcuts#transform"],
         howto=False,
         body="""
 ## The color panel {#panel}
@@ -885,6 +899,26 @@ Each of these is one undo step. See [[undo-redo]].
 | Thicker stroke | <<Option+Shift+]>> | Steps up through the same weights. |
 | **Stroke on / off** | <<Option+Shift+/>> | Removes the stroke or puts it back. |
 | **Stroke position** | | Inside, center or outside. See [[outline-stroke-text#position]]. |
+| **Stroke corners and ends** | | Sharp, round or beveled corners, and flat, round or square ends. See [[fill-stroke#corners]]. |
+
+## Corners and line ends {#corners}
+
+Slides draws every stroke with slightly rounded corners, which shows when you zoom in, and has no setting to change it. In version 1.4.2 and later, **Stroke corners and ends** on the toolbar sets them:
+
+| Command | What it does |
+|---|---|
+| **Sharp corners** | Square, mitered corners. |
+| **Round corners** | Rounded corners, as Slides draws them by default. |
+| **Beveled corners** | Corners cut off flat. |
+| **Flat ends** | The stroke stops at the line's last point. |
+| **Round ends** | Half a circle beyond each end. |
+| **Square ends** | Half the stroke weight beyond each end, square. |
+
+Line ends matter only on open lines. The commands work on the extension's shapes and on Slides' own shapes and lines.
+
+Shapes the extension makes get sharp corners: shapes drawn with the [[pen]] and shapes saved from [[edit-shape|Edit Shape]]. A shape that already has a corner style keeps it. Slides keeps the setting, through reloads and its own border menus.
+
+!!! Note: A corner or end command replaces the object, so its animation and link are not kept. **Stroke on / off** keeps the object and leaves its corners as they were.
 
 ## Changing a number by dragging {#scrub}
 

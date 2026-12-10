@@ -95,6 +95,26 @@ Each of these is one undo step. See [Undo and redo](https://svgslid.es/docs/undo
 | Thicker stroke | Option+Shift+] | Steps up through the same weights. |
 | **Stroke on / off** | Option+Shift+/ | Removes the stroke or puts it back. |
 | **Stroke position** |  | Inside, center or outside. See [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#position). |
+| **Stroke corners and ends** |  | Sharp, round or beveled corners, and flat, round or square ends. See [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#corners). |
+
+## Corners and line ends
+
+Slides draws every stroke with slightly rounded corners, which shows when you zoom in, and has no setting to change it. In version 1.4.2 and later, **Stroke corners and ends** on the toolbar sets them:
+
+| Command | What it does |
+|---|---|
+| **Sharp corners** | Square, mitered corners. |
+| **Round corners** | Rounded corners, as Slides draws them by default. |
+| **Beveled corners** | Corners cut off flat. |
+| **Flat ends** | The stroke stops at the line's last point. |
+| **Round ends** | Half a circle beyond each end. |
+| **Square ends** | Half the stroke weight beyond each end, square. |
+
+Line ends matter only on open lines. The commands work on the extension's shapes and on Slides' own shapes and lines.
+
+Shapes the extension makes get sharp corners: shapes drawn with the [Drawing with the pen](https://svgslid.es/docs/pen.md) and shapes saved from [Edit Shape](https://svgslid.es/docs/edit-shape.md). A shape that already has a corner style keeps it. Slides keeps the setting, through reloads and its own border menus.
+
+> **Note:** A corner or end command replaces the object, so its animation and link are not kept. **Stroke on / off** keeps the object and leaves its corners as they were.
 
 ## Changing a number by dragging
 

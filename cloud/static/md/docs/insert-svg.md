@@ -1,6 +1,6 @@
 # Inserting SVG files
 
-Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0. Click to place: version 1.2.0 and later. Pasting SVG code: version 1.3.0 and later. Gradients and transparency: version 1.4.0..
+Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2. Click to place: version 1.2.0 and later. Pasting SVG code: version 1.3.0 and later. Gradients and transparency: version 1.4.0..
 
 Drag one or more .svg files from your computer onto an open Google Slides tab, then click where they go. Every path lands as its own native shape. Paths from one file arrive as a group.
 

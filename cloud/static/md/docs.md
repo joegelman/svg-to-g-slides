@@ -1,6 +1,8 @@
 # SVG to Slides Documentation
 
-Documents the SVG to Slides Chrome extension (version 1.4.0), the Web Uploader and the Workspace Add-on.
+Documents the SVG to Slides Chrome extension (version 1.4.2), the Web Uploader and the Workspace Add-on.
+
+Availability: Version 1.4.2 is not in the Chrome Web Store yet. The store installs version 1.4.1. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
 
 ## Getting Started
 What SVG to Slides is, how to install it, and how these documents are written.
@@ -82,6 +84,7 @@ Numbered articles: one symptom, its cause, and what to do.
 Version history and a technical changelog for each release.
 
 - [Release notes and version history](https://svgslid.es/docs/release-notes.md): SVG to Slides version history: what each Chrome extension release added, package sizes, permissions by version, and a feature availability table for versions 1.0 to 1.4.
+- [Version 1.4.2: technical changelog](https://svgslid.es/docs/release-notes/1-4-2.md): SVG to Slides 1.4.2 changelog: drag the toolbar and panels aside, sharp stroke corners, a Stroke corners and ends button, square corners on outlined bold text.
 - [Version 1.4.0: technical changelog](https://svgslid.es/docs/release-notes/1-4-0.md): Technical changelog for SVG to Slides 1.4.0: color panel, gradient builder, Replace a color, live preview, masks that keep their shape, gradients on import.
 - [Version 1.3.0: technical changelog](https://svgslid.es/docs/release-notes/1-3-0.md): Technical changelog for SVG to Slides 1.3.0: toolbar, pen, snapping, image masks, combine, one-press undo, Layers, JavaScript converter, 92% smaller.
 - [Version 1.2.0: technical changelog](https://svgslid.es/docs/release-notes/1-2-0.md): Technical changelog for SVG to Slides 1.2.0: Edit Shape editor, corner rounding, editing Google Slides' own shapes, click to insert, exact placement.

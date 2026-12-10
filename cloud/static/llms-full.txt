@@ -3852,7 +3852,7 @@ A searchable list of every command with its shortcut. Type a few letters, move w
 - Reference: https://svgslid.es/docs/command-palette.md
 
 ## Where it runs
-Chrome extension 1.4.0, on Google Slides pages only. Chrome permissions: access to Google Slides pages, where its tools run, and storage, to remember your settings. No access to other sites. Files are converted inside the browser; nothing is uploaded. The web uploader and the add-on insert SVGs but have no editing tools.
+Chrome extension 1.4.2, on Google Slides pages only. Chrome permissions: access to Google Slides pages, where its tools run, and storage, to remember your settings. No access to other sites. Files are converted inside the browser; nothing is uploaded. The web uploader and the add-on insert SVGs but have no editing tools.
 
 
 ---
@@ -3891,7 +3891,7 @@ With nothing selected, open Replace a color, pick the color to change and the ne
 ## For your school's IT team
 
 - Google account access: None. The extension asks for no Google sign-in and no Google permission. It cannot read Drive or reach presentations through Google's API.
-- Chrome permissions: Version 1.4.0: access to Google Slides pages, where its tools run, and storage, to remember your settings. No access to other sites.
+- Chrome permissions: Version 1.4.2: access to Google Slides pages, where its tools run, and storage, to remember your settings. No access to other sites.
 - Files: Converted inside the browser. Nothing is uploaded.
 - Network: One kind of request. Outline text downloads its font from Google Fonts. The request names the font family, weight and style, is sent without cookies, and carries no text, files or slide content.
 - Stored on the computer: Whether the toolbar and Layers are open, snapping settings, layer names, recent colors, the original text of outlined text, the original outline of shapes whose stroke was moved, and whether the update note was shown. Not synced. Removed with the extension.
@@ -3958,6 +3958,14 @@ Yes. No account.
 ---
 
 # What's new in SVG to Slides
+
+## 1.4.2 (December 2026)
+
+- Drag the toolbar by the bar at its top, or any panel by an empty spot (Layers, color panel, command palette, editing bars, cards). Option-drag works from anywhere, buttons included. Double-click puts a window back. The toolbar and Layers panel positions are remembered on this computer.
+- Sharp corners: shapes drawn with the pen or saved from Edit Shape get square stroke corners instead of Slides' default rounded ones.
+- Stroke corners and ends (toolbar): sharp, round or beveled corners; flat, round or square line ends; on any shape or line, Slides' own included. It replaces the object, so animation and link are not kept.
+- Outline text on bold text in a font with no bold face (such as Anton) keeps square corners, as Chrome draws it.
+- Permissions unchanged: access to Google Slides pages, where the tools run, and storage.
 
 ## 1.4.0 (November 2026)
 
@@ -4032,7 +4040,7 @@ Joe Gelman, independently. Contact: joe@glmn.co
 
 # SVG to Slides: product facts and SVG compatibility
 
-Web uploader tested November 11, 2026. Chrome extension 1.4.0 run November 24, 2026.
+Web uploader tested November 11, 2026. Chrome extension 1.4.2 run November 24, 2026, on 1.4.0, whose converter 1.4.2 keeps unchanged.
 
 ## Product facts
 
@@ -4044,8 +4052,8 @@ Web uploader tested November 11, 2026. Chrome extension 1.4.0 run November 24, 2
 - **Google permissions:** Chrome extension: none. Add-on: reads the current presentation's page size, shows a dialog, and calls the converter.
 - **Files per drop:** Up to 25 SVGs per drop in the extension. The web uploader takes a batch and makes one slide per SVG.
 - **Where conversion runs:** Extension: inside your browser, with a JavaScript converter. Nothing is uploaded. Web uploader and add-on: on the svgslid.es backend.
-- **Chrome permissions:** Extension 1.4.0: access to Google Slides pages, where its tools run, and storage, to remember your settings. No access to other sites.
-- **Extension size:** Version 1.4.0: 434 KB to download, 1.3 MB installed.
+- **Chrome permissions:** Extension 1.4.2: access to Google Slides pages, where its tools run, and storage, to remember your settings. No access to other sites.
+- **Extension size:** Version 1.4.2: 436 KB to download, 1.3 MB installed.
 - **File retention:** Web uploader files are deleted after 7 days. Make a copy in Drive to keep one.
 - **Gradients:** Kept by the web uploader and, since version 1.4.0, by the extension. The add-on fills the shape with the gradient's first color.
 - **Color tools:** Extension, since version 1.4.0: a color panel with opacity, an eyedropper and a gradient builder, text color for highlighted words, and Replace a color across one slide or the whole presentation.
@@ -4054,13 +4062,13 @@ Web uploader tested November 11, 2026. Chrome extension 1.4.0 run November 24, 2
 - **Placement:** The extension fits each SVG to about a fifth of the slide, centered where you click. The add-on fits it to the current slide.
 - **Editing:** Chrome extension: double-click any shape and click Edit Shape to move its points and curve handles on the slide, or round its corners by dragging or typing a radius. Works on Slides' own shapes, lines and WordArt by converting them to custom shapes first. SVG shapes made only of straight lines also support Slides' own Edit points. Version 1.3 adds a toolbar on the slide with a pen, snapping, exact strokes, outline stroke and outline text, image masks, union, subtract, intersect and exclude, align and distribute, a Layers panel and a command palette. Each tool has a topic in the documentation.
 - **Also works in:** Google Drawings
-- **Current versions:** Chrome extension 1.4.0 (what’s new, release notes)
+- **Current versions:** Chrome extension 1.4.2 (what’s new, release notes)
 - **Source code:** github.com/joegelman/svg-to-g-slides (source-available, PolyForm Strict 1.0.0)
 - **Built by:** Joe Gelman. Contact: joe@glmn.co
 
 ## SVG compatibility
 
-| Test file | What it tests | Web uploader | Chrome extension 1.4.0 |
+| Test file | What it tests | Web uploader | Chrome extension 1.4.2 |
 |---|---|---|---|
 | 01-single-path-icon.svg | One filled path | Works | Works |
 | 02-multi-color-logo.svg | Circle, rounded rectangle and path in three colors | Works | Works |
@@ -4242,7 +4250,7 @@ Converted shapes are inserted by writing data to your device's own clipboard, wh
 
 - The Chrome extension (version 1.3.0) transmits no SVG data anywhere. Files never reach our servers, so there is nothing for us to store or protect.
 
-- The Chrome extension keeps its settings in Chrome's local extension storage on your computer: whether the toolbar and the Layers panel are open, your snapping settings, layer names you typed, the colors you used recently (since version 1.4.0), where you moved the toolbar and the Layers panel (since version 1.4.3), and a flag so the “what’s new” note after an update shows once. So that Outline text and stroke position can be reversed later, it also keeps a record of up to 400 of those changes, which includes the original text of text boxes you outlined. All of this stays on your computer. It is not synced to other devices and is never sent to us or to anyone else. Removing the extension deletes it.
+- The Chrome extension keeps its settings in Chrome's local extension storage on your computer: whether the toolbar and the Layers panel are open, your snapping settings, layer names you typed, the colors you used recently (since version 1.4.0), where you moved the toolbar and the Layers panel (since version 1.4.2), and a flag so the “what’s new” note after an update shows once. So that Outline text and stroke position can be reversed later, it also keeps a record of up to 400 of those changes, which includes the original text of text boxes you outlined. All of this stays on your computer. It is not synced to other devices and is never sent to us or to anyone else. Removing the extension deletes it.
 
 - We do not maintain a separate database of user data, so there is no additional data store to secure beyond the Drive folder and Cloud Run's transient request handling.
 
@@ -4370,7 +4378,9 @@ Source: https://svgslid.es/terms
 
 # What SVG to Slides does
 
-Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on for Google Slides.
+Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on for Google Slides.
+
+Availability: Version 1.4.2 is not in the Chrome Web Store yet. The store installs version 1.4.1. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
 
 Google Slides has no SVG import. An SVG placed on a slide is flattened into a picture. SVG to Slides converts each path of the SVG into a native Slides shape, so the result can be selected, recolored, resized and reshaped like a shape drawn in Slides.
 
@@ -4424,7 +4434,9 @@ Source: https://svgslid.es/docs/overview (SVG to Slides Documentation, Getting S
 
 # Installing and updating the extension
 
-Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0.
+Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2.
+
+Availability: Version 1.4.2 is not in the Chrome Web Store yet. The store installs version 1.4.1. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
 
 The extension installs from the Chrome Web Store and needs no account. It runs only on Google Slides editor pages. Chrome updates it automatically.
 
@@ -4470,7 +4482,7 @@ The first time you open Slides after an update, a short note in the corner of th
 - [HOWTO: Find which version of the extension is installed](https://svgslid.es/docs/kb/which-version.md)
 - [Permissions and data](https://svgslid.es/docs/permissions-privacy.md)
 
-Source: https://svgslid.es/docs/install (SVG to Slides Documentation, Getting Started). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/install (SVG to Slides Documentation, Getting Started). Last reviewed December 10, 2026.
 
 
 ---
@@ -4478,6 +4490,8 @@ Source: https://svgslid.es/docs/install (SVG to Slides Documentation, Getting St
 # Quick start: your first SVG
 
 Applies to: SVG to Slides Chrome extension, version 1.2.0 and later.
+
+Availability: Version 1.4.2 is not in the Chrome Web Store yet. The store installs version 1.4.1. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
 
 Drag an .svg file onto a slide, click where it goes, and it lands as native shapes. This topic walks through the first insert and the three things most people do next.
 
@@ -4596,7 +4610,7 @@ Source: https://svgslid.es/docs/conventions (SVG to Slides Documentation, Gettin
 
 # Inserting SVG files
 
-Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0. Click to place: version 1.2.0 and later. Pasting SVG code: version 1.3.0 and later. Gradients and transparency: version 1.4.0..
+Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2. Click to place: version 1.2.0 and later. Pasting SVG code: version 1.3.0 and later. Gradients and transparency: version 1.4.0..
 
 Drag one or more .svg files from your computer onto an open Google Slides tab, then click where they go. Every path lands as its own native shape. Paths from one file arrive as a group.
 
@@ -4698,7 +4712,7 @@ Figure 2. The toolbar when open, with the logo selected. Buttons that do not app
 | Combine | Union, Subtract, Intersect, Exclude | Option+Shift+U, Option+Shift+S, Option+Shift+I, Option+Shift+E |
 | Group | Group, Ungroup, Mask image with shape | Command+Option+G, Shift+Command+Option+G, Option+Shift+K |
 | Outline | Outline stroke, Outline text | Option+Command+O, Option+Command+T |
-| Paint | Fill color, Stroke color, weight, Stroke position, Stroke on / off | Option+Shift+F, Option+Shift+L, Option+Shift+[ and Option+Shift+], Option+Shift+/ |
+| Paint | Fill color, Stroke color, weight, Stroke position, Stroke corners and ends (version 1.4.2), Stroke on / off | Option+Shift+F, Option+Shift+L, Option+Shift+[ and Option+Shift+], Option+Shift+/ |
 
 ## Tooltips
 
@@ -4709,10 +4723,24 @@ Figure 3. A tooltip. Every control has one.
 
 ## Pop-out menus
 
-Buttons with a small mark in the corner open a row of commands beside the toolbar. Arrange, Align and distribute, and Stroke position work this way.
+Buttons with a small mark in the corner open a row of commands beside the toolbar. Arrange, Align and distribute, Stroke position, and Stroke corners and ends work this way.
 
 ![The Align and distribute button open, showing eight align and distribute buttons in a row, with a tooltip on Align centers horizontally](https://svgslid.es/static/docs/img/align-flyout.jpg)
 Figure 4. The Align and distribute pop-out, with three objects selected.
+
+## Moving the toolbar and panels
+
+In version 1.4.2 and later, every window the extension shows can be dragged out of the way: the toolbar, the Layers panel, the color panel, the pop-out menus, the command palette, the bars that appear while you edit, and the cards.
+
+| To | Do this |
+|---|---|
+| Move a window | Drag an empty part of it, such as its title or margin. On the toolbar, drag the short bar at the top. |
+| Move it from anywhere on it | Hold Option and drag, even from a button. |
+| Put it back | Double-click an empty part of it. |
+
+Buttons, fields, sliders and swatches work as before. Dragging inside the color square picks a color and does not move the panel. A window cannot be dragged fully off the screen, and it stays on screen when the browser window gets smaller.
+
+The extension remembers where you put the toolbar and the Layers panel, on this computer. Other windows open in their usual place each time. See [Permissions and data](https://svgslid.es/docs/permissions-privacy.md#storage).
 
 ## Dimmed buttons
 
@@ -5443,6 +5471,26 @@ Each of these is one undo step. See [Undo and redo](https://svgslid.es/docs/undo
 | Thicker stroke | Option+Shift+] | Steps up through the same weights. |
 | **Stroke on / off** | Option+Shift+/ | Removes the stroke or puts it back. |
 | **Stroke position** |  | Inside, center or outside. See [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#position). |
+| **Stroke corners and ends** |  | Sharp, round or beveled corners, and flat, round or square ends. See [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#corners). |
+
+## Corners and line ends
+
+Slides draws every stroke with slightly rounded corners, which shows when you zoom in, and has no setting to change it. In version 1.4.2 and later, **Stroke corners and ends** on the toolbar sets them:
+
+| Command | What it does |
+|---|---|
+| **Sharp corners** | Square, mitered corners. |
+| **Round corners** | Rounded corners, as Slides draws them by default. |
+| **Beveled corners** | Corners cut off flat. |
+| **Flat ends** | The stroke stops at the line's last point. |
+| **Round ends** | Half a circle beyond each end. |
+| **Square ends** | Half the stroke weight beyond each end, square. |
+
+Line ends matter only on open lines. The commands work on the extension's shapes and on Slides' own shapes and lines.
+
+Shapes the extension makes get sharp corners: shapes drawn with the [Drawing with the pen](https://svgslid.es/docs/pen.md) and shapes saved from [Edit Shape](https://svgslid.es/docs/edit-shape.md). A shape that already has a corner style keeps it. Slides keeps the setting, through reloads and its own border menus.
+
+> **Note:** A corner or end command replaces the object, so its animation and link are not kept. **Stroke on / off** keeps the object and leaves its corners as they were.
 
 ## Changing a number by dragging
 
@@ -5912,6 +5960,12 @@ Every command the toolbar and the command palette offer, by group, with what eac
 | Center stroke | Puts the stroke back on the outline. | A closed shape with a stroke |  |
 | Inside stroke | Moves the stroke inside the outline. | A closed shape with a stroke |  |
 | Outside stroke | Moves the stroke outside the outline. | A closed shape with a stroke |  |
+| Sharp corners | Draws the stroke's corners square (mitered). Version 1.4.2. | A shape or line with a stroke |  |
+| Round corners | Draws the stroke's corners rounded, as Slides does by default. Version 1.4.2. | A shape or line with a stroke |  |
+| Beveled corners | Cuts the stroke's corners flat. Version 1.4.2. | A shape or line with a stroke |  |
+| Flat ends | Ends an open line's stroke flat at its last point. Version 1.4.2. | A line or open shape with a stroke |  |
+| Round ends | Rounds the ends of an open line's stroke. Version 1.4.2. | A line or open shape with a stroke |  |
+| Square ends | Extends the ends of an open line's stroke by half its weight, square. Version 1.4.2. | A line or open shape with a stroke |  |
 
 ## Arrange, rotate and resize
 
@@ -5945,7 +5999,7 @@ Source: https://svgslid.es/docs/commands (SVG to Slides Documentation, Reference
 
 # SVG feature support
 
-Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0; SVG to Slides Workspace Add-on for Google Slides; SVG to Slides Web Uploader.
+Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2; SVG to Slides Workspace Add-on for Google Slides; SVG to Slides Web Uploader.
 
 Paths, basic shapes, arcs, nested transforms and even-odd cut-outs convert in every product. Gradients convert in the Web Uploader and, since version 1.4.0, in the extension, which also keeps transparency. Text converts only in the Web Uploader. Masks, patterns and filters do not convert.
 
@@ -5953,7 +6007,7 @@ Tested November 11, 2026 on 20 sample files. Per-file table and sample files: ht
 
 ## Converts
 
-| SVG feature | Chrome extension 1.4.0 | Web Uploader |
+| SVG feature | Chrome extension 1.4.2 | Web Uploader |
 |---|---|---|
 | One filled path | Converts. | Works |
 | Circle, rounded rectangle and path in three colors | Converts. | Works |
@@ -5974,7 +6028,7 @@ Tested November 11, 2026 on 20 sample files. Per-file table and sample files: ht
 
 ## Converts in part
 
-| SVG feature | Chrome extension 1.4.0 | Web Uploader |
+| SVG feature | Chrome extension 1.4.2 | Web Uploader |
 |---|---|---|
 | mask that cuts a hole | Mask ignored | Partly. Mask ignored |
 | Pattern fill | Shape kept, filled black | Partly. Shape kept, filled black |
@@ -5982,7 +6036,7 @@ Tested November 11, 2026 on 20 sample files. Per-file table and sample files: ht
 
 ## Does not convert
 
-| SVG feature | Chrome extension 1.4.0 | Web Uploader |
+| SVG feature | Chrome extension 1.4.2 | Web Uploader |
 |---|---|---|
 | <text> element | Not converted | Works. Outlined into shapes, not editable text |
 
@@ -6018,7 +6072,9 @@ Source: https://svgslid.es/docs/svg-compatibility (SVG to Slides Documentation, 
 
 # Permissions and data handling
 
-Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on for Google Slides.
+Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on for Google Slides.
+
+Availability: Version 1.4.2 is not in the Chrome Web Store yet. The store installs version 1.4.1. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
 
 The extension has no access to your Google account and runs only on Google Slides editor pages. Version 1.3.0 holds one Chrome permission, storage, and converts every file inside your browser.
 
@@ -6044,7 +6100,7 @@ The storage permission keeps these items in Chrome on the computer you use. None
 | Item | Used by |
 |---|---|
 | Whether the toolbar is open or closed, and whether Layers is open | [The toolbar](https://svgslid.es/docs/toolbar.md) |
-| Where you moved the toolbar and the Layers panel (version 1.4.3 and later) | [The toolbar](https://svgslid.es/docs/toolbar.md) |
+| Where you moved the toolbar and the Layers panel (version 1.4.2 and later) | [The toolbar](https://svgslid.es/docs/toolbar.md#move) |
 | Snapping settings | [Snapping](https://svgslid.es/docs/snapping.md) |
 | Layer names | [The Layers panel](https://svgslid.es/docs/layers.md#stored) |
 | Recent colors | [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#panel) |
@@ -6216,6 +6272,7 @@ Every tool, command and term in this library, in alphabetical order. Each entry 
 - 1.2.0: [Version 1.2.0](https://svgslid.es/docs/release-notes/1-2-0.md)
 - 1.3.0: [Version 1.3.0](https://svgslid.es/docs/release-notes/1-3-0.md)
 - 1.4.0: [Version 1.4.0](https://svgslid.es/docs/release-notes/1-4-0.md)
+- 1.4.2: [Version 1.4.2](https://svgslid.es/docs/release-notes/1-4-2.md)
 - 25 files: [Inserting SVG files](https://svgslid.es/docs/insert-svg.md#several), [PRB: Nothing is inserted when more than 25 files are dropped](https://svgslid.es/docs/kb/more-than-25-files.md)
 - 7 days: [PRB: A Web Uploader link stops working after 7 days](https://svgslid.es/docs/kb/web-uploader-link-expired.md)
 - 7-day links: [Web Uploader](https://svgslid.es/docs/web-uploader.md#keep)
@@ -6281,6 +6338,7 @@ Every tool, command and term in this library, in alphabetical order. Each entry 
 - distributing: [Aligning and distributing](https://svgslid.es/docs/align-distribute.md)
 - Done: [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md#done)
 - drag and drop: [Inserting SVG files](https://svgslid.es/docs/insert-svg.md)
+- dragging panels: [The toolbar](https://svgslid.es/docs/toolbar.md#move)
 - drawing shapes: [Drawing with the pen](https://svgslid.es/docs/pen.md)
 - DrawingML: [How conversion works](https://svgslid.es/docs/how-conversion-works.md#outputs)
 - Drive link: [PRB: A Web Uploader link stops working after 7 days](https://svgslid.es/docs/kb/web-uploader-link-expired.md)
@@ -6357,7 +6415,10 @@ Every tool, command and term in this library, in alphabetical order. Each entry 
 - Layers panel: [The Layers panel](https://svgslid.es/docs/layers.md)
 - layout: [Theme objects](https://svgslid.es/docs/theme-objects.md)
 - limits: [Limits and known issues](https://svgslid.es/docs/limits.md)
+- line caps: [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#corners)
+- line ends: [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#corners)
 - line icon: [FIX: A line icon inserts nothing](https://svgslid.es/docs/kb/line-icon-inserts-nothing.md)
+- line joins: [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#corners)
 - linear gradient: [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#gradients), [FIX: A gradient arrives as one solid color](https://svgslid.es/docs/kb/gradient-becomes-solid-color.md)
 - lines and connectors: [Editing Slides' own shapes](https://svgslid.es/docs/convert-slides-shapes.md#table)
 - live preview: [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#preview)
@@ -6376,6 +6437,8 @@ Every tool, command and term in this library, in alphabetical order. Each entry 
 - master: [Theme objects](https://svgslid.es/docs/theme-objects.md)
 - maximum files: [Limits and known issues](https://svgslid.es/docs/limits.md)
 - merging shapes: [Combining shapes](https://svgslid.es/docs/combine-shapes.md)
+- moving panels: [Version 1.4.2](https://svgslid.es/docs/release-notes/1-4-2.md#windows)
+- moving the toolbar: [The toolbar](https://svgslid.es/docs/toolbar.md#move)
 - multi-step changes: [Multi-step changes and undo](https://svgslid.es/docs/undo-and-still-copy.md)
 - native shapes: [What SVG to Slides does](https://svgslid.es/docs/overview.md)
 - network requests: [Permissions and data](https://svgslid.es/docs/permissions-privacy.md#network)
@@ -6443,6 +6506,7 @@ Every tool, command and term in this library, in alphabetical order. Each entry 
 - several files: [Inserting SVG files](https://svgslid.es/docs/insert-svg.md#several)
 - several presses: [PRB: COMMAND+Z undoes only part of a combine or outline](https://svgslid.es/docs/kb/undo-takes-several-presses.md)
 - several shapes, rounding: [Rounding corners](https://svgslid.es/docs/round-corners.md#several)
+- sharp corners: [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#corners), [Version 1.4.2](https://svgslid.es/docs/release-notes/1-4-2.md#strokes)
 - short screens: [The toolbar](https://svgslid.es/docs/toolbar.md#short)
 - shortcuts: [Keyboard shortcuts](https://svgslid.es/docs/keyboard-shortcuts.md)
 - single object, aligning: [Aligning and distributing](https://svgslid.es/docs/align-distribute.md#single)
@@ -6460,6 +6524,7 @@ Every tool, command and term in this library, in alphabetical order. Each entry 
 - storage permission: [Permissions and data](https://svgslid.es/docs/permissions-privacy.md#storage)
 - Straighten the image first: [PRB: Mask image with shape shows a message and does not mask](https://svgslid.es/docs/kb/cannot-mask-image.md)
 - stroke color: [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md)
+- stroke corners: [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#corners)
 - stroke icons: [FIX: A line icon inserts nothing](https://svgslid.es/docs/kb/line-icon-inserts-nothing.md)
 - stroke on / off: [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#weight)
 - stroke position: [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#position)
@@ -6483,6 +6548,7 @@ Every tool, command and term in this library, in alphabetical order. Each entry 
 - too many files: [PRB: Nothing is inserted when more than 25 files are dropped](https://svgslid.es/docs/kb/more-than-25-files.md)
 - toolbar: [The toolbar](https://svgslid.es/docs/toolbar.md)
 - toolbar missing: [PRB: The toolbar does not appear](https://svgslid.es/docs/kb/toolbar-does-not-appear.md)
+- toolbar position: [The toolbar](https://svgslid.es/docs/toolbar.md#move)
 - tooltips: [The toolbar](https://svgslid.es/docs/toolbar.md#tooltips)
 - transforms: [SVG feature support](https://svgslid.es/docs/svg-compatibility.md#works)
 - troubleshooting: [All articles](https://svgslid.es/docs/kb.md)
@@ -6499,6 +6565,7 @@ Every tool, command and term in this library, in alphabetical order. Each entry 
 - version 1.2.0: [Version 1.2.0](https://svgslid.es/docs/release-notes/1-2-0.md)
 - version 1.3.0: [Version 1.3.0](https://svgslid.es/docs/release-notes/1-3-0.md)
 - version 1.4.0: [Version 1.4.0](https://svgslid.es/docs/release-notes/1-4-0.md)
+- version 1.4.2: [Version 1.4.2](https://svgslid.es/docs/release-notes/1-4-2.md)
 - version, checking: [Installing and updating](https://svgslid.es/docs/install.md#check-version)
 - version, finding: [HOWTO: Find which version of the extension is installed](https://svgslid.es/docs/kb/which-version.md)
 - version history: [Version history](https://svgslid.es/docs/release-notes.md)
@@ -6526,7 +6593,9 @@ Source: https://svgslid.es/docs/a-z-index (SVG to Slides Documentation, Referenc
 
 # How conversion works
 
-Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on for Google Slides.
+Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on for Google Slides.
+
+Availability: Version 1.4.2 is not in the Chrome Web Store yet. The store installs version 1.4.1. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
 
 Conversion turns every drawable element of the SVG into a path, and every path into one Slides shape with one fill. The extension and the add-on write the shapes in Slides' own form. The Web Uploader writes a presentation file.
 
@@ -6581,7 +6650,7 @@ Source: https://svgslid.es/docs/how-conversion-works (SVG to Slides Documentatio
 
 # How shapes reach the slide
 
-Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0; SVG to Slides Workspace Add-on for Google Slides.
+Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2; SVG to Slides Workspace Add-on for Google Slides.
 
 The extension never calls a Google API. It hands shapes to Slides in the form Slides itself uses when you copy and paste a shape, so Slides treats them as its own. That is why the extension needs no Google permission.
 
@@ -6620,7 +6689,7 @@ An edit, a combine or an outline ends by removing the original objects and handi
 - [Multi-step changes and undo](https://svgslid.es/docs/undo-and-still-copy.md)
 - [INFO: The extension asks you to press COMMAND+V](https://svgslid.es/docs/kb/press-command-v-prompt.md)
 
-Source: https://svgslid.es/docs/how-shapes-reach-the-slide (SVG to Slides Documentation, Technical Notes). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/how-shapes-reach-the-slide (SVG to Slides Documentation, Technical Notes). Last reviewed December 10, 2026.
 
 
 ---
@@ -6817,7 +6886,7 @@ Source: https://svgslid.es/docs/kb (SVG to Slides Documentation, Knowledge Base)
 
 Article ID: Q100101. Last reviewed: December 10, 2026.
 
-Applies to: Google Slides; SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on for Google Slides.
+Applies to: Google Slides; SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on for Google Slides.
 
 Google Slides has no SVG import, so an SVG placed on a slide is flattened into a picture. To keep it as vectors, insert it with SVG to Slides: drag the file onto the slide with the Chrome extension, or convert it with the Web Uploader.
 
@@ -6908,9 +6977,9 @@ Source: https://svgslid.es/docs/kb/gradient-becomes-solid-color (SVG to Slides D
 
 # PRB: Text in an SVG does not appear on the slide
 
-Article ID: Q100103. Last reviewed: November 24, 2026.
+Article ID: Q100103. Last reviewed: December 10, 2026.
 
-Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0; SVG to Slides Workspace Add-on for Google Slides.
+Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2; SVG to Slides Workspace Add-on for Google Slides.
 
 The extension and the add-on do not convert SVG text elements. Convert the text to outlines in your design tool before exporting, or use the Web Uploader, which outlines text into shapes.
 
@@ -6941,7 +7010,7 @@ This is a known limit of the extension and the add-on.
 - [Web Uploader](https://svgslid.es/docs/web-uploader.md)
 - [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md)
 
-Source: https://svgslid.es/docs/kb/text-missing-after-insert (SVG to Slides Documentation, Knowledge Base). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/kb/text-missing-after-insert (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.
 
 
 ---
@@ -6992,7 +7061,7 @@ Source: https://svgslid.es/docs/kb/line-icon-inserts-nothing (SVG to Slides Docu
 
 Article ID: Q100105. Last reviewed: December 10, 2026.
 
-Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0; SVG to Slides Workspace Add-on for Google Slides; SVG to Slides Web Uploader.
+Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2; SVG to Slides Workspace Add-on for Google Slides; SVG to Slides Web Uploader.
 
 Pattern fills arrive black in every product. Colors set by CSS classes in a style block, or written as hsl(), arrive black in the Web Uploader and in extension versions before 1.3.1; extension 1.3.1 and later read them. Export with colors written on each element, or recolor the shapes in Slides.
 
@@ -7067,7 +7136,7 @@ Source: https://svgslid.es/docs/kb/press-command-v-prompt (SVG to Slides Documen
 
 Article ID: Q100107. Last reviewed: December 10, 2026.
 
-Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0.
+Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2.
 
 The extension inserts up to 25 SVG files per drop. A larger drop inserts nothing and shows a message. Drop the files in batches of 25, or use the Web Uploader, which makes one slide per SVG.
 
@@ -7433,7 +7502,9 @@ Source: https://svgslid.es/docs/kb/toolbar-does-not-appear (SVG to Slides Docume
 
 Article ID: Q100117. Last reviewed: December 10, 2026.
 
-Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0.
+Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2.
+
+Availability: Version 1.4.2 is not in the Chrome Web Store yet. The store installs version 1.4.1. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
 
 Type chrome://extensions in Chrome's address bar and find SVG to Slides. The version number is beside the name. On the slide, versions 1.3.0 and later show a round toolbar button at the left of the canvas, and in version 1.4.0 the paint bucket opens a color panel.
 
@@ -7467,14 +7538,16 @@ Source: https://svgslid.es/docs/kb/which-version (SVG to Slides Documentation, K
 
 # Release notes and version history
 
-Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on.
+Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on.
 
-Version 1.4.0 is the current release of the Chrome extension. It adds a color panel with opacity and an eyedropper, a gradient builder, Replace a color across a slide or the whole presentation, live preview, and image masks that keep their shape. SVG gradients and transparency now come across on import. Each release has a technical changelog below.
+Version 1.4.2 is the newest version of the Chrome extension. It is not in the Chrome Web Store yet, and the store installs version 1.4.1. Version 1.4.2 lets you drag the toolbar and panels out of the way, gives strokes sharp corners, and adds a toolbar button for stroke corners and line ends. Version 1.4.0 adds a color panel with opacity and an eyedropper, a gradient builder, Replace a color across a slide or the whole presentation, live preview, and image masks that keep their shape. SVG gradients and transparency now come across on import. Each release has a technical changelog below.
 
 ## Chrome extension versions
 
 | Version | Date | What it added | Download | Installed | Chrome permissions |
 |---|---|---|---|---|---|
+| [1.4.2](https://svgslid.es/docs/release-notes/1-4-2.md) | Not in the Chrome Web Store yet | Drag the toolbar and panels out of the way, sharp stroke corners, Stroke corners and ends, square corners on outlined text in a font with no bold, a one-time question after the first insert, a share link on the rating card | 436 KB | 1.3 MB | storage |
+| 1.4.1 | December 2026 | Asks for a Chrome Web Store rating after a few days of use, at most twice; opens a feedback page when removed |  |  | storage |
 | [1.4.0](https://svgslid.es/docs/release-notes/1-4-0.md) | November 24, 2026 | Color panel, gradient builder, text color, Replace a color, live preview, masks that keep their shape, the picture adjustable under its mask, gradients and transparency on import | 434 KB | 1.3 MB | storage |
 | 1.3.1 | November 2026 | Outline icon sets convert (strokes set on the root element), round caps and joins, colors from CSS classes, currentColor, hsl(), clip paths, use and symbol | 399 KB | 1.1 MB | storage |
 | [1.3.0](https://svgslid.es/docs/release-notes/1-3-0.md) | November 2026 | Toolbar, pen, snapping, image masks, combine, one-press undo, instant align, Layers, outline stroke and text, command palette, full-precision points, JavaScript converter | 392 KB | 1.1 MB | storage |
@@ -7519,6 +7592,8 @@ Version 1.1.0 was an internal build and was not released. Its changes shipped in
 | [Mask keeps the shape as an outline](https://svgslid.es/docs/mask-image.md#result) |  |  |  | Yes |
 | [Move the picture under its mask](https://svgslid.es/docs/mask-image.md#adjust) |  |  |  | Yes |
 | [Gradients and transparency on import](https://svgslid.es/docs/insert-svg.md#converts) |  |  |  | Yes |
+| [Drag the toolbar and panels aside](https://svgslid.es/docs/toolbar.md#move) |  |  |  | 1.4.2 |
+| [Stroke corners and ends](https://svgslid.es/docs/fill-stroke.md#corners) |  |  |  | 1.4.2 |
 
 ## Web Uploader and Workspace Add-on
 
@@ -7544,6 +7619,7 @@ The illustrated release posts, with animations of each feature, are on the [What
 
 ## See also
 
+- [Version 1.4.2](https://svgslid.es/docs/release-notes/1-4-2.md)
 - [Version 1.4.0](https://svgslid.es/docs/release-notes/1-4-0.md)
 - [Version 1.3.0](https://svgslid.es/docs/release-notes/1-3-0.md)
 - [Version 1.2.0](https://svgslid.es/docs/release-notes/1-2-0.md)
@@ -7552,6 +7628,77 @@ The illustrated release posts, with animations of each feature, are on the [What
 - [What's new: release posts](https://svgslid.es/whats-new)
 
 Source: https://svgslid.es/docs/release-notes (SVG to Slides Documentation, Release Notes). Last reviewed December 10, 2026.
+
+
+---
+
+# Version 1.4.2: technical changelog
+
+Applies to: SVG to Slides Chrome extension, version 1.4.2.
+
+Availability: Version 1.4.2 is not in the Chrome Web Store yet. The store installs version 1.4.1. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
+
+Version 1.4.2 lets you drag every window the extension shows out of the way, draws the strokes it makes with sharp corners, and adds a toolbar button that sets stroke corners and line ends on any shape. Outlined text in a font with no bold face keeps its square corners.
+
+| Item | Detail |
+|---|---|
+| Version | 1.4.2 |
+| Date | Not in the Chrome Web Store yet |
+| Download size | 436 KB (1.4.0: 434 KB) |
+| Installed size | 1.3 MB (unchanged) |
+| Chrome permissions | storage (unchanged) |
+
+## Windows
+
+| Mark | Change | Topic |
+|---|---|---|
+| NEW | The toolbar, the Layers panel, the color panel, pop-out menus, the command palette, the editing bars and the cards can be dragged out of the way. Drag an empty part, or the bar at the top of the toolbar. Option-drag works from anywhere on a window. Double-click puts it back. | [The toolbar](https://svgslid.es/docs/toolbar.md#move) |
+| NEW | The extension remembers where you put the toolbar and the Layers panel, on this computer. | [Permissions and data](https://svgslid.es/docs/permissions-privacy.md#storage) |
+
+## Strokes
+
+| Mark | Change | Topic |
+|---|---|---|
+| FIX | Shapes drawn with the Pen and shapes saved from Edit Shape get sharp stroke corners. Before 1.4.2 Slides drew them with slightly rounded corners, which showed when zoomed in. | [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#corners) |
+| NEW | **Stroke corners and ends** on the toolbar: sharp, round or beveled corners, and flat, round or square line ends, on any shape or line, Slides' own included. | [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#corners) |
+| CHG | Edit Shape draws corners and line ends as Slides will. | [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md) |
+| CHG | **Outline stroke** follows the shape's corners and line ends. | [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md) |
+
+## Text
+
+| Mark | Change | Topic |
+|---|---|---|
+| FIX | **Outline text** on bold text in a font with no bold face, such as Anton, keeps square corners. Chrome draws that bold with square corners, and the outline now matches it. | [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md) |
+
+## Other
+
+| Mark | Change | Topic |
+|---|---|---|
+| NEW | A new install shows one card after its first insert, asking how you found the extension. Nothing is sent unless you pick an answer. | [Permissions and data](https://svgslid.es/docs/permissions-privacy.md) |
+| NEW | The rating card has a link to copy the extension's store address. | [Permissions and data](https://svgslid.es/docs/permissions-privacy.md) |
+| CHG | The extension's wording uses US spelling: Replace a color, Color, grayed. |  |
+| NEW | After an update, a card lists what changed. | [Installing and updating](https://svgslid.es/docs/install.md#updates) |
+
+## Limits in this version
+
+| Limit | Detail |
+|---|---|
+| Corner and end commands | Replace the object, so its animation and link are not kept. |
+| Slides' own shapes | Keep Slides' rounded corners until you choose **Sharp corners**. **Stroke on / off** leaves them as they are. |
+| Workspace Add-on and Web Uploader | Unchanged by this release. |
+
+## Release post
+
+The release post is on the [What's new](https://svgslid.es/whats-new#v142) page.
+
+## See also
+
+- [Version history](https://svgslid.es/docs/release-notes.md)
+- [The toolbar](https://svgslid.es/docs/toolbar.md)
+- [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md)
+- [Version 1.4.0](https://svgslid.es/docs/release-notes/1-4-0.md)
+
+Source: https://svgslid.es/docs/release-notes/1-4-2 (SVG to Slides Documentation, Release Notes). Last reviewed December 10, 2026.
 
 
 ---

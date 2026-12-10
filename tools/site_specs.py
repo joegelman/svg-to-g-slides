@@ -14,8 +14,8 @@ import site_pages as P
 
 TESTED_ON = "November 11, 2026"
 TESTED_ON_ISO = "2026-11-11"
-EXT_VERSION = "1.4.0"  # the version the extension column was run on; product.check() stops the build when it trails product.VERSION
-EXT_TESTED_ON = "November 24, 2026"
+EXT_VERSION = "1.4.2"  # the version the extension column was run on; product.check() stops the build when it trails product.VERSION
+EXT_TESTED_ON = "November 24, 2026, on 1.4.0, whose converter 1.4.2 keeps unchanged"
 EXT_TESTED_ON_ISO = "2026-11-24"
 
 # (label, value) — plain facts, each one stated somewhere else on the site or in the code.

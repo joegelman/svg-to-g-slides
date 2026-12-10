@@ -68,6 +68,12 @@ Every command the toolbar and the command palette offer, by group, with what eac
 | Center stroke | Puts the stroke back on the outline. | A closed shape with a stroke |  |
 | Inside stroke | Moves the stroke inside the outline. | A closed shape with a stroke |  |
 | Outside stroke | Moves the stroke outside the outline. | A closed shape with a stroke |  |
+| Sharp corners | Draws the stroke's corners square (mitered). Version 1.4.2. | A shape or line with a stroke |  |
+| Round corners | Draws the stroke's corners rounded, as Slides does by default. Version 1.4.2. | A shape or line with a stroke |  |
+| Beveled corners | Cuts the stroke's corners flat. Version 1.4.2. | A shape or line with a stroke |  |
+| Flat ends | Ends an open line's stroke flat at its last point. Version 1.4.2. | A line or open shape with a stroke |  |
+| Round ends | Rounds the ends of an open line's stroke. Version 1.4.2. | A line or open shape with a stroke |  |
+| Square ends | Extends the ends of an open line's stroke by half its weight, square. Version 1.4.2. | A line or open shape with a stroke |  |
 
 ## Arrange, rotate and resize
 

@@ -1,6 +1,6 @@
 # SVG feature support
 
-Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0; SVG to Slides Workspace Add-on for Google Slides; SVG to Slides Web Uploader.
+Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2; SVG to Slides Workspace Add-on for Google Slides; SVG to Slides Web Uploader.
 
 Paths, basic shapes, arcs, nested transforms and even-odd cut-outs convert in every product. Gradients convert in the Web Uploader and, since version 1.4.0, in the extension, which also keeps transparency. Text converts only in the Web Uploader. Masks, patterns and filters do not convert.
 
@@ -8,7 +8,7 @@ Tested November 11, 2026 on 20 sample files. Per-file table and sample files: ht
 
 ## Converts
 
-| SVG feature | Chrome extension 1.4.0 | Web Uploader |
+| SVG feature | Chrome extension 1.4.2 | Web Uploader |
 |---|---|---|
 | One filled path | Converts. | Works |
 | Circle, rounded rectangle and path in three colors | Converts. | Works |
@@ -29,7 +29,7 @@ Tested November 11, 2026 on 20 sample files. Per-file table and sample files: ht
 
 ## Converts in part
 
-| SVG feature | Chrome extension 1.4.0 | Web Uploader |
+| SVG feature | Chrome extension 1.4.2 | Web Uploader |
 |---|---|---|
 | mask that cuts a hole | Mask ignored | Partly. Mask ignored |
 | Pattern fill | Shape kept, filled black | Partly. Shape kept, filled black |
@@ -37,7 +37,7 @@ Tested November 11, 2026 on 20 sample files. Per-file table and sample files: ht
 
 ## Does not convert
 
-| SVG feature | Chrome extension 1.4.0 | Web Uploader |
+| SVG feature | Chrome extension 1.4.2 | Web Uploader |
 |---|---|---|
 | <text> element | Not converted | Works. Outlined into shapes, not editable text |
 

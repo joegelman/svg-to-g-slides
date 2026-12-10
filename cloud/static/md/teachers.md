@@ -32,7 +32,7 @@ With nothing selected, open Replace a color, pick the color to change and the ne
 ## For your school's IT team
 
 - Google account access: None. The extension asks for no Google sign-in and no Google permission. It cannot read Drive or reach presentations through Google's API.
-- Chrome permissions: Version 1.4.0: access to Google Slides pages, where its tools run, and storage, to remember your settings. No access to other sites.
+- Chrome permissions: Version 1.4.2: access to Google Slides pages, where its tools run, and storage, to remember your settings. No access to other sites.
 - Files: Converted inside the browser. Nothing is uploaded.
 - Network: One kind of request. Outline text downloads its font from Google Fonts. The request names the font family, weight and style, is sent without cookies, and carries no text, files or slide content.
 - Stored on the computer: Whether the toolbar and Layers are open, snapping settings, layer names, recent colors, the original text of outlined text, the original outline of shapes whose stroke was moved, and whether the update note was shown. Not synced. Removed with the extension.

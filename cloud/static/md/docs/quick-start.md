@@ -2,6 +2,8 @@
 
 Applies to: SVG to Slides Chrome extension, version 1.2.0 and later.
 
+Availability: Version 1.4.2 is not in the Chrome Web Store yet. The store installs version 1.4.1. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
+
 Drag an .svg file onto a slide, click where it goes, and it lands as native shapes. This topic walks through the first insert and the three things most people do next.
 
 **To put an SVG on a slide**

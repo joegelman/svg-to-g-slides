@@ -40,7 +40,7 @@
   "2026-12-10"
  ],
  "doc:fill-stroke": [
-  "c2a0562cbc82f161",
+  "3b6814a37d8cfac6",
   "2026-12-10"
  ],
  "doc:glossary": [
@@ -48,24 +48,24 @@
   "2026-11-20"
  ],
  "doc:how-conversion-works": [
-  "82cbba2a4b2495f3",
+  "8fac3accdc1ab760",
   "2026-12-10"
  ],
  "doc:how-shapes-reach-the-slide": [
-  "ca6ac305965f3335",
-  "2026-11-24"
+  "706c0e2606674acb",
+  "2026-12-10"
  ],
  "doc:index": [
-  "b0670ba47518179c",
+  "df8d2ea644da682f",
   "2026-12-10"
  ],
  "doc:insert-svg": [
-  "d9d0e8ea1c20c442",
+  "0a758608e40a10f2",
   "2026-12-10"
  ],
  "doc:install": [
-  "9e5deb9429f08478",
-  "2026-11-24"
+  "b7745fdb2897e9b7",
+  "2026-12-10"
  ],
  "doc:kb": [
   "56319f6cc74f93b7",
@@ -76,7 +76,7 @@
   "2026-12-10"
  ],
  "doc:kb/colors-arrive-black": [
-  "ccdeeefbff4ec767",
+  "b5f7118449917534",
   "2026-12-10"
  ],
  "doc:kb/edit-points-missing": [
@@ -96,7 +96,7 @@
   "2026-12-10"
  ],
  "doc:kb/more-than-25-files": [
-  "21e7ae508a7b6af2",
+  "21d1dc1c4b091422",
   "2026-12-10"
  ],
  "doc:kb/object-grayed-with-m": [
@@ -116,12 +116,12 @@
   "2026-12-10"
  ],
  "doc:kb/svg-becomes-a-flat-image": [
-  "e921ed2f9db9cc3e",
+  "c2df83b7bd627131",
   "2026-12-10"
  ],
  "doc:kb/text-missing-after-insert": [
-  "3bb63bd971b2c934",
-  "2026-11-24"
+  "a6873578d5843573",
+  "2026-12-10"
  ],
  "doc:kb/toolbar-does-not-appear": [
   "5195efaa7dfa02c2",
@@ -136,7 +136,7 @@
   "2026-12-10"
  ],
  "doc:kb/which-version": [
-  "044903750c06561d",
+  "af7d202e3cd3f679",
   "2026-12-10"
  ],
  "doc:keyboard-shortcuts": [
@@ -160,7 +160,7 @@
   "2026-12-10"
  ],
  "doc:overview": [
-  "e8ac4f779d2af08e",
+  "9955a5499ce7c9f7",
   "2026-12-10"
  ],
  "doc:pen": [
@@ -168,7 +168,7 @@
   "2026-11-24"
  ],
  "doc:permissions-privacy": [
-  "70141ef3b86bcabe",
+  "282217f79c007327",
   "2026-12-10"
  ],
  "doc:point-precision": [
@@ -180,7 +180,7 @@
   "2026-12-10"
  ],
  "doc:release-notes": [
-  "89c29c7c973e9551",
+  "b31220054d25a0b9",
   "2026-12-10"
  ],
  "doc:release-notes/1-0": [
@@ -199,6 +199,10 @@
   "082cd9611d935f33",
   "2026-12-10"
  ],
+ "doc:release-notes/1-4-2": [
+  "5310cb84718cb1a7",
+  "2026-12-10"
+ ],
  "doc:round-corners": [
   "7bf0a3cab2da3c3e",
   "2026-11-24"
@@ -208,7 +212,7 @@
   "2026-12-10"
  ],
  "doc:svg-compatibility": [
-  "b9441e41dda1a1cc",
+  "bb455b34b98c8be8",
   "2026-12-10"
  ],
  "doc:theme-objects": [
@@ -216,7 +220,7 @@
   "2026-12-10"
  ],
  "doc:toolbar": [
-  "518b7c9b7e46b859",
+  "cf1deef1fbd0119b",
   "2026-12-10"
  ],
  "doc:undo-and-still-copy": [
@@ -480,235 +484,239 @@
   "2026-12-10"
  ],
  "url:/docs": [
-  "a8b58ee7245909a2",
+  "4b3a26d11c94142b",
   "2026-12-10"
  ],
  "url:/docs/a-z-index": [
-  "45d30b82658ecf55",
+  "c1f27e6b18b426eb",
   "2026-12-10"
  ],
  "url:/docs/add-on": [
-  "40c2b306b1cd4279",
+  "5570508080349f29",
   "2026-12-10"
  ],
  "url:/docs/align-distribute": [
-  "e0f103369d75e488",
+  "292cf18238d64cee",
   "2026-12-10"
  ],
  "url:/docs/combine-shapes": [
-  "d3b5b778010843e0",
+  "fcaf3f13bd4154cd",
   "2026-12-10"
  ],
  "url:/docs/command-palette": [
-  "9828ffcc7b1c30ff",
+  "4df28327acbc99e5",
   "2026-12-10"
  ],
  "url:/docs/commands": [
-  "6ffb5c877acb6eb1",
+  "261a68c73112d0c7",
   "2026-12-10"
  ],
  "url:/docs/conventions": [
-  "a47b22ee3632dde8",
+  "f214b04653443332",
   "2026-12-10"
  ],
  "url:/docs/convert-slides-shapes": [
-  "ba2e504e035184f1",
+  "760e346de78b9118",
   "2026-12-10"
  ],
  "url:/docs/edit-points-and-polylines": [
-  "7558482022c5d933",
+  "e2fc7096c481ee11",
   "2026-12-10"
  ],
  "url:/docs/edit-shape": [
-  "5320fe653f58c913",
+  "aac06804b8c59232",
   "2026-12-10"
  ],
  "url:/docs/fill-stroke": [
-  "10a878c41b1645cd",
+  "a4ab26e842e983c7",
   "2026-12-10"
  ],
  "url:/docs/glossary": [
-  "0e6a7193277a6eed",
+  "2dcdff9621000d44",
   "2026-12-10"
  ],
  "url:/docs/how-conversion-works": [
-  "fcdb9075aebc4a2e",
+  "3ba176fa1952aa0f",
   "2026-12-10"
  ],
  "url:/docs/how-shapes-reach-the-slide": [
-  "1d48212beb0a2cb4",
+  "85de6043b049e87b",
   "2026-12-10"
  ],
  "url:/docs/insert-svg": [
-  "8b7f8a2d18a119e3",
+  "99d7a7d59bbfc3ce",
   "2026-12-10"
  ],
  "url:/docs/install": [
-  "6e0fff669c6577ff",
+  "86f74c8cf1a853ef",
   "2026-12-10"
  ],
  "url:/docs/kb": [
-  "bc158374a34e7f8b",
+  "04735405320583ae",
   "2026-12-10"
  ],
  "url:/docs/kb/cannot-mask-image": [
-  "b4dafe269409aeec",
+  "f8a56a2258b177cc",
   "2026-12-10"
  ],
  "url:/docs/kb/colors-arrive-black": [
-  "cd378eeabce8feb6",
+  "485e2ebe62745ae1",
   "2026-12-10"
  ],
  "url:/docs/kb/edit-points-missing": [
-  "fb2fee7e5cc1603d",
+  "1fc9758429f84a83",
   "2026-12-10"
  ],
  "url:/docs/kb/gradient-becomes-solid-color": [
-  "492a58b27d17ab1d",
+  "1cefa6988641ddd7",
   "2026-12-10"
  ],
  "url:/docs/kb/layer-names-missing": [
-  "1797b237d77e39e6",
+  "d28a1201dce01ea5",
   "2026-12-10"
  ],
  "url:/docs/kb/line-icon-inserts-nothing": [
-  "2a2ae4d216387c95",
+  "e48af6e3197ec898",
   "2026-12-10"
  ],
  "url:/docs/kb/more-than-25-files": [
-  "9112c5f66562fcad",
+  "53cb830d2c4cda31",
   "2026-12-10"
  ],
  "url:/docs/kb/object-grayed-with-m": [
-  "fa308445c12f4fa3",
+  "c78266fc14daf6cf",
   "2026-12-10"
  ],
  "url:/docs/kb/outline-text-font": [
-  "fd1f3c837a58f20a",
+  "8c2432fc180453b1",
   "2026-12-10"
  ],
  "url:/docs/kb/press-command-v-prompt": [
-  "13d366e4e4206d0b",
+  "5623efa4e8499ca3",
   "2026-12-10"
  ],
  "url:/docs/kb/shapes-land-away-from-pointer": [
-  "59974ac8a0453dbc",
+  "2915f9b85fa7efba",
   "2026-12-10"
  ],
  "url:/docs/kb/svg-becomes-a-flat-image": [
-  "2a0941be3d5878c7",
+  "bf02905546908ce8",
   "2026-12-10"
  ],
  "url:/docs/kb/text-missing-after-insert": [
-  "7951fcc68aef700a",
+  "5ae3fa8b6d2aa6ae",
   "2026-12-10"
  ],
  "url:/docs/kb/toolbar-does-not-appear": [
-  "7987d5d0b795d693",
+  "057dc0cd76f40721",
   "2026-12-10"
  ],
  "url:/docs/kb/undo-takes-several-presses": [
-  "ef65767fb5451a6f",
+  "fc5ff292576af57d",
   "2026-12-10"
  ],
  "url:/docs/kb/web-uploader-link-expired": [
-  "092ed23c873f6366",
+  "a60e3792396eff70",
   "2026-12-10"
  ],
  "url:/docs/kb/which-version": [
-  "c82907c372b054f4",
+  "0f055865bd4e385e",
   "2026-12-10"
  ],
  "url:/docs/keyboard-shortcuts": [
-  "04fa5954dff801c0",
+  "0b3eb8d07102a2d7",
   "2026-12-10"
  ],
  "url:/docs/layers": [
-  "373eee0cc1ca358d",
+  "ae571dc155df2697",
   "2026-12-10"
  ],
  "url:/docs/limits": [
-  "afe15e667153c127",
+  "e6a6475c42819b40",
   "2026-12-10"
  ],
  "url:/docs/mask-image": [
-  "658a0c639f24da68",
+  "dd87d3ebd49d81a9",
   "2026-12-10"
  ],
  "url:/docs/outline-stroke-text": [
-  "781708743cd56f86",
+  "e3af637e41f7e385",
   "2026-12-10"
  ],
  "url:/docs/overview": [
-  "bc07f300b3735829",
+  "b4a0e3b0ac1cb1e6",
   "2026-12-10"
  ],
  "url:/docs/pen": [
-  "72111069b1e9584f",
+  "c604830932109d6e",
   "2026-12-10"
  ],
  "url:/docs/permissions-privacy": [
-  "74fb2867c971c087",
+  "123e16c08110a4ad",
   "2026-12-10"
  ],
  "url:/docs/point-precision": [
-  "8f8dc80cf242ae36",
+  "778e9da15b3dd84d",
   "2026-12-10"
  ],
  "url:/docs/quick-start": [
-  "2f51829dbd004878",
+  "708134fb1749826c",
   "2026-12-10"
  ],
  "url:/docs/release-notes": [
-  "bba4cc4b595e8639",
+  "4a955acad9d57563",
   "2026-12-10"
  ],
  "url:/docs/release-notes/1-0": [
-  "644d31a22bc209d3",
+  "117ee6c9033998aa",
   "2026-12-10"
  ],
  "url:/docs/release-notes/1-2-0": [
-  "dd60c566122b12cb",
+  "102461a98e765813",
   "2026-12-10"
  ],
  "url:/docs/release-notes/1-3-0": [
-  "d86fc3b3145c7a4b",
+  "d9ebfab0cd7657d3",
   "2026-12-10"
  ],
  "url:/docs/release-notes/1-4-0": [
-  "7e8c634886b752dd",
+  "5e40117dce5a235a",
+  "2026-12-10"
+ ],
+ "url:/docs/release-notes/1-4-2": [
+  "999f99cd6e399952",
   "2026-12-10"
  ],
  "url:/docs/round-corners": [
-  "4932b10e8067c581",
+  "0b175978445a7bde",
   "2026-12-10"
  ],
  "url:/docs/snapping": [
-  "7237ed6efb09fbb6",
+  "9105001a67e86560",
   "2026-12-10"
  ],
  "url:/docs/svg-compatibility": [
-  "801b375cb51b6054",
+  "4dd9936c11b6906d",
   "2026-12-10"
  ],
  "url:/docs/theme-objects": [
-  "e2d0c7d714bb8fd9",
+  "8c23bf253e733a13",
   "2026-12-10"
  ],
  "url:/docs/toolbar": [
-  "ecd168e1e34f0789",
+  "81bde2e1cc22fd8b",
   "2026-12-10"
  ],
  "url:/docs/undo-and-still-copy": [
-  "395d977c28c29bd2",
+  "8551836ccdb5614f",
   "2026-12-10"
  ],
  "url:/docs/undo-redo": [
-  "411e5f490469ca42",
+  "965abea93f6746a0",
   "2026-12-10"
  ],
  "url:/docs/web-uploader": [
-  "7d8b1717accff106",
+  "1c274416578bb15f",
   "2026-12-10"
  ],
  "url:/features": [
@@ -800,11 +808,11 @@
   "2026-12-10"
  ],
  "url:/privacy": [
-  "a44e4316e60723ef",
+  "7f10399dbc5e746f",
   "2026-12-10"
  ],
  "url:/specs": [
-  "eba70a9a3009df01",
+  "4d6e34060fd1e5d4",
   "2026-12-10"
  ],
  "url:/support": [
@@ -812,7 +820,7 @@
   "2026-12-10"
  ],
  "url:/teachers": [
-  "730b6da6bc0f1eda",
+  "4d462d9f1cdde39e",
   "2026-12-10"
  ],
  "url:/terms": [
@@ -820,11 +828,11 @@
   "2026-12-10"
  ],
  "url:/vector-editor": [
-  "4320cc954d6f402b",
+  "6fbf64f21b996846",
   "2026-12-10"
  ],
  "url:/whats-new": [
-  "d62bc79f6eaa66ae",
+  "19dd57f389c78de2",
   "2026-12-10"
  ]
 }

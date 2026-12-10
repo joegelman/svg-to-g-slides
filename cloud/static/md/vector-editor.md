@@ -73,4 +73,4 @@ A searchable list of every command with its shortcut. Type a few letters, move w
 - Reference: https://svgslid.es/docs/command-palette.md
 
 ## Where it runs
-Chrome extension 1.4.0, on Google Slides pages only. Chrome permissions: access to Google Slides pages, where its tools run, and storage, to remember your settings. No access to other sites. Files are converted inside the browser; nothing is uploaded. The web uploader and the add-on insert SVGs but have no editing tools.
+Chrome extension 1.4.2, on Google Slides pages only. Chrome permissions: access to Google Slides pages, where its tools run, and storage, to remember your settings. No access to other sites. Files are converted inside the browser; nothing is uploaded. The web uploader and the add-on insert SVGs but have no editing tools.

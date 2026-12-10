@@ -509,6 +509,19 @@ def whats_new_page(ctx):
         return (f'<div class="clip"><div class="lot" data-lottie="/static/lottie/svgslides_13_{name}.json" '
                 f'style="aspect-ratio:16/9" role="img" aria-label="{label}"></div></div><p class="cap">{cap}</p>')
     keys13 = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in KEYS_13)
+    v142 = """  <article class="about wn" id="v142">
+    <div class="rel">Version 1.4.2 &middot; December 2026</div>
+    <p>Version 1.4.2 is about getting out of the way. Every window the extension shows can be dragged aside, and strokes get the sharp corners Slides never had.</p>
+    <h2 id="move">Move the toolbar and panels</h2>
+    <p>Drag the toolbar by the short bar at its top, or any panel by an empty spot: the Layers panel, the color panel, the command palette, the bars that appear while you edit. Hold <kbd>&#8997;</kbd> to drag from anywhere, buttons included. Double-click to put a window back.</p>
+    <p>The toolbar and the Layers panel stay where you put them, on this computer. Nothing can be dragged fully off the screen.</p>
+    <h2 id="corners">Sharp corners</h2>
+    <p>Slides draws every stroke with slightly rounded corners, and has no setting for it. Zoom in on a square with a thick border and you will see them. Shapes you draw with the pen or save from Edit Shape now get square corners.</p>
+    <p>A new toolbar button, <b>Stroke corners and ends</b>, sets corners to sharp, round or beveled, and the ends of open lines to flat, round or square, on any shape or line, Slides&rsquo; own included. It replaces the object, so its animation and link are not kept.</p>
+    <h2 id="outline-bold">Outlined bold text keeps its corners</h2>
+    <p>A font with no bold of its own, like Anton, set in bold is thickened by Chrome with square corners. <b>Outline text</b> now thickens it the same way, so the shapes match the text you outlined.</p>
+    <p>1.4.2 asks for nothing new: access to Google Slides pages, where the tools run, and <b>storage</b>.</p>
+  </article>"""
     v14 = """  <article class="about wn" id="v14">
     <div class="rel">Version 1.4.0 &middot; November 2026</div>
     <p>Version 1.4 puts color in the toolbar. It has its own picker, a gradient builder, and a way to swap one color for another across a slide or the whole deck. The slide shows each change while you pick. Image masks now keep their shape, and the picture under a mask can be moved.</p>
@@ -551,9 +564,10 @@ def whats_new_page(ctx):
     body = f"""  <div class="wrap"><p class="crumb"><a href="/">SVG to Slides</a> &rsaquo; What&rsquo;s new</p></div>
   <section class="wrap phero wnp">
     <h1>Draw, mask and combine inside Slides.</h1>
-    <p class="lede">1.4 adds a color picker, gradients, replace a color and masks you can adjust. 1.3 added the pen, masks, layers and shape combining. Free, and nothing is uploaded.</p>
-    <div class="ctas"><a class="btn btn-primary" href="{cws('whats-new', 'hero')}" data-cta="hero"><img src="/static/chrome-glyph.svg" alt="">Add to Chrome, free</a><a class="btn btn-ghost" href="#v14">New in 1.4</a></div>
+    <p class="lede">1.4.2 lets you drag the toolbar out of the way and gives strokes sharp corners. 1.4 added a color picker, gradients, replace a color and masks you can adjust. 1.3 added the pen, masks, layers and shape combining. Free, and nothing is uploaded.</p>
+    <div class="ctas"><a class="btn btn-primary" href="{cws('whats-new', 'hero')}" data-cta="hero"><img src="/static/chrome-glyph.svg" alt="">Add to Chrome, free</a><a class="btn btn-ghost" href="#v142">New in 1.4.2</a></div>
   </section>
+{v142}
 {v14}
   <section class="glance top" id="glance">
     <div class="gg"><a class="gt" href="#pen"><img src="/static/whats-new/tile-pen.webp" width="720" height="405" loading="eager" alt="Drawing a curve with the pen in Google Slides"><b>Draw curves</b><span>Draw the shapes the shape menu doesn&rsquo;t have. Points and handles snap to a grid.</span></a><a class="gt" href="#outline"><img src="/static/whats-new/tile-beach.webp" width="720" height="405" loading="eager" alt="Letters of the word BEACH filled with a beach photo"><b>Outline text</b><span>Turn text into shapes, then use the letters as a mask.</span></a><a class="gt" href="#mask"><img src="/static/whats-new/tile-mask.webp" width="720" height="405" loading="eager" alt="A photo masked by an arch shape"><b>Mask with any shape</b><span>Crop a picture to any shape. It stays exactly where it was.</span></a><a class="gt" href="#combine"><img src="/static/whats-new/tile-combine.webp" width="720" height="405" loading="eager" alt="Shapes combined into a cloud"><b>Combine shapes</b><span>Union, subtract, intersect, exclude. Undo in one press.</span></a><a class="gt" href="#layers"><img src="/static/whats-new/tile-layers.webp" width="720" height="405" loading="lazy" alt="The Layers panel open on nested groups"><b>Reach into groups</b><span>Select, rename and hide anything, including objects inside groups.</span></a><a class="gt" href="#theme"><img src="/static/whats-new/tile-theme.webp" width="720" height="405" loading="lazy" alt="A theme object edited on a slide"><b>Jump to theme objects</b><span>Select one in Layers, or &#8984;-click it. The theme builder opens on it.</span></a><a class="gt" href="#palette"><img src="/static/whats-new/tile-palette.webp" width="720" height="405" loading="lazy" alt="The command palette open over a slide"><b>Search every command</b><span>Every command with its shortcut, one search away.</span></a><a class="gt" href="#paste"><img src="/static/whats-new/tile-paste.webp" width="720" height="405" loading="lazy" alt="A logo pasted onto a slide as shapes"><b>Paste SVG code</b><span>Copy SVG from any site. Paste it as editable shapes.</span></a></div>
@@ -772,13 +786,21 @@ def whats_new_page(ctx):
     <div class="ctas"><a class="btn btn-primary" href="{cws('whats-new', 'close')}" data-cta="close"><img src="/static/chrome-glyph.svg" alt="">Add to Chrome, free</a><a class="btn btn-ghost" href="/guides/insert-svg-into-google-slides">Read the guide</a></div>
   </section>"""
     ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": "What's new in SVG to Slides", "url": C.SITE + "/whats-new",
-           "about": {"@id": C.SITE + "/#app"}, "dateModified": "2026-11-23"},
+           "about": {"@id": C.SITE + "/#app"}, "dateModified": "2026-12-10"},
           ctx["crumbs"]([("What's new", "/whats-new")])]
     doc = shell(title="What's New in 1.4: Color Picker, Gradients and Replace Color in Google Slides | SVG to Slides",
                 desc="SVG to Slides 1.4 adds a color picker with opacity and eyedropper, a gradient builder, replace a color across a slide or deck, live preview and adjustable image masks to Google Slides. 1.3 added the pen, layers and shape combining.",
                 path="/whats-new", body=body, md="/whats-new.md", extra_css=ABOUT_CSS + WHATS_NEW_CSS, campaign="whats-new",
                 ld_block=ctx["ld_block"](ld), tail=ctx["lottie_js"], **ctx["common"])
     md = f"""# What's new in SVG to Slides
+
+## 1.4.2 (December 2026)
+
+- Drag the toolbar by the bar at its top, or any panel by an empty spot (Layers, color panel, command palette, editing bars, cards). Option-drag works from anywhere, buttons included. Double-click puts a window back. The toolbar and Layers panel positions are remembered on this computer.
+- Sharp corners: shapes drawn with the pen or saved from Edit Shape get square stroke corners instead of Slides' default rounded ones.
+- Stroke corners and ends (toolbar): sharp, round or beveled corners; flat, round or square line ends; on any shape or line, Slides' own included. It replaces the object, so animation and link are not kept.
+- Outline text on bold text in a font with no bold face (such as Anton) keeps square corners, as Chrome draws it.
+- Permissions unchanged: access to Google Slides pages, where the tools run, and storage.
 
 ## 1.4.0 (November 2026)
 

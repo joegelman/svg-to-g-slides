@@ -2,7 +2,7 @@
 
 Article ID: Q100105. Last reviewed: December 10, 2026.
 
-Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0; SVG to Slides Workspace Add-on for Google Slides; SVG to Slides Web Uploader.
+Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2; SVG to Slides Workspace Add-on for Google Slides; SVG to Slides Web Uploader.
 
 Pattern fills arrive black in every product. Colors set by CSS classes in a style block, or written as hsl(), arrive black in the Web Uploader and in extension versions before 1.3.1; extension 1.3.1 and later read them. Export with colors written on each element, or recolor the shapes in Slides.
 

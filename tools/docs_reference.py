@@ -59,6 +59,12 @@ COMMANDS = [
     ("stroke-center", "paint", "Center stroke", "", "Puts the stroke back on the outline.", "A closed shape with a stroke", "outline-stroke-text#position", "ext"),
     ("stroke-inside", "paint", "Inside stroke", "", "Moves the stroke inside the outline.", "A closed shape with a stroke", "outline-stroke-text#position", "ext"),
     ("stroke-outside", "paint", "Outside stroke", "", "Moves the stroke outside the outline.", "A closed shape with a stroke", "outline-stroke-text#position", "ext"),
+    ("join-miter", "paint", "Sharp corners", "", "Draws the stroke's corners square (mitered). Version 1.4.2.", "A shape or line with a stroke", "fill-stroke#corners", "ext"),
+    ("join-round", "paint", "Round corners", "", "Draws the stroke's corners rounded, as Slides does by default. Version 1.4.2.", "A shape or line with a stroke", "fill-stroke#corners", "ext"),
+    ("join-bevel", "paint", "Beveled corners", "", "Cuts the stroke's corners flat. Version 1.4.2.", "A shape or line with a stroke", "fill-stroke#corners", "ext"),
+    ("cap-butt", "paint", "Flat ends", "", "Ends an open line's stroke flat at its last point. Version 1.4.2.", "A line or open shape with a stroke", "fill-stroke#corners", "ext"),
+    ("cap-round", "paint", "Round ends", "", "Rounds the ends of an open line's stroke. Version 1.4.2.", "A line or open shape with a stroke", "fill-stroke#corners", "ext"),
+    ("cap-square", "paint", "Square ends", "", "Extends the ends of an open line's stroke by half its weight, square. Version 1.4.2.", "A line or open shape with a stroke", "fill-stroke#corners", "ext"),
 
     ("front", "arrange", "Bring to front", "Shift+Command+Up Arrow", "Moves the selection to the top of the stack.", "An object", "layers", "slides"),
     ("forward", "arrange", "Bring forward", "Command+Up Arrow", "Moves the selection up one place.", "An object", "layers", "slides"),
@@ -391,7 +397,7 @@ The storage permission keeps these items in Chrome on the computer you use. None
 | Item | Used by |
 |---|---|
 | Whether the toolbar is open or closed, and whether Layers is open | [[toolbar]] |
-| Where you moved the toolbar and the Layers panel (version 1.4.3 and later) | [[toolbar]] |
+| Where you moved the toolbar and the Layers panel (version 1.4.2 and later) | [[toolbar#move]] |
 | Snapping settings | [[snapping]] |
 | Layer names | [[layers#stored]] |
 | Recent colors | [[fill-stroke#panel]] |

@@ -2,7 +2,7 @@
 
 Article ID: Q100107. Last reviewed: December 10, 2026.
 
-Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.0.
+Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2.
 
 The extension inserts up to 25 SVG files per drop. A larger drop inserts nothing and shows a message. Drop the files in batches of 25, or use the Web Uploader, which makes one slide per SVG.
 
