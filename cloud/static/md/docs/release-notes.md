@@ -2,13 +2,13 @@
 
 Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on.
 
-Version 1.4.2 is the newest version of the Chrome extension. It is not in the Chrome Web Store yet, and the store installs version 1.4.1. Version 1.4.2 lets you drag the toolbar and panels out of the way, gives strokes sharp corners, and adds a toolbar button for stroke corners and line ends. Version 1.4.0 adds a color panel with opacity and an eyedropper, a gradient builder, Replace a color across a slide or the whole presentation, live preview, and image masks that keep their shape. SVG gradients and transparency now come across on import. Each release has a technical changelog below.
+Version 1.4.2 is the current release of the Chrome extension. Version 1.4.2 lets you drag the toolbar and panels out of the way, gives strokes sharp corners, and adds a toolbar button for stroke corners and line ends. Version 1.4.0 adds a color panel with opacity and an eyedropper, a gradient builder, Replace a color across a slide or the whole presentation, live preview, and image masks that keep their shape. SVG gradients and transparency now come across on import. Each release has a technical changelog below.
 
 ## Chrome extension versions
 
 | Version | Date | What it added | Download | Installed | Chrome permissions |
 |---|---|---|---|---|---|
-| [1.4.2](https://svgslid.es/docs/release-notes/1-4-2.md) | Not in the Chrome Web Store yet | Drag the toolbar and panels out of the way, sharp stroke corners, Stroke corners and ends, square corners on outlined text in a font with no bold, a one-time question after the first insert, a share link on the rating card | 436 KB | 1.3 MB | storage |
+| [1.4.2](https://svgslid.es/docs/release-notes/1-4-2.md) | December 2026 | Drag the toolbar and panels out of the way, sharp stroke corners, Stroke corners and ends, square corners on outlined text in a font with no bold, a one-time question after the first insert, a share link on the rating card | 436 KB | 1.3 MB | storage |
 | 1.4.1 | December 2026 | Asks for a Chrome Web Store rating after a few days of use, at most twice; opens a feedback page when removed |  |  | storage |
 | [1.4.0](https://svgslid.es/docs/release-notes/1-4-0.md) | November 24, 2026 | Color panel, gradient builder, text color, Replace a color, live preview, masks that keep their shape, the picture adjustable under its mask, gradients and transparency on import | 434 KB | 1.3 MB | storage |
 | 1.3.1 | November 2026 | Outline icon sets convert (strokes set on the root element), round caps and joins, colors from CSS classes, currentColor, hsl(), clip paths, use and symbol | 399 KB | 1.1 MB | storage |

@@ -180,7 +180,7 @@
   "2026-12-10"
  ],
  "doc:release-notes": [
-  "b31220054d25a0b9",
+  "ee61d83d2ccd6f16",
   "2026-12-10"
  ],
  "doc:release-notes/1-0": [
@@ -200,7 +200,7 @@
   "2026-12-10"
  ],
  "doc:release-notes/1-4-2": [
-  "5310cb84718cb1a7",
+  "f4b0d76065bc737e",
   "2026-12-10"
  ],
  "doc:round-corners": [
@@ -484,7 +484,7 @@
   "2026-12-10"
  ],
  "url:/docs": [
-  "4b3a26d11c94142b",
+  "c33c1f89f6b63f5a",
   "2026-12-10"
  ],
  "url:/docs/a-z-index": [
@@ -536,7 +536,7 @@
   "2026-12-10"
  ],
  "url:/docs/how-conversion-works": [
-  "3ba176fa1952aa0f",
+  "4f149075f57fad72",
   "2026-12-10"
  ],
  "url:/docs/how-shapes-reach-the-slide": [
@@ -548,7 +548,7 @@
   "2026-12-10"
  ],
  "url:/docs/install": [
-  "86f74c8cf1a853ef",
+  "1478dfc6b6a4fde8",
   "2026-12-10"
  ],
  "url:/docs/kb": [
@@ -620,7 +620,7 @@
   "2026-12-10"
  ],
  "url:/docs/kb/which-version": [
-  "0f055865bd4e385e",
+  "33c730b03116a231",
   "2026-12-10"
  ],
  "url:/docs/keyboard-shortcuts": [
@@ -644,7 +644,7 @@
   "2026-12-10"
  ],
  "url:/docs/overview": [
-  "b4a0e3b0ac1cb1e6",
+  "0a4418aa0955006d",
   "2026-12-10"
  ],
  "url:/docs/pen": [
@@ -652,7 +652,7 @@
   "2026-12-10"
  ],
  "url:/docs/permissions-privacy": [
-  "123e16c08110a4ad",
+  "922614dda7bdc890",
   "2026-12-10"
  ],
  "url:/docs/point-precision": [
@@ -660,11 +660,11 @@
   "2026-12-10"
  ],
  "url:/docs/quick-start": [
-  "708134fb1749826c",
+  "28be82ae71a4292c",
   "2026-12-10"
  ],
  "url:/docs/release-notes": [
-  "4a955acad9d57563",
+  "9be95268c6a85988",
   "2026-12-10"
  ],
  "url:/docs/release-notes/1-0": [
@@ -684,7 +684,7 @@
   "2026-12-10"
  ],
  "url:/docs/release-notes/1-4-2": [
-  "999f99cd6e399952",
+  "42191420f44ea0a4",
   "2026-12-10"
  ],
  "url:/docs/round-corners": [
@@ -832,7 +832,7 @@
   "2026-12-10"
  ],
  "url:/whats-new": [
-  "19dd57f389c78de2",
+  "9d965d80752a60ce",
   "2026-12-10"
  ]
 }
