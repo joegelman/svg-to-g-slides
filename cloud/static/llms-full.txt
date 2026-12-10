@@ -842,6 +842,635 @@ No. SVG conversion happens in the browser, and the extension runs only on Google
 
 ---
 
+# Every way to get an SVG into Google Slides, and what each one keeps
+
+*Dec 10, 2026 · svgslid.es blog*
+
+Slides doesn’t import SVG files, so every route is a workaround. Some flatten the file into a picture. Others turn it into native shapes you can recolour. Here’s each one, what it needs, and what survives the trip.
+
+## TL;DR
+- Google Slides has no SVG import. It inserts images, such as PNG, JPEG and GIF files, so an SVG either becomes a picture or has to be converted into Slides’ own shapes.
+- A picture is one object that blurs when enlarged. Converted shapes can be recoloured part by part and resized without loss.
+- Three kinds of route give you shapes: EMF through Google Drawings, PowerPoint’s Convert to Shape, and a converter that works inside Slides, such as the Insert SVG extension or SVG to Slides.
+- Every converter drops something. Check the file for text, masks, filters and gradients before you pick one.
+
+Someone sends you the logo as an .svg file. You open the deck, choose **Insert › Image › Upload from computer**, pick the file, and Slides won’t place it. Nothing is wrong with the file. Slides just doesn’t read the format.
+Google’s Slides API documentation spells out the rule for images: each one must be PNG, JPEG or GIF (https://developers.google.com/workspace/slides/api/guides/add-image), under 50 MB and no more than 25 megapixels. SVG isn’t on the list, and Slides has no SVG import of any other kind. So every way of getting an SVG into a deck is a workaround, and the workarounds split into two groups by what they produce.
+
+## Picture or shapes
+
+That split matters more than the choice of tool. A *picture* is one object made of pixels. You can move it, crop it and resize it, but you can’t select the part that’s the wrong blue, and it blurs once you enlarge it past its pixel size. *Native shapes* are the objects Slides draws itself, the same kind you get from the Shape menu. When an SVG is converted, each of its paths becomes one of them, so you can recolour it with **Fill color**, resize it at any size and animate it on its own.
+So the first question isn’t which tool to use. It’s whether you’ll need to change the graphic once it’s on the slide. An illustration you’ll never touch can be a picture. A logo you’ll recolour for a dark slide, or an icon set you’ll restyle to the theme, needs to be shapes.
+
+## The routes, compared
+
+Five routes are in common use. Here they are side by side:
+
+| Route | What you need | Lands as | Cost and limits |
+|---|---|---|---|
+| Export a PNG, then **Insert › Image** | Anything that exports PNG | Picture | Free. One object that blurs when enlarged. |
+| Convert to EMF, open it in Google Drawings, copy | An SVG-to-EMF converter and Google Drive | Shapes | Free. Four steps for every file. |
+| PowerPoint’s **Convert to Shape**, then open the .pptx in Slides | Microsoft 365 PowerPoint on Windows | Shapes | A PowerPoint licence, and a round trip through Drive. |
+| Insert SVG (https://svg2gslides.com/) (svg2gslides.com) | A Chrome or Edge extension | Shapes | Free tier: one editable SVG a day, unlimited PNG inserts. Pro: unlimited. |
+| SVG to Slides (svgslid.es) | A Chrome extension, or no install: web uploader, add-on or Figma plugin | Shapes | Free, with no daily cap. Up to 25 files per drop in the extension. |
+
+Add-ons that convert SVG to PNG inside Slides, such as Image Converter for Google Slides (https://workspace.google.com/marketplace/app/image_converter_for_google_slides/440406304529), belong in the first row. They save the export step, but what lands is still a picture.
+
+## The picture route
+
+Exporting a PNG is where most people start, because it needs nothing new. For a one-off graphic at a fixed size, it’s fine. The cost shows up later: the graphic can’t change colour when the theme does, and it has to be exported again at a larger size before it goes on a big screen.
+If you take this route anyway, export at two or three times the size the graphic will appear on the slide. That keeps it sharp on a projector, though it does nothing for editing.
+
+## The EMF route
+
+This is the oldest free route to real shapes. *EMF* is a Windows vector format that Google Drawings can open as shapes, which makes Drawings a bridge between the SVG and the deck:
+
+- Convert the SVG to EMF, or WMF, with a desktop or online converter.
+- Upload the file to Google Drive.
+- Open it with Google Drawings.
+- Copy the shapes and paste them into your slide.
+
+It works, and it costs nothing. The catch is four steps per file. For one logo that’s a few minutes. For a 40-icon set it’s an afternoon, and the result depends on the converter, so compare each icon against the original.
+
+## The PowerPoint route
+
+PowerPoint reads SVG natively, which makes it a better converter than it looks. Insert the file, choose Convert to Shape, and Microsoft 365 breaks the graphic into ordinary PowerPoint shapes. Microsoft’s help page notes one limit: to colour parts of an SVG separately you have to convert it first, and for now that takes Office for Microsoft 365 on Windows (https://support.microsoft.com/en-gb/office/edit-svg-images-in-microsoft-365-69f29d39-194a-4072-8c35-dbe5e7ea528c).
+
+- In PowerPoint, choose **Insert › Pictures** and pick the SVG.
+- Select it and choose **Convert to Shape**.
+- Save the file as .pptx and upload it to Google Drive.
+- Open it with Google Slides and copy the shapes into your deck.
+
+If your company already lives in PowerPoint, this route needs no new tools. If it doesn’t, it means a licence, and a round trip through Drive for every graphic.
+
+## Converters that work inside Slides
+
+The last two routes skip the bridge. Both are Chrome extensions that convert the SVG in your browser and place it on the slide as shapes, so the file goes from your folder to the deck in one move.
+Insert SVG (https://svg2gslides.com/) takes a dropped file, the file picker or pasted SVG code, and its site says the conversion runs locally. Its free tier gives one editable SVG a day plus unlimited PNG inserts, and Pro removes the cap.
+SVG to Slides is ours, and it has four ways in. The Chrome extension (https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi) takes up to 25 files per drop, or pasted SVG code, and converts them inside the browser. The web uploader (https://svgslid.es/convert) needs no install: upload a batch and get a Google Drive file with one slide per SVG. The Workspace add-on (https://svgslid.es/google-slides-addon) opens a dialog in Slides and finishes with a paste. And the Figma plugin (https://svgslid.es/figma-plugin) copies up to 48 selected layers to the clipboard as Slides shapes. All four are free, with no daily cap.
+
+## What survives the conversion
+
+No converter keeps everything, because Slides’ shapes can’t hold everything an SVG can describe. Paths, fills and outlines are the easy part. Text, masks and effects are where routes differ, so it pays to know what’s in your file before you choose.
+We test our own products against 20 sample files, each built to exercise one SVG feature. Here’s how the extension and the web uploader handle the features that most often go wrong:
+
+| SVG feature | Chrome extension 1.4.0 | Web uploader |
+|---|---|---|
+| Paths, basic shapes, arcs, nested transforms, even-odd holes | Converted | Converted |
+| Linear and radial gradients | Kept as gradients | Kept as gradients |
+| Transparency (`fill-opacity`) | Kept | Shapes kept, transparency lost |
+| Colours set by CSS classes, Illustrator style | Converted | Shapes kept, colours black |
+| `<use>` with `<symbol>` (icon sprites) | Converted | Not converted |
+| `clip-path` that crops a shape | Cropped | Clip ignored; the full shape shows |
+| `<text>` | Not converted | Outlined into shapes, not editable text |
+| Masks, pattern fills, drop-shadow filters | Mask ignored, pattern filled black, shadow dropped | The same |
+
+The add-on runs the earlier converter, which fills a gradient with its first colour and drops transparency. The full table, with the test files to download, is on the specs page (https://svgslid.es/specs).
+We haven’t run the same 20 files through the EMF, PowerPoint or Insert SVG routes, so we won’t guess at their results. The files are free to download, which means you can run them through any route yourself.
+
+## Which route to use
+
+Most people need one of four answers. For a single logo you’ll never recolour, a PNG is fine. For graphics you’ll edit in a deck you work in every day, use a converter inside Slides. For a whole icon set, or a computer where you can’t install extensions, use a web uploader. And if your team already designs in PowerPoint, Convert to Shape costs nothing new.
+Two shortcuts skip the file altogether. The svgslid.es icon library (https://svgslid.es/icons) copies any of its icons to the clipboard as Slides shapes, with no extension. And in Figma, the plugin does the same for any selection.
+
+## What we have tested
+
+The compatibility results come from our own tests: the web uploader on November 11, 2026, and Chrome extension 1.4.0 on November 24, 2026, each against the same 20 files. The other routes are described from their own documentation, Microsoft’s help pages and our insert guide (https://svgslid.es/guides/insert-svg-into-google-slides). We haven’t timed or scored them against each other.
+We make SVG to Slides. We’ve described the alternatives as their makers do, and the table above shows where our own tools fall short.
+
+## Rules of thumb
+
+Choose the route by what you’ll do with the graphic after it lands:
+
+- **Convert anything you’ll recolour.** A picture can’t change colour with the theme.
+- **Check the file before you choose.** Text, masks and filters decide more than the tool does.
+- **Outline text in your design tool.** Outlined letters are paths, and paths convert.
+
+## Questions
+
+### How do I insert an SVG into Google Slides and keep it editable?
+
+Convert it into Slides’ native shapes. The free routes are converting it to EMF and copying it from Google Drawings, PowerPoint’s Convert to Shape, or a converter that works inside Slides, such as the SVG to Slides Chrome extension: drag the .svg onto the slide and each path becomes a shape you can recolour.
+
+### Can Google Slides import SVG files?
+
+No. Slides inserts images, such as PNG, JPEG and GIF files, but has no SVG import. An SVG has to be exported as an image, which turns it into a picture, or converted into shapes first.
+
+### Why does my SVG look blurry in Google Slides?
+
+It went in as a picture, so it’s made of pixels and blurs when you enlarge it. Converted into shapes, it stays sharp at any size.
+
+### Is there a free SVG to Google Slides converter?
+
+Yes. SVG to Slides is free with no daily cap, as a Chrome extension, a web uploader at svgslid.es/convert, a Workspace add-on and a Figma plugin. The EMF and Google Drawings route is also free but takes four steps per file. The Insert SVG extension’s free tier converts one editable SVG a day.
+We make SVG to Slides, which is named in this post. Google Slides, Google Drawings, Google Drive, Google Workspace and Gemini are trademarks of Google LLC. PowerPoint and Microsoft 365 are trademarks of the Microsoft group of companies.
+
+
+---
+
+# Google Slides does more with shapes than most answers say. Here’s the list.
+
+*Dec 10, 2026 · svgslid.es blog*
+
+Ask how to edit points or mask an image in Slides and you’ll often hear that it can’t. It can, within limits. This is what Slides does with shapes on its own as of December 2026, where each feature lives, and what still needs something added.
+
+## TL;DR
+- Slides has Edit points, but only on polylines: shapes made of straight segments.
+- It masks images to its preset shapes from the arrow next to Crop, picks colours with an eyedropper, and fills shapes with gradients.
+- It has no layers panel, no command to merge or subtract shapes, no SVG import and no way to turn text into shapes.
+- Answers that say Slides can’t edit points or pick colours are out of date. Answers that promise a layers panel are wrong.
+
+Ask a search engine or an AI assistant whether Google Slides can edit the points of a shape, and there’s a good chance you’ll be told it can’t. When we asked Google’s AI Mode on December 7, 2026, that’s what it said. It was wrong, but only partly: Slides has an **Edit points** command, and it works on one kind of shape.
+That pattern runs through most answers about Slides. Features arrive quietly, often years apart, so a tutorial from 2021 and an announcement from 2023 can both be right about different versions of the product. This is the list as of December 10, 2026.
+
+## The short version
+
+| Feature | Built into Slides? | Where |
+|---|---|---|
+| Edit points | Polylines only | Double-click a polyline, or right-click › **Edit points** |
+| Draw curves and polygons | Yes | Line menu: **Curve**, **Polyline**, **Scribble** |
+| Mask an image to a shape | Preset shapes only | Select the image, then the arrow next to **Crop** |
+| Gradient fills | Yes | **Fill color › Gradient** |
+| Eyedropper, hex and RGBA colours | Yes, since February 2023 | **Custom**, in any colour menu |
+| Align and distribute | Yes | **Arrange › Align**, **Arrange › Distribute** |
+| Guides and snap to grid | Yes | **View › Guides**, **View › Snap to › Grid** |
+| Order and group | Yes | **Arrange › Order**, **Arrange › Group** |
+| Copy formatting between objects | Yes | **Paint format** |
+| Layers panel | No | **Arrange › Order** is the nearest |
+| Merge, subtract or intersect shapes | No | — |
+| Turn text into shapes | No | — |
+| Import an SVG as shapes | No | No SVG import; images only |
+
+The sections below explain the rows that most often get answered wrong.
+
+## Edit points, on polylines
+
+Slides’ **Edit points** works on *polylines*, the shapes you draw by clicking corner after corner with the Polyline tool. Double-click one, or right-click it and choose **Edit points**, and you can drag its corners. The segments between them stay straight.
+That’s the limit worth knowing. Slides’ point editor has no model for Bézier curves, the smooth segments with handles that most icons and logos are drawn with. In our tests (https://svgslid.es/docs/edit-points-and-polylines), a curved outline handed to Slides as a polyline drew correctly until the first point was dragged, and then Slides redrew every curve as straight lines. So circles, rounded shapes, and everything from the Shape menu have no Edit points at all.
+The Curve tool draws smooth lines, but through the points you click, with no handles to adjust afterwards. For curves you can shape point by point, you need an editor that adds them; ours is Edit Shape (https://svgslid.es/guides/edit-points-google-slides).
+
+## Masks, to preset shapes
+
+Slides has masked images to shapes since March 2014 (https://workspaceupdates.googleblog.com/2014/03/edit-images-right-in-google-slides-and.html). Select an image, click the arrow next to **Crop**, and pick a shape. The shapes come from Slides’ own menus of shapes, arrows, callouts and equation signs, and the coloured handles (https://support.google.com/docs/answer/4600160) adjust them afterwards.
+What you can’t do is mask an image with a shape you drew yourself, or with a logo. For that, see cropping an image to any shape (https://svgslid.es/guides/mask-image-custom-shape-google-slides).
+
+## Colour, with an eyedropper
+
+The colour menus changed in February 2023 (https://workspaceupdates.googleblog.com/2023/02/release-notes-02-03-2023.html), when Google added an eyedropper and RGBA values to Slides, Docs, Sheets and Drawings. Under **Custom** in any colour menu, you can pick a colour with the eyedropper, or type it as hex or RGBA. The fourth RGBA value, alpha, is how Slides sets transparency on a fill.
+The same menus have a Gradient tab, with presets and a custom builder. One limit applies to every gradient: Slides keeps one opacity for the whole fill, not one per colour stop.
+
+## Arranging, without a panel
+
+The **Arrange** menu covers the layout basics. **Order** moves an object in front of or behind others, **Group** locks objects together, **Align** lines up the edges of a selection, and **Distribute** evens out the space between three or more objects. Guides come from **View › Guides**, and **View › Snap to › Grid** turns on grid snapping. **Paint format** copies formatting from one object to another, and since November 2018 (https://workspaceupdates.googleblog.com/2018/11/copy-formatting-to-multiple-objects-in-Slides.html) it can paint several objects in a row.
+What Slides doesn’t have is a *layers panel*, a list of every object on the slide that you can reorder, rename and hide. On a busy slide, the only way to reach a shape under another is to move the top one or send it backward. That’s the gap our Layers panel (https://svgslid.es/guides/layers-panel-google-slides) fills.
+
+## What Slides still can’t do
+
+Four gaps come up again and again, and none has a built-in workaround:
+
+- Merging shapes. There’s no union, subtract or intersect, so a crescent or a cut-out has to be drawn by hand or built elsewhere. See combining shapes (https://svgslid.es/guides/combine-shapes-google-slides).
+- Importing SVG. There’s no SVG import, so vector artwork arrives as a picture. See every route for an SVG (https://svgslid.es/blog/insert-svg-google-slides-every-method).
+- Turning text into shapes. Words can’t be outlined to use as a mask or reshaped letter by letter. See outlining text (https://svgslid.es/guides/outline-text-google-slides).
+- Rounding any corner. A rounded rectangle has a handle for its radius, but a polyline or a custom shape has none. See rounding corners (https://svgslid.es/guides/round-corners-google-slides).
+
+Each of those needs an extension, or another app before the artwork reaches the deck. Our vector editor (https://svgslid.es/vector-editor) covers all four, inside Slides.
+
+## Why answers disagree
+
+Most wrong answers about Slides aren’t careless. They’re old. The eyedropper arrived in February 2023 and letter spacing (https://svgslid.es/blog/letter-spacing-google-slides) in autumn 2026, so an answer written before those dates is accurate about a Slides that no longer exists. Others generalise from one shape: Edit points really is missing on a circle, so “Slides can’t edit points” is true of the first shape most people try.
+So when an answer about Slides matters, check its date, and check it against the product. A dated list like this one will go stale too, which is why its sources are listed at the end.
+
+## What we have tested
+
+The Edit points behaviour comes from our own tests, run while building our editor and written up in our documentation (https://svgslid.es/docs/edit-points-and-polylines), last reviewed on November 24, 2026. The other rows come from Google’s help pages and announcements, linked below. We checked those sources on December 10, 2026, but we didn’t re-test every menu in the Slides editor for this post.
+
+## Rules of thumb
+
+Most confusion about Slides comes from treating one kind of shape as all of them:
+
+- **Draw straight-edged shapes as polylines.** They’re the only ones Slides’ Edit points can change.
+- **Mask from the Crop arrow.** Any preset shape works without an add-on.
+- **Date-check every answer about Slides.** The product changes faster than the tutorials.
+
+## Questions
+
+### Does Google Slides have edit points?
+
+Yes, for polylines: shapes drawn corner by corner with the Polyline tool. Double-click one, or right-click it and choose Edit points. Curved shapes and the shapes in Slides’ Shape menu have no Edit points.
+
+### Does Google Slides have layers?
+
+No. There’s no layers panel. Arrange › Order moves the selected object forward or back. A layers panel needs an extension, such as SVG to Slides, where Option+1 (Alt+1 on Windows) opens one.
+
+### Can you merge shapes in Google Slides?
+
+Not with a built-in command. Slides has no union, subtract or intersect. Build the shape in PowerPoint or a design tool and bring it in, or use an extension that adds the commands inside Slides.
+
+### Does Google Slides have an eyedropper?
+
+Yes, since February 2023. Open any colour menu and choose Custom to pick a colour with the eyedropper, or type hex or RGBA values.
+
+### Can I crop an image to a shape in Google Slides?
+
+Yes. Select the image, click the arrow next to Crop, and pick a shape. The shapes come from Slides’ own menus; a shape you drew can’t be used as a mask without an extension.
+We make SVG to Slides, which is named in this post. Google Slides, Google Drawings, Google Drive, Google Workspace and Gemini are trademarks of Google LLC. PowerPoint and Microsoft 365 are trademarks of the Microsoft group of companies.
+
+
+---
+
+# Can a Chrome extension edit Google Slides? Yes, though not the way an add-on does.
+
+*Dec 10, 2026 · svgslid.es blog*
+
+There are two ways to add tools to Google Slides, and they reach the deck by different routes. That difference decides what each can draw, what it asks permission for, and why AI answers sometimes get it wrong.
+
+## TL;DR
+- Yes. A Chrome extension runs inside the Slides page in your browser and can act there, including putting shapes on a slide.
+- An Editor add-on is an Apps Script project that opens a dialog or sidebar and edits the file through the Slides service, with your Google account’s permission.
+- Through that service an add-on can create preset shapes, text, tables and PNG, JPEG or GIF images, but not a custom vector outline.
+- An extension needs no Google account permission, but it depends on how the Slides page works, which Google can change.
+
+On December 7, 2026, we asked Gemini which Chrome extension is best for editing vector shapes and SVG icons in Google Slides. It answered that Chrome extensions can’t edit Slides, and recommended CloudConvert, Icons8, Flaticon and draw.io instead. Several extensions do exactly that job, ours among them, so the answer was wrong. But it’s an understandable mistake, because there are two ways to add tools to Slides, and they work very differently.
+
+## Two ways in
+
+An *Editor add-on* is Google’s own way to extend Docs, Sheets, Slides and Forms (https://developers.google.com/workspace/add-ons/concepts/types). It’s an Apps Script project (https://developers.google.com/workspace/add-ons/how-tos/building-editor-addons), published to the Google Workspace Marketplace, and its interface is a dialog or a sidebar that Slides opens for it. A *Chrome extension* is a small program installed in your browser from the Chrome Web Store. Its code runs in your browser, in the page you have open, rather than on Google’s servers.
+That difference in where the code runs decides almost everything else:
+
+|  | Chrome extension | Editor add-on |
+|---|---|---|
+| Installed from | Chrome Web Store | Google Workspace Marketplace |
+| Its code runs | In your browser, in the Slides page | As Apps Script, on Google’s servers |
+| Its interface | Anything it adds to the page | A dialog, or a sidebar 300 px wide |
+| How it changes the deck | Through the page, as you would | Through the Slides service |
+| What it asks for | Chrome permissions, such as the sites it runs on | Google account permissions for your files |
+| Where it works | Chrome on a computer | The Slides editor on a computer |
+
+## How an add-on edits a deck
+
+An add-on works through the *Slides service*: Apps Script’s set of commands for reading and changing a presentation, which sits on the Slides API. Because those commands touch your file, the add-on has to ask for authorization, and Google’s documentation notes that Editor add-ons have special authorization rules for exactly that reason.
+The commands also set the limits. A new shape is one of a fixed list of preset types (https://developers.google.com/workspace/slides/api/reference/rest/v1/presentations/request), like a rectangle or an arrow, and there’s no command for an outline you drew yourself. Images must be PNG, JPEG or GIF (https://developers.google.com/workspace/slides/api/guides/add-image). So an add-on can build a slide out of Slides’ own parts, but through that service it can’t put an arbitrary vector drawing on the slide.
+
+## How an extension edits a deck
+
+An extension takes the other route. Chrome lets it run *content scripts*: code that runs in the context of a web page (https://developer.chrome.com/docs/extensions/develop/concepts/content-scripts) and can read and change it. On the Slides editor page, that means an extension can add its own buttons and panels, react to what you select, and hand content to Slides the way you would.
+In our case, that last part is the whole trick. When you copy a shape in Slides, Slides puts it on the clipboard in a form of its own, and when you paste it back, Slides rebuilds the shape. Our extension writes that same form from an SVG’s paths and hands it over the way a paste does. Slides accepts the result as its own shapes, so a curved logo lands as native shapes, not as a picture. How shapes reach the slide (https://svgslid.es/docs/how-shapes-reach-the-slide) has the details.
+Because nothing goes through Google’s API, the extension asks for no Google account permission. Its Chrome permissions are access to Google Slides pages, where its tools run, and storage, to remember your settings.
+
+## What each gives up
+
+Neither route is better across the board. An add-on works through a documented service, so it keeps working when Google redesigns the page, and its permissions are spelled out on the consent screen. In return it can only do what the service offers, from a dialog or a 300 px sidebar beside your work.
+An extension can do what the page lets you do, right on the slide. The cost is that it depends on parts of the page Google doesn’t document. The clipboard form our extension writes is internal to Google and could change, which is why, if a direct hand-over fails, the extension falls back to putting the shapes on your clipboard and asking you to press Command+V. And an extension only works where it’s installed: in Chrome, on a computer.
+
+## Where our add-on fits
+
+We publish both kinds, and our add-on shows the limit from the other side. It converts the SVG files you pick, writes the shapes to your clipboard, and you press Command+V to place them. It works that way because the Slides service can’t create the shapes, and a dialog in a web page can’t paste for you. Its access is limited to reading the presentation’s page size, showing its dialog and calling our converter.
+The extension does more because it runs where you work: on the slide, with a toolbar, point editing, a pen and a layers panel. The web uploader (https://svgslid.es/convert) is a third route, for computers where neither can be installed.
+
+## Before you install either
+
+The permission screens are the best guide to what a tool can touch. For an add-on, read the Google account access it asks for, such as permission to view and manage the presentations where it’s installed. For an extension, read the sites it runs on. A Slides tool needs Slides pages, and an extension that asks to read every site you visit is asking for more than the job needs.
+If your organization manages Chrome, an admin can install an extension for everyone from the Google Admin console. Our team install guide (https://svgslid.es/guides/install-for-your-team) covers the steps.
+
+## What we have tested
+
+The Gemini answer comes from our AI answer check on December 7, 2026, in a fresh chat on a signed-in Workspace account. How add-ons and extensions work comes from Google’s and Chrome’s developer documentation, linked below. How our own extension and add-on work comes from our documentation, last reviewed on November 24, 2026.
+
+## Rules of thumb
+
+Pick the kind of tool by where the work happens:
+
+- **Use an add-on for file-level jobs.** Merges, data and templates suit the Slides service.
+- **Use an extension for drawing on the slide.** Custom shapes need a route the service doesn’t offer.
+- **Read the permissions, not the listing.** They say what the tool can reach.
+
+## Questions
+
+### Can Chrome extensions edit Google Slides?
+
+Yes. An extension runs in the Slides page in your browser, so it can add tools to the editor and place content on the slide. SVG to Slides, for example, inserts SVG files as native shapes and adds point editing, a pen and a layers panel.
+
+### What’s the difference between a Chrome extension and a Google Slides add-on?
+
+An add-on is an Apps Script project from the Google Workspace Marketplace. It opens a dialog or sidebar and edits the file through the Slides service, with your Google account’s permission. An extension comes from the Chrome Web Store and runs in the Slides page in your browser.
+
+### Can a Google Slides add-on insert SVG files as shapes?
+
+Not through the Slides service alone, which creates preset shapes and PNG, JPEG or GIF images. The SVG to Slides add-on converts the file and puts the shapes on your clipboard, and you paste them with Command+V or Ctrl+V.
+
+### Does a Chrome extension for Google Slides need access to my Google account?
+
+Not necessarily. An extension that works through the page doesn’t need Google account permissions. SVG to Slides asks for none: its Chrome permissions are access to Google Slides pages and storage for its settings.
+We make SVG to Slides, which is named in this post. Google Slides, Google Drawings, Google Drive, Google Workspace and Gemini are trademarks of Google LLC. PowerPoint and Microsoft 365 are trademarks of the Microsoft group of companies.
+
+
+---
+
+# Moving from PowerPoint to Google Slides? Most of the shape tools didn’t make the trip.
+
+*Dec 10, 2026 · svgslid.es blog*
+
+Merge Shapes, the Selection Pane and Convert to Shape have no equivalent in Google Slides, and Edit Points has only a partial one. Here’s each tool, what Slides offers instead, and how to fill the gaps.
+
+## TL;DR
+- Slides has no Merge Shapes, no Selection Pane and no Convert to Shape. Its Edit points works on polylines only.
+- Crop to Shape becomes masking from the arrow next to Crop. Format Painter becomes Paint format. Freeform becomes Polyline, Curve and Scribble.
+- PowerPoint for the web can’t merge shapes either. Microsoft sends users to the desktop app.
+- The gaps can be filled by building in desktop PowerPoint first, or with an extension that adds the tools inside Slides.
+
+If you’ve built decks in PowerPoint for years, your hands know where the shape tools are. You select two circles, reach for **Merge Shapes**, and in Google Slides there’s nothing there. The same thing happens with the Selection Pane, with Edit Points on a rounded rectangle, and with Convert to Shape on an SVG icon.
+It helps to know that this isn’t only a Google gap. Microsoft’s own help page says combining shapes isn’t currently possible in PowerPoint for the web (https://support.microsoft.com/en-au/office/merge-shapes-228dd1ca-90f8-4b59-ad61-4a03a823f989), and points you to the desktop app. The browser versions of both products leave out the heavier drawing tools. So the useful question isn’t where the menu went. It’s which tools have an equivalent in Slides, which have a partial one, and which need something added.
+
+## The map
+
+| PowerPoint | Where it is in PowerPoint | Google Slides, built in | Added by SVG to Slides |
+|---|---|---|---|
+| Merge Shapes: Union, Combine, Fragment, Intersect, Subtract | **Shape Format › Merge Shapes** | None | Union, Subtract, Intersect, Exclude |
+| Edit Points | **Shape Format › Edit Shape › Edit Points**, or right-click | **Edit points** on polylines only | Edit Shape, on any shape |
+| Selection Pane | **Home › Arrange › Selection Pane**, or Alt+F10 | **Arrange › Order** | Layers panel, Option+1 |
+| Convert to Shape, for SVG | **Graphics Format › Convert to Shape** | No SVG import | Drag the .svg onto the slide |
+| Crop to Shape | **Picture Format › Crop › Crop to Shape** | The arrow next to **Crop**, preset shapes | Mask with any shape, Option+Shift+K |
+| Text cut into shapes, via Merge Shapes | **Shape Format › Merge Shapes**, with text selected | None | Outline text, Option+Command+T |
+| Freeform and Scribble | **Insert › Shapes** | Line menu: **Polyline**, **Curve**, **Scribble** | Pen with curve handles, Option+Shift+P |
+| Format Painter | **Home › Format Painter** | **Paint format** | — |
+| Align and distribute | **Arrange › Align** | **Arrange › Align**, **Arrange › Distribute** | — |
+
+The shortcuts in the last column are for Mac. On Windows, use Alt in place of Option, and Ctrl+Alt+T for Outline text.
+
+## Merge Shapes
+
+This is the tool switchers miss most, because so much custom drawing in PowerPoint starts with it. PowerPoint has five operations (https://www.microsoft.com/en-us/microsoft-365/blog/?p=163291): Union, Combine, Fragment, Intersect and Subtract. Slides has none, and **Group** isn’t a substitute. It moves shapes together, but they keep their separate outlines.
+There are two ways around the gap. You can merge the shape in desktop PowerPoint and open the .pptx in Slides, as with the SVG route below; we haven’t tested how every kind of merged shape imports, so check the result. Or you can add the operations to Slides. Our extension has four: Union, Subtract, Intersect and Exclude, on Option+Shift+U, S, I and E. Exclude does what PowerPoint calls Combine (https://support.microsoft.com/en-us/office/draw-a-picture-by-combining-and-merging-shapes-2c9ce121-7b28-46ed-aec9-eae20cdddb15), keeping everything except the overlap. There’s no equivalent of Fragment.
+
+## Edit Points
+
+PowerPoint lets you edit the points of most shapes (https://support.microsoft.com/en-us/office/draw-or-edit-a-freeform-shape-44d7bb9d-c05c-4e1c-a486-e35fc322299b), from a triangle to a freeform. Slides’ **Edit points** is narrower. It works on polylines, the shapes drawn corner by corner with the Polyline tool, and their segments stay straight. Circles, rounded rectangles, arrows and anything with a curve have no Edit points in Slides.
+For those, there’s no built-in route. Our extension’s Edit Shape works on any shape, including Slides’ own: double-click it, click **Edit Shape**, and drag points and curve handles on the slide. Slides’ own shapes are converted to custom shapes first, and that’s one-way, so duplicate a shape before you edit it if you might want the original back.
+
+## Selection Pane
+
+PowerPoint’s Selection Pane (https://support.microsoft.com/en-us/office/manage-objects-with-the-selection-pane-a6b2fd3e-d769-46c1-9b9c-b94e04a72550) lists every object on the slide, and lets you select, rename, hide and reorder them, which is how you reach a shape buried under three others. Slides has nothing like it. Its **Arrange › Order** commands move the selected object forward or back, but you have to be able to select it first.
+Our Layers panel (https://svgslid.es/guides/layers-panel-google-slides) is the closest match. Press Option+1 and every object on the slide is listed, front first. Click a row to select it, drag rows to restack, double-click to rename, and click the eye to hide an object while you work. Two differences are worth knowing: hiding an object affects only your own view and ends when you reload the page, and layer names are kept on your computer, not in the file.
+
+## Convert to Shape
+
+PowerPoint inserts SVG files and, with Convert to Shape, breaks them into ordinary shapes you can recolour part by part. Slides can’t insert SVG at all. That leaves three routes: convert in PowerPoint and open the .pptx in Slides, go through EMF and Google Drawings, or use a converter that works in Slides. Our post on every route for an SVG (https://svgslid.es/blog/insert-svg-google-slides-every-method) compares them.
+
+## Crop to Shape
+
+This one has a real equivalent. In Slides, select an image, click the arrow next to **Crop** and pick a shape, and the image is masked to it. The shapes are Slides’ own presets, and coloured handles adjust them. To mask with a shape you drew, or with a logo, the preset list isn’t enough; our extension’s mask, on Option+Shift+K, takes any shape.
+
+## The smaller tools
+
+Several everyday tools carry straight over. Format Painter is **Paint format**, and it can paint several objects in a row. **Arrange › Align** and **Arrange › Distribute** work much as they do in PowerPoint, with Distribute needing three or more objects. Freeform drawing splits into three tools on Slides’ Line menu: **Polyline** for corners, **Curve** for smooth lines through the points you click, and **Scribble** for freehand.
+One trick doesn’t carry over at all. In PowerPoint, Merge Shapes works on text too (https://www.indezine.com/products/powerpoint/learn/powerpoint-2013/merge-shape-commands.html), so you can cut words out of a shape. Slides can’t turn text into shapes. Our extension’s Outline text (https://svgslid.es/guides/outline-text-google-slides) does, and on the computer that outlined it, the same command puts the text back.
+
+## What we have tested
+
+The PowerPoint column comes from Microsoft’s support pages, linked below; we didn’t re-run each command in PowerPoint for this post. The Slides column comes from Google’s help pages and our own tests of Edit points. The last column comes from our documentation for Chrome extension 1.4.0. We haven’t tested how merged PowerPoint shapes import into Slides.
+
+## Rules of thumb
+
+Most PowerPoint drawing habits survive the move, once you know which tool took over:
+
+- **Draw straight-edged shapes as polylines.** Slides can edit their points without help.
+- **Mask from the Crop arrow.** Preset shapes need nothing extra.
+- **Don’t fake a merge with Group.** The outlines stay separate.
+
+## Questions
+
+### Does Google Slides have Merge Shapes?
+
+No. Slides has no union, combine, fragment, intersect or subtract. Merge the shape in desktop PowerPoint first, or add the commands with an extension such as SVG to Slides, which has Union, Subtract, Intersect and Exclude.
+
+### Is there a Selection Pane in Google Slides?
+
+No. Arrange › Order moves a selected object forward or back, but there’s no list of every object. The SVG to Slides extension adds a Layers panel, on Option+1 (Alt+1 on Windows).
+
+### Can I edit points in Google Slides like in PowerPoint?
+
+Only on polylines, which have straight segments: double-click one, or right-click and choose Edit points. Curved shapes and Slides’ preset shapes have no Edit points without an extension.
+
+### How do I crop an image to a shape in Google Slides?
+
+Select the image, click the arrow next to Crop, and pick a shape. It works like PowerPoint’s Crop to Shape, with Slides’ own preset shapes.
+
+### What is the Google Slides equivalent of Format Painter?
+
+Paint format, on the toolbar. It copies formatting from one object or piece of text to another, and can paint several in a row.
+We make SVG to Slides, which is named in this post. Google Slides, Google Drawings, Google Drive, Google Workspace and Gemini are trademarks of Google LLC. PowerPoint and Microsoft 365 are trademarks of the Microsoft group of companies.
+
+
+---
+
+# Your SVG didn’t make it into Google Slides intact. Here’s why, symptom by symptom.
+
+*Dec 10, 2026 · svgslid.es blog*
+
+Most SVG failures in Slides come from something inside the file: text, CSS colours, masks, filters, or a stroke set in the wrong place. Find the symptom, then the cause, then the fix.
+
+## TL;DR
+- Slides won’t place an SVG because it has no SVG import. That’s a format limit, not a broken file.
+- A blurry graphic has become a picture. Go back to the .svg and convert it into shapes.
+- Missing text, black colours, lost masks and dropped shadows come from features inside the file. Open it in a text editor and look for <text>, <style>, <mask>, <filter> and <pattern>.
+- Most fixes happen in the design tool before export: outline text, flatten effects, and write colours on each element.
+
+You’ve tried the obvious things. You dragged the .svg onto the slide, tried **Insert › Image**, maybe followed an answer that promised a converter. Either nothing happened, or something came through that isn’t quite your graphic: blurry, black, or missing its words.
+Each of those symptoms has a specific cause, and most of the causes are in the file rather than in Slides. This post goes symptom by symptom. The results for our own tools come from our tests of 20 sample SVGs. Where a fix belongs in your design tool, it works whatever converter you use.
+
+## Slides won’t accept the file
+
+This is the one symptom that isn’t a problem with your file. Slides has no SVG import, and Google’s Slides API documentation lists the image formats it takes as PNG, JPEG and GIF (https://developers.google.com/workspace/slides/api/guides/add-image). An .svg isn’t something it can place.
+The fix is a route that converts the file first. You can export a PNG, which makes it a picture, or turn it into Slides shapes through EMF and Google Drawings, PowerPoint, or a converter that works in Slides. Our post on every route for an SVG (https://svgslid.es/blog/insert-svg-google-slides-every-method) compares them.
+
+## It went in, but it’s blurry
+
+A blurry graphic has become a *picture*: a grid of pixels at a fixed size. Somewhere along the way it was exported or pasted as a PNG, and enlarging it stretches the pixels. You’ll also find that you can’t select its parts, and that Slides offers it picture options only.
+A picture can’t be repaired into a vector. Go back to the .svg and convert it into shapes, which stay sharp at any size.
+
+## A line icon inserted nothing
+
+Line icons in the style of Lucide and Feather often set their stroke once, on the root `<svg>` element, as `stroke="currentColor"`, instead of on each path. Versions of our extension before 1.3.1 found nothing to draw in a file like that. Update to the current version, which turns these strokes into filled outline shapes. The web uploader converts them too, though a `currentColor` stroke comes out black, which you can recolour on the slide.
+
+## The shapes arrived black
+
+Black shapes mean the converter couldn’t read a colour, and there are three usual reasons. Some design tools, Illustrator among them, can write colours as CSS classes in a `<style>` block rather than on each element. Some files write colours as `hsl()`. And a *pattern fill*, a repeated tile used as a fill, has no Slides equivalent.
+Our Chrome extension 1.4.0 reads CSS classes and `hsl()` colours. The web uploader reads neither, and pattern fills arrive black in both. To fix the file, look in your design tool’s SVG export settings for the option that writes each colour on its own element, often called *presentation attributes*. Or recolour on the slide: every path is its own shape, so **Fill color** works on each.
+
+## The words are missing
+
+Text in an SVG is stored as text, in a `<text>` element, not as outlines. Our extension and add-on don’t convert text elements at all, so the shapes land and the words don’t. The web uploader outlines text into shapes, which look right but can’t be retyped.
+The dependable fix is in your design tool. Convert the text to outlines before export, so the letters are paths. If the words need to stay editable, leave them out of the SVG and set them in a Slides text box.
+
+## A gradient became one colour
+
+Our extension keeps gradients since version 1.4.0, and the web uploader keeps them too. Our add-on runs the earlier converter, which fills the shape with the gradient’s first colour, and so did the extension before 1.4.0. So check your extension version, or use the web uploader for a file with gradients.
+Two limits apply everywhere. A `gradientTransform` isn’t applied, and Slides keeps one opacity for a whole gradient, not one per colour stop.
+
+## A mask, shadow or crop disappeared
+
+SVG can describe effects that Slides shapes can’t hold. In our tests, a *mask* was ignored, so the masked shape showed in full, and a drop-shadow *filter* was dropped while the shape kept its fill, in both the extension and the web uploader. A `clip-path` that crops a shape is cropped by extension 1.4.0 and ignored by the web uploader.
+Apply masks and effects in your design tool before export, so the result is plain paths. Or rebuild the mask on the slide with our extension’s mask (https://svgslid.es/guides/mask-image-custom-shape-google-slides) and combine (https://svgslid.es/guides/combine-shapes-google-slides) tools.
+
+## Nothing happened when you dropped many files
+
+Our extension takes up to 25 SVG files per drop. Drop more, and nothing is inserted, and a message says so. Split the batch, or use the web uploader (https://svgslid.es/convert), which takes a batch and returns one slide per file.
+
+## It asked you to press Command+V
+
+That’s the fallback, not a failure. Our extension hands shapes to Slides the way a paste does. If Slides doesn’t accept them directly, the extension puts them on your clipboard and asks you to finish with Command+V, or Ctrl+V on Windows. Press it and the shapes land.
+
+## The web uploader link stopped working
+
+Files from the web uploader are deleted after 7 days. Open the link before then and choose **File › Make a copy**; the copy is yours, and it doesn’t expire.
+
+## Check the file first
+
+Most of these symptoms can be predicted before you convert anything. An .svg is a text file, so open it in any text editor and search for these:
+
+| If the file contains | Expect | Fix before export |
+|---|---|---|
+| `<text` | Missing words, or words outlined into shapes | Convert text to outlines |
+| `<style` | Black shapes in the web uploader | Write styles as presentation attributes |
+| `hsl(` | Black shapes in the web uploader | Export colours as hex |
+| `stroke="currentColor"` on the root `<svg>` | Nothing, in extension versions before 1.3.1 | Outline strokes, or update the extension |
+| `<mask`, `<filter`, `<pattern` | Lost masks and shadows, black pattern fills | Flatten or expand the effect |
+
+In our tests, paths, basic shapes, arcs, nested transforms and even-odd cut-outs converted in every product. A file with none of the items above is mostly made of those.
+
+## What we have tested
+
+Every result above comes from 20 sample files, each built to test one SVG feature, run through the web uploader on November 11, 2026 and through Chrome extension 1.4.0 on November 24, 2026. The files and the full table are on our specs page (https://svgslid.es/specs), and our SVG feature support (https://svgslid.es/docs/svg-compatibility) topic covers the add-on. We haven’t run the EMF or PowerPoint routes against the same files.
+
+## Rules of thumb
+
+Most of these problems are cheaper to fix in the file than on the slide:
+
+- **Outline text before export.** Then words can’t go missing.
+- **Write colours on each element.** Style sheets are where black shapes come from.
+- **Flatten effects in the design tool.** Slides shapes can’t hold masks, filters or patterns.
+
+## Questions
+
+### Why can’t I insert an SVG into Google Slides?
+
+Slides has no SVG import, so it can’t place an .svg file. Export a PNG, which makes a picture, or convert the SVG into Slides shapes with a converter such as SVG to Slides.
+
+### Why is my SVG blurry in Google Slides?
+
+It went in as a picture, made of pixels, so it blurs when enlarged. Convert the original .svg into shapes instead; they stay sharp at any size.
+
+### Why do my SVG colours turn black in Google Slides?
+
+The converter couldn’t read the colour. Colours written as CSS classes or hsl() arrive black in some converters, and pattern fills arrive black in all of them. Export with colours written on each element, or recolour the shapes in Slides.
+
+### Why is the text missing from my SVG in Google Slides?
+
+Text in an SVG is stored as text, and many converters don’t convert it. Convert the text to outlines in your design tool before export, or set the words in a Slides text box.
+We make SVG to Slides, which is named in this post. Google Slides, Google Drawings, Google Drive, Google Workspace and Gemini are trademarks of Google LLC. PowerPoint and Microsoft 365 are trademarks of the Microsoft group of companies.
+
+
+---
+
+# Google Slides has four kinds of text spacing. You can set three of them.
+
+*Dec 10, 2026 · svgslid.es blog*
+
+Letter spacing, line spacing and paragraph spacing each have a control in Slides. Kerning doesn’t: the font sets it. Here’s where each control lives, what unit it takes, and how to translate a brand guide into it.
+
+## TL;DR
+- Letter spacing, or tracking, is on the toolbar and under Format › Text › Letter spacing, in points. The presets are 6, 3, 0 and −1.5.
+- Kerning has no control. The font sets it, and in our tests Slides kept it in PDF exports.
+- Line spacing is a multiple of single spacing. The presets are Single, 1.15, 1.5 and Double, and custom values can go below 1.
+- Paragraph spacing is set before and after a paragraph, in points, in the Custom spacing dialog.
+- Brand guides give tracking in thousandths of an em. Multiply by the font size and divide by 1,000 to get points.
+
+A brand guide’s type page usually reads like a spec: headline tracking −20, body leading 1.2, 12 pt after each paragraph. Setting that in Google Slides means finding four separate controls, and finding out that one of them doesn’t exist.
+The last of the three that do exist arrived in autumn 2026, when Slides gained letter spacing (https://svgslid.es/blog/letter-spacing-google-slides). So, as of December 2026, here’s where each kind of spacing lives and what unit it takes.
+
+## The four kinds
+
+| Spacing | Also called | In Slides | Unit |
+|---|---|---|---|
+| Letter spacing | Tracking | Toolbar, or **Format › Text › Letter spacing** | Points |
+| Kerning | Pair kerning | No control; the font sets it | — |
+| Line spacing | Leading | **Line & paragraph spacing** button, or the Format menu | A multiple of single spacing |
+| Paragraph spacing | Space before, space after | **Custom spacing** dialog | Points |
+
+The terms are worth keeping straight, because brand guides and tools use them loosely. *Tracking* adds the same space after every letter in a selection. *Kerning* adjusts the gap between one particular pair of letters, like *AV*, and comes from the font. *Leading* is the distance between lines. And *paragraph spacing* adds space before or after a whole paragraph, on top of the leading.
+
+## Letter spacing
+
+Select some text, or click the edge of a text box to select all of it. Then use the letter spacing button on the toolbar, or **Format › Text › Letter spacing**. The presets are 6, 3, 0 and −1.5, and **Custom spacing** takes any value, decimals and negatives included.
+The unit is points, and that has a consequence. A fixed amount of space is a bigger share of a small letter than of a large one, so +3 on 10 pt text is far more visible than +3 on 60 pt. Brand guides usually give tracking in thousandths of an em, which scales with the type. To convert, multiply the value by the font size and divide by 1,000. Tracking of −20 on a 40 pt headline is −0.8 pt, and +50 on 12 pt capitals is +0.6 pt.
+Use it on capitals and large headlines. Body text should stay at 0, because fonts are already spaced for reading sizes. Our letter spacing post (https://svgslid.es/blog/letter-spacing-google-slides) goes into where it helps.
+
+## Kerning
+
+There’s no kerning control in Slides, and for most work that’s fine. Kerning is built into the font, so pairs like *To* and *AV* sit closer than the rest without you doing anything.
+Two things came out of our PDF export test (https://svgslid.es/blog/letter-spacing-google-slides-pdf-export) of 10 Google Fonts. Slides kept each font’s kerning in the exported PDF, even with letter spacing applied: tight pairs moved by the same amount as every other pair. And not every font has kerning to keep. Open Sans, in our test, had none.
+If one pair looks wrong in a large headline, the only fix is letter spacing on that pair alone. Because the space is added after each letter, select the first letter of the pair and give it a small negative value.
+
+## Line spacing
+
+Line spacing is set with the **Line & paragraph spacing** button on the toolbar, or from the Format menu. The presets are Single, 1.15, 1.5 and Double, and **Custom spacing** takes any multiple. Since September 2019 (https://workspaceupdates.googleblog.com/2019/09/line-spacing-docs-slides.html), that multiple can be less than 1, a change Google made for teams matching brand guidelines.
+The catch is the unit. Slides measures line spacing as a multiple of a font’s single spacing, while a brand guide may give leading as a ratio of the font size, or in points. Those aren’t the same thing, because each font sets its own single spacing. So treat the guide’s number as a starting point: set a custom value close to it, then compare the result with a reference layout.
+
+## Paragraph spacing
+
+The same menu has quick options to add space before or after a paragraph, and the **Custom spacing** dialog takes exact values. Under **Paragraph spacing**, set **Before** and **After** in points.
+Use paragraph spacing, not empty lines, to separate paragraphs. An empty line is a full line at the current size, so the gap changes whenever the size does, and it can end up at the top of a column when text is edited. Space after is a fixed amount that stays with its paragraph.
+
+## Autofit, the hidden spacing control
+
+One more setting changes how spacing looks without touching it. *Autofit* decides what happens when text outgrows its box, and Slides has three settings: **Do not autofit**; **Shrink text on overflow**, the default for theme placeholders; and **Resize shape to fit text**, the default for text boxes. You’ll find them under **Format › Format options › Text fitting**, or by right-clicking the box.
+Shrink on overflow is the one to watch. It makes the text smaller to fit, so a headline you tracked at −0.8 pt for 40 pt type may be drawn smaller than 40 pt, where the same tracking is relatively tighter. For type you’ve tuned, set the box to **Do not autofit** and size it yourself.
+
+## From brand guide to Slides
+
+Putting it together, a typical type spec translates like this:
+
+| The brand guide says | Set in Slides |
+|---|---|
+| Tracking −20, in thousandths of an em | Letter spacing of −20 × the font size ÷ 1,000, in points |
+| Kerning: metric | Nothing to set. Slides uses the font’s kerning |
+| Leading 1.2 | Custom line spacing near 1.2, checked against a reference layout |
+| 12 pt after each paragraph | **Custom spacing**, After: 12 |
+
+## What we have tested
+
+Letter spacing and kerning come from our own tests: the controls on November 7, 2026, and PDF export on November 14, 2026, across 10 Google Fonts at six sizes. Line spacing, paragraph spacing and autofit come from Google’s announcements and help pages and from Slidesgo’s guide to the spacing dialog. We haven’t tested how line and paragraph spacing export to PDF.
+
+## Rules of thumb
+
+Spacing holds up when each control does only its own job:
+
+- **Convert tracking for each size.** A guide’s −20 is a different number of points at every size.
+- **Separate paragraphs with space after.** Empty lines change with the text.
+- **Turn off autofit on tuned type.** Shrinking the text undoes the spacing you set.
+
+## Questions
+
+### How do I change letter spacing in Google Slides?
+
+Select the text, then click the letter spacing button on the toolbar, or choose Format › Text › Letter spacing. Pick 6, 3, 0 or −1.5, or choose Custom spacing and type any value in points.
+
+### Can you adjust kerning in Google Slides?
+
+No. Slides has no kerning control; it uses the kerning built into the font. To close one pair, select its first letter and apply a small negative letter spacing.
+
+### How do I make line spacing smaller than 1 in Google Slides?
+
+Open the Line & paragraph spacing menu, choose Custom spacing, and type a value below 1, such as 0.9. Slides has allowed values below 1 since 2019.
+
+### How do I add space after a paragraph in Google Slides?
+
+Open the Line & paragraph spacing menu and choose to add space after the paragraph, or choose Custom spacing and set After, in points, under Paragraph spacing.
+We make SVG to Slides, which is named in this post. Google Slides, Google Drawings, Google Drive, Google Workspace and Gemini are trademarks of Google LLC. PowerPoint and Microsoft 365 are trademarks of the Microsoft group of companies.
+
+
+---
+
 # What the prospect gets after the demo call
 
 *Dec 10, 2026 · svgslid.es blog*

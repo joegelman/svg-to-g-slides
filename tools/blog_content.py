@@ -114,6 +114,7 @@ from blog_pdf_spacing import POST as _PDF_SPACING
 POSTS.insert(0, _PDF_SPACING)
 
 import blog_appscript  # noqa: F401  (appends to blog_workspace.POSTS)
+import blog_aeo  # noqa: F401  (Dec 10 answer posts; appends to blog_workspace.POSTS)
 from blog_workspace import POSTS as _WORKSPACE
 POSTS.extend(_WORKSPACE)
 _PRODUCT = {"letter-spacing-google-slides": "slides", "letter-spacing-google-slides-pdf-export": "slides", "google-slides-collateral-messaging-sheet-gemini": "slides",
@@ -139,6 +140,12 @@ for _p in POSTS:
 # Search-result title and description, where the on-page ones run past what
 # Google shows (~60 chars / ~155 chars). The headline and dek on the page are unchanged.
 _META = {
+    "insert-svg-google-slides-every-method": ("Insert an SVG into Google Slides: Every Method Compared", "Google Slides has no SVG import. Every route compared, from PNG and EMF to PowerPoint and Chrome extensions, by what stays editable and what it costs."),
+    "google-slides-shape-features": ("Google Slides Shape Features: What It Can and Can't Do (2026)", "Does Google Slides have edit points, layers, merge shapes or an eyedropper? A dated list of what Slides does with shapes in December 2026."),
+    "chrome-extension-vs-add-on-google-slides": ("Can a Chrome Extension Edit Google Slides? Extensions vs Add-ons", "Chrome extensions and Google Slides add-ons both add tools to Slides, by different routes. Where each runs, what it can draw, what it asks permission for."),
+    "powerpoint-shape-tools-google-slides": ("PowerPoint Shape Tools in Google Slides: Equivalents and Gaps", "Merge Shapes, Edit Points, Selection Pane and Convert to Shape in Google Slides: what has an equivalent, what doesn't, and how to fill each gap."),
+    "svg-not-working-google-slides": ("SVG Not Working in Google Slides? Causes and Fixes", "Why an SVG won't go into Google Slides, turns blurry, arrives black or loses its text, masks or gradients, and how to fix each symptom."),
+    "google-slides-text-spacing-kerning-line-paragraph": ("Google Slides Text Spacing: Letter, Line, Paragraph, Kerning", "Where letter spacing, line spacing and paragraph spacing live in Google Slides, their units, why kerning has no control, and how to match a brand guide."),
     "native-ui-mockups-google-slides": (None, "Replace product screenshots in Google Slides with UI mockups made of native shapes and live text: built in Figma, brought in as SVG, kept in a library deck."),
     "messaging-workshop-brand-style-sheet-google-sheets": ("Messaging Workshop in Google Forms, Brand Style Sheet in Sheets", "Run a messaging workshop as a Google Form, turn the answers into a five-level messaging architecture, and keep fonts, colours and voice in Google Sheets."),
     "google-slides-collateral-messaging-sheet-gemini": (None, "Gemini in Google Slides can now edit a whole deck from one prompt. Pair it with a messaging sheet, real page sizes, slot tags, copy rules and a starter pack."),
@@ -162,7 +169,27 @@ _META = {
     "google-meet-demo-call-deck-link-video-recap": ("Google Meet Deck Links and Video Recaps After a Demo Call", "Google Meet now shares the link to the presented deck and makes AI video recaps. How to use both on sales calls without sending the wrong file."),
     "localize-one-pager-google-slides": (None, "A Sheets-first way to localize Google Slides one-pagers and decks: a budget per slot per language, AI translations held to it, and a fit check."),
 }
-META = {p["slug"]: (_META[p["slug"]][0] or p["title"], _META[p["slug"]][1]) for p in POSTS if p["slug"] in _META}
+# Search titles kept to about 60 characters, so Google shows them whole.
+_SHORT = {
+    "google-slides-shape-features": "Google Slides Shape Features: What It Can and Can't Do",
+    "chrome-extension-vs-add-on-google-slides": "Can a Chrome Extension Edit Google Slides?",
+    "powerpoint-shape-tools-google-slides": "PowerPoint Shape Tools in Google Slides: What's Missing",
+    "scatter-chart-lines-excel-google-sheets-slides": "Google Sheets Scatter Charts with Lines, Excel to Slides",
+    "letter-spacing-google-slides-pdf-export": "Google Slides Letter Spacing in PDF: Tested on 10 Fonts",
+    "apps-script-for-gtm-part-1": "Apps Script for GTM: 5 Scripts for Product Marketers",
+    "messaging-workshop-brand-style-sheet-google-sheets": "Messaging Workshop in Forms, Brand Style Sheet in Sheets",
+    "google-slides-collateral-messaging-sheet-gemini": "Update Slides Collateral From One Messaging Sheet",
+    "letter-spacing-google-slides": "Letter Spacing in Google Slides: The New Tracking Control",
+    "audit-gemini-whole-deck-edits-google-slides": "Audit Gemini's Whole-Deck Edits in Google Slides",
+    "competitor-matrix-google-sheets-gemini-citations": "Competitor Matrix in Google Sheets With Cited Sources",
+    "on-brand-charts-google-slides": "On-Brand Charts in Google Slides, From Sheets Data",
+    "gemini-skills-messaging-recipes": "Turn Messaging Recipes into Gemini Skills",
+    "google-meet-notes-screenshots-slide-objections": "Find the Slides That Draw Objections With Meet Notes",
+    "localize-one-pager-google-slides": "Localize a Google Slides One-Pager Without Breaking It",
+}
+_META["apps-script-for-gtm-part-1"] = (None, "Five Google Apps Script recipes for product marketing: a copy-length formula, a deck per account, Gmail drafts, a Monday digest and an edit log.")
+META = {p["slug"]: (_SHORT.get(p["slug"]) or (_META.get(p["slug"], (None, ""))[0]) or p["title"], _META.get(p["slug"], (None, p["desc"]))[1])
+        for p in POSTS if p["slug"] in _META or p["slug"] in _SHORT}
 
 
 # Two lanes on the blog index. "design" is the search-acquisition lane (Slides
@@ -171,7 +198,9 @@ META = {p["slug"]: (_META[p["slug"]][0] or p["title"], _META[p["slug"]][1]) for 
 LANES = [
     ("design", "Google Slides design and vector graphics",
      "Graphics, type and layout inside Google Slides, and getting vector artwork in.",
-     ["letter-spacing-google-slides-pdf-export", "native-ui-mockups-google-slides", "on-brand-charts-google-slides", "letter-spacing-google-slides",
+     ["insert-svg-google-slides-every-method", "google-slides-shape-features", "chrome-extension-vs-add-on-google-slides",
+      "powerpoint-shape-tools-google-slides", "svg-not-working-google-slides", "google-slides-text-spacing-kerning-line-paragraph",
+      "letter-spacing-google-slides-pdf-export", "native-ui-mockups-google-slides", "on-brand-charts-google-slides", "letter-spacing-google-slides",
       "ai-image-text-google-slides-editable", "google-slides-mcp-server-ai-agents-shapes", "scatter-chart-lines-excel-google-sheets-slides"]),
     ("pmm", "Product marketing in Google Workspace",
      "Sheets, Slides, Forms and Gemini setups that keep messaging and collateral current.", None),

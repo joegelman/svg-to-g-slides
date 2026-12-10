@@ -562,6 +562,9 @@ BLOG_CSS += """
 .post table.t{border-collapse:collapse;width:100%;font-size:15px;margin:0 0 1.2em}
 .post table.t th,.post table.t td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
 .post table.t th{font-family:var(--display);font-weight:800;font-size:14px}
+.post .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 1.2em}.post .tw table.t{margin:0;min-width:560px}
+.post h2#faq+h3{margin-top:.4em}
+@media (max-width:560px){.post .tw table.t{font-size:14px;min-width:520px}.post .tw table.t th,.post .tw table.t td{padding:7px 8px}}
 .post pre.code{background:#1C1E22;color:#E6E6E6;border-radius:12px;padding:16px 18px;font:13px/1.6 "Roboto Mono",ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;overflow-x:auto;margin:0 0 1.2em}
 .post pre.code .kw{color:#C792EA}.post pre.code .st{color:#C3E88D}.post pre.code .nu{color:#F78C6C}.post pre.code .fn{color:#82AAFF}
 .post pre.code .cl{color:#FFCB6B}.post pre.code .pr{color:#89DDFF}.post pre.code .cm{color:#7F848E;font-style:italic}
@@ -623,7 +626,9 @@ FIG_RE = re.compile(r"\{fig:([^|}]+)\|([^|}]+)\|([^}]*)\}")
 def cws(campaign, pos):
     return f'{C.CWS}?utm_source=svgslid.es&amp;utm_medium=web&amp;utm_campaign={campaign}&amp;utm_content={pos}'
 
-def blog_shell(title, desc, path, og, ld, body, css, head_icons, campaign, md, og_type="article"):
+def blog_shell(title, desc, path, og, ld, body, css, head_icons, campaign, md, og_type="article", og_alt="", article=None):
+    art = "".join(f'  <meta property="article:{k}" content="{esc(v)}">\n' for k, v in (article or []))
+    alt = esc(og_alt or title)
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -634,15 +639,23 @@ def blog_shell(title, desc, path, og, ld, body, css, head_icons, campaign, md, o
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>{html.escape(title, quote=False)}</title>
   <meta name="description" content="{esc(desc)}">
-{head_icons}  <meta property="og:title" content="{esc(title)}">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="author" content="Joe Gelman">
+{head_icons}  <meta property="og:site_name" content="SVG to Slides">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="{esc(title)}">
   <meta property="og:description" content="{esc(desc)}">
   <meta property="og:image" content="{C.SITE}/static/{og}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{alt}">
   <meta property="og:url" content="{C.SITE}{path}">
   <meta property="og:type" content="{og_type}">
-  <meta name="twitter:card" content="summary_large_image">
+{art}  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{esc(title)}">
   <meta name="twitter:description" content="{esc(desc)}">
   <meta name="twitter:image" content="{C.SITE}/static/{og}">
+  <meta name="twitter:image:alt" content="{alt}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   {BLOG_FONTS}
@@ -694,17 +707,32 @@ def post_html(p, css, head_icons):
     {related_html(p)}
     <section class="sources"><h2>Sources</h2><ul>{src}</ul></section>
   </article>"""
-    ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["h1"], "description": plain(p["desc"]),
-           "datePublished": p["date"], "dateModified": post_modified(p), "image": f"{C.SITE}/static/blog/img/{p['og']}",
-           "author": {"@type": "Person", "name": "Joe Gelman"},
-           "publisher": org_ld(),
+    modified = post_modified(p)
+    words = len(plain(p["body"]).split())
+    ld = [{"@context": "https://schema.org", "@type": "BlogPosting", "headline": plain(p["h1"]), "name": plain(p["title"]),
+           "description": plain(p["desc"]), "url": C.SITE + path, "inLanguage": "en-GB",
+           "datePublished": p["date"], "dateModified": modified,
+           "image": {"@type": "ImageObject", "url": f"{C.SITE}/static/blog/img/{p['og']}", "width": 1200, "height": 630},
+           "author": {"@type": "Person", "name": "Joe Gelman", "url": C.SITE + "/about"},
+           "publisher": org_ld(), "articleSection": plain(p["kicker"]), "wordCount": words,
+           "isPartOf": {"@type": "Blog", "@id": C.SITE + "/blog#blog", "name": "SVG to Slides blog", "url": C.SITE + "/blog"},
+           "citation": [u for _t, u in p["sources"]],
            "mainEntityOfPage": C.SITE + path},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "SVG to Slides", "item": C.SITE + "/"},
               {"@type": "ListItem", "position": 2, "name": "Blog", "item": C.SITE + "/blog"},
               {"@type": "ListItem", "position": 3, "name": p["h1"], "item": C.SITE + path}]}]
+    if B.uses_product(p):
+        ld[0]["mentions"] = {"@type": "SoftwareApplication", "name": "SVG to Slides", "url": C.SITE + "/",
+                             "applicationCategory": "BrowserApplication", "operatingSystem": "Chrome"}
+    if p.get("faq"):
+        ld.append({"@context": "https://schema.org", "@type": "FAQPage", "url": C.SITE + path + "#faq",
+                   "mainEntity": [{"@type": "Question", "name": plain(q),
+                                   "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in p["faq"]]})
     meta_title, meta_desc = B.META.get(p["slug"], (p["title"], p["desc"]))
-    return blog_shell(meta_title, meta_desc, path, f"blog/img/{p['og']}", ld, body, css, head_icons, camp, f"{path}.md")
+    article = [("published_time", p["date"]), ("modified_time", modified), ("author", C.SITE + "/about"), ("section", plain(p["kicker"]))]
+    return blog_shell(meta_title, meta_desc, path, f"blog/img/{p['og']}", ld, body, css, head_icons, camp, f"{path}.md",
+                      og_alt=p["hero"][1], article=article)
 
 def blog_index_html(css, head_icons):
     def card(p):
@@ -727,7 +755,7 @@ def blog_index_html(css, head_icons):
     <div class="legend">{legend}</div>
     {cards}
   </section>"""
-    ld = [{"@context": "https://schema.org", "@type": "Blog", "name": "SVG to Slides blog", "url": C.SITE + "/blog",
+    ld = [{"@context": "https://schema.org", "@type": "Blog", "@id": C.SITE + "/blog#blog", "name": "SVG to Slides blog", "url": C.SITE + "/blog", "inLanguage": "en-GB", "publisher": org_ld(),
            "blogPost": [{"@type": "BlogPosting", "headline": p["h1"], "url": f"{C.SITE}/blog/{p['slug']}", "datePublished": p["date"]} for p in B.POSTS]}]
     return blog_shell("Blog: Google Slides Design and Product Marketing | SVG to Slides",
                       "Two lanes: graphics, type and layout in Google Slides, and Sheets, Slides, Forms and Gemini setups for product marketing in Google Workspace.",
@@ -749,10 +777,13 @@ def build_blog(css, head_icons):
         (MD / "blog" / f"{p['slug']}.md").write_text(p["md"])
         d = dt.datetime.fromisoformat(p["date"] + "T12:00:00+00:00").strftime("%a, %d %b %Y %H:%M:%S +0000")
         items.append(f"<item><title>{html.escape(p['h1'])}</title><link>{C.SITE}/blog/{p['slug']}</link>"
-                     f"<guid>{C.SITE}/blog/{p['slug']}</guid><pubDate>{d}</pubDate><description>{html.escape(plain(p['dek']))}</description></item>")
+                     f"<guid>{C.SITE}/blog/{p['slug']}</guid><pubDate>{d}</pubDate><category>{html.escape(plain(p['kicker']))}</category>"
+                     f"<description>{html.escape(plain(p['dek']))}</description></item>")
     (MD / "blog.md").write_text("\n".join(idx_md) + "\n")
-    feed = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>SVG to Slides blog</title>'
-            f"<link>{C.SITE}/blog</link><description>Google Slides design, and product marketing in Google Workspace.</description>"
+    newest = dt.datetime.fromisoformat(B.POSTS[0]["date"] + "T12:00:00+00:00").strftime("%a, %d %b %Y %H:%M:%S +0000")
+    feed = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>SVG to Slides blog</title>'
+            f"<link>{C.SITE}/blog</link><atom:link href=\"{C.SITE}/blog/feed.xml\" rel=\"self\" type=\"application/rss+xml\"/>"
+            f"<description>Google Slides design, and product marketing in Google Workspace.</description><language>en-gb</language><lastBuildDate>{newest}</lastBuildDate>"
             + "".join(items) + "</channel></rss>\n")
     (STATIC / "blog" / "feed.xml").write_text(feed)
 
@@ -935,14 +966,15 @@ def main():
         f = STATIC / f"{u.strip('/')}.html"
         return f if f.is_file() else STATIC / u.strip("/") / "index.html"
     posts = {f"/blog/{p['slug']}": p for p in B.POSTS}
-    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
     for u, pr in urls:
         f = page_file(u)
         seed = post_modified(posts[u]) if u in posts else git_date(f)
         lm = lastmod("url:" + u, core(f.read_text()) if f.is_file() else u, seed=seed)
         if u in posts:
             lm = max(lm, post_modified(posts[u]))
-        sm.append(f"  <url><loc>{C.SITE}{u}</loc><lastmod>{lm}</lastmod><priority>{pr}</priority></url>")
+        img = f"<image:image><image:loc>{C.SITE}/static/blog/img/{posts[u]['og']}</image:loc></image:image>" if u in posts else ""
+        sm.append(f"  <url><loc>{C.SITE}{u}</loc><lastmod>{lm}</lastmod><priority>{pr}</priority>{img}</url>")
     sm.append("</urlset>")
     (STATIC / "sitemap.xml").write_text("\n".join(sm) + "\n")
     save_lastmod()
@@ -994,8 +1026,11 @@ def main():
              f"- [Figma plugin]({C.SITE}/figma-plugin.md): copy Figma layers into Google Slides as native shapes (Figma Community: {C.FIGMA})", ""]
     llms += ICONS_LLMS + ["## Product documentation"]
     llms += [f"- [{t}]({C.SITE}{u}.md): {d}" for u, t, d, _m in docs_listing]
+    llms += ["", "## Common questions",
+             "Short answers from the blog, each linked to the post that explains it."]
+    llms += [f"- {plain(q)} {plain(a)} ({C.SITE}/blog/{p['slug']}#faq)" for p in B.POSTS for q, a in p.get("faq", [])]
     llms += ["",
-             "## Blog"] + [f"- [{p['h1']}]({C.SITE}/blog/{p['slug']}.md): {plain(p['dek'])}" for p in B.POSTS] + ["",
+             "## Blog"] + [f"- [{plain(p['h1'])}]({C.SITE}/blog/{p['slug']}.md): {plain(p['dek'])}" for p in B.POSTS] + ["",
              "## Optional",
              f"- [Specs: product facts and tested SVG compatibility]({C.SITE}/specs.md)",
              f"- [What's new: release notes]({C.SITE}/whats-new.md)",

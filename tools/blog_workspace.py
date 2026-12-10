@@ -84,6 +84,7 @@ def _md(p):
     b = re.sub(r"<h2[^>]*>(.*?)</h2>", r"\n## \1\n", b)
     b = re.sub(r"<h3[^>]*>(.*?)</h3>", r"\n### \1\n", b)
     b = re.sub(r"<li>", "- ", b)
+    b = re.sub(r"<thead>\s*<tr>(.*?)</tr>\s*</thead>", lambda m: "\n| " + " | ".join(re.findall(r"<th[^>]*>(.*?)</th>", m.group(1))) + " |\n|" + "---|" * len(re.findall(r"<th[^>]*>", m.group(1))) + "\n", b, flags=re.S)
     b = re.sub(r"<tr>(.*?)</tr>", lambda m: "| " + " | ".join(re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", m.group(1))) + " |\n", b, flags=re.S)
     b = re.sub(r"</?(b|strong)>", "**", b)
     b = re.sub(r"</?(i|em)>", "*", b)
