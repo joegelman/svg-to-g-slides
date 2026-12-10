@@ -13,6 +13,9 @@
   const VERSION = encodeURIComponent(chrome.runtime.getManifest().version);
   const REVIEWS = 'https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi/reviews?' + TAG;
   const HELLO = 'https://svgslid.es/hello?v=' + VERSION + '&' + TAG;
+  // "Copy link to share": the store page with its own fixed label, so shared
+  // installs show up as source "extension", medium "share" in the dashboard.
+  const SHARE = 'https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi?utm_source=extension&utm_medium=share';
   const NEED = 5, WAIT_MS = 3 * 24 * 3600 * 1000, MAX_ASKS = 2;
   const KEY = 'rateAsk';
   let shownThisPage = false;
@@ -103,11 +106,21 @@
            font-size: 18px; line-height: 1; }
       .x:hover { background: rgba(68,71,70,.08); }
       .also { font-size: 12px; line-height: 17px; margin: 10px 0 0; color: #444746; }
-      .also a { color: #0b57d0; text-decoration: none; } .also a:hover { text-decoration: underline; }`;
+      .also a, .also .lnk { color: #0b57d0; text-decoration: none; cursor: pointer; }
+      .also a:hover, .also .lnk:hover { text-decoration: underline; }`;
     const close = el('div', { class: 'x', role: 'button', 'aria-label': "Close and don't ask again" }, '\u00d7');
     const later = el('div', { class: 'btn text', role: 'button' }, 'Not now');
     const rate = el('a', { class: 'btn tonal', href: REVIEWS, target: '_blank', rel: 'noopener' }, 'Rate it');
     const hello = el('a', { href: HELLO, target: '_blank', rel: 'noopener' }, 'How\u2019d you find us?');
+    const share = el('span', { class: 'lnk', role: 'button', tabindex: '0' }, 'Copy a link');
+    share.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(SHARE); }
+      catch (e) {
+        const ta = el('textarea'); ta.value = SHARE; root.append(ta); ta.select();
+        document.execCommand('copy'); ta.remove();
+      }
+      share.textContent = 'Link copied';
+    });
     const starRow = stars();
     const card = el('div', { class: 'c', role: 'dialog', 'aria-label': 'Rate SVG to Slides' },
       close,
@@ -115,7 +128,8 @@
       el('p', {}, 'Drop us a rating or review. It means a lot.'),
       starRow,
       el('div', { class: 'row' }, later, rate),
-      el('div', { class: 'also' }, hello, ' (let us know!)'));
+      el('div', { class: 'also' }, hello, ' (let us know!)'),
+      el('div', { class: 'also' }, 'Know someone who\u2019d use it? ', share));
     root.append(style, card);
     card.style.left = Math.max(12, r.left + 16) + 'px';
     card.style.bottom = Math.max(12, innerHeight - r.bottom + 16) + 'px';

@@ -1,8 +1,9 @@
 // SVG to Slides — service worker.
 // Its only job: when an existing install updates across a release with
 // something worth announcing, leave a flag for the content script, which
-// shows a one-time "What's new" card inside Slides. New installs get
-// nothing (the store listing already told them what it does).
+// shows a one-time "What's new" card inside Slides. A fresh install gets a
+// different flag: first-run.js asks once, after the first insert, how the
+// person found the extension (see that file).
 const ANNOUNCE = '1.4.0'; // bump when a release deserves the card again
 
 function older(a, b) {
@@ -19,6 +20,7 @@ chrome.runtime.onInstalled.addListener(({ reason, previousVersion }) => {
   if (reason === 'update' && previousVersion && older(previousVersion, ANNOUNCE)) {
     chrome.storage.local.set({ whatsNew: ANNOUNCE });
   }
+  if (reason === 'install') chrome.storage.local.set({ firstRun: Date.now() });
 });
 
 // Unpacked (developer) copies only: let the page ask for a reload of the
