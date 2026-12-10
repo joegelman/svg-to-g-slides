@@ -391,6 +391,7 @@ The storage permission keeps these items in Chrome on the computer you use. None
 | Item | Used by |
 |---|---|
 | Whether the toolbar is open or closed, and whether Layers is open | [[toolbar]] |
+| Where you moved the toolbar and the Layers panel (version 1.4.3 and later) | [[toolbar]] |
 | Snapping settings | [[snapping]] |
 | Layer names | [[layers#stored]] |
 | Recent colors | [[fill-stroke#panel]] |

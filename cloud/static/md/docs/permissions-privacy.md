@@ -26,6 +26,7 @@ The storage permission keeps these items in Chrome on the computer you use. None
 | Item | Used by |
 |---|---|
 | Whether the toolbar is open or closed, and whether Layers is open | [The toolbar](https://svgslid.es/docs/toolbar.md) |
+| Where you moved the toolbar and the Layers panel (version 1.4.3 and later) | [The toolbar](https://svgslid.es/docs/toolbar.md) |
 | Snapping settings | [Snapping](https://svgslid.es/docs/snapping.md) |
 | Layer names | [The Layers panel](https://svgslid.es/docs/layers.md#stored) |
 | Recent colors | [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#panel) |
