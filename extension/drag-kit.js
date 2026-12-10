@@ -1,6 +1,6 @@
 // Loaded right after shared.js, before every UI script.
 //
-// Experiment (branch drag-windows): every floating window the extension
+// Since 1.4.2, every floating window the extension
 // shows can be dragged out of the way. The toolbar, the layers panel, the
 // color panel, popovers, the command palette, the editing pills and the
 // cards all move.

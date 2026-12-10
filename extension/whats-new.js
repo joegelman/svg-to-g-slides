@@ -5,7 +5,7 @@
 // it can't get in the way of Slides' paste target.
 (() => {
   const FONT = "'Google Sans', Roboto, Arial, sans-serif";
-  const URL_WHATS_NEW = 'https://svgslid.es/whats-new?utm_source=extension&utm_medium=whats_new_card';
+  const URL_WHATS_NEW = 'https://svgslid.es/whats-new?utm_source=extension&utm_medium=whats_new_card&utm_content=1.4.2#v142';
 
   function el(tag, attrs = {}, ...kids) {
     const n = document.createElement(tag);
@@ -53,19 +53,17 @@
       .k { display: inline-block; font: 500 11px/16px ${FONT}; color: #444746; background: #f1f3f4; border-radius: 4px; padding: 0 5px; white-space: nowrap; }
       .also { color: #444746; font-size: 12px; line-height: 17px; margin: 0 0 12px; }`;
     const close = el('div', { class: 'x', role: 'button', 'aria-label': 'Close' }, '×');
-    const more = el('a', { class: 'btn text', href: URL_WHATS_NEW, target: '_blank', rel: 'noopener' }, 'See it in action');
+    const more = el('a', { class: 'btn text', href: URL_WHATS_NEW, target: '_blank', rel: 'noopener' }, 'See what’s new');
     const ok = el('div', { class: 'btn tonal', role: 'button' }, 'Got it');
     const card = el('div', { class: 'c', role: 'dialog', 'aria-label': "What's new in SVG to Slides" },
       close,
       el('div', { class: 't' }, 'SVG to Slides got an upgrade'),
       el('div', { class: 'v' }, 'Version ' + version),
       el('ul', {},
-        el('li', {}, el('b', {}, 'Color picker. '), 'Spectrum, opacity, eyedropper and the colors on your slide, for fill, stroke and highlighted text. ', key('fillColor')),
-        el('li', {}, el('b', {}, 'Gradients. '), 'Build linear and radial gradients in the toolbar.'),
-        el('li', {}, el('b', {}, 'Replace a color. '), 'With nothing selected, swap one color for another on the slide or across every slide.'),
-        el('li', {}, el('b', {}, 'Live preview. '), 'The slide shows the change while you pick.'),
-        el('li', {}, el('b', {}, 'Masks you can adjust. '), 'The shape stays as an outline. Double-click to move the picture under it. ', key('mask'))),
-      el('div', { class: 'also' }, 'Also: SVG gradients and opacity come across on import, and outline icon sets now import as shapes.'),
+        el('li', {}, el('b', {}, 'Move it out of the way. '), 'Drag the toolbar or any panel by an empty spot or the bar at the top. Double-click to put it back.'),
+        el('li', {}, el('b', {}, 'Sharp corners. '), 'Strokes get square corners instead of Slides’ rounded ones. Round or beveled corners and line ends are in the toolbar.'),
+        el('li', {}, el('b', {}, 'Outline text in bold. '), 'Fonts with no bold of their own, like Anton, keep their square corners.')),
+      el('div', { class: 'also' }, 'New in 1.4: a color picker, gradients, Replace a color and masks you can adjust. ', key('fillColor')),
       el('div', { class: 'row' }, more, ok));
     root.append(style, card);
     card.style.left = Math.max(12, r.left + 16) + 'px';
