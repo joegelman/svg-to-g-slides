@@ -1103,7 +1103,7 @@ console.log('[svg2slides] svg-editor.js loaded');
     addNewShape() {
       const id = SB.newId();
       const paint = Object.assign({ fill: '#FFFFFF', filled: false, stroke: '#1F1F1F', weight: 2 * 381, strokeOn: true }, this.penPaint || {});
-      const entry = [3, id, 1, [1, 0, 0, 1, 0, 0], [8, 1, 9, 1, 12, [[1, 1, [], [], [], 0]], 14, 0, 15, paint.fill, 18, 1, 19, paint.stroke, 22, paint.weight]];
+      const entry = [3, id, 1, [1, 0, 0, 1, 0, 0], [8, 1, 9, 1, 12, [[1, 1, [], [], [], 0]], 14, 0, 15, paint.fill, 18, 1, 19, paint.stroke, 22, paint.weight, SB.JOIN_KEY, SB.JOINS[paint.join] !== undefined ? SB.JOINS[paint.join] : SB.JOINS.miter]];
       this.resolved.push(entry);
       const shape = { entry, id, src: id, subs: [], toPage: [1, 0, 0, 1, 0, 0], paint, added: true, drawnHere: true };
       this.shapes.push(shape);
@@ -1353,7 +1353,10 @@ console.log('[svg2slides] svg-editor.js loaded');
         if (p.strokeOn) {
           f.setAttribute('stroke', p.stroke);
           f.setAttribute('stroke-width', Math.max(0.5, p.weight * k));
-          f.setAttribute('stroke-linejoin', 'miter');
+          // As Slides will draw it once saved (applyPaint makes an unset join a miter).
+          f.setAttribute('stroke-linejoin', p.join || 'miter');
+          f.setAttribute('stroke-miterlimit', 8);
+          f.setAttribute('stroke-linecap', p.cap || 'butt');
         } else if (!p.filled) f.setAttribute('stroke', p.fill);
         fills.push(f);
         outlines.push(sv('path', { d, fill: 'none', stroke: ACCENT, 'stroke-width': 1.5 }));
@@ -2254,6 +2257,12 @@ console.log('[svg2slides] svg-editor.js loaded');
         case 'strokeCenter': return this.setStrokeAlign('center');
         case 'strokeInside': return this.setStrokeAlign('inside');
         case 'strokeOutside': return this.setStrokeAlign('outside');
+        case 'joinMiter': return this.setStrokeStyle('join', 'miter');
+        case 'joinRound': return this.setStrokeStyle('join', 'round');
+        case 'joinBevel': return this.setStrokeStyle('join', 'bevel');
+        case 'capButt': return this.setStrokeStyle('cap', 'butt');
+        case 'capRound': return this.setStrokeStyle('cap', 'round');
+        case 'capSquare': return this.setStrokeStyle('cap', 'square');
         case 'palette': return this.openPalette();
         case 'undo': return this.doUndo();
         case 'redo': return this.doRedo();
@@ -2391,6 +2400,13 @@ console.log('[svg2slides] svg-editor.js loaded');
       this.pushUndo();
       ok.forEach((si) => { const sh = this.shapes[si]; sh.paint = Object.assign({}, sh.paint, { align }); });
       if (ok.length < ts.length) this.flashHint('Open lines keep a centered stroke', 2200);
+      this.render();
+    }
+    setStrokeStyle(kind, val) {
+      const ts = this.targets().filter((si) => this.shapes[si].paint.strokeOn);
+      if (!ts.length) { this.flashHint('Turn the stroke on first', 2000); return; }
+      this.pushUndo();
+      ts.forEach((si) => { const sh = this.shapes[si]; sh.paint = Object.assign({}, sh.paint, { [kind]: val }); });
       this.render();
     }
     alignedSubs(s) {
@@ -2792,7 +2808,7 @@ console.log('[svg2slides] svg-editor.js loaded');
       for (const si of ts) {
         const s = this.shapes[si];
         let out;
-        try { out = GEO.outlineStroke(this.pageSubs(s), s.paint.weight, this.strokeStyleOf(s.src)).subs; } catch (err) { console.warn('[svg2slides] outline stroke failed', err); continue; }
+        try { out = GEO.outlineStroke(this.pageSubs(s), s.paint.weight, Object.assign(this.strokeStyleOf(s.src), s.paint.join ? { join: s.paint.join } : {}, s.paint.cap ? { cap: s.paint.cap } : {})).subs; } catch (err) { console.warn('[svg2slides] outline stroke failed', err); continue; }
         if (out.length) made.push({ s, out });
       }
       if (!made.length) { this.flashHint('Couldn’t outline that stroke', 2000); return; }
@@ -2944,6 +2960,8 @@ console.log('[svg2slides] svg-editor.js loaded');
       ['alignLeft', 'alignHCenter', 'alignRight', 'alignTop', 'alignVMiddle', 'alignBottom'].forEach((a) => rk.setDim(a, this.alignUnitsCount() < 2));
       ['distH', 'distV'].forEach((a) => rk.setDim(a, this.alignUnitsCount() < 3));
       rk.setDim('strokeAlign', !ts.some((si) => this.shapes[si].paint.strokeOn));
+      rk.setDim('strokeStyle', !ts.some((si) => this.shapes[si].paint.strokeOn));
+      rk.setIcon('strokeStyle', { miter: 'joinMiter', round: 'joinRound', bevel: 'joinBevel' }[(p && p.join) || 'miter']);
       rk.setDim('strokeToggle', !n);
       rk.setIcon('strokeAlign', { center: 'strokeCenter', inside: 'strokeInside', outside: 'strokeOutside' }[(p && p.align) || 'center']);
       const ws = ts.map((si) => { const q = this.shapes[si].paint; return q.strokeOn ? Math.round(q.weight / 381 * 100) / 100 : 0; });

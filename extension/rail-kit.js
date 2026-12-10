@@ -93,6 +93,14 @@ const RK = (() => {
     distH: [['M2.5 3H4v14H2.5Zm13.5 0h1.5v14H16Z'], ['M8 6h4v8H8Z']],
     distV: [['M3 2.5h14V4H3Zm0 13.5h14v1.5H3Z'], ['M6 8h8v4H6Z']],
     strokeAlign: [RING('M5.5 5.5h9v9h-9Z', '3')],
+    // Corners: a thick corner drawn with that join. Ends: a thick bar drawn
+    // with that cap, between two marks where the line itself stops.
+    joinMiter: [['M5 16.5V5h11.5', { fill: 'none', stroke: 'currentColor', 'stroke-width': '4', 'stroke-linejoin': 'miter' }]],
+    joinRound: [['M5 16.5V5h11.5', { fill: 'none', stroke: 'currentColor', 'stroke-width': '4', 'stroke-linejoin': 'round' }]],
+    joinBevel: [['M5 16.5V5h11.5', { fill: 'none', stroke: 'currentColor', 'stroke-width': '4', 'stroke-linejoin': 'bevel' }]],
+    capButt: [['M6 10h8', { fill: 'none', stroke: 'currentColor', 'stroke-width': '5', 'stroke-linecap': 'butt' }], ['M6 5v10M14 5v10', { fill: 'none', stroke: 'currentColor', 'stroke-width': '1', opacity: '.45' }]],
+    capRound: [['M6 10h8', { fill: 'none', stroke: 'currentColor', 'stroke-width': '5', 'stroke-linecap': 'round' }], ['M6 5v10M14 5v10', { fill: 'none', stroke: 'currentColor', 'stroke-width': '1', opacity: '.45' }]],
+    capSquare: [['M6 10h8', { fill: 'none', stroke: 'currentColor', 'stroke-width': '5', 'stroke-linecap': 'square' }], ['M6 5v10M14 5v10', { fill: 'none', stroke: 'currentColor', 'stroke-width': '1', opacity: '.45' }]],
     strokeCenter: [['M4 4h12v12H4Z', { fill: 'none', stroke: 'currentColor', 'stroke-width': '1', 'stroke-dasharray': '1.5 1.5', opacity: '.6' }], RING('M4 4h12v12H4Z', '3')],
     strokeInside: [['M4 4h12v12H4Z', { fill: 'none', stroke: 'currentColor', 'stroke-width': '1', 'stroke-dasharray': '1.5 1.5', opacity: '.6' }], RING('M5.5 5.5h9v9h-9Z', '3')],
     strokeOutside: [['M5 5h10v10H5Z', { fill: 'none', stroke: 'currentColor', 'stroke-width': '1', 'stroke-dasharray': '1.5 1.5', opacity: '.6' }], RING('M3.5 3.5h13v13h-13Z', '3')],
@@ -139,6 +147,10 @@ const RK = (() => {
       { act: 'weight', field: true, icon: 'weight', unit: 'px', tip: 'Stroke weight (0 = none) · ⌥-drag to scrub', key: L('strokeThinner') + ' ' + L('strokeThicker') },
       { act: 'strokeAlign', icon: 'strokeCenter', tip: 'Stroke position', key: '', fly: [
         { act: 'strokeCenter', tip: 'Center stroke' }, { act: 'strokeInside', tip: 'Inside stroke' }, { act: 'strokeOutside', tip: 'Outside stroke' }] },
+      { act: 'strokeStyle', icon: 'joinMiter', tip: 'Stroke corners and ends', key: '', fly: [
+        { act: 'joinMiter', tip: 'Sharp corners' }, { act: 'joinRound', tip: 'Round corners' }, { act: 'joinBevel', tip: 'Beveled corners' },
+        { sep: true },
+        { act: 'capButt', tip: 'Flat ends' }, { act: 'capRound', tip: 'Round ends' }, { act: 'capSquare', tip: 'Square ends' }] },
       { act: 'strokeToggle', tip: 'Stroke on / off' }] },
   ];
   const FOLD_ORDER = ['combine', 'outline'];
