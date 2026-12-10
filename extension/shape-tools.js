@@ -524,7 +524,10 @@ console.log('[svg2slides] shape-tools.js loaded');
     if (!m.has(key)) {
       let subs = base();
       try {
-        const r = GEO.offsetSubs(GEO.unionAll(subs), growEm * font.unitsPerEm, { join: 'round' });
+        // Chrome's fake bold (Skia's embolden) grows the outline with miter
+        // joins, limit 4: a bold Anton keeps square corners. Round joins here
+        // rounded every corner of outlined fake-bold text (seen Dec 2026).
+        const r = GEO.offsetSubs(GEO.unionAll(subs), growEm * font.unitsPerEm, { join: 'miter', miterLimit: 4 });
         if (r && !r.empty && r.subs.length) subs = r.subs;
       } catch (err) { console.warn('[svg2slides] synthetic bold failed', err); }
       m.set(key, subs);
