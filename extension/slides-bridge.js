@@ -1046,7 +1046,7 @@ const SB = (() => {
     const scale = Math.sqrt(Math.abs(M[0] * M[3] - M[1] * M[2])) || 1;
     const props = [8, w, 9, h, 12, [[1, 1, meta, coords, [], 0]],
       14, paint.hasFill ? 1 : 0, 15, paint.hasFill ? paint.fill : '#EEEEEE'];
-    if (paint.hasStroke) props.push(18, 1, 19, paint.stroke, 22, Math.max(1, Math.round(paint.sw * scale)));
+    if (paint.hasStroke) props.push(18, 1, 19, paint.stroke, 22, Math.max(1, Math.round(paint.sw * scale)), JOIN_KEY, JOINS.miter);
     else props.push(18, 0, 23, 0);
     const T = matMul(parentInv, [1, 0, 0, 1, Math.round(minX), Math.round(minY)]);
     return { entry: [3, newId(), 1, T, props], area: w * h };
@@ -1116,8 +1116,25 @@ const SB = (() => {
   // ── Paint props (fill / stroke) ───────────────────────────────────────
   // 14 = filled (1/0), 15 = fill hex. Stroke: our shapes and converted
   // ones use 18 = 1 with 19 = color and 22 = weight (page units, 381 =
-  // 1 px), and 18 = 0 + 23 = 0 for none (verified live, Nov 2026). Slides'
-  // own polylines carry 19/22 with no 18 at all.
+  // 1 px), and 18 = 0 for none. Slides' own polylines carry 19/22 with no
+  // 18 at all.
+  // How a stroke turns corners and ends (found live, Dec 2026; Slides has
+  // no menu for these, but keeps and draws them, reloads included):
+  // 23 = join (0 miter, 1 round, 2 bevel; absent = round, which is why
+  // every Slides outline has slightly rounded corners when zoomed in),
+  // 21 = miter limit (absent = 8), 24 = cap (0 flat, 1 round, 2 square;
+  // absent = flat). An earlier reading took 23 = 0 for part of "no stroke"
+  // and dropped it whenever a stroke went on, which left them all round.
+  // Anything this extension strokes gets a miter join unless the shape
+  // already says otherwise.
+  const JOIN_KEY = 23, MITER_KEY = 21, CAP_KEY = 24;
+  const JOINS = { miter: 0, round: 1, bevel: 2 }, CAPS = { butt: 0, round: 1, square: 2 };
+  const JOIN_NAME = ['miter', 'round', 'bevel'], CAP_NAME = ['butt', 'round', 'square'];
+  // Stroked from here on: keep a join the shape already has, else miter.
+  function sharpen(props) {
+    if (!JOIN_NAME[getProp(props, JOIN_KEY)]) setProp(props, JOIN_KEY, JOINS.miter);
+    return props;
+  }
   function removeProp(props, key) {
     for (let i = 0; i + 1 < props.length; i += 2) if (props[i] === key) { props.splice(i, 2); i -= 2; }
     return props;
@@ -1134,6 +1151,9 @@ const SB = (() => {
       // 62 angle in radians, 73 radial start), so Edit Shape shows and keeps them.
       fillAlpha: typeof getProp(props, 16) === 'number' ? getProp(props, 16) : 1,
       strokeAlpha: typeof getProp(props, 20) === 'number' ? getProp(props, 20) : 1,
+      // undefined = not set (Slides draws round joins and flat ends).
+      join: JOIN_NAME[getProp(props, JOIN_KEY)],
+      cap: CAP_NAME[getProp(props, CAP_KEY)],
       grad: (getProp(props, 60) === 1 || getProp(props, 60) === 2) && Array.isArray(getProp(props, 61)) && getProp(props, 61).length >= 2
         ? { kind: getProp(props, 60), stops: getProp(props, 61).map((x) => [String(x[0]), +x[1] || 0]), angle: +getProp(props, 62) || 0, center: getProp(props, 73) || 0 } : null,
     };
@@ -1164,13 +1184,13 @@ const SB = (() => {
       }
     }
     if (p.strokeOn) {
-      removeProp(props, 23);
       setProp(props, 18, 1);
       setProp(props, 19, p.stroke);
       setProp(props, 22, Math.max(1, Math.round(p.weight)));
+      setProp(props, JOIN_KEY, JOINS[p.join] !== undefined ? JOINS[p.join] : JOINS.miter);
+      if (CAPS[p.cap] !== undefined) setProp(props, CAP_KEY, CAPS[p.cap]);
     } else {
       setProp(props, 18, 0);
-      setProp(props, 23, 0);
     }
     return props;
   }
@@ -1263,7 +1283,7 @@ const SB = (() => {
     ZOOM_MIN, ZOOM_MAX, zoomPctFromCTM, setSlidesZoom, scrollPagePointTo, matchSlidesView,
     decodePath, encodePath, normalizeSubs, typeFor, svgPathD, subsBBox, imageFillProps, pictureRect,
     convertibleKind, convertSelection, KIND_NOTE, parseRenderedD, solveAffine,
-    removeProp, paintFromProps, applyPaint, gradientGeometry, matchShortcut, SHORTCUT_LABEL, WEIGHTS, IS_MAC: MAC, pathFingerprint,
+    removeProp, paintFromProps, applyPaint, sharpen, JOIN_KEY, MITER_KEY, CAP_KEY, JOINS, CAPS, JOIN_NAME, CAP_NAME, gradientGeometry, matchShortcut, SHORTCUT_LABEL, WEIGHTS, IS_MAC: MAC, pathFingerprint,
     beginMacro, endMacro, tick, slideSig, undoMacro, redoMacro, canUndoMacro, canRedoMacro, isReplaying: () => replaying,
     isRecording: () => !!macro, nativeUndo: (redo) => { focusTextbox(); undoKey(!!redo); },
   };

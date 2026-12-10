@@ -102,7 +102,7 @@ with sync_playwright() as p:
     # ── highlighted text: the colour goes to the text
     pg.evaluate('()=>{FAKE.textRange=true}')
     cmd('fill')
-    check('with text highlighted the panel is for text colour', sh('.cpop').get_attribute('aria-label')=='Text colour' and not sh('.cpop .sl.al').is_visible(), sh('.cpop').get_attribute('aria-label') if sh('.cpop').count() else None)
+    check('with text highlighted the panel is for text colour', sh('.cpop').get_attribute('aria-label')=='Text color' and not sh('.cpop .sl.al').is_visible(), sh('.cpop').get_attribute('aria-label') if sh('.cpop').count() else None)
     sh('.cpop .hex').fill('00897b'); sh('.cpop .pb.ok').click(); pg.wait_for_timeout(1500)
     check('text colour set through the text colour dialog', pg.evaluate('()=>FAKE.textColour')=='#00897B', pg.evaluate('()=>FAKE.native'))
     check('the box fill was not touched', props(obj('a')).get(60)==2)
@@ -112,7 +112,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(300)
     check('the paint bucket is live with nothing selected', pg.evaluate("()=>!document.querySelector('#svg2slides-shape-tools').shadowRoot.querySelector('.rail [data-act=fill]').classList.contains('dim')"))
     cmd('fill')
-    check('with nothing selected the panel offers to replace a colour', sh('.cpop').get_attribute('aria-label')=='Replace a colour' and sh('.cpop .pb.ok').is_disabled(), sh('.cpop').get_attribute('aria-label') if sh('.cpop').count() else None)
+    check('with nothing selected the panel offers to replace a colour', sh('.cpop').get_attribute('aria-label')=='Replace a color' and sh('.cpop .pb.ok').is_disabled(), sh('.cpop').get_attribute('aria-label') if sh('.cpop').count() else None)
     shot('picker-replace-wait')
     check('the slide colours are listed', sh('.cpop .sw[data-hex="#EA4335"]').count()>=1, sh('.cpop .sw').evaluate_all('ns=>ns.map(n=>n.dataset.hex)'))
     check('this slide only: a colour from another slide is not listed', sh('.cpop .sw[data-hex="#9C27B0"]').count()==0)

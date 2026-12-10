@@ -626,7 +626,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     const { meta, coords } = SB.encodePath(s);
     const props = [8, norm.w, 9, norm.h, 12, [[1, 1, meta, coords, [], 0]],
       14, paint.fill ? 1 : 0, 15, paint.fill || '#eeeeee'];
-    if (paint.stroke && paint.sw > 0) props.push(18, 1, 19, paint.stroke, 22, Math.max(1, Math.round(paint.sw)));
+    if (paint.stroke && paint.sw > 0) props.push(18, 1, 19, paint.stroke, 22, Math.max(1, Math.round(paint.sw)), SB.JOIN_KEY, SB.JOINS.miter);
     else props.push(18, 0, 23, 0);
     const T = SB.matMul(parentInv || [1, 0, 0, 1, 0, 0], [1, 0, 0, 1, Math.round(norm.dx), Math.round(norm.dy)]);
     return [3, SB.newId(), 1, T, props];
@@ -1161,6 +1161,41 @@ console.log('[svg2slides] shape-tools.js loaded');
     });
   }
   const alignOf = (e) => { const r = recall(SB.pathFingerprint(e)); return r && r.kind === 'align' ? r.align : 'center'; };
+
+  // Corners (join) and ends (cap) of a stroke: Slides draws them but has no
+  // menu for them. Works on Slides' own shapes and lines too.
+  const STYLE_OF = { joinMiter: ['join', 'miter'], joinRound: ['join', 'round'], joinBevel: ['join', 'bevel'],
+    capButt: ['cap', 'butt'], capRound: ['cap', 'round'], capSquare: ['cap', 'square'] };
+  const styleIcon = (join) => ({ miter: 'joinMiter', round: 'joinRound', bevel: 'joinBevel' }[join || 'round']);
+  function strokeStyleOp(act) {
+    const [kind, val] = STYLE_OF[act];
+    return run(kind === 'join' ? 'corners' : 'line ends', async () => {
+      const sel = requireSelection();
+      const out = clone(sel);
+      let n = 0;
+      out.forEach((e) => {
+        if (e[0] !== 3 || !Array.isArray(e[4]) || !SB.paintFromProps(e[4]).strokeOn) return;
+        if (kind === 'join') SB.setProp(e[4], SB.JOIN_KEY, SB.JOINS[val]);
+        else SB.setProp(e[4], SB.CAP_KEY, SB.CAPS[val]);
+        n++;
+      });
+      if (!n) throw userError('Select a shape or line with a stroke');
+      await replaceSelection(sel, out, { srcOf: {} });
+      if (kind === 'join') rk.setIcon('strokeStyle', styleIcon(val));
+    });
+  }
+  // Slides' own menu turns a stroke on with round corners: make them sharp.
+  async function sharpenSelection() {
+    const sel = SB.readSelection() || [];
+    const out = clone(sel);
+    let n = 0;
+    out.forEach((e) => {
+      if (e[0] !== 3 || !Array.isArray(e[4]) || !SB.paintFromProps(e[4]).strokeOn || SB.JOIN_NAME[SB.getProp(e[4], SB.JOIN_KEY)]) return;
+      SB.sharpen(e[4]);
+      n++;
+    });
+    if (n) await replaceSelection(sel, out, { srcOf: {} });
+  }
 
   // ── Align and distribute ────────────────────────────────────────────────
   // Ours, not Slides' Arrange › Align menu: two or more objects align to
@@ -2400,7 +2435,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     if (which === 'stroke') {
       [18, 19, 20].forEach((k) => SB.removeProp(props, k));
       if (st.mode === 'none') { props.push(18, 0); return; }
-      SB.removeProp(props, 23);
+      SB.sharpen(props);
       props.push(18, 1, 19, st.hex);
       if (st.alpha < 0.995) props.push(20, Math.round(st.alpha * 100) / 100);
       const w = SB.getProp(props, 22);
@@ -3016,7 +3051,9 @@ console.log('[svg2slides] shape-tools.js loaded');
     const want = (lastStroke || '').toLowerCase();
     const ok = (want && await pickFromMenu('stroke', (n) => (n.getAttribute('aria-label') || '').toLowerCase().includes(want)))
       || await pickFromMenu('stroke', (n) => (n.getAttribute('aria-label') || '') === 'black');
-    if (!ok) toast('Select a shape or line to change its stroke');
+    if (!ok) { toast('Select a shape or line to change its stroke'); return; }
+    await SB.sleep(150);
+    await sharpenSelection();
   }
   async function strokeStep(dir) {
     const cur = selectionStroke();
@@ -3055,7 +3092,8 @@ console.log('[svg2slides] shape-tools.js loaded');
         if (e[0] !== 3 || !Array.isArray(e[4])) return;
         const props = e[4];
         if (SB.getProp(props, 19) === undefined && SB.getProp(props, 18) !== 1) SB.setProp(props, 19, lastStroke || '#000000');
-        if (SB.getProp(props, 18) !== undefined) { SB.setProp(props, 18, 1); SB.removeProp(props, 23); }
+        if (SB.getProp(props, 18) !== undefined) SB.setProp(props, 18, 1);
+        SB.sharpen(props);
         SB.setProp(props, 22, Math.max(1, Math.round(px * 381)));
         n++;
       });
@@ -3104,6 +3142,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       case 'strokeCenter': return strokeAlignOp('center');
       case 'strokeInside': return strokeAlignOp('inside');
       case 'strokeOutside': return strokeAlignOp('outside');
+      case 'joinMiter': case 'joinRound': case 'joinBevel': case 'capButt': case 'capRound': case 'capSquare': return strokeStyleOp(act);
       case 'palette': return openPalette();
       case 'fill': case 'fillColor': return openPaint('fill');
       case 'stroke': case 'strokeColor': return openPaint('stroke');
@@ -3368,12 +3407,13 @@ console.log('[svg2slides] shape-tools.js loaded');
     rk.setTip('outlineText', outlined ? 'Restore text' + (outlined.rec.label ? ': “' + outlined.rec.label + '”' : '') : 'Outline text', SB.SHORTCUT_LABEL.outlineText);
     const firstShape = (sel || []).find((x) => x[0] === 3);
     rk.setIcon('strokeAlign', { center: 'strokeCenter', inside: 'strokeInside', outside: 'strokeOutside' }[firstShape ? alignOf(firstShape) : 'center']);
+    rk.setIcon('strokeStyle', styleIcon(firstShape && Array.isArray(firstShape[4]) ? SB.JOIN_NAME[SB.getProp(firstShape[4], SB.JOIN_KEY)] : 'miter'));
     set('outline', paths.some((p) => p.hasStroke) || ids.some((id) => hasRenderedText(id)));
     ['arrange', 'forward', 'backward', 'front', 'back'].forEach((a2) => set(a2, ids.length > 0));
     const fillBtn = !!toolbarButton(MENU_IDS.fill), strokeBtn = !!toolbarButton(MENU_IDS.stroke);
     set('fill', true); // nothing selected: it replaces a color across the slide
     void fillBtn;
-    ['stroke', 'strokeColor', 'strokeToggle', 'strokeThinner', 'strokeThicker', 'strokeAlign'].forEach((a2) => set(a2, strokeBtn));
+    ['stroke', 'strokeColor', 'strokeToggle', 'strokeThinner', 'strokeThicker', 'strokeAlign', 'strokeStyle'].forEach((a2) => set(a2, strokeBtn));
     set('align', ids.length > 0);
     ['distH', 'distV'].forEach((a2) => set(a2, ids.length >= 3));
     const fp = paths.find((p) => p.hasFill), sp = paths.find((p) => p.hasStroke);
