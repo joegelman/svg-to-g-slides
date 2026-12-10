@@ -306,6 +306,10 @@ def _shell():
 
 def page(title, desc, canonical, main, robots="index,follow", jsonld=None, md=None):
     t = _shell()
+    if len(title) > 60 and title.endswith(" | SVG to Slides"):  # keep search titles to what Google shows
+        title = title[: -len(" | SVG to Slides")]
+    if robots == "index,follow":
+        robots = "index,follow,max-snippet:-1,max-image-preview:large"
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j)}</script>' for j in (jsonld or []))
     if md:
         ld += f'\n  <link rel="alternate" type="text/markdown" href="{md}">'
@@ -493,7 +497,9 @@ def icon_set(prefix: str, request: Request, page_: int = Query(0, alias="page", 
             "mainEntity": {"@type": "ItemList", "numberOfItems": s["total"], "itemListElement": [
                 {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/icons/{prefix}/{it['name']}", "name": it["name"]}
                 for i, it in enumerate(res["items"][:50])]}}
-    return page(title, desc, canon, main, jsonld=[crld, coll, faq_ld(faq)], md=f"/icons/{prefix}.md")
+    # Later pages of a set repeat its title and FAQ; let them pass links but keep page 1 as the one in search.
+    robots = "noindex,follow" if page_ else "index,follow"
+    return page(title, desc, canon, main, robots, jsonld=[crld, coll, faq_ld(faq)], md=f"/icons/{prefix}.md")
 
 
 def _pretty(name):
@@ -603,8 +609,7 @@ def sitemap_index():
 def sitemap_sets():
     urls = [f"{SITE}/icons", f"{SITE}/icons/sets"]
     for s in _sets():
-        pages = (s["total"] + SET_PAGE - 1) // SET_PAGE
-        urls += [f"{SITE}/icons/{s['prefix']}" + (f"?page={p}" if p else "") for p in range(pages)]
+        urls.append(f"{SITE}/icons/{s['prefix']}")  # later pages are noindex; their icons are listed in the icon sitemaps
     return Response(_urlset(urls), media_type="application/xml")
 
 
