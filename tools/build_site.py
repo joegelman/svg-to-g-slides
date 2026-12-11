@@ -1095,18 +1095,29 @@ def main():
     save_lastmod()
 
     # 6. robots
-    bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot",
-            "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot",
-            "Amazonbot", "DuckAssistBot", "Meta-ExternalAgent", "MistralAI-User"]
+    # Crawlers get the pages, not the endless variants. Dec 11, 2026: ClaudeBot made 865k requests in a day,
+    # mostly icon search URLs (/icons?q=...), and a bot-specific "Allow: /" group used to override every
+    # Disallow under "*". So each group carries the full rules. Fetchers acting for a person keep search.
+    private = ["Disallow: /cleanup", "Disallow: /insert-svg-clip", "Disallow: /insert-svg-clip-at",
+               "Disallow: /static/_lobby/", "Disallow: /static/_icons/"]
+    crawl = ["Disallow: /icons?", "Disallow: /icons/*?", "Disallow: /icons/*.md", "Disallow: /icons/*.svg",
+             "Disallow: /api/"]
+    crawlers = ["*", "GPTBot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended",
+                "Applebot-Extended", "CCBot", "Amazonbot", "DuckAssistBot", "Meta-ExternalAgent"]
+    slowed = [("ClaudeBot", 1), ("AhrefsBot", 5), ("SemrushBot", 5)]
+    fetchers = ["ChatGPT-User", "Claude-User", "Perplexity-User", "MistralAI-User"]
     robots = ["# svgslid.es: all public pages are open to search engines and AI agents.",
+              "# Icon search results and the .svg/.md copies of icon pages are left to people and the agents",
+              "# fetching for them; crawlers get the icon pages and sitemaps.",
               f"# Documentation: {C.SITE}/docs",
               f"# Plain-text index for agents: {C.SITE}/llms.txt (every page also answers at <url>.md)",
               f"# Full text of every guide, doc and post: {C.SITE}/llms-full.txt",
               f"# MCP server for agents: {C.SITE}/mcp (discovery: {C.SITE}/.well-known/ard.json)",
-              "User-agent: *", "Content-Signal: search=yes, ai-input=yes", "Allow: /",
-              "Disallow: /cleanup", "Disallow: /insert-svg-clip", "Disallow: /insert-svg-clip-at", "Disallow: /static/_lobby/", "Disallow: /static/_icons/", ""]
-    for b in bots:
-        robots += [f"User-agent: {b}", "Allow: /", ""]
+              f"# Icon search for agents: {C.SITE}/api/icons/search?q=... (or the MCP server)", ""]
+    robots += [f"User-agent: {b}" for b in crawlers] + ["Content-Signal: search=yes, ai-input=yes", "Allow: /"] + private + crawl + [""]
+    for b, delay in slowed:
+        robots += [f"User-agent: {b}", f"Crawl-delay: {delay}", "Allow: /"] + private + crawl + [""]
+    robots += [f"User-agent: {b}" for b in fetchers] + ["Allow: /"] + private + [""]
     robots += [f"Sitemap: {C.SITE}/sitemap.xml", f"Sitemap: {C.SITE}/sitemap-icons.xml", ""]
     (STATIC / "robots.txt").write_text("\n".join(robots))
 
