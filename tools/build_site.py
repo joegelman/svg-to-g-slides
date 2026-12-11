@@ -1004,6 +1004,10 @@ def main():
     about, about_md = P.about_page(ctx)
     (STATIC / "about.html").write_text(about)
     (MD / "about.md").write_text(about_md)
+    import site_devlog
+    dl, dl_md = site_devlog.devlog_page(ctx)
+    (STATIC / "devlog.html").write_text(dl)
+    (MD / "devlog.md").write_text(dl_md)
     wn, wn_md = P.whats_new_page(ctx)
     (STATIC / "whats-new.html").write_text(wn)
     (MD / "whats-new.md").write_text(wn_md)
@@ -1066,7 +1070,7 @@ def main():
     # 5. sitemap
     urls = [("/", "1.0"), ("/convert", "0.8"), ("/google-slides-addon", "0.8"), ("/figma-plugin", "0.8"), ("/guides", "0.9")] + [(f"/guides/{p['slug']}", "0.8") for p in C.PAGES] + \
            [("/blog", "0.7")] + [(f"/blog/{p['slug']}", "0.7") for p in B.POSTS] + \
-           [("/vector-editor", "0.8"), ("/teachers", "0.7"), ("/specs", "0.7"), ("/whats-new", "0.6"), ("/about", "0.5"), ("/support", "0.4"), ("/privacy", "0.2"), ("/terms", "0.2")]
+           [("/vector-editor", "0.8"), ("/teachers", "0.7"), ("/specs", "0.7"), ("/whats-new", "0.6"), ("/about", "0.5"), ("/devlog", "0.3"), ("/support", "0.4"), ("/privacy", "0.2"), ("/terms", "0.2")]
     urls.insert(urls.index(("/about", "0.5")), ("/features", "0.4"))
     DOC_PRI = {"start": "0.7", "guide": "0.7", "surfaces": "0.7", "reference": "0.7", "technical": "0.6", "kb": "0.6", "release": "0.6"}
     at = urls.index(("/blog", "0.7"))

@@ -34,7 +34,7 @@ FOOTER_COLS = [
     ("Products", [("Chrome Extension", "CWS"), ("Vector Editor", "/vector-editor"), ("Workspace Add-on", "/google-slides-addon"), ("Figma Plugin", "/figma-plugin"), ("Web Uploader", "/convert")]),
     ("Resources", [("Icons", "/icons"), ("Guides", "/guides"), ("Docs", "/docs"), ("Specs", "/specs"), ("Blog", "/blog"), ("For Teachers", "/teachers")]),
     ("Details", [("Privacy", "/privacy"), ("Terms", "/terms")]),
-    ("About", [("About", "/about")]),
+    ("About", [("About", "/about"), ("Dev log", "/devlog")]),
     ("Contact", [("joe@glmn.co", "mailto:joe@glmn.co"), ("Support", "/support")]),
 ]
 
