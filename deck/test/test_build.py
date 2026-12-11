@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Deck builder checks: fitting against Google Slides' own measurements, the PPTX rules from the
+fidelity probe, every layout, variation and overflow reports. Optional LibreOffice render.
+
+    python3 deck/test/test_build.py [--render out_dir]
+
+Needs python-pptx, fontTools, brotli, Pillow, Inkscape (icons) and the npm registry for fonts
+(cached in ~/.cache/svgslides-fonts). Icons come from cloud/data/icons.db when it exists.
+"""
+import io
+import json
+import re
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT), str(ROOT / "cloud")]
+
+from PIL import Image, ImageDraw  # noqa: E402
+from pptx import Presentation  # noqa: E402
+
+from deck import theme as T  # noqa: E402
+from deck.build import build  # noqa: E402
+from deck.fit import Style, fit, measure, paragraphs, wrap_lines  # noqa: E402
+from deck.fontfiles import face, run_font  # noqa: E402
+
+ok = 0
+
+
+def check(cond, what):
+    global ok
+    assert cond, what
+    ok += 1
+
+
+# --- fitting, against a Google Slides PDF export of the probe deck (Dec 11, 2026)
+inter = face("Inter", 400)
+check(abs(inter.line - 1.21) < 0.01, f"Inter line height {inter.line}")
+check(abs(face("Overpass", 700).line - 1.267) < 0.01, "Overpass line height")
+for s, google in (("Line spacing 0.9. A paragraph long enough to", 301.4), ("wrap onto a second and third line so the", 265.2)):
+    ours = inter.width(s, 14)
+    check(abs(ours - google) / google < 0.01, f"Inter width {ours:.1f} vs Google {google}")
+v = face("Verdana", 400)
+check(not v.exact and abs(v.width("Verdana 14: the quick brown fox", 14) - 230.9) < 4, "Verdana estimated from a stand-in")
+para = paragraphs("Line spacing 0.9. A paragraph long enough to wrap onto a second and third line so the leading shows.")
+check(measure(para, Style("Inter", 400, 14, lh=1.089), 310)[1] == 3, "wraps like Slides: 3 lines")
+shrink = paragraphs("Shrink on overflow: this text is far too long for its box and should be scaled down to fit inside it.")
+check(measure(shrink, Style("Inter", 400, 18, lh=1.21), 150)[1] == 7, "wraps like Slides: 7 lines")
+f = fit(shrink, Style("Inter", 400, 18, lh=1.21), 150, 60, [18, 16, 14, 12, 11])
+check(f.fits and f.size == 12, f"fit picks the largest size that fits: {f}")
+f = fit(shrink, Style("Inter", 400, 18, lh=1.21), 150, 20, [12, 11])
+check(not f.fits and 0 < f.budget < f.chars, f"overflow gives a budget: {f}")
+check(run_font("Overpass", 600) == ("Overpass SemiBold", False) and run_font("Inter", 700) == ("Inter", True), "weights as Slides reads them")
+
+# --- a theme and assets
+theme = T.complete({"colors": {"accent1": "#0066FF", "text": "#1C1E22"}, "fonts": {"heading": "Overpass", "body": "Inter"},
+                    "type": {"ratio": 1.25}}, name="Test Brand")
+theme["fonts"]["heading"]["weight"] = 600
+icons = None
+if (ROOT / "cloud" / "data" / "icons.db").exists():
+    import mcp_server as M
+    icons = lambda n, c: M.deck_icon(n, c)  # noqa: E731
+
+
+def photo(w, h, seed):
+    im = Image.new("RGB", (w, h))
+    d = ImageDraw.Draw(im)
+    for y in range(h):
+        d.line([(0, y), (w, y)], fill=(20 + seed * 30, 60 + y * 120 // h, 160))
+    d.ellipse([w * 0.6, h * 0.15, w * 0.85, h * 0.5], fill=(255, 196, 60))
+    buf = io.BytesIO()
+    im.save(buf, "JPEG")
+    return buf.getvalue()
+
+
+IMAGES = {"photo:wide": photo(1600, 1000, 1), "photo:tall": photo(900, 1400, 2)}
+spec = {"slides": [
+    {"eyebrow": "Test", "title": "A deck from content", "subtitle": "Every layout, once.", "meta": "svgslid.es"},
+    {"layout": "section", "number": 1, "title": "Section", "lead": "A divider."},
+    {"layout": "statement", "statement": "One big sentence.", "support": "And a line under it."},
+    {"title": "Bullets", "bullets": ["One", {"text": "Two", "sub": ["Two a"]}, "Three **bold**"]},
+    {"title": "Bullets with an aside", "bullets": ["One", "Two"], "aside": "Remember this.", "icon": "ruler"},
+    {"title": "Two columns", "columns": [{"title": "Left", "text": "Text."}, {"title": "Right", "bullets": ["A", "B"]}]},
+    {"title": "Text and picture", "body": "Body.", "image": "photo:wide"},
+    {"title": "Picture flips", "body": "Body.", "image": "photo:tall"},
+    {"title": "Cards", "items": [{"icon": "gauge", "title": "Fast", "text": "Short."}, {"icon": "layers", "title": "Layered", "text": "Short."},
+                                 {"icon": "type", "title": "Typed", "text": "Short."}]},
+    {"title": "More cards", "items": [{"icon": "gauge", "title": "Fast", "text": "Short."}, {"icon": "layers", "title": "Layered", "text": "Short."},
+                                      {"icon": "type", "title": "Typed", "text": "Short."}]},
+    {"title": "Stats", "stats": [{"value": "550,000", "label": "icons"}, {"value": "20", "label": "features tested"}]},
+    {"title": "Process", "steps": [{"title": "One", "text": "First."}, {"title": "Two", "text": "Second."}, {"title": "Three", "text": "Third."}]},
+    {"title": "Comparison", "columns": [{"title": "Before", "points": ["Slow"]}, {"title": "After", "points": ["Fast"], "highlight": True}]},
+    {"quote": "A quote.", "by": "Someone", "role": "Role"},
+    {"title": "Agenda", "agenda": ["One", "Two", "Three"]},
+    {"title": "Chart", "chart": {"data": [{"label": "A", "value": 3}, {"label": "B", "value": 7}], "unit": "%"}, "takeaway": "B wins."},
+    {"title": "Thanks", "cta": "svgslid.es", "notes": "Close."},
+]}
+pptx, report = build(spec, theme, icon=icons, image=IMAGES.get)
+kinds = [s["layout"] for s in report["slides"]]
+check(kinds == ["cover", "section", "statement", "bullets", "bullets", "two_column", "text_image", "text_image", "cards", "cards",
+                "stats", "process", "comparison", "quote", "agenda", "chart", "closing"], f"layouts {kinds}")
+check(report["warnings"] == ["slide 6: third text-heavy slide in a row; consider cards, stats or an image."],
+      f"only the text-heavy run is flagged: {report['warnings']}")
+v = {s["n"]: s.get("variant") for s in report["slides"]}
+check(v[7] == "right" and v[8] == "left", "text_image alternates sides")
+check(v[9] != v[10], f"consecutive card slides vary: {v[9]} / {v[10]}")
+
+prs = Presentation(io.BytesIO(pptx))
+z = zipfile.ZipFile(io.BytesIO(pptx))
+xml = {n: z.read(n).decode("utf-8") for n in z.namelist() if n.endswith(".xml")}
+check(len(prs.slides) == len(spec["slides"]), "slide count")
+check([l.name for l in prs.slide_layouts] == ["Cover", "Title and Body", "Section", "Two Column", "Title Only", "Blank"], "six named layouts")
+for lay in prs.slide_layouts:
+    for ph in lay.placeholders:
+        check(ph.width and ph.width > 0 and ph.left is not None and ph.height > 0, f"{lay.name}/{ph.name} has full geometry")
+theme_xml = next(x for n, x in xml.items() if n.startswith("ppt/theme/"))
+check('name="Test Brand"' in theme_xml.split(">")[1], "theme named")
+check("outerShdw" not in theme_xml and "sp3d" not in theme_xml, "theme has no shadow or bevel effects")
+slides_xml = [x for n, x in xml.items() if re.match(r"ppt/slides/slide\d+\.xml$", n)]
+check(all("<p:style>" not in x for x in slides_xml), "no default shape styles")
+check(all('val="tx2"' not in x and 'val="bg2"' not in x for x in slides_xml), "no tx2/bg2 references")
+check(any('<a:schemeClr val="accent1"/>' in x for x in slides_xml), "theme-linked accent fills")
+check(all("normAutofit" not in x and "spAutoFit" not in x for x in slides_xml), "no autofit left to Slides")
+check(any('typeface="Overpass SemiBold"' in x for x in slides_xml), "heading weight 600 written as SemiBold")
+check(all("Click to" not in x for x in slides_xml), "no empty placeholders")
+for x in slides_xml:  # every paragraph end mark matches its runs' weight (Slides reads b="0" Overpass as 400)
+    for p_ in re.findall(r"<a:p>.*?</a:p>", x, re.S):
+        runs = re.findall(r'<a:rPr [^>]*b="(\d)"[^>]*>.*?<a:latin typeface="([^"]+)"', p_, re.S)
+        end = re.search(r'<a:endParaRPr [^>]*b="(\d)"[^>]*>\s*<a:latin typeface="([^"]+)"', p_, re.S)
+        if runs and end:
+            check(runs[-1] == end.groups(), f"end mark weight matches the last run: {runs[-1]} vs {end.groups()}")
+check(prs.slides[-1].notes_slide.notes_text_frame.text == "Close.", "speaker notes")
+if icons:
+    card = prs.slides[8]
+    check(sum(1 for sh in card.shapes if sh.shape_type == 6) == 3, "icons are shape groups")
+    check('<a:schemeClr val="accent1"/>' in slides_xml[0] or any(x.count('schemeClr val="accent1"') > 3 for x in slides_xml), "icon fills linked to accent1")
+W, H = prs.slide_width, prs.slide_height
+for i, s in enumerate(prs.slides, 1):
+    for sh in s.shapes:
+        if sh.left is None:
+            continue
+        check(sh.left >= -1 and sh.top >= -1 and sh.left + sh.width <= W + 1 and sh.top + sh.height <= H + 1,
+              f"slide {i} {sh.name} inside the slide")
+# titles share one size across content slides
+sizes = set()
+for s, kind in zip(prs.slides, kinds):
+    t = s.shapes.title
+    if kind not in ("cover", "section", "statement", "quote", "closing") and t is not None and t.text_frame.paragraphs[0].runs:
+        sizes.add(t.text_frame.paragraphs[0].runs[0].font.size.pt)
+check(len(sizes) == 1, f"one title size for content slides: {sizes}")
+
+# --- overflow: copy that can't fit is reported with a budget, and long card text falls back to another arrangement
+long = {"slides": [{"title": "Cover"}, {"title": "Too long", "items": [{"title": "Card", "text": "word " * 150}] * 4}]}
+_, rep = build(long, theme)
+check(rep["warnings"] and "about" in rep["warnings"][0] and "characters" in rep["warnings"][0], f"budget in warnings: {rep['warnings']}")
+six = {"slides": [{"title": "Cover"}, {"title": "Six", "items": [{"title": f"Card {i}", "text": "A sentence of medium length that wraps twice."} for i in range(6)]}]}
+_, rep = build(six, theme)
+check(rep["slides"][1]["variant"] in ("grid", "rows"), "six cards use a grid or rows")
+
+# --- a dark theme keeps text readable
+dark = T.complete({"colors": {"background": "#0B0F17", "text": "#E8ECF3", "accent1": "#7C5CFF"}}, name="Dark")
+pptx2, rep2 = build({"slides": spec["slides"][:4]}, dark, image=IMAGES.get)
+check(not rep2["warnings"], f"dark theme builds: {rep2['warnings']}")
+
+if "--render" in sys.argv:
+    out = Path(sys.argv[sys.argv.index("--render") + 1])
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "all-layouts.pptx").write_bytes(pptx)
+    r = subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", str(out), str(out / "all-layouts.pptx")],
+                       capture_output=True, timeout=240)
+    pages = int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", str(out / "all-layouts.pdf")], capture_output=True, text=True).stdout).group(1))
+    check(pages == len(spec["slides"]), "LibreOffice renders every slide")
+
+print(f"deck builder: {ok} checks passed")
