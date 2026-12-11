@@ -502,6 +502,37 @@ S_JOIN = r"""
 +  const JOINS = { miter: 0, round: 1, bevel: 2 }, CAPS = { butt: 0, round: 1, square: 2 };
 """
 
+S_STROKE_KEEP = r"""
+-    if (!ok) { toast('Select a shape or line to change its stroke'); return; }
+-    await SB.sleep(150);
+-    await sharpenSelection();
++    // Slides' menu keeps the object (its animation and link), so its corners
++    // stay as Slides draws them; Sharp corners in the toolbar changes them.
++    if (!ok) toast('Select a shape or line to change its stroke');
+"""
+
+S_PICKLE = r"""
+// base::Pickle: uint32 payload size, then the payload in 4-byte-aligned fields.
+export function webCustomData(entries) {
+  const parts = [];
+  const u32 = (n) => { const b = Buffer.alloc(4); b.writeUInt32LE(n >>> 0); parts.push(b); };
+  const str16 = (s) => {
+    const units = Buffer.from(String(s), 'utf16le');
+    u32(units.length / 2);
+    parts.push(units);
+    const pad = (4 - (units.length % 4)) % 4;
+    if (pad) parts.push(Buffer.alloc(pad));
+  };
+  const list = Object.entries(entries);
+  u32(list.length);
+  for (const [k, v] of list) { str16(k); str16(v); }
+  const payload = Buffer.concat(parts);
+  const head = Buffer.alloc(4);
+  head.writeUInt32LE(payload.length);
+  return Buffer.concat([head, payload]);
+}
+"""
+
 
 def code_label(path, h):
     return f'{path} &middot; <a href="{GH(h)}">{h}</a>'
@@ -509,6 +540,56 @@ def code_label(path, h):
 
 # ------------------------------------------------------------- entries
 ENTRIES = [
+    dict(id="2026-12-11", date="2026-12-11", time="02:13", title="One rocket. One license.", blocks=[
+        P("Until tonight, every MCP paste had been checked in Chrome on Linux. Matching bytes, pasting into a test page. Never a real deck."),
+        P("Then, on my Mac: `node bin/svgslides-mcp.js copy lucide:rocket`. Click a slide in a real Google Slides deck. ⌘V."),
+        P("A rocket. As a shape."),
+        P("First paste into real Slides from any MCP path."),
+        P("Next, the package needed a license."),
+        P("The repo is on [PolyForm Strict](#2026-11-16). Noncommercial only. And most deck work is commercial."),
+        P("So `svgslides-mcp` gets its own: [PolyForm Shield 1.0.0](https://polyformproject.org/licenses/shield/1.0.0/). Any use, including at work. Just not to compete with SVG to Slides."),
+        P("The repo stays Strict."),
+        P("The package also ships the MIT notices for Paper.js and paperjs-offset. Both ride along inside `geo-ops.js`."),
+        COMMITS_("ec2e82c"),
+    ]),
+    dict(id="2026-12-10-1922", date="2026-12-10", time="19:22", title="A pickle on the clipboard", blocks=[
+        P("Next up: an MCP server. So an AI assistant can find icons and hand them to Slides."),
+        P("One snag. Slides can't import SVG, and its API only draws preset shapes. Everything here goes through the clipboard."),
+        P("And a server doesn't have your clipboard."),
+        P("So there are two servers."),
+        P("The remote one lives at [/mcp](/mcp). It searches the [icon library](/icons) and hands back a Copy for Slides link. One click on that page converts and writes Slides' format. Any SVG markup rides in the link's `#fragment`, which never reaches the server."),
+        P("The local one runs on your own computer. That one has your clipboard."),
+        P("Here's the trick. When a page copies a type of its own, Chrome packs every custom type into one system clipboard item, a `base::Pickle`. On paste, Chrome unpacks it back into the page."),
+        P("So writing that item yourself is the same as the page having copied it."),
+        CODE(code_label("mcp/src/clipboard.js", "e5927d5"), S_PICKLE),
+        P("Byte for byte the same as Chrome 158's own copy. All 180 bytes."),
+        P("On a Mac it goes through `NSPasteboard`. On Windows, PowerShell. On Linux, `wl-copy` or `xclip`."),
+        P("The converter came along too. The site's own `svg-convert.js`, running in Node, with linkedom standing in for the DOM."),
+        P("652 SVGs, Node against Chrome: identical on Node 24 and 25. Node 22 is off by a hair on 55 of them. Older V8 math in Paper.js boolean ops."),
+        P("21:00. Inline previews."),
+        P("Hosts that support MCP Apps now draw an icon grid right under the tool call. Swatches, S/M/L, a Copy for Slides button."),
+        P("The icon bodies ride in the result's `_meta`, so they stay out of the model's context."),
+        P("First live test, from my phone, in Claude:"),
+        P("&ldquo;Find 6 outline icons for speed, security, support, savings, scale, sync.&rdquo;"),
+        P("Scale came back as weighing scales. Speed: trains, boats, a speed camera."),
+        P("Literal search. Classic."),
+        P("Searching for objects, all in one set, did it. Lucide's gauge, shield-check, headset, piggy-bank, trending-up and refresh-cw."),
+        COMMITS_("e5927d5", "066e39f"),
+    ]),
+    dict(id="2026-12-10-1834", date="2026-12-10", time="18:34", title="Eleven minutes of 1.4.3", tag="1.4.2", blocks=[
+        P("18:23. The release build becomes 1.4.3."),
+        P("18:34. Back to 1.4.2."),
+        P("The drag test had been running as 1.4.2. But that build never went up to the store. So the number was still free, and the store goes straight from 1.4.1 to 1.4.2."),
+        P("In it: windows you can drag out of the way, sharp stroke corners, and square corners on outlined fake-bold text. All from [earlier this evening](#2026-12-10)."),
+        P("Two minutes later, one more change."),
+        P("The toolbar's Stroke on / off goes through Slides' own stroke menu. In the dev build, it then re-pasted the shape to sharpen its corners."),
+        P("But a re-paste replaces the object. Its animation and link get lost."),
+        P("So now Stroke on / off leaves the object alone. Corners stay as Slides draws them. Want them sharp? That's the Stroke corners and ends flyout."),
+        CODE(code_label("extension/shape-tools.js", "697e6f5"), S_STROKE_KEEP, diff=True),
+        P("The What's new card got a bump too. `ANNOUNCE = '1.4.2'`, so anyone updating from an earlier version sees it once."),
+        P("Zipped: 436 KB. Still just the `storage` permission."),
+        COMMITS_("e8de5ac", "8b12757", "697e6f5"),
+    ]),
     dict(id="2026-12-10", date="2026-12-10", time="17:55", title="The secret life of prop 23", blocks=[
         P("Ever notice the corners on a Slides outline are a little bit round?"),
         P("Zoom way in on any bordered rectangle. Even one of Slides' own. Soft corners."),
