@@ -15,8 +15,9 @@ os.chdir(CLOUD)
 sys.path[:0] = [str(CLOUD), str(CLOUD.parent)]
 
 import drive  # noqa: E402
-uploaded = []
-drive.upload_and_share = lambda p, email=None: (uploaded.append(Path(p).name), "https://drive.google.com/file/d/TEST/view")[1]
+uploaded, blobs = [], {}
+drive.upload_and_share = lambda p, email=None: (uploaded.append(Path(p).name), blobs.__setitem__(Path(p).name, Path(p).read_bytes()),
+                                                "https://drive.google.com/file/d/TEST/view")[2]
 
 from fastapi.testclient import TestClient  # noqa: E402
 import main  # noqa: E402
@@ -55,7 +56,7 @@ check(rpc("notifications/initialized", notify=True).status_code == 202, "notific
 check(rpc("ping").json()["result"] == {}, "ping")
 tools = {t["name"]: t for t in rpc("tools/list").json()["result"]["tools"]}
 check(set(tools) == {"search_icons", "get_icon", "list_icon_sets", "copy_for_slides_link", "make_slides_file", "search_help",
-                     "infer_theme", "match_font"}, f"tool list {sorted(tools)}")
+                     "infer_theme", "match_font", "build_deck"}, f"tool list {sorted(tools)}")
 check("files" not in tools["copy_for_slides_link"]["inputSchema"]["properties"], "local-only property stripped")
 check("$ref" not in json.dumps(tools), "refs resolved")
 check(rpc("nope").json()["error"]["code"] == -32601, "unknown method")
@@ -140,5 +141,29 @@ blocked = call("infer_theme", {"url": "http://127.0.0.1:8080/"})
 check(blocked["isError"] and "public address" in blocked["content"][0]["text"], f"infer_theme won't read private addresses {blocked}")
 mf = call("match_font", {"font": "'Helvetica Neue', Arial, sans-serif", "weight": 700})
 check(mf["structuredContent"]["family"] in ("Arimo", "Arial"), f"match_font {mf}")
+
+# --- decks
+import io  # noqa: E402
+from pptx import Presentation  # noqa: E402
+deck = {"title": "Pilot deck", "colors": {"accent1": "#0066FF"}, "heading_font": "Overpass", "body_font": "Inter", "slides": [
+    {"title": "A pilot deck", "subtitle": "Built from content and a theme."},
+    {"title": "Three things", "items": [{"icon": "gauge", "title": "Fast", "text": "One call."},
+                                        {"icon": "shield-check", "title": "Safe", "text": "Public addresses only."},
+                                        {"icon": "lucide:refresh-cw", "title": "Repeatable", "text": "Same content, same deck."}]},
+    {"title": "Numbers", "stats": [{"value": "6", "label": "layouts in the file"}, {"value": "14", "label": "slide layouts in the builder"}]},
+    {"title": "Thanks", "cta": "svgslid.es"}]}
+b = call("build_deck", deck)
+bd = b["structuredContent"]
+check(not b["isError"] and uploaded[-1] == "Pilot deck.pptx" and [x["layout"] for x in bd["slides"]] == ["cover", "cards", "stats", "closing"]
+      and not bd["warnings"], f"build_deck {b['content'][0]['text'][:400]}")
+prs = Presentation(io.BytesIO(blobs["Pilot deck.pptx"]))
+check(len(prs.slides) == 4 and [l.name for l in prs.slide_layouts] == ["Cover", "Title and Body", "Section", "Two Column", "Title Only", "Blank"],
+      "deck slides and layouts")
+grps = [sh for sh in prs.slides[1].shapes if sh.shape_type == 6]
+check(len(grps) == 3, f"three icons as shape groups, got {len(grps)}")
+long = dict(deck, slides=[deck["slides"][0], {"title": "Too much", "items": [{"title": "x", "text": "word " * 120}] * 3}])
+lw = call("build_deck", long)
+check(not lw["isError"] and lw["structuredContent"]["warnings"] and "characters" in lw["content"][0]["text"], "overflow reported with a budget")
+check(call("build_deck", {"slides": []})["isError"], "empty deck refused")
 
 print(f"remote MCP: {ok} checks passed")

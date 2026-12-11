@@ -483,9 +483,104 @@ def t_match_font(a):
     return text, {"family": r["family"], "how": r["how"], "score": r["score"], "source": r.get("source"), "alternatives": alts}
 
 
+def deck_icon(name, color, icon_set="lucide"):
+    """An icon for a deck: 'set:name', a name in the theme's icon set, or the best search hit there."""
+    name = str(name or "").strip().lower()
+    if not name:
+        return None
+    try:
+        if ":" in name:
+            p, n = _icon_id(name)
+            return icons.svg_text(_row(p, n), color)
+        try:
+            return icons.svg_text(icons._icon(icon_set, name.replace(" ", "-")), color)
+        except Exception:
+            pass
+        res = icons._search(name, icon_set, "", "", "", "", "", 0, 1, False)["items"]
+        if not res:
+            res = icons._search(name, "", "", "icon", "", "", "", 0, 1, False)["items"]
+        if res:
+            return icons.svg_text(icons._icon(res[0]["set"], res[0]["name"]), color)
+    except Exception:  # noqa: BLE001 - a missing icon shouldn't sink the deck
+        return None
+    return None
+
+
+MAX_IMAGE = 8_000_000
+
+
+def deck_image(src):
+    """Image bytes from a public https URL or a data: URI (PNG, JPEG, GIF, WebP); None if unavailable."""
+    F, I, T, FetchError = _deck()
+    from deck import web
+    src = str(src or "").strip()
+    try:
+        if src.startswith("data:"):
+            head, _, data = src.partition(",")
+            raw = base64.b64decode(data) if ";base64" in head else urllib.parse.unquote_to_bytes(data)
+        elif src.startswith(("https://", "http://")):
+            _, _, raw = web.fetch(src, accept="image/*", max_bytes=MAX_IMAGE)
+        else:
+            return None
+        from PIL import Image
+        import io as _io
+        im = Image.open(_io.BytesIO(raw))
+        im.verify()
+        if im.format not in ("PNG", "JPEG", "GIF", "WEBP"):
+            return None
+        if im.format in ("GIF", "WEBP"):
+            im = Image.open(_io.BytesIO(raw))
+            buf = _io.BytesIO()
+            im.convert("RGBA").save(buf, "PNG")
+            raw = buf.getvalue()
+        return raw if len(raw) <= MAX_IMAGE else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def t_build_deck(a):
+    F, I, T, FetchError = _deck()
+    from deck.build import build
+    from drive import upload_and_share
+    spec = {"slides": a.get("slides") or []}
+    if not isinstance(spec["slides"], list) or not spec["slides"]:
+        raise ToolError("slides must be a non-empty list of slide objects.")
+    theme = a.get("theme")
+    if isinstance(theme, dict) and theme.get("colors"):
+        theme = T.complete({k: theme[k] for k in ("colors", "fonts", "type", "radius", "icons", "logo", "name") if k in theme},
+                           name=theme.get("name") or "Theme")
+        if isinstance(a["theme"].get("logo"), dict):
+            theme["logo"] = a["theme"]["logo"]
+    else:
+        hints = {k: a.get(k) for k in ("url", "colors", "heading_font", "body_font", "type_ratio", "radius", "name") if a.get(k)}
+        if not hints:
+            hints = {"colors": {"accent1": T.DEFAULT_ACCENT}}
+        _, theme = t_infer_theme(hints)
+    icon_set = (theme.get("icons") or {}).get("set") or "lucide"
+    try:
+        pptx, report = build(spec, theme, icon=lambda n, c: deck_icon(n, c, icon_set), image=deck_image)
+    except ValueError as e:
+        raise ToolError(str(e))
+    title = re.sub(r"[^A-Za-z0-9 ._-]+", "", (a.get("title") or "Deck").strip())[:80].strip(" .") or "Deck"
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / f"{title}.pptx"
+        out.write_bytes(pptx)
+        link = upload_and_share(out)
+    lines = [f"Made a {len(report['slides'])}-slide deck: {link}",
+             "It opens in Google Slides with the theme, layouts and fonts set; every shape and text box is editable. "
+             "The link works for 7 days. To keep it, open it and choose File > Make a copy.",
+             "Slides: " + "; ".join(f"{r['n']} {r['layout']}" + (f" ({r['variant']})" if r.get("variant") else "") for r in report["slides"])]
+    if report["warnings"]:
+        lines.append("Fix before sharing (edit the copy and build again):\n- " + "\n- ".join(report["warnings"]))
+    if report.get("notes"):
+        lines.append("Could be tighter:\n- " + "\n- ".join(report["notes"]))
+    return "\n".join(lines), {"link": link, "retention_days": 7, "title_size": report["title_size"], "slides": report["slides"],
+                              "warnings": report["warnings"], "notes": report.get("notes", []), "theme": {k: theme[k] for k in ("name", "colors", "fonts") if k in theme}}
+
+
 TOOLS = {"search_icons": t_search_icons, "get_icon": t_get_icon, "list_icon_sets": t_list_icon_sets,
          "copy_for_slides_link": t_copy_for_slides_link, "make_slides_file": t_make_slides_file, "search_help": t_search_help,
-         "infer_theme": t_infer_theme, "match_font": t_match_font}
+         "infer_theme": t_infer_theme, "match_font": t_match_font, "build_deck": t_build_deck}
 
 
 # ---------------------------------------------------------------- JSON-RPC

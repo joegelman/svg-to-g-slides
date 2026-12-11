@@ -31,6 +31,7 @@ COPY cloud/static/       ./static/
 COPY cloud/private/      ./private/
 
 ENV PORT=8080
+ENV DECK_FONT_CACHE=/tmp/svgslides-fonts
 EXPOSE 8080
 
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]
