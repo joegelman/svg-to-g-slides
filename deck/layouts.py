@@ -58,6 +58,13 @@ class Ctx:
         s = Style(family=f["family"], weight=w, size=max(self.min, self.sz["caption"]), lh=1.2, tracking=0.08, case="upper")
         return s
 
+    def readable(self, style, width, min_chars=18):
+        """Largest size at which a line of this width holds about min_chars characters of running text.
+        It can bring text down to the theme's small size, never below it: smaller than that is fit()'s call."""
+        from .fontfiles import face
+        em = face(style.family, style.weight).width("the quick brown fox jumps over the lazy dog", 1) / 43
+        return max(width / (min_chars * em), self.sz["small"])
+
     def sizes(self, *names, floor=None):
         lo = floor or self.min
         sz = dict(self.sz)
@@ -438,6 +445,7 @@ def _cards_variant(ctx, s, n, variant, top):
                 out.add(ic)
             out.add(text(heads[i], hs.at(hsz), x0, y, hw, hf[i].height + 2, name=f"Item {i + 1} heading"))
             out.add(text(bodies[i], bs.at(bsz), x0 + hw + 24, y, bw, min(rh, bf[i].height + 4), color="text", name=f"Item {i + 1} text"))
+        out.info["heading_lines"] = max((f.lines for f in hf), default=1)
         return out, hf + bf, min(hsz, bsz)
     per_row = k if variant == "columns" else (3 if k in (3, 5, 6) else 2)
     rows = math.ceil(k / per_row)
@@ -461,7 +469,8 @@ def _cards_variant(ctx, s, n, variant, top):
         if inline:
             hh = max(hh, ic_sz)
         avail = chh - 2 * pad - ic_block - hh - 8
-        b_sizes = [b for b in ctx.sizes("body", "small", "caption") if b <= h_try]
+        cap = ctx.readable(bs, inner_w)
+        b_sizes = [b for b in ctx.sizes("body", "small", "caption") if b <= h_try and b <= cap] or [ctx.min]
         bsz, bf = fit_group(bodies, bs, inner_w, avail, b_sizes or [ctx.min])
         key = (all(f.fits for f in bf), bsz, h_try)
         if best is None or key > best[0]:
@@ -473,6 +482,7 @@ def _cards_variant(ctx, s, n, variant, top):
     else:
         _, hsz, hf, hh, bsz, bf = best
     out.small(bsz, bodies, bs, inner_w, chh - 2 * pad - ic_block - hh - 8, "card text")
+    out.info["heading_lines"] = max((f.lines for f in hf), default=1)
     need = 2 * pad + ic_block + hh + 8 + max((f.height for f in bf), default=0)
     card_h = min(chh, max(need, 120 if rows == 1 else 0))
     for i, it in enumerate(items):
@@ -503,14 +513,18 @@ def cards(ctx, s, n, variant=None):
     order = [variant] if variant else []
     order += ["columns", "grid", "rows"] if k <= 4 else ["grid", "rows"]
     order = [o for o in dict.fromkeys(order) if o in VARIANTS["cards"] and not (o == "columns" and k > 4)]
+    # Best arrangement: everything fits, text at the theme's small size or larger, headings on one line,
+    # then the larger text, then the earlier variant.
     tried = []
     for v in order:
         out, fits, m = _cards_variant(ctx, s, n, v, top)
         ok = all(f.fits for f in fits)
-        tried.append((ok, m, -order.index(v), v, out, fits))
-        if ok and m >= ctx.sz["small"] - 0.5:
+        one = out.info.get("heading_lines", 1) == 1
+        key = (ok, m >= ctx.sz["small"] - 0.5, one, m, -order.index(v))
+        tried.append((key, v, out, fits))
+        if ok and one and m >= ctx.sz["small"] - 0.5:
             break
-    _, _, _, v, out, fits = max(tried, key=lambda t: t[:3])
+    _, v, out, fits = max(tried, key=lambda t: t[0])
     out.el[:0] = head.el
     out.warn[:0] = head.warn
     for i, f in enumerate(fits):
@@ -531,9 +545,27 @@ def process(ctx, s, n, variant=None):
     hs, bs = ctx.heading(ctx.sz["body"]), ctx.body(ctx.sz["small"])
     heads = [paragraphs(st.get("title", "")) for st in steps]
     bodies = [paragraphs(st.get("text", "")) for st in steps]
-    hsz, hf = fit_group(heads, hs, cw - 4, hs.lh * ctx.sz["body"] * 2, ctx.sizes("body", "small"), max_lines=2)
-    hh = max((f.height for f in hf), default=0)
-    bsz, bf = fit_group(bodies, bs, cw - 4, bottom - top - d - 18 - hh - 8, ctx.sizes("small", "caption"))
+    cap = ctx.readable(bs, cw - 4)
+    best = None
+    for h_try in ctx.sizes("subheading", "body", "small"):
+        hf = [fit(hp, hs, cw - 4, hs.lh * h_try * 2 + 1, [h_try], max_lines=2) for hp in heads]
+        if not all(f.fits for f in hf):
+            continue
+        hh = max((f.height for f in hf), default=0)
+        b_sizes = [b for b in ctx.sizes("body", "small", "caption") if b <= h_try and b <= cap] or [ctx.min]
+        bsz, bf = fit_group(bodies, bs, cw - 4, bottom - top - d - 18 - hh - 8, b_sizes)
+        one = max((f.lines for f in hf), default=1) == 1
+        key = (all(f.fits for f in bf), one, bsz, h_try)
+        if best is None or key > best[0]:
+            best = (key, h_try, hf, hh, bsz, bf)
+    if best is None:
+        hsz, hf = fit_group(heads, hs, cw - 4, hs.lh * ctx.sz["small"] * 2, [ctx.sz["small"]], max_lines=2)
+        hh = max((f.height for f in hf), default=0)
+        bsz, bf = fit_group(bodies, bs, cw - 4, bottom - top - d - 18 - hh - 8, ctx.sizes("small", "caption"))
+    else:
+        _, hsz, hf, hh, bsz, bf = best
+    block = d + 18 + hh + 8 + max((f.height for f in bf), default=0)
+    top += max(0, (bottom - top - block) * 0.25)
     numc = ctx.on("accent1", "background", "text")
     out.add({"kind": "line", "x1": ctx.m + d / 2, "y1": top + d / 2, "x2": ctx.m + (k - 1) * (cw + gap) + d / 2, "y2": top + d / 2,
              "color": ctx.rule, "w_pt": 1.5, "name": "Connector"})

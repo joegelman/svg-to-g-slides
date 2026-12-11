@@ -106,13 +106,73 @@ class Face:
         self.cap = (getattr(os2, "sCapHeight", 0) or 0.7 * upm) / upm
         self.exact = exact
         self.name = name
+        self.kern = _kerning(f, cmap, upm * 1.0 / scale) if exact else {}
         f.close()
 
     def width(self, text, size, tracking=0.0):
-        """Width in points of a single line at size (pt), with letter spacing in points."""
-        a = self.adv
-        w = sum(a.get(ord(c), self.default) for c in text) * size
-        return w + tracking * len(text)
+        """Width in points of a single line at size (pt), with letter spacing in points and pair kerning."""
+        a, k = self.adv, self.kern
+        w = sum(a.get(ord(c), self.default) for c in text)
+        if k:
+            w += sum(k.get(text[i:i + 2], 0.0) for i in range(len(text) - 1))
+        return w * size + tracking * len(text)
+
+
+KERN_CHARS = "".join(chr(c) for c in range(32, 127)) + "\u2018\u2019\u201c\u201d\u2013\u2014\u2026\u00e9"
+
+
+def _kerning(f, cmap, upm):
+    """Pair kerning (em) between printable characters from GPOS 'kern' (pair adjustment, formats 1 and 2)."""
+    if "GPOS" not in f:
+        return {}
+    gpos = f["GPOS"].table
+    if not gpos.FeatureList or not gpos.LookupList:
+        return {}
+    lookups = set()
+    for fr in gpos.FeatureList.FeatureRecord:
+        if fr.FeatureTag == "kern":
+            lookups.update(fr.Feature.LookupListIndex)
+    glyph = {c: cmap.get(ord(c)) for c in KERN_CHARS if cmap.get(ord(c))}
+    by_glyph = {}
+    for c, g in glyph.items():
+        by_glyph.setdefault(g, []).append(c)
+    out = {}
+    for li in sorted(lookups):
+        lk = gpos.LookupList.Lookup[li]
+        subs = lk.SubTable
+        if lk.LookupType == 9:
+            subs = [st.ExtSubTable for st in subs]
+        for st in subs:
+            if getattr(st, "LookupType", 2) != 2 or not hasattr(st, "Format"):
+                continue
+            cov = st.Coverage.glyphs
+            if st.Format == 1:
+                for i, g1 in enumerate(cov):
+                    if g1 not in by_glyph:
+                        continue
+                    for pvr in st.PairSet[i].PairValueRecord:
+                        if pvr.SecondGlyph in by_glyph and pvr.Value1 is not None:
+                            v = getattr(pvr.Value1, "XAdvance", 0) or 0
+                            if v:
+                                for a in by_glyph[g1]:
+                                    for b in by_glyph[pvr.SecondGlyph]:
+                                        out.setdefault(a + b, v / upm)
+            elif st.Format == 2:
+                c1 = st.ClassDef1.classDefs if st.ClassDef1 else {}
+                c2 = st.ClassDef2.classDefs if st.ClassDef2 else {}
+                covset = set(cov)
+                for g1, cs1 in by_glyph.items():
+                    if g1 not in covset:
+                        continue
+                    row = st.Class1Record[c1.get(g1, 0)].Class2Record
+                    for g2, cs2 in by_glyph.items():
+                        rec = row[c2.get(g2, 0)]
+                        v = getattr(rec.Value1, "XAdvance", 0) or 0 if rec.Value1 is not None else 0
+                        if v:
+                            for a in cs1:
+                                for b in cs2:
+                                    out.setdefault(a + b, v / upm)
+    return out
 
 
 @lru_cache(maxsize=64)
