@@ -9,7 +9,7 @@ FROM python:3.12-slim
 WORKDIR /app
 
 # Inkscape for stroke-to-path preprocessing
-RUN apt-get update && apt-get install -y --no-install-recommends inkscape \
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends inkscape \
     && rm -rf /var/lib/apt/lists/*
 
 # Install deps first (layer cache)
