@@ -21,6 +21,7 @@
       ],
       "js": [
         "shared.js",
+        "drag-kit.js",
         "svg-convert.js",
         "slides-bridge.js",
         "rail-kit.js",

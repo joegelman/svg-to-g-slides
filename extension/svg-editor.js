@@ -20,10 +20,10 @@ console.log('[svg2slides] svg-editor.js loaded');
 (() => {
   const ACCENT = '#0b57d0'; // GM3 primary, as Slides uses for selection
   const FONT = "'Google Sans', Roboto, Arial, sans-serif";
-  // Colours and elevation read off the live Slides UI (Nov 2026).
+  // Colors and elevation read off the live Slides UI (Nov 2026).
   const GM = {
     surface: '#f0f4f9',      // toolbar pill
-    icon: '#444746',         // toolbar icon grey
+    icon: '#444746',         // toolbar icon gray
     hover: 'rgba(68,71,70,.08)',
     selected: '#d3e3fd',     // pressed tool (e.g. Select)
     tonal: '#c2e7ff',        // Share button
@@ -155,7 +155,7 @@ console.log('[svg2slides] svg-editor.js loaded');
     editHost = document.createElement('div');
     editHost.id = 'svg2slides-edit-btn';
     const root = editHost.attachShadow({ mode: 'open' });
-    // Slides' own tonal button (the Share button's colours), small.
+    // Slides' own tonal button (the Share button's colors), small.
     root.append(
       styleEl(`
         .b { position: fixed; z-index: 2147483000; display: flex; align-items: center; gap: 6px;
@@ -494,7 +494,7 @@ console.log('[svg2slides] svg-editor.js loaded');
   }
 
   // Snapping (pen and point editing): to other points and the lines
-  // through them (and the slide's edges and centre), to whole pixels, and
+  // through them (and the slide's edges and center), to whole pixels, and
   // to a grid of a chosen size. Kept on this computer.
   const SNAP_KEY = 'svgxSnap';
   const snapPrefs = { points: true, px: true, grid: false, size: 10 };
@@ -795,7 +795,7 @@ console.log('[svg2slides] svg-editor.js loaded');
     // ── DOM ──
     // A compact vertical rail docked at the workspace's left edge, styled
     // like Slides' own toolbar (surface pill, 32px icon buttons, GM3
-    // colours). It fades back when the pointer isn't on it. Shortcuts live
+    // colors). It fades back when the pointer isn't on it. Shortcuts live
     // in tooltips; a single hint shows briefly on open and on tool change.
     buildDOM() {
       this.host = document.createElement('div');
@@ -872,7 +872,7 @@ console.log('[svg2slides] svg-editor.js loaded');
       this.rk = RK.mountRail(root, [
         [{ act: 'select', tip: 'Select points', key: 'V', node: I.select }, { act: 'pen', tip: 'Pen: draw shapes, add / remove points', key: 'P', node: I.pen },
           { act: 'snap', tip: 'Snapping (hold ' + (SB.IS_MAC ? '⌘' : 'Ctrl') + ' while dragging to ignore it)', key: '', fly: [
-            { act: 'snapPoints', tip: 'Snap to points, their lines and the slide’s edges and centre' },
+            { act: 'snapPoints', tip: 'Snap to points, their lines and the slide’s edges and center' },
             { act: 'snapPx', tip: 'Snap to whole pixels' },
             { act: 'snapGrid', tip: 'Snap to the grid (shows it)', key: (SB.IS_MAC ? '⌘' : 'Ctrl+') + "'" },
             { act: 'snapSize', field: true, icon: 'snapGrid', unit: 'px', step: 1, tip: 'Grid size' },
@@ -1103,7 +1103,7 @@ console.log('[svg2slides] svg-editor.js loaded');
     addNewShape() {
       const id = SB.newId();
       const paint = Object.assign({ fill: '#FFFFFF', filled: false, stroke: '#1F1F1F', weight: 2 * 381, strokeOn: true }, this.penPaint || {});
-      const entry = [3, id, 1, [1, 0, 0, 1, 0, 0], [8, 1, 9, 1, 12, [[1, 1, [], [], [], 0]], 14, 0, 15, paint.fill, 18, 1, 19, paint.stroke, 22, paint.weight]];
+      const entry = [3, id, 1, [1, 0, 0, 1, 0, 0], [8, 1, 9, 1, 12, [[1, 1, [], [], [], 0]], 14, 0, 15, paint.fill, 18, 1, 19, paint.stroke, 22, paint.weight, SB.JOIN_KEY, SB.JOINS[paint.join] !== undefined ? SB.JOINS[paint.join] : SB.JOINS.miter]];
       this.resolved.push(entry);
       const shape = { entry, id, src: id, subs: [], toPage: [1, 0, 0, 1, 0, 0], paint, added: true, drawnHere: true };
       this.shapes.push(shape);
@@ -1353,13 +1353,16 @@ console.log('[svg2slides] svg-editor.js loaded');
         if (p.strokeOn) {
           f.setAttribute('stroke', p.stroke);
           f.setAttribute('stroke-width', Math.max(0.5, p.weight * k));
-          f.setAttribute('stroke-linejoin', 'miter');
+          // As Slides will draw it once saved (applyPaint makes an unset join a miter).
+          f.setAttribute('stroke-linejoin', p.join || 'miter');
+          f.setAttribute('stroke-miterlimit', 8);
+          f.setAttribute('stroke-linecap', p.cap || 'butt');
         } else if (!p.filled) f.setAttribute('stroke', p.fill);
         fills.push(f);
         outlines.push(sv('path', { d, fill: 'none', stroke: ACCENT, 'stroke-width': 1.5 }));
       });
 
-      // Handles: selected nodes, plus the inner handles of their neighbours.
+      // Handles: selected nodes, plus the inner handles of their neighbors.
       const shown = new Set();
       this.sel.forEach((k) => {
         const h = this.nodeAt(k);
@@ -1392,7 +1395,7 @@ console.log('[svg2slides] svg-editor.js loaded');
 
       // Points: white with a strong blue edge, squares for corners and
       // circles for curve points. Selected points fill solid blue and get
-      // a halo, so the selection reads at a glance on any fill colour.
+      // a halo, so the selection reads at a glance on any fill color.
       this.eachNode((n, s, si, pi, ni) => {
         const p = this.screen(s, n);
         const on = this.sel.has(this.key(si, pi, ni));
@@ -1435,12 +1438,12 @@ console.log('[svg2slides] svg-editor.js loaded');
     // ── Corner rounding (Figma-style) ──
     // A corner is a vertex between two straight segments: either a sharp
     // point with no handles, or a pair of points joined by an arc-shaped
-    // cubic (what rounding leaves behind). Both are recognised, so a corner
+    // cubic (what rounding leaves behind). Both are recognized, so a corner
     // can be re-rounded any time without hidden state. Geometry is in page
     // units (381 = 1 px at Slides' 100%). For a turn of φ and radius R the
     // tangent points sit R·tan(φ/2) from the corner and each handle is
     // (4/3)·tan(φ/4)·R long; a corner is capped at half its side when the
-    // neighbouring vertex is also a corner, at the full side otherwise.
+    // neighboring vertex is also a corner, at the full side otherwise.
     subVertices(si, pi) {
       const s = this.shapes[si], sp = s.subs[pi], T = s.toPage, nodes = sp.nodes, L = nodes.length;
       const pg = (n) => SB.apply(T, n.x, n.y);
@@ -1452,7 +1455,7 @@ console.log('[svg2slides] svg-editor.js loaded');
         const pA = pg(A), pB = pg(B);
         // Directions come from the arc's own handles; the outer segments
         // only have to line up with them (they may be zero-length when a
-        // corner is rounded all the way to its neighbour).
+        // corner is rounded all the way to its neighbor).
         const u1 = unit(pA, pg(A.out)), u2 = unit(pg(B.in), pB);
         if (!u1 || !u2) return null;
         const s1 = unit(pg(prev), pA), s2 = unit(pB, pg(next));
@@ -1599,7 +1602,7 @@ console.log('[svg2slides] svg-editor.js loaded');
 
     // Pill session: it starts when the pill comes up for a selection and
     // lasts while it stays up. ✓ keeps everything done since then (in the
-    // pill, on the canvas, a colour change) and carries on editing from
+    // pill, on the canvas, a color change) and carries on editing from
     // there; ✕ puts it all back. Neither leaves Edit Shape. The baseline is
     // where the undo stack stood when the pill came up (or at the last ✓).
     markPill() { this.syncPillButtons(); }
@@ -1830,7 +1833,7 @@ console.log('[svg2slides] svg-editor.js loaded');
       this.flashHint('Snap to ' + names[which] + ': ' + (snapPrefs[which] ? 'on' : 'off'), 1600);
       this.render();
     }
-    // The slide's own box in page units (edges and centre snap too).
+    // The slide's own box in page units (edges and center snap too).
     pageBox() {
       if (this._pageBox !== undefined) return this._pageBox;
       let b = null;
@@ -1844,7 +1847,7 @@ console.log('[svg2slides] svg-editor.js loaded');
       return b;
     }
     // What can be snapped to during one drag, in page units: every point
-    // except the ones moving, plus the slide's edges and centre.
+    // except the ones moving, plus the slide's edges and center.
     snapTargets(skip) {
       const pts = [];
       this.eachNode((n, s, si, pi, ni) => {
@@ -2254,6 +2257,12 @@ console.log('[svg2slides] svg-editor.js loaded');
         case 'strokeCenter': return this.setStrokeAlign('center');
         case 'strokeInside': return this.setStrokeAlign('inside');
         case 'strokeOutside': return this.setStrokeAlign('outside');
+        case 'joinMiter': return this.setStrokeStyle('join', 'miter');
+        case 'joinRound': return this.setStrokeStyle('join', 'round');
+        case 'joinBevel': return this.setStrokeStyle('join', 'bevel');
+        case 'capButt': return this.setStrokeStyle('cap', 'butt');
+        case 'capRound': return this.setStrokeStyle('cap', 'round');
+        case 'capSquare': return this.setStrokeStyle('cap', 'square');
         case 'palette': return this.openPalette();
         case 'undo': return this.doUndo();
         case 'redo': return this.doRedo();
@@ -2380,7 +2389,7 @@ console.log('[svg2slides] svg-editor.js loaded');
     }
 
     // ── Stroke position ──
-    // Slides draws strokes centred on the outline. Inside and outside move
+    // Slides draws strokes centered on the outline. Inside and outside move
     // the outline by half the weight; the shape keeps its own outline here,
     // so the weight and position stay editable.
     setStrokeAlign(align) {
@@ -2390,7 +2399,14 @@ console.log('[svg2slides] svg-editor.js loaded');
       if (!ok.length) { this.flashHint('Inside and outside need a closed shape', 2200); return; }
       this.pushUndo();
       ok.forEach((si) => { const sh = this.shapes[si]; sh.paint = Object.assign({}, sh.paint, { align }); });
-      if (ok.length < ts.length) this.flashHint('Open lines keep a centred stroke', 2200);
+      if (ok.length < ts.length) this.flashHint('Open lines keep a centered stroke', 2200);
+      this.render();
+    }
+    setStrokeStyle(kind, val) {
+      const ts = this.targets().filter((si) => this.shapes[si].paint.strokeOn);
+      if (!ts.length) { this.flashHint('Turn the stroke on first', 2000); return; }
+      this.pushUndo();
+      ts.forEach((si) => { const sh = this.shapes[si]; sh.paint = Object.assign({}, sh.paint, { [kind]: val }); });
       this.render();
     }
     alignedSubs(s) {
@@ -2490,7 +2506,7 @@ console.log('[svg2slides] svg-editor.js loaded');
     }
 
     // ── Rotate / scale ──
-    // About the centre of what's in scope: selected points (with their
+    // About the center of what's in scope: selected points (with their
     // handles), or whole shapes when nothing is selected.
     scopeBBox() {
       let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
@@ -2538,8 +2554,8 @@ console.log('[svg2slides] svg-editor.js loaded');
     }
 
     // Smart box: shown round two or more selected points.
-    //   corner drag        scale (⇧ keeps proportions, ⌥ from the centre)
-    //   edge drag          stretch one way (⌥ from the centre)
+    //   corner drag        scale (⇧ keeps proportions, ⌥ from the center)
+    //   edge drag          stretch one way (⌥ from the center)
     //   ⌘ + edge drag      skew (⇧ snaps to 15°)
     //   ⌘ + corner drag,
     //   or just outside    rotate (⇧ snaps to 15°)
@@ -2792,7 +2808,7 @@ console.log('[svg2slides] svg-editor.js loaded');
       for (const si of ts) {
         const s = this.shapes[si];
         let out;
-        try { out = GEO.outlineStroke(this.pageSubs(s), s.paint.weight, this.strokeStyleOf(s.src)).subs; } catch (err) { console.warn('[svg2slides] outline stroke failed', err); continue; }
+        try { out = GEO.outlineStroke(this.pageSubs(s), s.paint.weight, Object.assign(this.strokeStyleOf(s.src), s.paint.join ? { join: s.paint.join } : {}, s.paint.cap ? { cap: s.paint.cap } : {})).subs; } catch (err) { console.warn('[svg2slides] outline stroke failed', err); continue; }
         if (out.length) made.push({ s, out });
       }
       if (!made.length) { this.flashHint('Couldn’t outline that stroke', 2000); return; }
@@ -2869,7 +2885,7 @@ console.log('[svg2slides] svg-editor.js loaded');
       const state = stroke
         ? { mode: p.strokeOn ? 'solid' : 'none', hex: String(p.stroke || '#000000').toUpperCase(), alpha: p.strokeAlpha === undefined ? 1 : p.strokeAlpha }
         : Object.assign({ mode: !p.filled ? 'none' : p.grad ? (p.grad.kind === 1 ? 'linear' : 'radial') : 'solid', hex: String(p.fill || '#4285F4').toUpperCase(), alpha: p.fillAlpha === undefined ? 1 : p.fillAlpha },
-          p.grad ? { stops: p.grad.stops.map(([hex, pos]) => ({ hex: String(hex).toUpperCase(), pos })), angle: Math.round(p.grad.angle * 180 / Math.PI * 10) / 10, centre: p.grad.centre || 0 } : {});
+          p.grad ? { stops: p.grad.stops.map(([hex, pos]) => ({ hex: String(hex).toUpperCase(), pos })), angle: Math.round(p.grad.angle * 180 / Math.PI * 10) / 10, center: p.grad.center || 0 } : {});
       const before = ts.map((si) => this.shapes[si].paint);
       const paintOf = (st, old) => {
         if (stroke) return st.mode === 'none' ? { strokeOn: false } : { strokeOn: true, stroke: st.hex, strokeAlpha: st.alpha };
@@ -2879,7 +2895,7 @@ console.log('[svg2slides] svg-editor.js loaded');
         if (stops[0][1] > 0) stops.unshift([stops[0][0], 0]);
         if (stops[stops.length - 1][1] < 1) stops.push([stops[stops.length - 1][0], 1]);
         void old;
-        return { filled: true, fill: stops[0][0], fillAlpha: st.alpha, grad: { kind: st.mode === 'linear' ? 1 : 2, stops, angle: (((st.angle % 360) + 360) % 360) * Math.PI / 180, centre: st.centre || 0 } };
+        return { filled: true, fill: stops[0][0], fillAlpha: st.alpha, grad: { kind: st.mode === 'linear' ? 1 : 2, stops, angle: (((st.angle % 360) + 360) % 360) * Math.PI / 180, center: st.center || 0 } };
       };
       const show = (st) => { ts.forEach((si) => { const s = this.shapes[si]; if (s) s.paint = Object.assign({}, s.paint, paintOf(st, s.paint)); }); this.render(); this.updateRailState(); };
       const pop = RK.paintPanel(this.root, {
@@ -2944,6 +2960,8 @@ console.log('[svg2slides] svg-editor.js loaded');
       ['alignLeft', 'alignHCenter', 'alignRight', 'alignTop', 'alignVMiddle', 'alignBottom'].forEach((a) => rk.setDim(a, this.alignUnitsCount() < 2));
       ['distH', 'distV'].forEach((a) => rk.setDim(a, this.alignUnitsCount() < 3));
       rk.setDim('strokeAlign', !ts.some((si) => this.shapes[si].paint.strokeOn));
+      rk.setDim('strokeStyle', !ts.some((si) => this.shapes[si].paint.strokeOn));
+      rk.setIcon('strokeStyle', { miter: 'joinMiter', round: 'joinRound', bevel: 'joinBevel' }[(p && p.join) || 'miter']);
       rk.setDim('strokeToggle', !n);
       rk.setIcon('strokeAlign', { center: 'strokeCenter', inside: 'strokeInside', outside: 'strokeOutside' }[(p && p.align) || 'center']);
       const ws = ts.map((si) => { const q = this.shapes[si].paint; return q.strokeOn ? Math.round(q.weight / 381 * 100) / 100 : 0; });
@@ -2982,7 +3000,7 @@ console.log('[svg2slides] svg-editor.js loaded');
           const newM = [m[0], m[1], m[2], m[3], m[4] + m[0] * norm.dx + m[2] * norm.dy, m[5] + m[1] * norm.dx + m[3] * norm.dy];
           let props = SB.applyPaint(clone(e[4]), s.paint);
           if (picFit) {
-            // Keep the picture as the fill unless a colour was chosen here.
+            // Keep the picture as the fill unless a color was chosen here.
             const p0 = SB.paintFromProps(e[4]);
             if (s.paint.fill === p0.fill && s.paint.filled === p0.filled) {
               [14, 15].forEach((k) => { SB.removeProp(props, k); const v = SB.getProp(e[4], k); if (v !== undefined) SB.setProp(props, k, v); });
@@ -3090,10 +3108,10 @@ console.log('[svg2slides] svg-editor.js loaded');
     }
 
     async commit() {
-      if (this.pop) this.pop.done(true); // a colour still open in the panel counts
+      if (this.pop) this.pop.done(true); // a color still open in the panel counts
       if (this.committing) return;
       // Where Slides should end up looking: the editor's current zoom, with
-      // the workspace centre showing the same page point.
+      // the workspace center showing the same page point.
       const handoff = this.isIdentityView() ? null : (() => {
         const r = this.wsRect;
         const cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;

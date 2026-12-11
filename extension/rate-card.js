@@ -29,7 +29,7 @@
     return n;
   }
 
-  // Five stars: grey outlines with blue fills that pop in one by one, and a
+  // Five stars: gray outlines with blue fills that pop in one by one, and a
   // small wave while the pointer is on "Rate it". Once they have settled,
   // hovering a star fills it and the ones before it and empties the rest.
   // The row is a link to the reviews page, same as "Rate it"; the store

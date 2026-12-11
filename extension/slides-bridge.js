@@ -57,8 +57,11 @@ const SB = (() => {
   }
 
   // ── Payload wrap/unwrap ────────────────────────────────────────────────
-  function wrap(resolved) {
-    return JSON.stringify({ data: JSON.stringify({ resolved }) });
+  // `unresolved` is what Slides keeps of theme links (a text color as a
+  // theme slot, [null, 3], rather than a hex). Without it a paste is
+  // resolved values only.
+  function wrap(resolved, unresolved) {
+    return JSON.stringify({ data: JSON.stringify(unresolved ? { resolved, unresolved } : { resolved }) });
   }
   function unwrap(str) {
     if (!str) return null;
@@ -138,19 +141,19 @@ const SB = (() => {
     }
   }
 
-  function paste(resolved) {
+  function paste(resolved, unresolved) {
     const tb = textbox();
     if (!tb) return false;
     tb.focus();
     const dt = new DataTransfer();
-    dt.setData(MIME, pasteClip ? clipWrap(resolved) : wrap(resolved));
+    dt.setData(MIME, pasteClip ? clipWrap(resolved) : wrap(resolved, unresolved));
     if (pasteClip && pasteClip[IMAGE_CLIP]) dt.setData(IMAGE_CLIP, pasteClip[IMAGE_CLIP]);
     tb.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
     tick();
     return true;
   }
 
-  const KEYCODES = { Delete: 46, Escape: 27, Backspace: 8 };
+  const KEYCODES = { Delete: 46, Escape: 27, Backspace: 8, Enter: 13 };
   function pressKey(key) {
     const tb = textbox();
     if (!tb) return false;
@@ -188,7 +191,7 @@ const SB = (() => {
       let t = id;
       // A gradient fill is url(#gradient-N), and N changes whenever Slides
       // redraws: read the gradient itself. Opacity, a text run's style
-      // (its colour lives there) and where a picture sits under its mask
+      // (its color lives there) and where a picture sits under its mask
       // count too, or a change to only those looks like no change.
       const paintOf = (v) => {
         const m = /^url\(["']?#([^"')]+)/.exec(v || '');
@@ -210,7 +213,7 @@ const SB = (() => {
   }
   function tick() { if (macro && !replaying) macro.steps++; }
   function untick() { if (macro && !replaying && macro.steps > 0) macro.steps--; }
-  // The slide is wearing a colour preview (not a real change): no picture
+  // The slide is wearing a color preview (not a real change): no picture
   // of it may be kept as a place in the undo stack meanwhile.
   let sigHold = false;
   function holdSig(v) { sigHold = !!v; }
@@ -252,7 +255,7 @@ const SB = (() => {
     const m = macro;
     macro = null;
     m.s1 = slideSig();
-    // m.force: the change is on other slides (a colour replaced through the
+    // m.force: the change is on other slides (a color replaced through the
     // deck), so this slide can look the same before and after.
     if (!m.s0 || !m.s1 || (m.s0 === m.s1 && !m.force)) return; // nothing changed
     lastOursAt = Date.now();
@@ -1004,7 +1007,7 @@ const SB = (() => {
   const KIND_NOTE = {
     wordart: 'Text becomes outlines',
     line: 'Arrowheads become separate shapes',
-    shaded: 'Shading becomes flat colours',
+    shaded: 'Shading becomes flat colors',
     preset: 'Shape handles go away',
   };
 
@@ -1046,7 +1049,7 @@ const SB = (() => {
     const scale = Math.sqrt(Math.abs(M[0] * M[3] - M[1] * M[2])) || 1;
     const props = [8, w, 9, h, 12, [[1, 1, meta, coords, [], 0]],
       14, paint.hasFill ? 1 : 0, 15, paint.hasFill ? paint.fill : '#EEEEEE'];
-    if (paint.hasStroke) props.push(18, 1, 19, paint.stroke, 22, Math.max(1, Math.round(paint.sw * scale)));
+    if (paint.hasStroke) props.push(18, 1, 19, paint.stroke, 22, Math.max(1, Math.round(paint.sw * scale)), JOIN_KEY, JOINS.miter);
     else props.push(18, 0, 23, 0);
     const T = matMul(parentInv, [1, 0, 0, 1, Math.round(minX), Math.round(minY)]);
     return { entry: [3, newId(), 1, T, props], area: w * h };
@@ -1115,9 +1118,26 @@ const SB = (() => {
 
   // ── Paint props (fill / stroke) ───────────────────────────────────────
   // 14 = filled (1/0), 15 = fill hex. Stroke: our shapes and converted
-  // ones use 18 = 1 with 19 = colour and 22 = weight (page units, 381 =
-  // 1 px), and 18 = 0 + 23 = 0 for none (verified live, Nov 2026). Slides'
-  // own polylines carry 19/22 with no 18 at all.
+  // ones use 18 = 1 with 19 = color and 22 = weight (page units, 381 =
+  // 1 px), and 18 = 0 for none. Slides' own polylines carry 19/22 with no
+  // 18 at all.
+  // How a stroke turns corners and ends (found live, Dec 2026; Slides has
+  // no menu for these, but keeps and draws them, reloads included):
+  // 23 = join (0 miter, 1 round, 2 bevel; absent = round, which is why
+  // every Slides outline has slightly rounded corners when zoomed in),
+  // 21 = miter limit (absent = 8), 24 = cap (0 flat, 1 round, 2 square;
+  // absent = flat). An earlier reading took 23 = 0 for part of "no stroke"
+  // and dropped it whenever a stroke went on, which left them all round.
+  // Anything this extension strokes gets a miter join unless the shape
+  // already says otherwise.
+  const JOIN_KEY = 23, MITER_KEY = 21, CAP_KEY = 24;
+  const JOINS = { miter: 0, round: 1, bevel: 2 }, CAPS = { butt: 0, round: 1, square: 2 };
+  const JOIN_NAME = ['miter', 'round', 'bevel'], CAP_NAME = ['butt', 'round', 'square'];
+  // Stroked from here on: keep a join the shape already has, else miter.
+  function sharpen(props) {
+    if (!JOIN_NAME[getProp(props, JOIN_KEY)]) setProp(props, JOIN_KEY, JOINS.miter);
+    return props;
+  }
   function removeProp(props, key) {
     for (let i = 0; i + 1 < props.length; i += 2) if (props[i] === key) { props.splice(i, 2); i -= 2; }
     return props;
@@ -1134,8 +1154,11 @@ const SB = (() => {
       // 62 angle in radians, 73 radial start), so Edit Shape shows and keeps them.
       fillAlpha: typeof getProp(props, 16) === 'number' ? getProp(props, 16) : 1,
       strokeAlpha: typeof getProp(props, 20) === 'number' ? getProp(props, 20) : 1,
+      // undefined = not set (Slides draws round joins and flat ends).
+      join: JOIN_NAME[getProp(props, JOIN_KEY)],
+      cap: CAP_NAME[getProp(props, CAP_KEY)],
       grad: (getProp(props, 60) === 1 || getProp(props, 60) === 2) && Array.isArray(getProp(props, 61)) && getProp(props, 61).length >= 2
-        ? { kind: getProp(props, 60), stops: getProp(props, 61).map((x) => [String(x[0]), +x[1] || 0]), angle: +getProp(props, 62) || 0, centre: getProp(props, 73) || 0 } : null,
+        ? { kind: getProp(props, 60), stops: getProp(props, 61).map((x) => [String(x[0]), +x[1] || 0]), angle: +getProp(props, 62) || 0, center: getProp(props, 73) || 0 } : null,
     };
   }
   // The SVG gradient that draws the way Slides draws `grad` in a w × h frame
@@ -1147,7 +1170,7 @@ const SB = (() => {
       return { tag: 'linearGradient', attrs: { x1: cx - L / 2 * c, y1: cy - L / 2 * sn, x2: cx + L / 2 * c, y2: cy + L / 2 * sn } };
     }
     const D = Math.hypot(w, h);
-    const [cx, cy, r] = [[x + w / 2, y + h / 2, D / 2], [x, y, D], [x + w, y, D], [x, y + h, D], [x + w, y + h, D]][grad.centre || 0];
+    const [cx, cy, r] = [[x + w / 2, y + h / 2, D / 2], [x, y, D], [x + w, y, D], [x, y + h, D], [x + w, y + h, D]][grad.center || 0];
     return { tag: 'radialGradient', attrs: { cx, cy, r } };
   }
   function applyPaint(props, p) {
@@ -1160,19 +1183,154 @@ const SB = (() => {
       if (p.grad && p.filled) {
         setProp(props, 145, 1); setProp(props, 15, p.grad.stops[0][0]);
         setProp(props, 60, p.grad.kind); setProp(props, 61, p.grad.stops); setProp(props, 62, p.grad.kind === 1 ? Math.round(p.grad.angle * 1e4) / 1e4 : 1.5708);
-        if (p.grad.kind === 2) setProp(props, 73, p.grad.centre || 0);
+        if (p.grad.kind === 2) setProp(props, 73, p.grad.center || 0);
       }
     }
     if (p.strokeOn) {
-      removeProp(props, 23);
       setProp(props, 18, 1);
       setProp(props, 19, p.stroke);
       setProp(props, 22, Math.max(1, Math.round(p.weight)));
+      setProp(props, JOIN_KEY, JOINS[p.join] !== undefined ? JOINS[p.join] : JOINS.miter);
+      if (CAPS[p.cap] !== undefined) setProp(props, CAP_KEY, CAPS[p.cap]);
     } else {
       setProp(props, 18, 0);
-      setProp(props, 23, 0);
     }
     return props;
+  }
+
+  // ── Text box props and Slides' Format options side sheet ──────────────
+  // Text box entry: [3, id, 108, matrix, props]; its frame is the
+  // 120000-unit square scaled by the matrix. Found live (Dec 11, 2026,
+  // scratch deck "Text box probe"):
+  //   165  resize: 0 don't resize, 1 shrink text on overflow, 2 resize the
+  //        shape to fit the text. Slides refits the height when this is set
+  //        (a paste, or the radio below), not when the width changes.
+  //   53   padding [top, right, bottom, left] in page units (1 in = 36576).
+  //        Missing = Slides' default, 0.1 in on every side.
+  //   44   vertical anchor: 0 top, 1 middle. Setting the anchor in Slides
+  //        turns resize off (165 → 0); resize with a middle anchor is fine.
+  //   166  always 1. Slides puts it back on a paste, so there's no "don't
+  //        wrap" and auto width has to be done by measuring.
+  // A paste keeps 165 and 53. Slides' own text box tool gives 18 pt in
+  // theme color slot 3: [17, id, null, 0, len + 1, [], [4, [null, 3], 6, 18]]
+  // in `unresolved`.
+  const FIT_KEY = 165, PAD_KEY = 53, ANCHOR_KEY = 44;
+  const FIT = { fixed: 0, shrink: 1, grow: 2 };
+  const UNITS_PER_IN = 36576;
+  const DEFAULT_PAD = 3657; // 0.1 in
+  const TEXT_BOX = 108;
+  //
+  // Changing a box that's already there goes through the side sheet, so it
+  // stays the same object (id, animation, link). Every control answers
+  // synthetic events: the resize radios (name sketchy-auto-fit-radio-button,
+  // values DO_NOT_AUTO_FIT / TEXT_TO_SHAPE / SHAPE_TO_TEXT), number fields
+  // labelled through aria-labelledby (Width, Height, X, Y, Top, Bottom,
+  // Left, Right; inches, two decimals) and the Lock aspect ratio checkbox.
+  // It opens from Format › Format options and closes on "Close side sheet";
+  // each section (Size & rotation, Position, Text fitting) is a header with
+  // aria-expanded and remembers being open.
+  const RADIO = { 0: 'DO_NOT_AUTO_FIT', 1: 'TEXT_TO_SHAPE', 2: 'SHAPE_TO_TEXT' };
+  function pressNode(n) {
+    const r = n.getBoundingClientRect();
+    const o = { bubbles: true, cancelable: true, view: window, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, button: 0 };
+    ['mouseover', 'mousedown', 'mouseup', 'click'].forEach((t) => n.dispatchEvent(new MouseEvent(t, o)));
+  }
+  const shown = (n) => { const r = n.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  async function until(f, ms) {
+    const t0 = performance.now();
+    let v;
+    while (!(v = f()) && performance.now() - t0 < ms) await sleep(16);
+    return v;
+  }
+  function formatSheet() {
+    return [...document.querySelectorAll('.appsElementsSideSheetRoot[role="complementary"]')]
+      .find((s) => shown(s) && /^\s*Format options/.test((s.querySelector('h2') || {}).textContent || '')) || null;
+  }
+  // Opens the sheet unseen (menus and the sheet itself invisible while
+  // we work); `done()` closes it again if it wasn't open before.
+  async function openFormatSheet() {
+    const hide = document.createElement('style');
+    hide.textContent = '.goog-menu, .goog-menu *, #docs-wiz-sidebar-placeholder, #docs-wiz-sidebar-placeholder * { opacity: 0 !important; transition: none !important; }';
+    document.documentElement.appendChild(hide);
+    let sheet = formatSheet();
+    const wasOpen = !!sheet;
+    if (!sheet) {
+      const mb = document.getElementById('docs-format-menu');
+      if (mb) {
+        pressNode(mb);
+        const menu = await until(() => [...document.querySelectorAll('.goog-menu')].find((m) => shown(m) && getComputedStyle(m).visibility !== 'hidden'), 800);
+        const item = menu && [...menu.querySelectorAll('.goog-menuitem')].find((x) => /^Format options/.test(x.textContent.trim()));
+        if (item && item.getAttribute('aria-disabled') !== 'true') pressNode(item);
+        else if (menu) pressNode(mb);
+        sheet = await until(formatSheet, 1200);
+      }
+    }
+    const done = async () => {
+      if (!wasOpen) {
+        const s = formatSheet();
+        const x = s && s.querySelector('button[aria-label="Close side sheet"]');
+        if (x) { pressNode(x); await until(() => !formatSheet(), 600); }
+      }
+      setTimeout(() => hide.remove(), 120);
+    };
+    return { sheet, wasOpen, done };
+  }
+  // Section headers only: the dropdowns inside sections ("From" under
+  // Position, "Special" under Text fitting) carry aria-expanded too, as
+  // role="combobox".
+  function sheetHeaders(sheet) {
+    return [...sheet.querySelectorAll('[aria-expanded][role="button"]')].filter(shown);
+  }
+  // The section's header button, opened if it was closed.
+  async function sheetSection(sheet, name) {
+    const h = sheetHeaders(sheet).find((b) => b.textContent.replace(/\s+/g, ' ').trim().startsWith(name));
+    if (!h) return null;
+    if (h.getAttribute('aria-expanded') !== 'true') {
+      pressNode(h);
+      await until(() => h.getAttribute('aria-expanded') === 'true', 600);
+      await sleep(30);
+    }
+    return h;
+  }
+  // A field by its visible label, inside one section. Text fitting has
+  // Left and Right twice: indentation first, then padding (`last`).
+  function sheetField(sheet, header, label, last) {
+    const heads = sheetHeaders(sheet);
+    const next = heads[heads.indexOf(header) + 1] || null;
+    const after = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const hits = [...sheet.querySelectorAll('input')].filter((i) => {
+      if (!after(header, i) || (next && !after(i, next))) return false;
+      const l = document.getElementById(i.getAttribute('aria-labelledby') || '');
+      return !!l && l.textContent.trim() === label;
+    });
+    return (last ? hits[hits.length - 1] : hits[0]) || null;
+  }
+  function setSheetNumber(input, value) {
+    if (!input) return false;
+    input.focus();
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, String(value));
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true }));
+    input.blur();
+    tick();
+    return true;
+  }
+  function setSheetCheck(input, on) {
+    if (!input || input.checked === !!on) return false;
+    input.click();
+    tick();
+    return true;
+  }
+  function fitRadio(mode) {
+    return document.querySelector('input[name="sketchy-auto-fit-radio-button"][value="' + RADIO[mode] + '"]');
+  }
+  function setFitRadio(mode) {
+    const r = fitRadio(mode);
+    if (!r) return false;
+    r.click();
+    tick();
+    return true;
   }
 
   // ── Shortcuts (shared by the editor and the Shape tools rail) ─────────
@@ -1210,7 +1368,7 @@ const SB = (() => {
     if (altOnly && e.shiftKey) {
       return ({ KeyU: 'union', KeyS: 'subtract', KeyI: 'intersect', KeyE: 'exclude', Slash: 'strokeToggle',
         BracketLeft: 'strokeThinner', BracketRight: 'strokeThicker', KeyF: 'fillColor', KeyL: 'strokeColor',
-        KeyP: 'pen', KeyH: 'distH', KeyV: 'distV', KeyK: 'mask' })[c] || null;
+        KeyP: 'pen', KeyH: 'distH', KeyV: 'distV', KeyK: 'mask', KeyT: 'textNew', KeyR: 'textFitCycle' })[c] || null;
     }
     return null;
   }
@@ -1234,11 +1392,12 @@ const SB = (() => {
     layers: K.alt + '1',
     themeBuilder: K.alt + K.shift + 'M',
     mask: K.alt + K.shift + 'K',
+    textNew: K.alt + K.shift + 'T', textFitCycle: K.alt + K.shift + 'R',
   };
 
   // A stable id for a path's geometry, independent of object ids (Slides
   // reassigns those on paste) and position (the transform isn't included).
-  // Used to recognise our own results later: outlined text, offset strokes.
+  // Used to recognize our own results later: outlined text, offset strokes.
   function pathFingerprint(entry) {
     const rec = pathRecord(entry);
     if (!rec) return null;
@@ -1263,7 +1422,8 @@ const SB = (() => {
     ZOOM_MIN, ZOOM_MAX, zoomPctFromCTM, setSlidesZoom, scrollPagePointTo, matchSlidesView,
     decodePath, encodePath, normalizeSubs, typeFor, svgPathD, subsBBox, imageFillProps, pictureRect,
     convertibleKind, convertSelection, KIND_NOTE, parseRenderedD, solveAffine,
-    removeProp, paintFromProps, applyPaint, gradientGeometry, matchShortcut, SHORTCUT_LABEL, WEIGHTS, IS_MAC: MAC, pathFingerprint,
+    FIT_KEY, PAD_KEY, ANCHOR_KEY, FIT, UNITS_PER_IN, DEFAULT_PAD, TEXT_BOX, openFormatSheet, formatSheet, sheetSection, sheetField, setSheetNumber, setSheetCheck, setFitRadio, fitRadio,
+    removeProp, paintFromProps, applyPaint, sharpen, JOIN_KEY, MITER_KEY, CAP_KEY, JOINS, CAPS, JOIN_NAME, CAP_NAME, gradientGeometry, matchShortcut, SHORTCUT_LABEL, WEIGHTS, IS_MAC: MAC, pathFingerprint,
     beginMacro, endMacro, tick, slideSig, undoMacro, redoMacro, canUndoMacro, canRedoMacro, isReplaying: () => replaying,
     isRecording: () => !!macro, nativeUndo: (redo) => { focusTextbox(); undoKey(!!redo); },
   };

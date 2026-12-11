@@ -4,7 +4,7 @@
 // shows a one-time "What's new" card inside Slides. A fresh install gets a
 // different flag: first-run.js asks once, after the first insert, how the
 // person found the extension (see that file).
-const ANNOUNCE = '1.4.0'; // bump when a release deserves the card again
+const ANNOUNCE = '1.4.2'; // bump when a release deserves the card again
 
 function older(a, b) {
   const pa = String(a).split('.').map(Number);

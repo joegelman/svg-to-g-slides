@@ -466,7 +466,7 @@ function beginInsertFlow(files, startX, startY) {
 
 // ── v1.1 direct insert helpers ─────────────────────────────────────────
 
-// Re-centres the bundle on the click, in Slides' own page units, using the
+// Re-centers the bundle on the click, in Slides' own page units, using the
 // slide's screen CTM. Returns null if the CTM can't be read.
 function placeBundleAtClient(bundle, clientX, clientY) {
   const ctm = SB.pageCTM();
