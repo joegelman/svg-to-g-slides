@@ -134,6 +134,59 @@
       "annotations": { "readOnlyHint": true, "openWorldHint": false }
     },
     {
+      "name": "build_deck",
+      "title": "Build a slide deck",
+      "surfaces": ["remote"],
+      "description": "Build a Google Slides deck from slide content and a theme. Returns a link to a PowerPoint file that opens in Google Slides with the theme's colors, fonts and layouts set, icons as editable shapes and every text box sized to fit. Write the content per slide; the layout follows from its fields (items → cards with icons, stats → big numbers, steps → process, columns → two columns or a comparison, quote, agenda, chart, image + body → text beside a picture) or set layout. The first slide is a cover; a last slide with cta is a closing slide. Theme: pass the theme from infer_theme (show it to the user first), or url / colors / fonts hints. Keep text short: a title up to two lines, card text a sentence. The result lists slides with text that didn't fit and how many characters would; edit those and build again.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string", "description": "File name for the deck." },
+          "slides": {
+            "type": "array", "maxItems": 40, "description": "Slides in order.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "layout": { "type": "string", "enum": ["cover", "section", "statement", "bullets", "two_column", "text_image", "stats", "cards", "process", "comparison", "quote", "agenda", "chart", "closing"], "description": "Optional; inferred from the fields when left out." },
+                "eyebrow": { "type": "string", "description": "Short label above the title." },
+                "title": { "type": "string" },
+                "subtitle": { "type": "string", "description": "Cover and closing slides." },
+                "lead": { "type": "string", "description": "One or two lines under the title." },
+                "body": { "description": "Text, or a list of lines (a list becomes bullets; an item can be {\"text\", \"sub\": [...]} for a second level). **bold** works inside text." },
+                "bullets": { "description": "Text, or a list of lines (a list becomes bullets; an item can be {\"text\", \"sub\": [...]} for a second level). **bold** works inside text." },
+                "statement": { "type": "string", "description": "One big sentence (statement layout)." },
+                "support": { "type": "string", "description": "A line under the statement." },
+                "items": { "type": "array", "maxItems": 6, "description": "Cards: {icon, title, text}. icon is a name in the theme's icon set (e.g. \"shield-check\") or set:name.", "items": {"type": "object", "properties": {"icon": {"type": "string"}, "title": {"type": "string"}, "text": {"type": "string"}}} },
+                "stats": { "type": "array", "maxItems": 4, "items": {"type": "object", "properties": {"value": {"type": "string"}, "label": {"type": "string"}}} },
+                "steps": { "type": "array", "maxItems": 6, "items": {"type": "object", "properties": {"title": {"type": "string"}, "text": {"type": "string"}}} },
+                "columns": { "type": "array", "maxItems": 3, "description": "Two columns: {title, text or bullets}. Comparison: {title, points, highlight}.", "items": {"type": "object"} },
+                "quote": { "type": "string" },
+                "by": { "type": "string" },
+                "role": { "type": "string" },
+                "agenda": { "type": "array", "maxItems": 8, "items": {"type": "string"} },
+                "chart": { "type": "object", "description": "Bar chart: {data: [{label, value}], unit, highlight (index)}." },
+                "takeaway": { "type": "string", "description": "Chart slides: the point of the chart." },
+                "image": { "type": "string", "description": "https URL or data: URI of a photo (PNG, JPEG, GIF, WebP)." },
+                "icon": { "type": "string" },
+                "aside": { "type": "string", "description": "Bullets slides: one thing to remember, in a panel." },
+                "number": { "type": ["integer", "string"], "description": "Section number." },
+                "cta": { "type": "string", "description": "Closing slides: the call to action or contact." },
+                "meta": { "type": "string", "description": "Cover: date, presenter or URL." },
+                "notes": { "type": "string", "description": "Speaker notes." }
+              }
+            }
+          },
+          "theme": { "type": "object", "description": "A theme from infer_theme (its structured result)." },
+          "url": { "type": "string", "description": "No theme: infer one from this website." },
+          "colors": { "type": "object", "additionalProperties": {"type": "string"}, "description": "No theme: colors by role, as infer_theme takes them." },
+          "heading_font": { "type": "string" },
+          "body_font": { "type": "string" }
+        },
+        "required": ["slides"]
+      },
+      "annotations": { "readOnlyHint": false, "openWorldHint": true }
+    },
+    {
       "name": "search_help",
       "title": "Search SVG to Slides help",
       "surfaces": ["remote"],
