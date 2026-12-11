@@ -442,10 +442,16 @@ class Deck:
         for k in ("lIns", "tIns", "rIns", "bIns"):
             bp.set(k, "0")
         bp.set("wrap", "square")
-        bp.set("anchor", {"top": "t", "middle": "ctr", "bottom": "b"}[el.get("anchor", "top")])
+        anchor = el.get("anchor", "top")
+        bp.set("anchor", {"top": "t", "middle": "ctr", "bottom": "b"}[anchor])
         for c in list(bp):
             bp.remove(c)
-        _sub(bp, "a:noAutofit")
+        # Resize shape to fit text: the box hugs its text when someone edits it in Slides. Only for
+        # top-anchored boxes, where the box grows and shrinks downward without moving the text;
+        # a middle or bottom anchor would shift the text when the box resized. Fitting the text
+        # (shrink on overflow) stays ours: fit.py sizes it, and Slides doesn't apply normAutofit on import.
+        autofit = el.get("autofit") or ("shape" if anchor == "top" else "none")
+        _sub(bp, "a:spAutoFit" if autofit == "shape" else "a:noAutofit")
         txb = tf._txBody
         for p in txb.findall(qn("a:p")):
             txb.remove(p)
@@ -633,7 +639,8 @@ class Deck:
                 cell.margin_top = cell.margin_bottom = Emu(emu(py))
                 st = el["header_style"] if i == 0 else el["body_style"]
                 self._text(cell.text_frame, {"paras": [{"runs": parse(cells[i][j]), "bullet": None}], "style": st,
-                                             "color": "text", "align": el["align"][j], "anchor": "top"})
+                                             "color": "text", "align": el["align"][j], "anchor": "top",
+                                             "autofit": "none"})
                 tcPr = cell._tc.get_or_add_tcPr()
                 for c in list(tcPr):
                     tcPr.remove(c)

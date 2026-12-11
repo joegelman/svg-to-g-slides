@@ -134,7 +134,24 @@ slides_xml = [x for n, x in xml.items() if re.match(r"ppt/slides/slide\d+\.xml$"
 check(all("<p:style>" not in x for x in slides_xml), "no default shape styles")
 check(all('val="tx2"' not in x and 'val="bg2"' not in x for x in slides_xml), "no tx2/bg2 references")
 check(any('<a:schemeClr val="accent1"/>' in x for x in slides_xml), "theme-linked accent fills")
-check(all("normAutofit" not in x and "spAutoFit" not in x for x in slides_xml), "no autofit left to Slides")
+check(all("normAutofit" not in x for x in slides_xml), "no shrink-on-overflow left to Slides")
+anchors = {"t": 0, "ctr": 0, "b": 0}
+for x in slides_xml:  # resize-to-fit on top-anchored text boxes only; insets 0 everywhere
+    for sp in re.findall(r"<p:sp>.*?</p:sp>", x, re.S):
+        bp = re.search(r"<a:bodyPr ([^>]*?)/?>(.*?)(?:</a:bodyPr>|$)", sp, re.S)
+        if not bp or "<a:t>" not in sp:
+            continue
+        attrs, inner = bp.groups()
+        a = re.search(r'anchor="(\w+)"', attrs)
+        a = a.group(1) if a else "t"
+        anchors[a] = anchors.get(a, 0) + 1
+        check(all(f'{k}="0"' in attrs for k in ("lIns", "tIns", "rIns", "bIns")), f"zero insets: {attrs}")
+        want = "spAutoFit" if a == "t" else "noAutofit"
+        check(f"<a:{want}/>" in inner, f"anchor {a} → {want}: {inner[:60]}")
+check(anchors["t"] > 0 and anchors["ctr"] + anchors["b"] > 0, f"both autofit cases covered: {anchors}")
+for x in slides_xml:  # table cells never resize
+    for tc in re.findall(r"<a:tc>.*?</a:tc>", x, re.S):
+        check("spAutoFit" not in tc, "table cells keep noAutofit")
 master_xml = next(x for n, x in xml.items() if n.startswith("ppt/slideMasters/"))
 check('typeface="Overpass SemiBold"' in master_xml, "heading weight 600 written as SemiBold, once, on the master title")
 check('typeface="+mn-lt"' in master_xml, "master body style uses the theme's body font")
