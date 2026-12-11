@@ -1,6 +1,5 @@
 node_modules/
 vendor/
-LICENSE.md
 test/.fuzz/
 *.tgz
 test/.shots/

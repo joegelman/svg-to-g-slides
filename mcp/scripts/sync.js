@@ -8,5 +8,4 @@ const from = join(here, '..', '..', 'cloud', 'static', 'icons', 'vendor');
 const to = join(here, '..', 'vendor');
 mkdirSync(to, { recursive: true });
 for (const f of ['svg-convert.js', 'geo-ops.js']) copyFileSync(join(from, f), join(to, f));
-copyFileSync(join(here, '..', '..', 'LICENSE.md'), join(here, '..', 'LICENSE.md'));
 console.log('vendor/ synced from cloud/static/icons/vendor');

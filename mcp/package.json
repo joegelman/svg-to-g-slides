@@ -14,7 +14,8 @@
     "vendor/",
     "tools.json",
     "README.md",
-    "LICENSE.md"
+    "LICENSE.md",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
     "sync": "node scripts/sync.js",
