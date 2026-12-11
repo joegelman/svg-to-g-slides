@@ -19,7 +19,9 @@ SKIP_KEYS = {"layout", "variant", "icon", "image", "grid", "notes", "source", "s
              "focus", "current", "unit", "thresholds", "series", "values", "data", "span", "x_labels", "contact", "meta"}
 ITEM_FIELDS = ("items", "stats", "steps", "columns", "findings", "options", "groups", "context", "cards")
 KINDS = ("field_share", "fields_all", "restatement", "count_share", "layout_share", "pattern", "phrases", "geometry")
-CHECKS = ("text_overlap", "off_slide", "pill_label", "accent_edge")
+CHECKS = ("text_overlap", "off_slide", "pill_label", "accent_edge", "label_above_title", "type_over_title")
+BIG_NUMBER_LAYOUTS = ("stats", "dilemma", "results_focus")   # big numbers have their own tell (big_numbers)
+LOUD_OK = FRAME + ("statement", "quote") + BIG_NUMBER_LAYOUTS
 STOP = set("a an the and or of to in on for with by at from is are was were be it its this that these those as than "
            "our your their we you they not but".split())
 
@@ -202,8 +204,29 @@ def _overlap(a, b, tol=2.0):
     return min(a[2], b[2]) - max(a[0], b[0]) > tol and min(a[3], b[3]) - max(a[1], b[1]) > tol
 
 
-def check_elements(n, els, W, H):
-    """Geometry tells on one laid-out slide."""
+def labels_above_title(els):
+    """Names of the text elements drawn above the title: what the slide shows, whatever the copy said."""
+    title = next((e for e in els if e.get("kind") == "text" and e.get("placeholder") == "title"), None)
+    if not title:
+        return []
+    return [e.get("name") or "label" for e in els if e.get("kind") == "text" and e is not title and not e.get("decor")
+            and e["y"] + e["h"] <= title["y"] + 2 and (e.get("name") or "") != "Logo"]
+
+
+def check_labels(hits, content):
+    """Deck-level: a label above the title (tracker, eyebrow, kicker) on more than a quarter of the content slides.
+    hits: {slide number: [label names]}; content: the content slide numbers."""
+    t = next(t for t in catalog()[1] if t["id"] == "above_title")
+    shown = sorted(n for n, names in hits.items() if names and n in content)
+    if len(content) >= 4 and len(shown) / len(content) > 0.25:
+        kinds = sorted({nm for n in shown for nm in hits[n]})
+        return [_finding(t, f"{len(shown)} of {len(content)} content slides show {' / '.join(kinds)} above the title "
+                            f"(more than 25%). A tracker belongs on the first slide of a section, and only in a long deck.", shown)]
+    return []
+
+
+def check_elements(n, els, W, H, kind=None):
+    """Geometry tells on one laid-out slide (as drawn: sizes and positions after layout)."""
     texts = []
     for e in els:
         if e.get("kind") == "text" and not e.get("decor"):
@@ -246,6 +269,17 @@ def check_elements(n, els, W, H):
                     if left or top:
                         out.append(_finding(t, f"slide {n}: “{b.get('name') or 'box'}” has a colored {'left' if left else 'top'} edge.", [n]))
                         break
+        elif c == "type_over_title" and kind not in LOUD_OK:
+            tel = next((e for e in els if e.get("kind") == "text" and e.get("placeholder") == "title"), None)
+            if tel:
+                ts = tel["style"].size
+                loud = {}
+                for e in els:
+                    if e.get("kind") == "text" and e is not tel and not e.get("decor") and e["style"].size > ts + 0.5:
+                        loud.setdefault(e.get("name") or "text", e["style"].size)
+                if loud:
+                    out.append(_finding(t, f"slide {n}: " + ", ".join(f"“{k}” at {v:g} pt" for k, v in list(loud.items())[:3]) +
+                                           f" against a {ts:g} pt title.", [n]))
     return out
 
 

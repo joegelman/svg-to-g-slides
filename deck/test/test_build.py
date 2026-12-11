@@ -119,7 +119,11 @@ prs = Presentation(io.BytesIO(pptx))
 z = zipfile.ZipFile(io.BytesIO(pptx))
 xml = {n: z.read(n).decode("utf-8") for n in z.namelist() if n.endswith(".xml")}
 check(len(prs.slides) == len(spec["slides"]), "slide count")
-check([l.name for l in prs.slide_layouts] == ["Cover", "Title and Body", "Section", "Two Column", "Title Only", "Blank"], "six named layouts")
+names = [l.name for l in prs.slide_layouts]
+check(names[:6] == ["Cover", "Title and Body", "Section", "Two Column", "Title Only", "Blank"], "six named base layouts")
+check(all(re.fullmatch(r"[A-Z][a-z ]+ \d+", n) for n in names[6:]) and len(names) > 6, f"a layout per slide geometry: {names[6:]}")
+used = {s.slide_layout.name for s in prs.slides}
+check(len(used) > 6, f"slides use their own layouts: {sorted(used)}")
 for lay in prs.slide_layouts:
     for ph in lay.placeholders:
         check(ph.width and ph.width > 0 and ph.left is not None and ph.height > 0, f"{lay.name}/{ph.name} has full geometry")
@@ -131,7 +135,28 @@ check(all("<p:style>" not in x for x in slides_xml), "no default shape styles")
 check(all('val="tx2"' not in x and 'val="bg2"' not in x for x in slides_xml), "no tx2/bg2 references")
 check(any('<a:schemeClr val="accent1"/>' in x for x in slides_xml), "theme-linked accent fills")
 check(all("normAutofit" not in x and "spAutoFit" not in x for x in slides_xml), "no autofit left to Slides")
-check(any('typeface="Overpass SemiBold"' in x for x in slides_xml), "heading weight 600 written as SemiBold")
+master_xml = next(x for n, x in xml.items() if n.startswith("ppt/slideMasters/"))
+check('typeface="Overpass SemiBold"' in master_xml, "heading weight 600 written as SemiBold, once, on the master title")
+check('typeface="+mn-lt"' in master_xml, "master body style uses the theme's body font")
+# Theme ties (import probes): every text element is a placeholder on its slide's layout; runs in the master's
+# family carry an rPr but no font, so a change to the master's fonts reaches them.
+for x in slides_xml:
+    for sp in re.findall(r"<p:sp>.*?</p:sp>", x, re.S):
+        if "<a:t>" in sp:
+            check("<p:ph" in sp, f"text is a placeholder: {re.search(r'name=\"([^\"]*)', sp).group(1)}")
+    for r in re.findall(r"<a:r>(.*?)</a:r>", x, re.S):
+        check(r.startswith("<a:rPr"), "every run has an rPr (without one Slides stamps every property)")
+title_runs = [r for x in slides_xml for sp in re.findall(r"<p:sp>.*?</p:sp>", x, re.S) if '<p:ph type="title"' in sp
+              for r in re.findall(r"<a:r>(.*?)</a:r>", sp, re.S)]
+check(title_runs and all("<a:latin" not in r for r in title_runs), "title runs take the master's font")
+inter = [r for x in slides_xml for r in re.findall(r"<a:r>(.*?)</a:r>", x, re.S) if "<a:latin" not in r]
+check(len(inter) > 20, f"{len(inter)} runs tied to the master")
+check(report["fonts"]["tied_runs"] > 0 and all(f.startswith("Overpass") for f in report["fonts"]["pinned_fonts"]),
+      f"only heading-font text off the title keeps its own font: {report['fonts']}")
+layout_xml = [x for n, x in xml.items() if n.startswith("ppt/slideLayouts/")]
+check(all("<a:latin" not in x for x in layout_xml), "no font set on any layout (it would pin the text to the layout)")
+idx = [int(i) for x in slides_xml for i in re.findall(r'<p:ph type="body" idx="(\d+)"', x)]
+check(idx and min(idx) >= 20, "body placeholders numbered from 20 (10-12 are date, footer, slide number)")
 check(all("Click to" not in x for x in slides_xml), "no empty placeholders")
 for x in slides_xml:  # every paragraph end mark matches its runs' weight (Slides reads b="0" Overpass as 400)
     for p_ in re.findall(r"<a:p>.*?</a:p>", x, re.S):

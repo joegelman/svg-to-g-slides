@@ -300,6 +300,11 @@ def _text_of(comp):
     return ""
 
 
+def _is_list(text):
+    ls = [l for l in text.split("\n") if l.strip()]
+    return len(ls) > 1 and all(re.match(r"^\s*[-•*]\s+", l) for l in ls)
+
+
 def _lines(text):
     """'- a\\n- b' → bullets; plain lines → paragraphs."""
     ls = [l.rstrip() for l in text.split("\n") if l.strip()]
@@ -533,7 +538,10 @@ def adapt(doc):
                     items.append({"title": head.strip(), "text": body.strip()})
                 out.update(layout="cards", items=items)
                 take(*rest)
-            elif len(rest) == 1 and len(_text_of(rest[0])) <= 220 and role in ("opening", "key_line", "close", "decision") and not callouts:
+            elif (len(rest) == 1 and len(_text_of(rest[0])) <= 220 and role in ("opening", "key_line", "close", "decision")
+                  and not callouts and not _is_list(_text_of(rest[0]))):
+                # One short line under the answer: a statement. A list (the key line) stays a list under the
+                # headline at title size, not one big sentence with dashes for support.
                 out = {"layout": "statement", "statement": s.get("headline", ""), "support": _text_of(rest[0])}
                 take(rest[0])
             elif rest:
