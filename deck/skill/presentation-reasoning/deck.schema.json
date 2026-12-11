@@ -1,0 +1,626 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:presentation-reasoning:deck:1.0",
+  "title": "Canonical presentation specification",
+  "type": "object",
+  "required": [
+    "version",
+    "mode",
+    "contract",
+    "scqa",
+    "root_claim_id",
+    "evidence",
+    "claims",
+    "sections",
+    "slides",
+    "validation"
+  ],
+  "properties": {
+    "version": {
+      "const": "1.0"
+    },
+    "mode": {
+      "enum": [
+        "outline",
+        "spec",
+        "render",
+        "audit"
+      ]
+    },
+    "contract": {
+      "type": "object",
+      "required": [
+        "subject",
+        "audience",
+        "objective",
+        "delivery_mode"
+      ],
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "audience": {
+          "type": "string"
+        },
+        "objective": {
+          "type": "string"
+        },
+        "delivery_mode": {
+          "enum": [
+            "live",
+            "read_ahead",
+            "hybrid"
+          ]
+        },
+        "duration_minutes": {
+          "type": "number"
+        },
+        "aspect_ratio": {
+          "type": "string"
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "scqa": {
+      "type": "object",
+      "required": [
+        "situation",
+        "complication",
+        "question",
+        "answer"
+      ],
+      "properties": {
+        "situation": {
+          "type": "string"
+        },
+        "complication": {
+          "type": "string"
+        },
+        "question": {
+          "type": "string"
+        },
+        "answer": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "root_claim_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidence"
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/claim"
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/section"
+      }
+    },
+    "slides": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/slide"
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": [
+        "status",
+        "gates",
+        "unresolved"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "ready",
+            "provisional",
+            "blocked"
+          ]
+        },
+        "gates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/gate"
+          }
+        },
+        "unresolved": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "deviations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "render_status": {
+          "enum": [
+            "not_requested",
+            "spec_only",
+            "rendered_unverified",
+            "rendered_verified"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "required": [
+        "id",
+        "proposition",
+        "kind",
+        "source",
+        "locator",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proposition": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "observation",
+            "reported_claim",
+            "calculation",
+            "hypothesis",
+            "inference",
+            "recommendation",
+            "target"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "locator": {
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "supported",
+            "uncertain",
+            "contradicted",
+            "proposed"
+          ]
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "derivation": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "claim": {
+      "type": "object",
+      "required": [
+        "id",
+        "statement",
+        "kind",
+        "parent_id",
+        "evidence_ids"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "statement": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "conclusion",
+            "reason",
+            "premise",
+            "action",
+            "effect",
+            "finding",
+            "condition",
+            "context"
+          ]
+        },
+        "parent_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "question": {
+          "type": "string"
+        },
+        "group": {
+          "type": "object",
+          "required": [
+            "mode",
+            "order",
+            "child_ids"
+          ],
+          "properties": {
+            "mode": {
+              "enum": [
+                "deductive",
+                "inductive"
+              ]
+            },
+            "order": {
+              "enum": [
+                "deduction",
+                "time",
+                "structure",
+                "rank"
+              ]
+            },
+            "child_ids": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "class_name": {
+              "type": "string"
+            },
+            "scope": {
+              "type": "string"
+            },
+            "criterion": {
+              "type": "string"
+            },
+            "logic": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "status": {
+          "enum": [
+            "supported",
+            "provisional",
+            "proposed",
+            "unresolved"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "component": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "purpose"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "text",
+            "metric",
+            "table",
+            "chart",
+            "diagram",
+            "image",
+            "ui",
+            "callout"
+          ]
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "exhibit_type": {
+          "type": "string"
+        },
+        "entities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "relationships": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "from",
+              "to",
+              "type"
+            ],
+            "properties": {
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "data": {
+          "type": [
+            "array",
+            "object"
+          ]
+        },
+        "data_bindings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "units": {
+          "type": "string"
+        },
+        "annotations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "mermaid": {
+          "type": "string"
+        },
+        "asset_ref": {
+          "type": "string"
+        },
+        "zone": {
+          "type": "string"
+        },
+        "emphasis": {
+          "enum": [
+            "primary",
+            "secondary",
+            "context"
+          ]
+        },
+        "reading_order": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "slide": {
+      "type": "object",
+      "required": [
+        "id",
+        "role",
+        "headline",
+        "claim_ids",
+        "components"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "enum": [
+            "cover",
+            "opening",
+            "key_line",
+            "section",
+            "evidence",
+            "explanation",
+            "action",
+            "decision",
+            "close",
+            "appendix",
+            "reference"
+          ]
+        },
+        "headline": {
+          "type": "string"
+        },
+        "claim_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "section_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "question": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/component"
+          }
+        },
+        "layout": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "pattern": {
+              "type": "string"
+            },
+            "zones": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "constraints": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "notes": {
+          "type": "string"
+        },
+        "transition": {
+          "type": "string"
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "section": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "claim_ids",
+        "slide_ids"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string"
+        },
+        "claim_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "slide_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "gate": {
+      "type": "object",
+      "required": [
+        "id",
+        "status",
+        "findings"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "not_applicable",
+            "not_verified"
+          ]
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "affected_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "repair": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

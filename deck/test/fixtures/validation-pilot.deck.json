@@ -1,0 +1,66 @@
+{
+  "version": "1.0",
+  "mode": "spec",
+  "contract": {
+    "subject": "Request approval cycle time",
+    "audience": "Operations leads who own the approval workflow",
+    "objective": "Approve a bounded pilot of submission validation",
+    "delivery_mode": "live",
+    "duration_minutes": 10,
+    "aspect_ratio": "16:9",
+    "assumptions": ["Synthetic data from the presentation-reasoning skill's worked example (REFERENCE.md)."]
+  },
+  "scqa": {
+    "situation": "Requests follow an approval workflow.",
+    "complication": "Median cycle time is twice the target, and missing information is common among requests waiting for approval.",
+    "question": "Which intervention should we test first?",
+    "answer": "Pilot required-field validation before submission; its effect on total cycle time remains unproven."
+  },
+  "root_claim_id": "C0",
+  "evidence": [
+    {"id": "E1", "proposition": "Median cycle time last month was 6 days.", "kind": "observation", "source": "Request log", "locator": "last month, 100 requests", "status": "supported"},
+    {"id": "E2", "proposition": "The cycle time target is 3 days.", "kind": "target", "source": "Service target", "locator": "current", "status": "supported"},
+    {"id": "E3", "proposition": "30 of 40 requests waiting for approval lacked required information.", "kind": "observation", "source": "Request log", "locator": "last month, waiting requests", "status": "supported", "limitations": ["40 waiting requests, not all 100."]},
+    {"id": "E4", "proposition": "No pilot has run.", "kind": "observation", "source": "Project status", "locator": "today", "status": "supported"}
+  ],
+  "claims": [
+    {"id": "C0", "statement": "Pilot required-field validation before submission; its effect on total cycle time remains unproven.", "kind": "conclusion", "parent_id": null, "evidence_ids": [], "status": "provisional",
+     "question": "Why this intervention, and why only a pilot?",
+     "group": {"mode": "inductive", "order": "rank", "child_ids": ["C1", "C2", "C3"], "class_name": "reasons for testing validation first, and the condition on rollout", "criterion": "weight in the decision"}},
+    {"id": "C1", "statement": "Median request cycle time is twice the target.", "kind": "finding", "parent_id": "C0", "evidence_ids": ["E1", "E2"], "status": "supported"},
+    {"id": "C2", "statement": "Most requests waiting for approval lacked required information.", "kind": "finding", "parent_id": "C0", "evidence_ids": ["E3"], "status": "supported"},
+    {"id": "C3", "statement": "The pilot must show an effect on cycle time and rework before rollout.", "kind": "condition", "parent_id": "C0", "evidence_ids": ["E4"], "status": "supported"}
+  ],
+  "sections": [
+    {"id": "SEC1", "title": "The case for a pilot", "claim_ids": ["C1", "C2"], "slide_ids": ["S2", "S3"]}
+  ],
+  "slides": [
+    {"id": "S0", "role": "cover", "headline": "Request approvals: what to test first", "subtitle": "A pilot proposal for the approval workflow", "claim_ids": [], "components": []},
+    {"id": "S1", "role": "opening", "headline": "Pilot submission validation before committing to rollout", "claim_ids": ["C0"],
+     "components": [{"id": "S1c1", "type": "text", "purpose": "state answer and condition", "content": "Cycle time is twice the target and most waiting requests lacked required information. The pilot has to show an effect before any rollout.", "emphasis": "primary"}],
+     "notes": "Answer first: this is a pilot request, not a rollout request."},
+    {"id": "S2", "role": "evidence", "headline": "Median request cycle time is twice the target", "claim_ids": ["C1"], "section_id": "SEC1",
+     "components": [
+       {"id": "S2c1", "type": "chart", "purpose": "matched comparison of median vs target", "exhibit_type": "bar", "data": [{"label": "Median, last month", "value": 6}, {"label": "Target", "value": 3}], "units": "days", "evidence_ids": ["E1", "E2"], "emphasis": "primary"},
+       {"id": "S2c2", "type": "callout", "purpose": "takeaway", "content": "6 days against a 3-day target.", "emphasis": "secondary"}],
+     "source_ids": ["E1", "E2"]},
+    {"id": "S3", "role": "evidence", "headline": "Three quarters of requests waiting for approval lacked required information", "claim_ids": ["C2"], "section_id": "SEC1",
+     "components": [
+       {"id": "S3c1", "type": "metric", "purpose": "the share, with its denominator", "data": {"value": "30 of 40", "label": "waiting requests lacked required information"}, "evidence_ids": ["E3"], "emphasis": "primary", "limitations": ["Denominator is the 40 requests waiting for approval, not all 100."]},
+       {"id": "S3c2", "type": "text", "purpose": "scope the inference", "content": "Association only: this doesn't show that missing information caused the delay.", "emphasis": "context"}],
+     "source_ids": ["E3"]},
+    {"id": "S4", "role": "explanation", "headline": "The pilot must establish whether validation reduces cycle time and rework", "claim_ids": ["C3"],
+     "components": [
+       {"id": "S4c1", "type": "table", "purpose": "test design", "data": {"columns": ["Metric", "Baseline", "Measured how"], "rows": [["Median cycle time", "6 days", "Submission to approval"], ["Waiting requests missing information", "30 of 40", "Monthly sample of waiting requests"], ["Rework", "Not measured yet", "Requests reopened after approval"]]}, "evidence_ids": ["E1", "E3"], "emphasis": "primary"}],
+     "source_ids": ["E1", "E3"]},
+    {"id": "S5", "role": "decision", "headline": "Approve a bounded pilot, with rollout contingent on measured improvement", "claim_ids": ["C0"],
+     "components": [
+       {"id": "S5c1", "type": "text", "purpose": "the ask", "content": "Owner, dates and success threshold are still to be set."},
+       {"id": "S5c2", "type": "text", "purpose": "next action", "content": "Next: agree the threshold for cycle time and rework."}]},
+    {"id": "S6", "role": "appendix", "headline": "How the recommendation is supported", "claim_ids": ["C0", "C1", "C2", "C3"],
+     "components": [{"id": "S6c1", "type": "diagram", "purpose": "argument support tree", "exhibit_type": "support tree",
+       "entities": ["Prioritize a validation pilot", "Cycle time misses target", "Missing information is common among waiting requests", "Pilot must test impact before rollout"],
+       "relationships": [{"from": "Prioritize a validation pilot", "to": "Cycle time misses target", "type": "supported_by"}, {"from": "Prioritize a validation pilot", "to": "Missing information is common among waiting requests", "type": "supported_by"}, {"from": "Prioritize a validation pilot", "to": "Pilot must test impact before rollout", "type": "conditioned_on"}]}]}
+  ],
+  "validation": {"status": "provisional", "gates": [], "unresolved": []}
+}

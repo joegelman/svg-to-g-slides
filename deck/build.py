@@ -65,11 +65,16 @@ def build(spec, theme, icon=None, image=None):
                 variant = "left" if prev[1] == "right" else "right"
             elif kind == "cards":
                 variant = {"columns": "rows", "rows": "columns", "grid": "rows"}.get(prev[1])
+        foot, foot_h, foot_warn = L.footer(ctx, s, i + 1) if kind not in ("cover", "section", "closing") else ([], 0, [])
+        ctx.bottom = g["height"] - g["margin"] - foot_h
         try:
             out = L.LAYOUTS[kind](ctx, s, i + 1, variant)
         except Exception as e:  # noqa: BLE001 - one bad slide shouldn't sink the deck
             out = L.Out(ctx, i + 1)
             out.warn.append(f"slide {i + 1}: couldn't lay out as {kind} ({e}); left blank.")
+        ctx.bottom = g["height"] - g["margin"]
+        out.el.extend(foot)
+        out.warn.extend(foot_warn)
         has_title = any(e.get("placeholder") == "title" for e in out.el)
         lay = L.PPTX_LAYOUT.get(kind) or ("Title Only" if has_title else "Blank")
         if lay == "Cover" and not has_title:
