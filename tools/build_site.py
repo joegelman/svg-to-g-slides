@@ -1229,11 +1229,26 @@ def main():
     full += ["# Free icons for Google Slides\n\n" + "\n".join(ICONS_LLMS[1:])]
     (STATIC / "llms-full.txt").write_text("\n\n---\n\n".join(full))
 
-    # 8. 404
-    nf_body = f"""  <section class="wrap close" style="padding-top:80px"><h1>Page not found.</h1><p class="lede" style="margin:20px auto 30px">That page doesn&rsquo;t exist. Here&rsquo;s where to go instead.</p>
-  <div class="ctas"><a class="btn btn-primary" href="{P.cws('404', 'hero')}" data-cta="hero"><img src="/static/chrome-glyph.svg" alt="">Add to Chrome, free</a><a class="btn btn-ghost" href="/guides">Browse guides</a></div></section>"""
+    # 8. 404: the 404 artwork, one line, three links. Random Page draws from the
+    # sitemap minus the home page and the icon library.
+    rnd = sorted(u for u, _pr in urls if u != "/" and not u.startswith("/icons"))
+    nf_css = (".nf{text-align:center;padding:40px 0 88px}"
+              ".nf img{display:block;width:100%;max-width:620px;height:auto;margin:0 auto 28px}"
+              ".nf h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1;max-width:15em;margin:0 auto 22px}"
+              ".nf .go{font:600 18px var(--display);color:var(--mute)}"
+              ".nf .go a{color:var(--blue);text-decoration:none}.nf .go a:hover{text-decoration:underline}"
+              ".nf .go span{margin:0 12px;color:var(--rule)}.nf .go a{white-space:nowrap}"
+              "@media (max-width:480px){.nf .go{font-size:16px}.nf .go span{margin:0 7px}}")
+    nf_body = f"""  <section class="wrap nf">
+    <img src="/static/404.svg" width="1219" height="724" alt="404, drawn as editable vector shapes with their anchor points showing">
+    <h1>Oops! It looks like you&rsquo;ve gone down the wrong path.</h1>
+    <p class="go"><a href="/">Back Home</a><span aria-hidden="true">|</span><a href="/blog/{B.POSTS[0]['slug']}">Latest Blog</a><span aria-hidden="true">|</span><a id="nf-rnd" href="/guides" rel="nofollow">Random Page</a></p>
+  </section>"""
+    nf_tail = ("<script>(function(){var p=" + json.dumps(rnd) + ",a=document.getElementById('nf-rnd'),"
+               "q=p.filter(function(u){return u!==location.pathname});"
+               "if(a&&q.length)a.href=q[Math.floor(Math.random()*q.length)];})();</script>")
     nf = P.shell(title="Page not found | SVG to Slides", desc="Page not found.", path="/404", body=nf_body, campaign="404",
-                 ld_block="", **ctx["common"]).replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n  <meta name="viewport"', 1)
+                 ld_block="", extra_css=nf_css, tail=nf_tail, **ctx["common"]).replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n  <meta name="viewport"', 1)
     (STATIC / "404.html").write_text(nf)
     polish_all()
     import site_specs as SP
