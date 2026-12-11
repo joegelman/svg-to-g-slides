@@ -1,0 +1,216 @@
+// Text boxes and Slides' Format options sheet, added to fake.html for
+// text_test.py. Modelled on what was found live (Dec 11, 2026, see
+// slides-bridge.js): a text box is [3, id, 108, matrix, props] on a
+// 120000-unit frame; 165 is the resize mode (0 none, 1 shrink, 2 grow) and
+// Slides refits the height when that's set or on a paste, not when the width
+// changes; 53 is padding [top, right, bottom, left]; the sheet's controls
+// answer synthetic events, fields in inches with two decimals.
+(() => {
+  const NS = 'http://www.w3.org/2000/svg', MIME = 'application/x-vnd.google-docs-drawings-object+wrapped';
+  const U = 36576, BOX = 120000, FS = 18 * 12700 / 25, LH = FS * 1.15;
+  const P = (pr, k) => { for (let i = 0; i + 1 < pr.length; i += 2) if (pr[i] === k) return pr[i + 1]; };
+  const setP = (pr, k, v) => { for (let i = 0; i + 1 < pr.length; i += 2) if (pr[i] === k) { pr[i + 1] = v; return; } pr.push(k, v); };
+  const mk = (t, a) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); return n; };
+  Object.assign(FAKE, { texts: {}, align: {}, editing: null, sheetOps: 0, styles: [] });
+  const isText = (o) => o && o[0] === 3 && o[2] === 108;
+  const pad = (o) => P(o[4], 53) || [3657, 3657, 3657, 3657];
+  const ctx = document.createElement('canvas').getContext('2d');
+  ctx.font = FS + 'px Arial';
+  const wrapLines = (o) => {
+    const p = pad(o), W = BOX * o[3][0] - p[1] - p[3];
+    return (FAKE.texts[o[1]] || '').split('\n').map((para) => {
+      const out = []; let cur = '';
+      para.split(' ').forEach((w) => { const t = cur ? cur + ' ' + w : w; if (cur && ctx.measureText(t).width > W) { out.push(cur); cur = w; } else cur = t; });
+      out.push(cur);
+      return out;
+    });
+  };
+  // What Slides does when the resize mode is set: the height follows the text.
+  FAKE.refit = (o) => {
+    if (P(o[4], 165) !== 2) return;
+    const n = wrapLines(o).reduce((a, l) => a + l.length, 0), p = pad(o);
+    o[3][3] = (n * LH + p[0] + p[2]) / BOX;
+  };
+  const render0 = FAKE.render;
+  FAKE.render = () => {
+    render0();
+    const page = document.getElementById('editor-p');
+    for (const o of FAKE.objs.filter(isText)) {
+      const old = page.querySelector('[id="editor-' + o[1] + '"]');
+      const g = mk('g', { id: 'editor-' + o[1] });
+      const m = o[3];
+      g.append(mk('rect', { width: BOX, height: BOX, transform: 'matrix(' + m.join(' ') + ')', fill: 'transparent' }));
+      const p = pad(o), W = BOX * m[0] - p[1] - p[3];
+      let y = m[5] + p[0];
+      wrapLines(o).forEach((lines, n) => {
+        const pg = mk('g', { id: 'editor-' + o[1] + '-paragraph-' + n });
+        lines.forEach((line) => {
+          y += LH;
+          const w = ctx.measureText(line).width, a = FAKE.align[o[1]] || 'left';
+          const x = m[4] + p[3] + (a === 'center' ? (W - w) / 2 : a === 'right' ? W - w : 0);
+          const row = mk('g', { class: 'sketchy-text-content-text', transform: 'translate(0 ' + y + ')' });
+          const t = mk('text', { x, y: 0, 'font-size': FS, 'font-family': 'Arial' });
+          t.textContent = line;
+          row.append(t); pg.append(row);
+        });
+        g.append(pg);
+      });
+      if (FAKE.editing === o[1]) g.append(mk('rect', { class: 'docs-text-ui-cursor-blink', x: m[4] + p[3], y: m[5] + p[0], width: 10, height: FS }));
+      if (FAKE.sel.includes(o[1])) g.append(mk('rect', { width: BOX, height: BOX, transform: 'matrix(' + m.join(' ') + ')', fill: 'none', stroke: '#8ab4f8', 'stroke-width': 600 / m[0], 'pointer-events': 'none' }));
+      old.replaceWith(g);
+    }
+    document.querySelectorAll('.docs-text-selectionhandle, #fake-sel-layer').forEach((n) => n.remove());
+    if (FAKE.editing) {
+      const h = document.createElement('div'); h.className = 'docs-text-selectionhandle'; document.body.append(h);
+      // Slides' selection layer keeps drawing the edited box's frame.
+      const st = document.getElementById('stage'), o = FAKE.objs.find((x) => x[1] === FAKE.editing);
+      const lay = mk('svg', { id: 'fake-sel-layer', width: st.getAttribute('width'), height: st.getAttribute('height') });
+      lay.style.cssText = 'position:absolute;left:40px;top:30px;pointer-events:none';
+      const k = 0.0026246719, m = o[3];
+      lay.append(mk('path', { d: `M${m[4] * k} ${m[5] * k}h${BOX * m[0] * k}v${BOX * m[3] * k}h${-BOX * m[0] * k}Z`, fill: 'none', stroke: '#1a73e8' }));
+      document.getElementById('workspace').append(lay);
+    }
+    FAKE.syncSheet();
+  };
+  // A click on a line of text selects the text box (the paragraph's own
+  // <g> isn't an object).
+  document.addEventListener('mousedown', (e) => {
+    const g = e.target.closest && e.target.closest('g[id^="editor-"]:not([id*="-paragraph-"])');
+    if (!g || !g.querySelector('[id*="-paragraph-"]')) return;
+    const id = g.id.slice(7);
+    if (FAKE.editing && FAKE.editing !== id) FAKE.editing = null;
+    FAKE.sel = e.shiftKey ? (FAKE.sel.includes(id) ? FAKE.sel.filter((x) => x !== id) : [...FAKE.sel, id]) : [id];
+    FAKE.render();
+    e.stopPropagation();
+  }, true);
+  // Typing, as far as the tests need it.
+  FAKE.type = (text) => { FAKE.texts[FAKE.editing] = text; FAKE.render(); };
+
+  const d = document.querySelector('iframe').contentDocument;
+  d.addEventListener('copy', (e) => {
+    if (FAKE.editing) { e.clipboardData.setData('text/plain', FAKE.texts[FAKE.editing] || ''); e.preventDefault(); e.stopImmediatePropagation(); return; }
+    const sel = FAKE.objs.filter((o) => FAKE.sel.includes(o[1]));
+    if (!sel.some(isText)) return;
+    const ents = [];
+    sel.forEach((o) => { ents.push(o); if (isText(o)) ents.push([15, o[1], null, 0, FAKE.texts[o[1]] || '']); });
+    e.clipboardData.setData(MIME, JSON.stringify({ data: JSON.stringify({ resolved: ents, unresolved: ents }) }));
+    e.preventDefault(); e.stopImmediatePropagation();
+  }, true);
+  d.addEventListener('paste', (e) => {
+    const s = e.clipboardData.getData(MIME);
+    if (!s) return;
+    const data = JSON.parse(JSON.parse(s).data);
+    const r = data.resolved;
+    if (!r.some((x) => x[0] === 3 && x[2] === 108)) return;
+    e.stopImmediatePropagation();
+    FAKE.snap(); FAKE.pastes.push(r);
+    if (data.unresolved) FAKE.styles.push(data.unresolved.filter((x) => x[0] === 17));
+    const ids = {}, made = [];
+    r.forEach((x) => {
+      if (x[0] === 3) { const c = JSON.parse(JSON.stringify(x)); ids[x[1]] = c[1] = 'f' + (++FAKE.n); setP(c[4], 166, 1); FAKE.objs.push(c); made.push(c[1]); }
+    });
+    r.forEach((x) => { if (x[0] === 15 && ids[x[1]]) FAKE.texts[ids[x[1]]] = x[4]; });
+    made.forEach((id) => FAKE.refit(FAKE.objs.find((o) => o[1] === id)));
+    FAKE.sel = made; FAKE.render();
+  }, true);
+  d.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !FAKE.editing && FAKE.sel.length === 1 && isText(FAKE.objs.find((o) => o[1] === FAKE.sel[0]))) {
+      FAKE.editing = FAKE.sel[0]; FAKE.render(); e.preventDefault(); e.stopImmediatePropagation();
+    } else if (e.key === 'Escape' && FAKE.editing) {
+      FAKE.editing = null; FAKE.render(); e.preventDefault(); e.stopImmediatePropagation();
+    }
+  }, true);
+
+  // Format › Format options, and the sheet.
+  const tb = document.getElementById('tb');
+  const fm = document.createElement('div');
+  fm.id = 'docs-format-menu'; fm.textContent = 'Format'; fm.style.cssText = 'padding:4px 8px;background:#eee';
+  tb.append(fm);
+  fm.addEventListener('mousedown', () => {
+    if (document.querySelector('.goog-menu')) { document.querySelectorAll('.goog-menu').forEach((n) => n.remove()); return; }
+    const m = document.createElement('div');
+    m.className = 'goog-menu goog-menu-vertical';
+    m.style.cssText = 'position:absolute;left:300px;top:44px;width:200px;background:#fff;border:1px solid #999;z-index:5';
+    ['Text', 'Align & indent', 'Format options', 'Clear formatting'].forEach((t) => {
+      const it = document.createElement('div'); it.className = 'goog-menuitem'; it.textContent = t; it.style.padding = '4px';
+      if (t === 'Format options') it.addEventListener('click', () => { m.remove(); setTimeout(openSheet, 30); });
+      m.append(it);
+    });
+    document.body.append(m);
+  });
+  let lid = 0;
+  const targets = () => FAKE.objs.filter((o) => FAKE.sel.includes(o[1]));
+  const apply = (fn) => { FAKE.snap(); FAKE.sheetOps++; targets().forEach(fn); FAKE.render(); };
+  function field(sec, label, onSet) {
+    const l = document.createElement('span'); l.id = 'fl' + (++lid); l.textContent = label;
+    const i = document.createElement('input'); i.type = 'number'; i.setAttribute('aria-labelledby', l.id);
+    i.addEventListener('change', () => { const v = parseFloat(i.value); if (!isNaN(v)) apply((o) => onSet(o, Math.round(v * 100) / 100)); });
+    sec.append(l, i);
+    return i;
+  }
+  // Like Slides': dropdowns inside a section carry aria-expanded too.
+  function combo(sec, text) {
+    const c = document.createElement('div'); c.setAttribute('role', 'combobox'); c.setAttribute('aria-expanded', 'false'); c.textContent = text;
+    sec.append(c);
+  }
+  function section(sheet, name) {
+    const h = document.createElement('div'); h.setAttribute('role', 'button'); h.setAttribute('aria-expanded', 'false'); h.textContent = name;
+    const body = document.createElement('div'); body.style.display = 'none';
+    h.addEventListener('click', () => { const open = h.getAttribute('aria-expanded') !== 'true'; h.setAttribute('aria-expanded', String(open)); body.style.display = open ? 'block' : 'none'; });
+    sheet.append(h, body);
+    return body;
+  }
+  FAKE.sheet = null;
+  FAKE.lock = true;
+  function openSheet() {
+    const ph = document.createElement('div'); ph.id = 'docs-wiz-sidebar-placeholder';
+    ph.style.cssText = 'position:fixed;right:0;top:60px;width:300px;bottom:0;background:#fff;overflow:auto;z-index:4';
+    const s = document.createElement('div'); s.className = 'appsElementsSideSheetRoot'; s.setAttribute('role', 'complementary');
+    const h2 = document.createElement('h2'); h2.textContent = 'Format options';
+    const x = document.createElement('button'); x.setAttribute('aria-label', 'Close side sheet'); x.textContent = '×';
+    x.addEventListener('click', () => { ph.remove(); FAKE.sheet = null; });
+    s.append(h2, x);
+    const F = {};
+    const size = section(s, 'Size & rotation');
+    F.w = field(size, 'Width', (o, v) => { const a = v * U / BOX; if (FAKE.lock) o[3][3] *= a / o[3][0]; o[3][0] = a; });
+    F.h = field(size, 'Height', (o, v) => { o[3][3] = v * U / BOX; });
+    const ll = document.createElement('span'); ll.id = 'fl' + (++lid); ll.textContent = 'Lock aspect ratio';
+    F.lock = document.createElement('input'); F.lock.type = 'checkbox'; F.lock.setAttribute('aria-labelledby', ll.id);
+    F.lock.addEventListener('click', () => { FAKE.lock = F.lock.checked; });
+    size.append(ll, F.lock);
+    const pos = section(s, 'Position');
+    combo(pos, 'From Top-left');
+    F.x = field(pos, 'X', (o, v) => { o[3][4] = Math.round(v * U); });
+    F.y = field(pos, 'Y', (o, v) => { o[3][5] = Math.round(v * U); });
+    const fit = section(s, 'Text fitting');
+    field(fit, 'Left', () => {}); field(fit, 'Right', () => {});
+    combo(fit, 'None');
+    ['DO_NOT_AUTO_FIT', 'TEXT_TO_SHAPE', 'SHAPE_TO_TEXT'].forEach((v, n) => {
+      const r = document.createElement('input'); r.type = 'radio'; r.name = 'sketchy-auto-fit-radio-button'; r.value = v;
+      r.addEventListener('click', () => apply((o) => { setP(o[4], 165, n); FAKE.refit(o); }));
+      fit.append(r);
+    });
+    const padSet = (k) => (o, v) => { const p = pad(o).slice(); p[k] = Math.round(v * U); setP(o[4], 53, p); };
+    F.pt = field(fit, 'Top', padSet(0)); F.pb = field(fit, 'Bottom', padSet(2)); F.pl = field(fit, 'Left', padSet(3)); F.pr = field(fit, 'Right', padSet(1));
+    ph.append(s); document.body.append(ph);
+    FAKE.sheet = F;
+    FAKE.sheetOpens = (FAKE.sheetOpens || 0) + 1;
+    FAKE.syncSheet();
+  }
+  FAKE.openSheet = openSheet;
+  FAKE.syncSheet = () => {
+    const F = FAKE.sheet, o = targets()[0];
+    if (!F || !o) return;
+    const inch = (u) => (u / U).toFixed(2);
+    F.w.value = inch(BOX * o[3][0]); F.h.value = inch(BOX * o[3][3]); F.x.value = inch(o[3][4]); F.y.value = inch(o[3][5]);
+    F.lock.checked = FAKE.lock;
+    const p = pad(o); F.pt.value = inch(p[0]); F.pr.value = inch(p[1]); F.pb.value = inch(p[2]); F.pl.value = inch(p[3]);
+    document.querySelectorAll('input[name="sketchy-auto-fit-radio-button"]').forEach((r, n) => { r.checked = (P(o[4], 165) || 0) === n; });
+  };
+  FAKE.textBox = (id, x, y, wIn, text, props = []) => {
+    const o = [3, id, 108, [wIn * U / BOX, 0, 0, 0.3, x, y], [166, 1, 44, 0].concat(props)];
+    FAKE.objs.push(o); FAKE.texts[id] = text;
+    return o;
+  };
+  FAKE.measure = (s) => ctx.measureText(s).width;
+})();

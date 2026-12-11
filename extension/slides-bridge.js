@@ -57,8 +57,11 @@ const SB = (() => {
   }
 
   // ── Payload wrap/unwrap ────────────────────────────────────────────────
-  function wrap(resolved) {
-    return JSON.stringify({ data: JSON.stringify({ resolved }) });
+  // `unresolved` is what Slides keeps of theme links (a text color as a
+  // theme slot, [null, 3], rather than a hex). Without it a paste is
+  // resolved values only.
+  function wrap(resolved, unresolved) {
+    return JSON.stringify({ data: JSON.stringify(unresolved ? { resolved, unresolved } : { resolved }) });
   }
   function unwrap(str) {
     if (!str) return null;
@@ -138,19 +141,19 @@ const SB = (() => {
     }
   }
 
-  function paste(resolved) {
+  function paste(resolved, unresolved) {
     const tb = textbox();
     if (!tb) return false;
     tb.focus();
     const dt = new DataTransfer();
-    dt.setData(MIME, pasteClip ? clipWrap(resolved) : wrap(resolved));
+    dt.setData(MIME, pasteClip ? clipWrap(resolved) : wrap(resolved, unresolved));
     if (pasteClip && pasteClip[IMAGE_CLIP]) dt.setData(IMAGE_CLIP, pasteClip[IMAGE_CLIP]);
     tb.dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
     tick();
     return true;
   }
 
-  const KEYCODES = { Delete: 46, Escape: 27, Backspace: 8 };
+  const KEYCODES = { Delete: 46, Escape: 27, Backspace: 8, Enter: 13 };
   function pressKey(key) {
     const tb = textbox();
     if (!tb) return false;
@@ -1195,6 +1198,141 @@ const SB = (() => {
     return props;
   }
 
+  // ── Text box props and Slides' Format options side sheet ──────────────
+  // Text box entry: [3, id, 108, matrix, props]; its frame is the
+  // 120000-unit square scaled by the matrix. Found live (Dec 11, 2026,
+  // scratch deck "Text box probe"):
+  //   165  resize: 0 don't resize, 1 shrink text on overflow, 2 resize the
+  //        shape to fit the text. Slides refits the height when this is set
+  //        (a paste, or the radio below), not when the width changes.
+  //   53   padding [top, right, bottom, left] in page units (1 in = 36576).
+  //        Missing = Slides' default, 0.1 in on every side.
+  //   44   vertical anchor: 0 top, 1 middle. Setting the anchor in Slides
+  //        turns resize off (165 → 0); resize with a middle anchor is fine.
+  //   166  always 1. Slides puts it back on a paste, so there's no "don't
+  //        wrap" and auto width has to be done by measuring.
+  // A paste keeps 165 and 53. Slides' own text box tool gives 18 pt in
+  // theme color slot 3: [17, id, null, 0, len + 1, [], [4, [null, 3], 6, 18]]
+  // in `unresolved`.
+  const FIT_KEY = 165, PAD_KEY = 53, ANCHOR_KEY = 44;
+  const FIT = { fixed: 0, shrink: 1, grow: 2 };
+  const UNITS_PER_IN = 36576;
+  const DEFAULT_PAD = 3657; // 0.1 in
+  const TEXT_BOX = 108;
+  //
+  // Changing a box that's already there goes through the side sheet, so it
+  // stays the same object (id, animation, link). Every control answers
+  // synthetic events: the resize radios (name sketchy-auto-fit-radio-button,
+  // values DO_NOT_AUTO_FIT / TEXT_TO_SHAPE / SHAPE_TO_TEXT), number fields
+  // labelled through aria-labelledby (Width, Height, X, Y, Top, Bottom,
+  // Left, Right; inches, two decimals) and the Lock aspect ratio checkbox.
+  // It opens from Format › Format options and closes on "Close side sheet";
+  // each section (Size & rotation, Position, Text fitting) is a header with
+  // aria-expanded and remembers being open.
+  const RADIO = { 0: 'DO_NOT_AUTO_FIT', 1: 'TEXT_TO_SHAPE', 2: 'SHAPE_TO_TEXT' };
+  function pressNode(n) {
+    const r = n.getBoundingClientRect();
+    const o = { bubbles: true, cancelable: true, view: window, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, button: 0 };
+    ['mouseover', 'mousedown', 'mouseup', 'click'].forEach((t) => n.dispatchEvent(new MouseEvent(t, o)));
+  }
+  const shown = (n) => { const r = n.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  async function until(f, ms) {
+    const t0 = performance.now();
+    let v;
+    while (!(v = f()) && performance.now() - t0 < ms) await sleep(16);
+    return v;
+  }
+  function formatSheet() {
+    return [...document.querySelectorAll('.appsElementsSideSheetRoot[role="complementary"]')]
+      .find((s) => shown(s) && /^\s*Format options/.test((s.querySelector('h2') || {}).textContent || '')) || null;
+  }
+  // Opens the sheet unseen (menus and the sheet itself invisible while
+  // we work); `done()` closes it again if it wasn't open before.
+  async function openFormatSheet() {
+    const hide = document.createElement('style');
+    hide.textContent = '.goog-menu, .goog-menu *, #docs-wiz-sidebar-placeholder, #docs-wiz-sidebar-placeholder * { opacity: 0 !important; transition: none !important; }';
+    document.documentElement.appendChild(hide);
+    let sheet = formatSheet();
+    const wasOpen = !!sheet;
+    if (!sheet) {
+      const mb = document.getElementById('docs-format-menu');
+      if (mb) {
+        pressNode(mb);
+        const menu = await until(() => [...document.querySelectorAll('.goog-menu')].find((m) => shown(m) && getComputedStyle(m).visibility !== 'hidden'), 800);
+        const item = menu && [...menu.querySelectorAll('.goog-menuitem')].find((x) => /^Format options/.test(x.textContent.trim()));
+        if (item && item.getAttribute('aria-disabled') !== 'true') pressNode(item);
+        else if (menu) pressNode(mb);
+        sheet = await until(formatSheet, 1200);
+      }
+    }
+    const done = async () => {
+      if (!wasOpen) {
+        const s = formatSheet();
+        const x = s && s.querySelector('button[aria-label="Close side sheet"]');
+        if (x) { pressNode(x); await until(() => !formatSheet(), 600); }
+      }
+      setTimeout(() => hide.remove(), 120);
+    };
+    return { sheet, wasOpen, done };
+  }
+  // Section headers only: the dropdowns inside sections ("From" under
+  // Position, "Special" under Text fitting) carry aria-expanded too, as
+  // role="combobox".
+  function sheetHeaders(sheet) {
+    return [...sheet.querySelectorAll('[aria-expanded][role="button"]')].filter(shown);
+  }
+  // The section's header button, opened if it was closed.
+  async function sheetSection(sheet, name) {
+    const h = sheetHeaders(sheet).find((b) => b.textContent.replace(/\s+/g, ' ').trim().startsWith(name));
+    if (!h) return null;
+    if (h.getAttribute('aria-expanded') !== 'true') {
+      pressNode(h);
+      await until(() => h.getAttribute('aria-expanded') === 'true', 600);
+      await sleep(30);
+    }
+    return h;
+  }
+  // A field by its visible label, inside one section. Text fitting has
+  // Left and Right twice: indentation first, then padding (`last`).
+  function sheetField(sheet, header, label, last) {
+    const heads = sheetHeaders(sheet);
+    const next = heads[heads.indexOf(header) + 1] || null;
+    const after = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const hits = [...sheet.querySelectorAll('input')].filter((i) => {
+      if (!after(header, i) || (next && !after(i, next))) return false;
+      const l = document.getElementById(i.getAttribute('aria-labelledby') || '');
+      return !!l && l.textContent.trim() === label;
+    });
+    return (last ? hits[hits.length - 1] : hits[0]) || null;
+  }
+  function setSheetNumber(input, value) {
+    if (!input) return false;
+    input.focus();
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, String(value));
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+    input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true }));
+    input.blur();
+    tick();
+    return true;
+  }
+  function setSheetCheck(input, on) {
+    if (!input || input.checked === !!on) return false;
+    input.click();
+    tick();
+    return true;
+  }
+  function fitRadio(mode) {
+    return document.querySelector('input[name="sketchy-auto-fit-radio-button"][value="' + RADIO[mode] + '"]');
+  }
+  function setFitRadio(mode) {
+    const r = fitRadio(mode);
+    if (!r) return false;
+    r.click();
+    tick();
+    return true;
+  }
+
   // ── Shortcuts (shared by the editor and the Shape tools rail) ─────────
   // Rotate, resize, arrange and group reuse Slides' own keys, so they mean
   // the same thing inside and outside Edit Shape. The rest follow Figma
@@ -1230,7 +1368,7 @@ const SB = (() => {
     if (altOnly && e.shiftKey) {
       return ({ KeyU: 'union', KeyS: 'subtract', KeyI: 'intersect', KeyE: 'exclude', Slash: 'strokeToggle',
         BracketLeft: 'strokeThinner', BracketRight: 'strokeThicker', KeyF: 'fillColor', KeyL: 'strokeColor',
-        KeyP: 'pen', KeyH: 'distH', KeyV: 'distV', KeyK: 'mask' })[c] || null;
+        KeyP: 'pen', KeyH: 'distH', KeyV: 'distV', KeyK: 'mask', KeyT: 'textNew', KeyR: 'textFitCycle' })[c] || null;
     }
     return null;
   }
@@ -1254,6 +1392,7 @@ const SB = (() => {
     layers: K.alt + '1',
     themeBuilder: K.alt + K.shift + 'M',
     mask: K.alt + K.shift + 'K',
+    textNew: K.alt + K.shift + 'T', textFitCycle: K.alt + K.shift + 'R',
   };
 
   // A stable id for a path's geometry, independent of object ids (Slides
@@ -1283,6 +1422,7 @@ const SB = (() => {
     ZOOM_MIN, ZOOM_MAX, zoomPctFromCTM, setSlidesZoom, scrollPagePointTo, matchSlidesView,
     decodePath, encodePath, normalizeSubs, typeFor, svgPathD, subsBBox, imageFillProps, pictureRect,
     convertibleKind, convertSelection, KIND_NOTE, parseRenderedD, solveAffine,
+    FIT_KEY, PAD_KEY, ANCHOR_KEY, FIT, UNITS_PER_IN, DEFAULT_PAD, TEXT_BOX, openFormatSheet, formatSheet, sheetSection, sheetField, setSheetNumber, setSheetCheck, setFitRadio, fitRadio,
     removeProp, paintFromProps, applyPaint, sharpen, JOIN_KEY, MITER_KEY, CAP_KEY, JOINS, CAPS, JOIN_NAME, CAP_NAME, gradientGeometry, matchShortcut, SHORTCUT_LABEL, WEIGHTS, IS_MAC: MAC, pathFingerprint,
     beginMacro, endMacro, tick, slideSig, undoMacro, redoMacro, canUndoMacro, canRedoMacro, isReplaying: () => replaying,
     isRecording: () => !!macro, nativeUndo: (redo) => { focusTextbox(); undoKey(!!redo); },
