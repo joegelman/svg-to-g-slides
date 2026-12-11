@@ -854,7 +854,8 @@ ENTRIES = [
 
 # ------------------------------------------------------------- cadence
 def cadence():
-    start, end = dt.date(2026, 5, 17), dt.date(2026, 12, 10)
+    start = dt.date(2026, 5, 17)
+    end = max([dt.date.fromisoformat(d) for d in DAYS] + [dt.date.fromisoformat(e["date"]) for e in ENTRIES])
     n = (end - start).days + 1
     mx = max(DAYS.values())
     entry_days = {e["date"] for e in ENTRIES}
@@ -870,16 +871,18 @@ def cadence():
         if d in entry_days:
             dots.append(f'<a href="#{next(e["id"] for e in ENTRIES if e["date"] == d)}"><circle cx="{x + 1.5}" cy="68" r="2"><title>{d}</title></circle></a>')
     months = []
-    for m in range(5, 13):
-        first = dt.date(2026, m, 1 if m > 5 else 17)
+    y, m = start.year, start.month
+    while dt.date(y, m, 1) <= end:
+        first = max(start, dt.date(y, m, 1))
         pct = (first - start).days / n * 100
         months.append(f'<span style="left:{pct:.2f}%">{first.strftime("%b")}</span>')
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
     total = sum(DAYS.values())
     return (f'<figure class="dl-cad"><svg viewBox="0 0 {n * W} 72" preserveAspectRatio="none" role="img" '
-            f'aria-label="Commits per day from May 17 to December 10, 2026; {total} in total">'
+            f'aria-label="Commits per day from {start.strftime("%B")} {start.day} to {end.strftime("%B")} {end.day}, {end.year}; {total} in total">'
             f'<line x1="0" y1="60.5" x2="{n * W}" y2="60.5"/>{"".join(bars)}{"".join(dots)}</svg>'
             f'<div class="months">{"".join(months)}</div>'
-            f'<figcaption>{total} commits across every branch, May 17 to Dec 10. Dots mark days with an entry.</figcaption></figure>')
+            f'<figcaption>{total} commits across every branch, {start.strftime("%b")} {start.day} to {end.strftime("%b")} {end.day}. Dots mark days with an entry.</figcaption></figure>')
 
 
 # ---------------------------------------------------------------- page
