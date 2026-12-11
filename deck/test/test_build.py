@@ -125,6 +125,12 @@ check(any('<a:schemeClr val="accent1"/>' in x for x in slides_xml), "theme-linke
 check(all("normAutofit" not in x and "spAutoFit" not in x for x in slides_xml), "no autofit left to Slides")
 check(any('typeface="Overpass SemiBold"' in x for x in slides_xml), "heading weight 600 written as SemiBold")
 check(all("Click to" not in x for x in slides_xml), "no empty placeholders")
+for x in slides_xml:  # every paragraph end mark matches its runs' weight (Slides reads b="0" Overpass as 400)
+    for p_ in re.findall(r"<a:p>.*?</a:p>", x, re.S):
+        runs = re.findall(r'<a:rPr [^>]*b="(\d)"[^>]*>.*?<a:latin typeface="([^"]+)"', p_, re.S)
+        end = re.search(r'<a:endParaRPr [^>]*b="(\d)"[^>]*>\s*<a:latin typeface="([^"]+)"', p_, re.S)
+        if runs and end:
+            check(runs[-1] == end.groups(), f"end mark weight matches the last run: {runs[-1]} vs {end.groups()}")
 check(prs.slides[-1].notes_slide.notes_text_frame.text == "Close.", "speaker notes")
 if icons:
     card = prs.slides[8]

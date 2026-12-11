@@ -344,8 +344,11 @@ class Deck:
                 _sub(rpr, "a:latin", typeface=fam)
                 _sub(rpr, "a:cs", typeface=fam)
                 _sub(r, "a:t").text = text
-            end = _sub(p, "a:endParaRPr", lang="en-US", sz=int(round(st.size * 100)), dirty="0")
-            _sub(end, "a:latin", typeface=run_font(st.family, st.weight)[0])
+            # The end mark takes the last run's font and weight, so text typed after it matches.
+            last = para["runs"][-1][1] if para["runs"] else {}
+            fam, bold = run_font(st.family, st.bold_weight if last.get("bold") else st.weight)
+            end = _sub(p, "a:endParaRPr", lang="en-US", sz=int(round(st.size * 100)), b="1" if bold else "0", dirty="0")
+            _sub(end, "a:latin", typeface=fam)
 
     def _sp_xml(self, el, geom, name):
         x, y, w, h = (emu(el[k]) for k in ("x", "y", "w", "h"))
