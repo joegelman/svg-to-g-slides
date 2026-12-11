@@ -1752,6 +1752,338 @@ console.log('[svg2slides] shape-tools.js loaded');
     }
   }
 
+  // ── Text boxes (1.5) ────────────────────────────────────────────────────
+  // A new text box with no padding that grows with its text, and Figma's
+  // resizing modes for the selected text boxes (or shapes with text):
+  //   Auto width   one line per paragraph: the box is as wide as its
+  //                longest line and as tall as its lines. Slides has no
+  //                such mode, so it's measured: the box goes very wide, the
+  //                widest line is read off the canvas, and the box is set
+  //                to it, keeping its left, center or right edge to match
+  //                the text's alignment. Remembered per box on this
+  //                computer and fitted again whenever you finish editing.
+  //   Auto height  Slides' "Resize the shape to fit text".
+  //   Fixed size   Slides' "Don't resize".
+  //   Shrink       Slides' "Shrink text to fit the shape".
+  // Existing boxes change through Slides' Format options sheet, driven
+  // unseen (SB.openFormatSheet), so each stays the same object (id,
+  // animation, link). A new box is a paste. Props: see slides-bridge.js.
+  const FIT_ACT = { textAutoWidth: 'autoWidth', textAutoHeight: 'autoHeight', textFixed: 'fixed', textShrink: 'shrink' };
+  const FIT_NAME = { autoWidth: 'Auto width', autoHeight: 'Auto height', fixed: 'Fixed size', shrink: 'Shrink text to fit' };
+  const FIT_ICON = { autoWidth: 'textAutoWidth', autoHeight: 'textAutoHeight', fixed: 'textFixed', shrink: 'textShrink' };
+  const FIT_CYCLE = ['autoWidth', 'autoHeight', 'fixed'];
+  const TEXT_UNIT = 120000; // a text box's frame before its matrix
+  const DECK = (location.pathname.match(/\/presentation\/d\/([^/]+)/) || [])[1] || '';
+  let autoW = new Set();
+  try {
+    chrome.storage.local.get('textAutoWidth', (v) => {
+      const all = (v && v.textAutoWidth) || {};
+      autoW = new Set([...(all[DECK] || []), ...autoW]);
+    });
+  } catch { /* not in the extension */ }
+  function saveAutoW() {
+    try {
+      chrome.storage.local.get('textAutoWidth', (v) => {
+        const all = (v && v.textAutoWidth) || {};
+        if (autoW.size) all[DECK] = [...autoW].slice(-500); else delete all[DECK];
+        chrome.storage.local.set({ textAutoWidth: all });
+      });
+    } catch { /* not in the extension */ }
+  }
+  function textIdsOf(sel) {
+    return topIdsOf(sel).filter((id) => {
+      const e = entryById(sel, id);
+      return !!e && e[0] === 3 && (e[2] === SB.TEXT_BOX || hasRenderedText(id, true));
+    });
+  }
+  function fitOf(e, id) {
+    const f = Array.isArray(e[4]) ? SB.getProp(e[4], SB.FIT_KEY) : undefined;
+    if (f === SB.FIT.grow) return autoW.has(id) ? 'autoWidth' : 'autoHeight';
+    return f === SB.FIT.shrink ? 'shrink' : 'fixed';
+  }
+  function padOf(e) {
+    const p = Array.isArray(e[4]) ? SB.getProp(e[4], SB.PAD_KEY) : null;
+    return Array.isArray(p) && p.length === 4 ? p : [SB.DEFAULT_PAD, SB.DEFAULT_PAD, SB.DEFAULT_PAD, SB.DEFAULT_PAD];
+  }
+  async function withFormatSheet(fn) {
+    const S = await SB.openFormatSheet();
+    try {
+      if (!S.sheet) throw userError('Couldn’t open Format options');
+      S.fitting = await SB.sheetSection(S.sheet, 'Text fitting');
+      if (!S.fitting || !SB.fitRadio(SB.FIT.fixed)) throw userError('This object has no text fitting');
+      return await fn(S);
+    } finally { await S.done(); }
+  }
+  // Until the selected object's entry passes `test`, or ms run out.
+  async function settle(id, test, ms = 900) {
+    const t0 = performance.now();
+    let e = null;
+    while (performance.now() - t0 < ms) {
+      await sleep(40);
+      e = entryById(SB.readSelection() || [], id);
+      if (e && test(e)) break;
+    }
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    return e;
+  }
+  // The drawn lines of an object's text, in page units: one per baseline
+  // within each paragraph.
+  function drawnLines(id) {
+    const ctm = SB.pageCTM();
+    if (!ctm) return [];
+    const s = Math.hypot(ctm[0], ctm[1]);
+    const lines = new Map();
+    textElements(id).forEach((t) => {
+      const r = t.getBoundingClientRect();
+      if (!r.width) return;
+      const para = t.closest('[id*="-paragraph-"]');
+      const row = t.closest('.sketchy-text-content-text');
+      const key = (para ? para.id : '') + '|' + (row ? row.getAttribute('transform') : Math.round(r.bottom));
+      const L = lines.get(key) || { para: para ? para.id : '', left: Infinity, right: -Infinity };
+      L.left = Math.min(L.left, r.left); L.right = Math.max(L.right, r.right);
+      lines.set(key, L);
+    });
+    const o = SB.apply(ctm, 0, 0);
+    return [...lines.values()].map((L) => ({ para: L.para, left: (L.left - o.x) / s, right: (L.right - o.x) / s, width: (L.right - L.left) / s }));
+  }
+  const wraps = (lines) => new Set(lines.map((l) => l.para)).size < lines.length;
+  const inches = (u) => u / SB.UNITS_PER_IN;
+  // One box, with the sheet open on it.
+  async function fitWidth(S, id) {
+    const e0 = entryById(SB.readSelection() || [], id);
+    if (!e0) return false;
+    const m = e0[3];
+    if (Math.abs(m[1]) > 1e-6 || Math.abs(m[2]) > 1e-6) { notes.add('Auto width leaves rotated boxes as they are'); return false; }
+    if (!drawnLines(id).length) return false;
+    const pad = padOf(e0);
+    const x0 = m[4], w0 = TEXT_UNIT * m[0];
+    const size = await SB.sheetSection(S.sheet, 'Size & rotation');
+    const field = (label) => SB.sheetField(S.sheet, size, label);
+    if (!field('Width')) throw userError('Couldn’t find the width field');
+    const locked = !!(field('Lock aspect ratio') && field('Lock aspect ratio').checked);
+    if (locked) SB.setSheetCheck(field('Lock aspect ratio'), false);
+    const setWidth = async (u) => {
+      const want = Math.ceil(inches(u) * 100) / 100;
+      SB.setSheetNumber(field('Width'), want.toFixed(2));
+      return settle(id, (e) => Math.abs(inches(TEXT_UNIT * e[3][0]) - want) < 0.006);
+    };
+    // 1. Wide enough that no paragraph wraps: the widest line is its own
+    //    length. 2. That width, plus the padding.
+    await setWidth(Math.max(w0 * 3, SB.UNITS_PER_IN * 30));
+    const wide = drawnLines(id);
+    const eW = entryById(SB.readSelection() || [], id);
+    const left = eW ? eW[3][4] : x0, right = eW ? eW[3][4] + TEXT_UNIT * eW[3][0] : x0;
+    const first = wide[0];
+    const gapL = first.left - left - pad[3], gapR = right - pad[1] - first.right;
+    const align = gapL <= Math.max(gapR, 1) * 0.08 ? 'left' : gapR <= Math.max(gapL, 1) * 0.08 ? 'right' : 'center';
+    let need = Math.max(...wide.map((l) => l.width)) + pad[1] + pad[3] + SB.UNITS_PER_IN * 0.01;
+    let e1 = await setWidth(need);
+    for (let i = 0; i < 2 && wraps(drawnLines(id)); i++) { need += SB.UNITS_PER_IN * 0.02; e1 = await setWidth(need); }
+    const w1 = e1 ? TEXT_UNIT * e1[3][0] : need;
+    // Keep the edge the text hangs from.
+    if (align !== 'left') {
+      const pos = await SB.sheetSection(S.sheet, 'Position');
+      const fx = SB.sheetField(S.sheet, pos, 'X');
+      const x1 = align === 'center' ? x0 + w0 / 2 - w1 / 2 : x0 + w0 - w1;
+      if (fx && fx.value !== '') {
+        SB.setSheetNumber(fx, (parseFloat(fx.value) + inches(x1 - (e1 ? e1[3][4] : x0))).toFixed(2));
+        await settle(id, (e) => Math.abs(e[3][4] - x1) < SB.UNITS_PER_IN * 0.006);
+      }
+    }
+    // Slides refits the height when the resize mode is set, not when the
+    // width changes: set it off and on again.
+    await SB.sheetSection(S.sheet, 'Text fitting');
+    SB.setFitRadio(SB.FIT.fixed);
+    await sleep(40);
+    SB.setFitRadio(SB.FIT.grow);
+    await settle(id, (e) => SB.getProp(e[4], SB.FIT_KEY) === SB.FIT.grow);
+    if (locked) SB.setSheetCheck(SB.sheetField(S.sheet, await SB.sheetSection(S.sheet, 'Size & rotation'), 'Lock aspect ratio'), true);
+    return true;
+  }
+  async function applyFit(ids, mode) {
+    await frozenWhile(null, () => withFormatSheet(async (S) => {
+      touched = true;
+      if (mode === 'autoWidth') {
+        for (const id of ids) {
+          if (ids.length > 1) await selectIds([id]);
+          await fitWidth(S, id);
+        }
+        if (ids.length > 1) await selectIds(ids);
+      } else {
+        SB.setFitRadio(mode === 'shrink' ? SB.FIT.shrink : mode === 'fixed' ? SB.FIT.fixed : SB.FIT.grow);
+        await sleep(60);
+      }
+    }));
+    ids.forEach((id) => (mode === 'autoWidth' ? autoW.add(id) : autoW.delete(id)));
+    saveAutoW();
+  }
+  function textFitOp(mode) {
+    return run('text fit', async () => {
+      await outOfText();
+      const sel = SB.readSelection();
+      const ids = textIdsOf(sel);
+      if (!ids.length) throw userError('Select a text box first');
+      if (mode === 'cycle') {
+        const cur = fitOf(entryById(sel, ids[0]), ids[0]);
+        mode = FIT_CYCLE[(FIT_CYCLE.indexOf(cur) + 1) % FIT_CYCLE.length];
+      }
+      await applyFit(ids, mode);
+      notes.add(FIT_NAME[mode]);
+      toastNotes();
+    });
+  }
+  function noPaddingOp() {
+    return run('text padding', async () => {
+      await outOfText();
+      const ids = textIdsOf(SB.readSelection());
+      if (!ids.length) throw userError('Select a text box first');
+      await frozenWhile(null, () => withFormatSheet(async (S) => {
+        touched = true;
+        [['Top'], ['Bottom'], ['Left', true], ['Right', true]].forEach(([label, last]) => {
+          const f = SB.sheetField(S.sheet, S.fitting, label, last);
+          if (f && parseFloat(f.value) !== 0) SB.setSheetNumber(f, '0');
+        });
+        await sleep(80);
+        // An auto-width box hugs its text again without the padding.
+        const aw = ids.filter((id) => autoW.has(id));
+        for (const id of aw) {
+          if (ids.length > 1) await selectIds([id]);
+          await fitWidth(S, id);
+        }
+        if (aw.length && ids.length > 1) await selectIds(ids);
+      }));
+    });
+  }
+
+  // New text box: click to place one that grows sideways (auto width), or
+  // drag to set its width (auto height), as in Figma. It's pasted with no
+  // padding and Slides' own text box style (18 pt, theme color 3, theme
+  // font), then opened for typing with its placeholder selected.
+  let placing = null;
+  async function textNewOp() {
+    if (placing) { placing.cancel(); return; }
+    if (editingText()) { SB.focusTextbox(); SB.pressKey('Escape'); await sleep(60); }
+    const v = SB.visibleWorkspaceRect();
+    const ov = el('div', { class: 'tplace', role: 'presentation' });
+    const box = el('div', { class: 'tbox' });
+    ov.append(box);
+    Object.assign(ov.style, { left: v.left + 'px', top: v.top + 'px', width: (v.right - v.left) + 'px', height: (v.bottom - v.top) + 'px' });
+    root.append(ov);
+    rk.setOn('textNew', true);
+    toast('Click for a text box that grows sideways · drag to set its width · Esc cancels', 6000);
+    let start = null;
+    const docs = () => { const d = [document]; try { const f = SB.iframe(); if (f && f.contentDocument) d.push(f.contentDocument); } catch { /* cross-origin */ } return d; };
+    const onKey = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cancel(); } };
+    const cancel = () => {
+      ov.remove();
+      docs().forEach((d) => d.removeEventListener('keydown', onKey, true));
+      rk.setOn('textNew', false);
+      if (hint) hint.classList.remove('show');
+      placing = null;
+    };
+    docs().forEach((d) => d.addEventListener('keydown', onKey, true));
+    ov.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault(); e.stopPropagation();
+      start = { x: e.clientX, y: e.clientY };
+      try { ov.setPointerCapture(e.pointerId); } catch { /* synthetic */ }
+    });
+    ov.addEventListener('pointermove', (e) => {
+      if (!start) return;
+      const r = ov.getBoundingClientRect();
+      const dx = e.clientX - start.x;
+      Object.assign(box.style, { display: Math.abs(dx) >= 6 ? 'block' : 'none', left: (Math.min(start.x, e.clientX) - r.left) + 'px', top: (start.y - r.top) + 'px', width: Math.abs(dx) + 'px' });
+    });
+    ov.addEventListener('pointerup', (e) => {
+      if (!start) return;
+      const a = start, b = { x: e.clientX, y: e.clientY };
+      cancel();
+      placeTextBox(a, b);
+    });
+    placing = { cancel };
+  }
+  function placeTextBox(a, b) {
+    return run('new text box', async () => {
+      const ctm = SB.pageCTM();
+      const inv = ctm && SB.matInv(ctm);
+      if (!inv) throw userError('Open a slide first');
+      const drag = Math.abs(b.x - a.x) >= 6;
+      const p0 = SB.apply(inv, drag ? Math.min(a.x, b.x) : a.x, a.y);
+      const page = SB.currentPageGroup();
+      const bg = page && document.getElementById(page.id + '-bg');
+      const br = bg && bg.getBoundingClientRect();
+      const slideRight = br ? SB.apply(inv, br.right, br.top).x : p0.x + SB.UNITS_PER_IN * 4;
+      // Clicked: as wide as the room to the slide's right edge while you
+      // type (no wrapping), fitted when you finish. Dragged: that width.
+      const w = drag ? Math.abs(SB.apply(inv, b.x, a.y).x - SB.apply(inv, a.x, a.y).x) : Math.max(slideRight - p0.x, SB.UNITS_PER_IN);
+      const id = SB.newId();
+      const text = 'Text';
+      const ents = [
+        [3, id, SB.TEXT_BOX, [w / TEXT_UNIT, 0, 0, 0.05, Math.round(p0.x), Math.round(p0.y)], [SB.FIT_KEY, SB.FIT.grow, SB.ANCHOR_KEY, 0, SB.PAD_KEY, [0, 0, 0, 0]]],
+        [15, id, null, 0, text],
+        [17, id, null, 0, text.length + 1, [], [4, [null, 3], 6, 18]],
+      ];
+      touched = true;
+      SB.paste(ents, ents);
+      const sel = await SB.waitForSelection((s) => s.some((x) => x[0] === 3 && x[2] === SB.TEXT_BOX));
+      const made = sel && topIdsOf(sel)[0];
+      if (!made) throw userError('Slides didn’t take the new text box');
+      if (!drag) { autoW.add(made); saveAutoW(); }
+      SB.focusTextbox();
+      SB.pressKey('Enter'); // typing replaces the placeholder
+    });
+  }
+
+  // Auto width boxes are fitted again each time you finish editing one.
+  // Which box is being edited: while you type, Slides' selection layer (a
+  // sibling SVG in #workspace) still draws that box's frame, the largest
+  // #1a73e8 outline; the object whose top-left matches it is the one (seen
+  // live, Dec 11, 2026; every box keeps a hidden caret, so carets don't
+  // tell). Read once, when editing starts.
+  let editId = null;
+  function editedObjectId() {
+    const page = SB.currentPageGroup();
+    const ws = document.getElementById('workspace');
+    if (!page || !ws) return null;
+    let frame = null, area = 0;
+    [...ws.querySelectorAll(':scope > svg')].filter((sv) => sv !== page.ownerSVGElement).forEach((sv) => {
+      sv.querySelectorAll('path[stroke="#1a73e8"]').forEach((p) => {
+        const r = p.getBoundingClientRect();
+        if (r.width * r.height > area) { area = r.width * r.height; frame = r; }
+      });
+    });
+    if (!frame) return null;
+    let best = null, bestD = 6;
+    page.querySelectorAll(':scope > g[id^="editor-"]').forEach((g) => {
+      if (g.id.endsWith('-bg') || !g.querySelector('text')) return;
+      const r = g.getBoundingClientRect();
+      const d = Math.abs(r.left - frame.left) + Math.abs(r.top - frame.top);
+      if (d < bestD) { bestD = d; best = g.id.slice('editor-'.length); }
+    });
+    return best;
+  }
+  function refitAfterEdit(id) {
+    return run('text fit', async () => {
+      const before = topIdsOf(SB.readSelection());
+      if (!sameSet(before, [id]) && !(await selectIds([id]))) return;
+      const e = entryById(SB.readSelection() || [], id);
+      if (!e || SB.getProp(e[4], SB.FIT_KEY) !== SB.FIT.grow) { autoW.delete(id); saveAutoW(); return; }
+      await frozenWhile(null, () => withFormatSheet((S) => fitWidth(S, id)));
+      if (!sameSet(before, [id])) {
+        if (before.length) await selectIds(before);
+        else { SB.focusTextbox(); SB.pressKey('Escape'); }
+      }
+    });
+  }
+  setInterval(() => {
+    if (!autoW.size || busy || placing || (self.SVG2S_EDIT && self.SVG2S_EDIT.isOpen())) return;
+    if (editingText()) { if (!editId) editId = editedObjectId(); return; }
+    if (!editId) return;
+    const id = editId;
+    editId = null;
+    if (autoW.has(id) && SB.elementFor(id)) refitAfterEdit(id);
+  }, 250);
+
   // ── Command palette ─────────────────────────────────────────────────────
   let pal = null;
   function openPalette() {
@@ -1765,7 +2097,8 @@ console.log('[svg2slides] shape-tools.js loaded');
       { act: 'toggleRail', label: rail && rail.classList.contains('min') ? 'Show the toolbar' : 'Hide the toolbar', group: 'Shape tools', key: SB.SHORTCUT_LABEL.toggleRail, icon: 'logo' },
       { act: 'themeBuilder', label: 'Theme builder (layouts and master)', group: 'Shape tools', key: SB.SHORTCUT_LABEL.themeBuilder, icon: 'logo' },
       { act: 'restoreText', label: 'Restore outlined text', group: 'Outline', key: SB.SHORTCUT_LABEL.outlineText, icon: 'restoreText' },
-    ]).map((c) => Object.assign(c, { enabled: ['layers', 'toggleRail', 'themeBuilder', 'pen', 'fill', 'fillColor'].includes(c.act) || n > 0 }));
+      { act: 'textFitCycle', label: 'Text resizing: next mode (auto width, auto height, fixed)', group: 'Text box', key: SB.SHORTCUT_LABEL.textFitCycle, icon: 'textAutoWidth' },
+    ]).map((c) => Object.assign(c, { enabled: ['layers', 'toggleRail', 'themeBuilder', 'pen', 'fill', 'fillColor', 'textNew'].includes(c.act) || n > 0 }));
     pal = RK.palette(root, cmds, (act) => { SB.focusTextbox(); command(act); }, {
       rect: SB.visibleWorkspaceRect(),
       onClose: () => { pal = null; SB.focusTextbox(); },
@@ -1773,7 +2106,10 @@ console.log('[svg2slides] shape-tools.js loaded');
   }
 
   // Shortcuts that work with nothing selected.
-  const ANYTIME = new Set(['palette', 'toggleRail', 'layers', 'themeBuilder', 'pen', 'fillColor', 'fill']);
+  const ANYTIME = new Set(['palette', 'toggleRail', 'layers', 'themeBuilder', 'pen', 'fillColor', 'fill', 'textNew']);
+  // Shortcuts that also work while typing in a text box (they leave the
+  // text first). ⌥⇧ letters would otherwise type a character there.
+  const IN_TEXT = new Set(['textNew', 'textFitCycle']);
 
   // ── ⌘Z / ⌘⇧Z over our multi-step changes ──────────────────────────────
   // See SB.beginMacro: right after one of ours, one press walks Slides'
@@ -3097,7 +3433,7 @@ console.log('[svg2slides] shape-tools.js loaded');
   // Every command is noted as one change (see SB.beginMacro), so one-press
   // undo knows when a single-step Slides command (group, a menu pick) has
   // moved the slide on. Edit Shape and the palette note their own.
-  const UNNOTED = new Set(['edit', 'pen', 'layers', 'palette', 'collapse', 'expand', 'toggleRail', 'themeBuilder']);
+  const UNNOTED = new Set(['edit', 'pen', 'layers', 'palette', 'collapse', 'expand', 'toggleRail', 'themeBuilder', 'textNew']);
   function command(act) {
     if (busy && act !== 'layers') return;
     if (UNNOTED.has(act)) return commandNow(act);
@@ -3144,6 +3480,10 @@ console.log('[svg2slides] shape-tools.js loaded');
       case 'expand': return setCollapsed(false);
       case 'toggleRail': return setCollapsed(!collapsed);
       case 'themeBuilder': return toggleThemeBuilder();
+      case 'textNew': return textNewOp();
+      case 'textAutoWidth': case 'textAutoHeight': case 'textFixed': case 'textShrink': return textFitOp(FIT_ACT[act]);
+      case 'textFitCycle': return textFitOp('cycle');
+      case 'textNoPadding': return noPaddingOp();
       default: return undefined;
     }
   }
@@ -3233,6 +3573,8 @@ console.log('[svg2slides] shape-tools.js loaded');
              user-select: none; overflow: hidden; }
     .panel.show { display: flex; }
     .panel.dock { border-radius: 0; box-shadow: 1px 0 0 #dadce0, 4px 0 8px rgba(60,64,67,.08); }
+    .tplace { position: fixed; z-index: 2; cursor: text; }
+    .tbox { position: absolute; display: none; height: 0; border-top: 1.5px dashed ${ACCENT}; }
     .ph { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 8px 0 14px;
           font: 500 14px/1 ${FONT}; border-bottom: 1px solid #e3e3e3; flex: none; }
     .ph .count { font-weight: 400; color: #5e5e5e; font-size: 12px; margin-left: 6px; }
@@ -3411,6 +3753,13 @@ console.log('[svg2slides] shape-tools.js loaded');
     rk.setSwatch('fill', fp ? fp.fill : null);
     rk.setSwatch('stroke', sp ? sp.stroke : null);
     set('weight', ids.length > 0);
+    const tids = textIdsOf(sel);
+    ['textAutoWidth', 'textAutoHeight', 'textFixed', 'textShrink', 'textNoPadding'].forEach((a2) => set(a2, tids.length > 0));
+    const modes = new Set(tids.map((id) => fitOf(entryById(sel, id), id)));
+    const fit = modes.size === 1 ? [...modes][0] : null;
+    Object.keys(FIT_ACT).forEach((a2) => rk.setOn(a2, fit === FIT_ACT[a2]));
+    rk.setIcon('textBox', fit ? FIT_ICON[fit] : 'textBox');
+    rk.setTip('textBox', fit ? 'Text box: ' + FIT_NAME[fit] : 'Text box', SB.SHORTCUT_LABEL.textNew);
     const wts = [...new Set(paths.filter((q) => q.hasStroke).map((q) => Math.round(q.sw / 381 * 100) / 100))];
     rk.setField('weight', !ids.length ? '' : !wts.length ? 0 : wts.length === 1 ? wts[0] : null);
     if (panel.classList.contains('show')) markSelectedRows();
@@ -3862,8 +4211,8 @@ console.log('[svg2slides] shape-tools.js loaded');
         if (!e.isTrusted || (self.SVG2S_EDIT && self.SVG2S_EDIT.isOpen())) return;
         if (undoRedoKey(e)) return;
         const sc = SB.matchShortcut(e);
-        if (!sc || SLIDES_KEYS.has(sc) || editingText()) return;
-        if (!ANYTIME.has(sc) && !topIdsOf(SB.readSelection()).length) return;
+        if (!sc || SLIDES_KEYS.has(sc) || (editingText() && !IN_TEXT.has(sc))) return;
+        if (!ANYTIME.has(sc) && !IN_TEXT.has(sc) && !topIdsOf(SB.readSelection()).length) return;
         e.preventDefault();
         e.stopPropagation();
         e.stopImmediatePropagation();
@@ -3917,6 +4266,7 @@ console.log('[svg2slides] shape-tools.js loaded');
   }
   self.SVG2S_SHAPES = {
     remember, recall, noteOutlinedText, describeText,
+    textFitOp, noPaddingOp, textNewOp, placeTextBox, drawnLines, textIdsOf, autoWidthIds: () => [...autoW],
     booleanOp, outlineStrokeOp, outlineTextOp, groupOp, adjustMask, maskedPicture, selectIds, regionOf, textOutlines, objectPaths, facesFor, command,
     hasText: (id, includeHidden) => hasRenderedText(id, includeHidden),
     takeNotes: () => { const t = [...notes].join(' · '); notes.clear(); return t; },

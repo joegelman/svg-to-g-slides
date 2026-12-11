@@ -106,6 +106,15 @@ const RK = (() => {
     strokeOutside: [['M5 5h10v10H5Z', { fill: 'none', stroke: 'currentColor', 'stroke-width': '1', 'stroke-dasharray': '1.5 1.5', opacity: '.6' }], RING('M3.5 3.5h13v13h-13Z', '3')],
     restoreText: [['M4 3h12v4h-1.5V4.5h-3.75v11H13V17H7v-1.5h2.25v-11H5.5V7H4Z']],
     palette: [['M3 4h14v12H3Zm1.5 1.5v9h11v-9ZM6 7.5h3v1.5H6Zm0 3h8V12H6Z', { 'fill-rule': 'evenodd' }]],
+    // Text: a T in a dashed frame; resizing modes after Figma's (arrows
+    // across for auto width, down for auto height, a plain frame for fixed).
+    textBox: [['M3 3h14v14H3Z', { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.2', 'stroke-dasharray': '2 1.6' }], ['M6.5 6h7v2h-1.25V7.25h-1.6v6.25h1.1V15h-3.5v-1.5h1.1V7.25h-1.6V8H6.5Z']],
+    textNew: [['M3 4h9v2.5h-1.5v-1H8.25v9.25H9.5v1.5h-4v-1.5h1.25V5.5H4.5v1H3Z'], ['M14.25 9.5h1.5v2.75h2.75v1.5h-2.75v2.75h-1.5v-2.75H11.5v-1.5h2.75Z']],
+    textAutoWidth: [['M2.5 10 6 6.75v2.5h8v-2.5L17.5 10 14 13.25v-2.5H6v2.5Z'], ['M2.5 3.5H4v13H2.5Zm13.5 0h1.5v13H16Z', { opacity: '.5' }]],
+    textAutoHeight: [['M10 2.5 13.25 6h-2.5v8h2.5L10 17.5 6.75 14h2.5V6h-2.5Z'], ['M3.5 2.5h13V4h-13Zm0 13.5h13v1.5h-13Z', { opacity: '.5' }]],
+    textFixed: [['M3.75 3.75h12.5v12.5H3.75Z', { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.5' }], ['M7 7h6v1.5h-2.25v5H9.25v-5H7Z']],
+    textShrink: [['M3.75 3.75h12.5v12.5H3.75Z', { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.5' }], ['M6.5 10 9 7.75v4.5Zm7 0L11 12.25v-4.5Z']],
+    textNoPadding: [['M3 3h14v14H3Z', { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.2', 'stroke-dasharray': '2 1.6' }], ['M3 3h14v3.5h-1.5V4.75h-4.75V15.5H13V17H7v-1.5h2.25V4.75H4.5V6.5H3Z']],
     logo: [['M2 2h16v16H2Z', { fill: '#f9ab00' }], ['M5 7.5h5.5V9H5Zm0 3.5h3.5v1.5H5Z', { fill: '#fff' }], ['M13 9h1.5v2.25h2.25v1.5H14.5V15H13v-2.25h-2.25v-1.5H13Z', { fill: '#fff' }]],
   };
   function icon(name) {
@@ -142,6 +151,18 @@ const RK = (() => {
     { id: 'group', items: [{ act: 'group', tip: 'Group' }, { act: 'ungroup', tip: 'Ungroup' },
       { act: 'mask', tip: 'Mask image with shape (the shape on top cuts out the picture under it)' }] },
     { id: 'outline', fold: { act: 'outline', tip: 'Outline' }, items: [{ act: 'outlineStroke', tip: 'Outline stroke' }, { act: 'outlineText', tip: 'Outline text' }] },
+    // Text boxes, the Figma way: a new box with no padding that hugs its
+    // text, and Figma's three resizing modes plus Slides' shrink.
+    { id: 'text', items: [
+      { act: 'textBox', icon: 'textBox', tip: 'Text box', key: '', fly: [
+        { act: 'textNew', tip: 'New text box (no padding, hugs its text)' },
+        { sep: true },
+        { act: 'textAutoWidth', tip: 'Auto width', key: L('textFitCycle') },
+        { act: 'textAutoHeight', tip: 'Auto height', key: L('textFitCycle') },
+        { act: 'textFixed', tip: 'Fixed size', key: L('textFitCycle') },
+        { act: 'textShrink', tip: 'Shrink text to fit', key: '' },
+        { sep: true },
+        { act: 'textNoPadding', tip: 'Remove padding', key: '' }] }] },
     { id: 'paint', items: [
       { act: 'fill', tip: 'Fill color', key: L('fillColor') }, { act: 'stroke', icon: 'strokeColor', tip: 'Stroke color', key: L('strokeColor') },
       { act: 'weight', field: true, icon: 'weight', unit: 'px', tip: 'Stroke weight (0 = none) · ⌥-drag to scrub', key: L('strokeThinner') + ' ' + L('strokeThicker') },
@@ -1029,7 +1050,7 @@ const RK = (() => {
     const add = (it, group) => { if (it.act && !it.sep && !it.field) out.push({ act: it.act, label: it.tip.replace(/ \(.*\)$/, ''), group, key: it.key !== undefined ? it.key : L(it.act), icon: it.icon }); };
     extra.forEach((c) => out.push(c));
     SECTIONS.forEach((sec) => sec.items.forEach((it) => {
-      const group = { place: 'Arrange and align', combine: 'Combine', group: 'Group', outline: 'Outline', paint: 'Fill and stroke' }[sec.id];
+      const group = { place: 'Arrange and align', combine: 'Combine', group: 'Group', outline: 'Outline', text: 'Text box', paint: 'Fill and stroke' }[sec.id];
       if (it.fly) it.fly.forEach((f) => add(f, it.act === 'arrange' ? 'Arrange' : it.act === 'align' ? 'Align and distribute' : group));
       else add(it, group);
     }));
