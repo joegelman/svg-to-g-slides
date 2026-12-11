@@ -31,3 +31,4 @@ tools/docs_shots/out/
 # Icon library build output
 cloud/data/
 tools/icons/.cache/
+!cloud/static/devlog/*.png
