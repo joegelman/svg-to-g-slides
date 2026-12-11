@@ -6,6 +6,12 @@ DAYS: commits per day across every branch, for the cadence strip.
 """
 
 COMMITS = {
+    'ec2e82c': ('ec2e82c9737600f339932912829e9e715eeaf13f', 'svgslides-mcp: license the package under PolyForm Shield, add third-party notices', '2026-12-11 02:13'),
+    'e5927d5': ('e5927d583311b163b44d426514f16b9a9b53dc8e', 'Add an MCP server: remote at /mcp, local npm package, and /copy links', '2026-12-10 19:22'),
+    '066e39f': ('066e39f339ed99771b2e0385986dcc635c848616', 'MCP: inline icon preview (MCP Apps)', '2026-12-10 21:00'),
+    'e8de5ac': ('e8de5ac115e1d1e88476d9337297b48c5c91bf82', '1.4.3: drag windows, sharp stroke corners, square corners on outlined fake-bold text', '2026-12-10 18:23'),
+    '8b12757': ('8b127579851d81aa7d8f1783c1839a1e381c7005', "Release as 1.4.2 (1.4.2 was never uploaded); What's new card for 1.4.2 linking to /whats-new#v142", '2026-12-10 18:34'),
+    '697e6f5': ('697e6f59959e3d966c4fb3b81286e96c5f9bf695', "Stroke on / off keeps the object: no extra re-paste to sharpen Slides' own shapes (use Sharp corners); card wording", '2026-12-10 18:36'),
     'b12b2ef': ('b12b2ef4fc3ff26e3f79d29e38c638285dbeef51', "Sharp stroke corners: prop 23 is the join, not part of 'no stroke'", '2026-12-10 17:55'),
     '635e098': ('635e098d554256b8a44bf4efd7b37fedf12e1e73', 'Outline text: fake bold grows glyphs with miter joins, like Chrome', '2026-12-10 18:10'),
     '5ab3d2c': ('5ab3d2cfe0cea5e22fcf25a28eca35dcfe58c5cc', 'Experiment: drag any extension window out of the way', '2026-12-10 17:43'),
@@ -102,5 +108,6 @@ DAYS = {
     '2026-12-05': 3,
     '2026-12-07': 14,
     '2026-12-08': 13,
-    '2026-12-10': 32,
+    '2026-12-10': 34,
+    '2026-12-11': 4,
 }

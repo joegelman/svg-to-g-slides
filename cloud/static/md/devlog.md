@@ -2,6 +2,137 @@
 
 Notes from building SVG to Slides, as it happened. Newest first.
 
+## One rocket. One license.
+
+Fri, Dec 11, 2026 02:13
+
+Until tonight, every MCP paste had been checked in Chrome on Linux. Matching bytes, pasting into a test page. Never a real deck.
+
+Then, on my Mac: `node bin/svgslides-mcp.js copy lucide:rocket`. Click a slide in a real Google Slides deck. ⌘V.
+
+A rocket. As a shape.
+
+First paste into real Slides from any MCP path.
+
+Next, the package needed a license.
+
+The repo is on PolyForm Strict. Noncommercial only. And most deck work is commercial.
+
+So `svgslides-mcp` gets its own: [PolyForm Shield 1.0.0](https://polyformproject.org/licenses/shield/1.0.0/). Any use, including at work. Just not to compete with SVG to Slides.
+
+The repo stays Strict.
+
+The package also ships the MIT notices for Paper.js and paperjs-offset. Both ride along inside `geo-ops.js`.
+
+Commits: [ec2e82c](https://github.com/joegelman/svg-to-g-slides/commit/ec2e82c9737600f339932912829e9e715eeaf13f)
+
+## A pickle on the clipboard
+
+Thu, Dec 10, 2026 19:22
+
+Next up: an MCP server. So an AI assistant can find icons and hand them to Slides.
+
+One snag. Slides can't import SVG, and its API only draws preset shapes. Everything here goes through the clipboard.
+
+And a server doesn't have your clipboard.
+
+So there are two servers.
+
+The remote one lives at [/mcp](https://svgslid.es/mcp). It searches the [icon library](https://svgslid.es/icons) and hands back a Copy for Slides link. One click on that page converts and writes Slides' format. Any SVG markup rides in the link's `#fragment`, which never reaches the server.
+
+The local one runs on your own computer. That one has your clipboard.
+
+Here's the trick. When a page copies a type of its own, Chrome packs every custom type into one system clipboard item, a `base::Pickle`. On paste, Chrome unpacks it back into the page.
+
+So writing that item yourself is the same as the page having copied it.
+
+mcp/src/clipboard.js · e5927d5:
+
+```
+// base::Pickle: uint32 payload size, then the payload in 4-byte-aligned fields.
+export function webCustomData(entries) {
+  const parts = [];
+  const u32 = (n) => { const b = Buffer.alloc(4); b.writeUInt32LE(n >>> 0); parts.push(b); };
+  const str16 = (s) => {
+    const units = Buffer.from(String(s), 'utf16le');
+    u32(units.length / 2);
+    parts.push(units);
+    const pad = (4 - (units.length % 4)) % 4;
+    if (pad) parts.push(Buffer.alloc(pad));
+  };
+  const list = Object.entries(entries);
+  u32(list.length);
+  for (const [k, v] of list) { str16(k); str16(v); }
+  const payload = Buffer.concat(parts);
+  const head = Buffer.alloc(4);
+  head.writeUInt32LE(payload.length);
+  return Buffer.concat([head, payload]);
+}
+```
+
+Byte for byte the same as Chrome 158's own copy. All 180 bytes.
+
+On a Mac it goes through `NSPasteboard`. On Windows, PowerShell. On Linux, `wl-copy` or `xclip`.
+
+The converter came along too. The site's own `svg-convert.js`, running in Node, with linkedom standing in for the DOM.
+
+652 SVGs, Node against Chrome: identical on Node 24 and 25. Node 22 is off by a hair on 55 of them. Older V8 math in Paper.js boolean ops.
+
+21:00. Inline previews.
+
+Hosts that support MCP Apps now draw an icon grid right under the tool call. Swatches, S/M/L, a Copy for Slides button.
+
+The icon bodies ride in the result's `_meta`, so they stay out of the model's context.
+
+First live test, from my phone, in Claude:
+
+“Find 6 outline icons for speed, security, support, savings, scale, sync.”
+
+Scale came back as weighing scales. Speed: trains, boats, a speed camera.
+
+Literal search. Classic.
+
+Searching for objects, all in one set, did it. Lucide's gauge, shield-check, headset, piggy-bank, trending-up and refresh-cw.
+
+Commits: [e5927d5](https://github.com/joegelman/svg-to-g-slides/commit/e5927d583311b163b44d426514f16b9a9b53dc8e), [066e39f](https://github.com/joegelman/svg-to-g-slides/commit/066e39f339ed99771b2e0385986dcc635c848616)
+
+## Eleven minutes of 1.4.3 (1.4.2)
+
+Thu, Dec 10, 2026 18:34
+
+18:23. The release build becomes 1.4.3.
+
+18:34. Back to 1.4.2.
+
+The drag test had been running as 1.4.2. But that build never went up to the store. So the number was still free, and the store goes straight from 1.4.1 to 1.4.2.
+
+In it: windows you can drag out of the way, sharp stroke corners, and square corners on outlined fake-bold text. All from earlier this evening.
+
+Two minutes later, one more change.
+
+The toolbar's Stroke on / off goes through Slides' own stroke menu. In the dev build, it then re-pasted the shape to sharpen its corners.
+
+But a re-paste replaces the object. Its animation and link get lost.
+
+So now Stroke on / off leaves the object alone. Corners stay as Slides draws them. Want them sharp? That's the Stroke corners and ends flyout.
+
+extension/shape-tools.js · 697e6f5:
+
+```
+-    if (!ok) { toast('Select a shape or line to change its stroke'); return; }
+-    await SB.sleep(150);
+-    await sharpenSelection();
++    // Slides' menu keeps the object (its animation and link), so its corners
++    // stay as Slides draws them; Sharp corners in the toolbar changes them.
++    if (!ok) toast('Select a shape or line to change its stroke');
+```
+
+The What's new card got a bump too. `ANNOUNCE = '1.4.2'`, so anyone updating from an earlier version sees it once.
+
+Zipped: 436 KB. Still just the `storage` permission.
+
+Commits: [e8de5ac](https://github.com/joegelman/svg-to-g-slides/commit/e8de5ac115e1d1e88476d9337297b48c5c91bf82), [8b12757](https://github.com/joegelman/svg-to-g-slides/commit/8b127579851d81aa7d8f1783c1839a1e381c7005), [697e6f5](https://github.com/joegelman/svg-to-g-slides/commit/697e6f59959e3d966c4fb3b81286e96c5f9bf695)
+
 ## The secret life of prop 23
 
 Thu, Dec 10, 2026 17:55
