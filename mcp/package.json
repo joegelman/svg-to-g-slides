@@ -10,6 +10,7 @@
   "files": [
     "bin/",
     "src/",
+    "ui/",
     "vendor/",
     "tools.json",
     "README.md",

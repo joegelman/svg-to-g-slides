@@ -43,6 +43,12 @@ export function hexColor(c) {
   return '#' + m[1].toUpperCase();
 }
 
+// icons.py credit_line, from a set record of /api/icons/sets.
+export function creditLine(set, name) {
+  const who = set.author ? ` by ${set.author}` : '';
+  return `“${name}” icon from ${set.name}${who}, ${set.license_title} (${set.license_url || set.license})`;
+}
+
 // The icon as svgslid.es serves it (icons.py svg_text), recolored.
 export function iconSvg(ic, color) {
   const [l, t, w, h] = ic.vb;

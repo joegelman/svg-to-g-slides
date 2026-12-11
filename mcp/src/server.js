@@ -1,21 +1,29 @@
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
-import { CallToolRequestSchema, ErrorCode, ListToolsRequestSchema, McpError } from '@modelcontextprotocol/sdk/types.js';
+import { CallToolRequestSchema, ErrorCode, ListResourcesRequestSchema, ListResourceTemplatesRequestSchema, ListToolsRequestSchema, McpError, ReadResourceRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 import { createServer as httpServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SERVER, callTool, toolList } from './tools.js';
+import { SERVER, UI_MIME, callTool, toolList, uiResource } from './tools.js';
 
 const PKG = JSON.parse(readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'package.json'), 'utf8'));
 
 export function createServer() {
   const server = new Server(
     { name: SERVER.name, title: SERVER.title, version: PKG.version, websiteUrl: 'https://svgslid.es/mcp' },
-    { capabilities: { tools: { listChanged: false } }, instructions: SERVER.instructions },
+    { capabilities: { tools: { listChanged: false }, resources: { listChanged: false }, extensions: { 'io.modelcontextprotocol/ui': { mimeTypes: [UI_MIME] } } },
+      instructions: SERVER.instructions },
   );
   server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: toolList('local') }));
+  server.setRequestHandler(ListResourcesRequestSchema, async () => ({ resources: [uiResource().entry] }));
+  server.setRequestHandler(ListResourceTemplatesRequestSchema, async () => ({ resourceTemplates: [] }));
+  server.setRequestHandler(ReadResourceRequestSchema, async (req) => {
+    const { entry, content } = uiResource();
+    if (req.params.uri !== entry.uri) throw new McpError(-32002, `Resource not found: ${req.params.uri}`);
+    return { contents: [content] };
+  });
   server.setRequestHandler(CallToolRequestSchema, async (req) => {
     const res = await callTool(req.params.name, req.params.arguments);
     if (!res) throw new McpError(ErrorCode.InvalidParams, `Unknown tool: ${req.params.name}`);

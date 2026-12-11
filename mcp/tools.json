@@ -4,9 +4,17 @@
     "title": "SVG to Slides",
     "instructions": "SVG to Slides (svgslid.es) puts vector graphics into Google Slides as native, editable shapes. Google Slides cannot import SVG files and its API cannot draw custom shapes, so shapes reach a deck through the clipboard: the user clicks a slide and presses Cmd+V (Ctrl+V on Windows). Find icons with search_icons (about 550,000 open-license icons, logos, emoji and flags). To deliver icons or SVGs: copy_for_slides puts them on this computer's clipboard (local server only); copy_for_slides_link gives a svgslid.es link that copies them with one click in any desktop browser; make_slides_file makes a PowerPoint file in Google Drive with one slide per SVG. Icons marked credit_required are CC BY: give the user the credit line. Logos belong to their owners."
   },
+  "ui": {
+    "uri": "ui://svg-to-slides/icons.html",
+    "name": "Icon preview",
+    "description": "Previews icons inline, with color, size and Copy for Slides.",
+    "file": "ui/icons.html",
+    "meta": { "csp": { "resourceDomains": ["https://svgslid.es"] }, "permissions": { "clipboardWrite": {} }, "prefersBorder": true }
+  },
   "tools": [
     {
       "name": "search_icons",
+      "preview": true,
       "title": "Search icons",
       "surfaces": ["remote", "local"],
       "description": "Search the svgslid.es icon library: about 550,000 open-license icons, brand logos, emoji and flags from 257 sets (Lucide, Material Symbols, Tabler, Phosphor, Simple Icons and more). Every result pastes into Google Slides as editable shapes. Returns each icon's id (set:name, for get_icon and the copy tools), set, style, type, whether a credit line is required, and its page.",
@@ -26,6 +34,7 @@
     },
     {
       "name": "get_icon",
+      "preview": true,
       "title": "Get an icon",
       "surfaces": ["remote", "local"],
       "description": "One icon's SVG markup, license, author and the credit line to use, by id (set:name, as search_icons returns it). Optionally recolored.",
@@ -58,6 +67,7 @@
     },
     {
       "name": "copy_for_slides",
+      "preview": true,
       "title": "Copy for Slides (clipboard)",
       "surfaces": ["local"],
       "description": "Put icons or SVGs on this computer's clipboard as Google Slides shapes. Then tell the user to click a slide in Google Slides (in Chrome or another Chromium browser) and press Cmd+V (Ctrl+V on Windows). One item lands centered on a 16:9 slide; several land as a centered grid, each its own group. The shapes are native: recolor, resize and edit them like any Slides shape.",
@@ -66,6 +76,7 @@
     },
     {
       "name": "copy_for_slides_link",
+      "preview": true,
       "title": "Copy for Slides link",
       "surfaces": ["remote", "local"],
       "description": "Make a svgslid.es link that copies icons or SVGs into Google Slides as editable shapes. The user opens it in a desktop browser, clicks Copy for Slides, then clicks a slide and presses Cmd+V (Ctrl+V on Windows). SVG markup travels in the link's #fragment, which the browser never sends to a server. Use this when you cannot reach the user's clipboard. Give the user the link as is.",

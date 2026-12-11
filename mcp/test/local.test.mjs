@@ -58,6 +58,22 @@ test('stdio server', { skip: !SITE && 'SVGSLIDES_URL not set' }, async (t) => {
   assert.equal(client.getServerVersion().name, 'svg-to-slides');
   assert.match(client.getInstructions(), /Cmd\+V/);
 
+  await t.test('inline preview (MCP Apps)', async () => {
+    const tools = (await client.listTools()).tools;
+    const uri = 'ui://svg-to-slides/icons.html';
+    assert.deepEqual(tools.filter((x) => x._meta?.ui?.resourceUri === uri).map((x) => x.name).sort(), ['copy_for_slides', 'copy_for_slides_link', 'get_icon', 'search_icons']);
+    assert.equal((await client.listResources()).resources[0].mimeType, 'text/html;profile=mcp-app');
+    const c = (await client.readResource({ uri })).contents[0];
+    assert.match(c.text, /ui\/initialize/);
+    assert.deepEqual(c._meta.ui.csp.resourceDomains, ['https://svgslid.es']);
+    const r = await client.callTool({ name: 'search_icons', arguments: { query: 'gauge', set: 'lucide', limit: 2 } });
+    const pv = r._meta['svgslid.es/preview'];
+    assert.equal(pv.mode, 'search');
+    assert.ok(pv.icons.every((i) => i.body && i.vb.length === 4));
+    const rem = await remote('search_icons', { query: 'gauge', set: 'lucide', limit: 2 });
+    assert.deepEqual(pv, rem._meta['svgslid.es/preview']);
+  });
+
   await t.test('icon tools agree with the remote server', async () => {
     for (const [name, args] of [['search_icons', { query: 'house', limit: 5 }], ['search_icons', { query: 'github', kind: 'brand', limit: 3 }],
       ['get_icon', { icon: 'lucide:house', color: '#0066ff' }], ['get_icon', { icon: 'twemoji:rocket' }], ['list_icon_sets', { collection: 'Logos' }]]) {

@@ -70,15 +70,55 @@ def _resolve(node, defs, surface):
 
 
 @lru_cache(maxsize=1)
+def _raw():
+    return json.loads(_catalog_path().read_text())
+
+
+@lru_cache(maxsize=1)
 def catalog():
-    raw = json.loads(_catalog_path().read_text())
+    raw = _raw()
     tools = []
-    for t in raw["tools"]:
-        if "remote" not in t["surfaces"]:
+    for spec in raw["tools"]:
+        if "remote" not in spec["surfaces"]:
             continue
-        t = _resolve({k: v for k, v in t.items() if k != "surfaces"}, raw["definitions"], "remote")
+        t = _resolve({k: v for k, v in spec.items() if k not in ("surfaces", "preview")}, raw["definitions"], "remote")
+        if spec.get("preview"):
+            t["_meta"] = {"ui": {"resourceUri": raw["ui"]["uri"]}}
         tools.append(t)
     return raw["server"], tools
+
+
+# MCP Apps (modelcontextprotocol/ext-apps): hosts that support it render this page under
+# search_icons, get_icon and copy_for_slides_link results. Others ignore it.
+UI_MIME = "text/html;profile=mcp-app"
+
+
+@lru_cache(maxsize=1)
+def ui_resource():
+    ui = _raw()["ui"]
+    name = Path(ui["file"]).name
+    for p in (HERE / "mcp_ui" / name, HERE.parent / "mcp" / ui["file"]):
+        if p.is_file():
+            html_text = p.read_text()
+            break
+    else:
+        raise FileNotFoundError(ui["file"])
+    entry = {"uri": ui["uri"], "name": ui["name"], "description": ui["description"], "mimeType": UI_MIME}
+    content = {"uri": ui["uri"], "mimeType": UI_MIME, "text": html_text, "_meta": {"ui": ui["meta"]}}
+    return entry, content
+
+
+PREVIEW_KEY = "svgslid.es/preview"
+
+
+def _preview_icon(r, s=None):
+    """One icon for the preview: the body and box the view draws, kept out of the model's context."""
+    it = icons._item(r)
+    s = s or icons._set(it["set"])
+    return {"id": f"{it['set']}:{it['name']}", "set": it["set"], "name": it["name"], "vb": it["vb"], "body": it["body"],
+            "style": it["style"], "kind": it["kind"], "credit_required": it["credit"],
+            "credit_line": icons.credit_line(s, it["name"]) if s and it["credit"] else None,
+            "page": f"{SITE}/icons/{it['set']}/{it['name']}"}
 
 
 # ---------------------------------------------------------------- helpers
@@ -233,7 +273,18 @@ def t_search_icons(a):
     lines = [head] + [f"- {i['id']} · {i['style']} {i['kind']}{' · credit required' if i['credit_required'] else ''}" for i in items]
     if items:
         lines.append("Use the ids with get_icon, copy_for_slides_link or make_slides_file.")
-    return "\n".join(lines), {"total": res["total"], "page": page, "results": items}
+    sets = {}
+    prev = []
+    for i in res["items"]:
+        s = sets.setdefault(i["set"], icons._set(i["set"]))
+        prev.append({"id": f"{i['set']}:{i['name']}", "set": i["set"], "name": i["name"], "vb": i["vb"], "body": i["body"],
+                     "style": i["style"], "kind": i["kind"], "credit_required": i["credit"],
+                     "credit_line": icons.credit_line(s, i["name"]) if s and i["credit"] else None,
+                     "page": f"{SITE}/icons/{i['set']}/{i['name']}"})
+    title = f"{res['total']:,} icons match “{q}”" if q else f"{res['total']:,} icons"
+    sub = (f"showing {len(prev)}" if res["total"] > len(prev) else "") + (f", page {page}" if page else "")
+    meta = {PREVIEW_KEY: {"mode": "search", "title": title, "sub": sub, "icons": prev, "svgs": []}}
+    return "\n".join(lines), {"total": res["total"], "page": page, "results": items}, meta
 
 
 def t_get_icon(a):
@@ -252,7 +303,9 @@ def t_get_icon(a):
             + ("Credit required: " + data["credit_line"] if data["credit_required"] else "No credit needed on the slide.")
             + ("\nThis is a logo; the mark belongs to its owner." if it["kind"] == "brand" else "")
             + f"\nPage: {data['page']}\nCopy for Slides: {data['copy_for_slides_link']}\n\n{svg}")
-    return text, data
+    meta = {PREVIEW_KEY: {"mode": "icon", "title": f"{p}:{n}", "sub": f"{s['name']} · {s['license_title']}",
+                          "icons": [_preview_icon(r, s)], "svgs": [], "color": color if color != "#000000" else None}}
+    return text, data, meta
 
 
 def t_list_icon_sets(a):
@@ -291,7 +344,11 @@ def t_copy_for_slides_link(a):
             "Open it in a desktop browser, click Copy for Slides, then click a slide in Google Slides and press Cmd+V (Ctrl+V on Windows)."
             + (" Several items land as a grid." if n > 1 else "")
             + ("\nCredit lines to add to the deck:\n" + "\n".join(credits) if credits else ""))
-    return text, {"url": url, "count": n, "credit_lines": credits}
+    prev_svgs = [{"label": f"SVG {i + 1}", "svg": s} for i, s in enumerate(svgs) if len(s) <= 300_000]
+    meta = {PREVIEW_KEY: {"mode": "copy", "title": f"{n} item{'s' if n != 1 else ''} for Google Slides", "sub": "",
+                          "icons": [_preview_icon(_row(p, nm)) for p, nm in ids], "svgs": prev_svgs,
+                          "color": color, "size": size or ("medium" if not svgs else "large"), "link": url}}
+    return text, {"url": url, "count": n, "credit_lines": credits}, meta
 
 
 def t_make_slides_file(a):
@@ -377,7 +434,8 @@ async def _handle(msg):
         want = params.get("protocolVersion")
         return {"jsonrpc": "2.0", "id": mid, "result": {
             "protocolVersion": want if want in PROTOCOLS else PROTOCOLS[0],
-            "capabilities": {"tools": {"listChanged": False}},
+            "capabilities": {"tools": {"listChanged": False}, "resources": {"listChanged": False},
+                             "extensions": {"io.modelcontextprotocol/ui": {"mimeTypes": [UI_MIME]}}},
             "serverInfo": {"name": server["name"], "title": server["title"], "version": VERSION, "websiteUrl": SITE + "/mcp"},
             "instructions": server["instructions"]}}
     if method == "ping":
@@ -392,8 +450,11 @@ async def _handle(msg):
         if not isinstance(args, dict):
             return _err(mid, -32602, "arguments must be an object")
         try:
-            text, data = await run_in_threadpool(fn, args)
+            out = await run_in_threadpool(fn, args)
+            text, data = out[0], out[1]
             result = {"content": [{"type": "text", "text": text}], "structuredContent": data, "isError": False}
+            if len(out) > 2:
+                result["_meta"] = out[2]
         except ToolError as e:
             result = {"content": [{"type": "text", "text": str(e)}], "isError": True}
         except (TypeError, ValueError) as e:
@@ -401,8 +462,17 @@ async def _handle(msg):
         except Exception as e:  # noqa: BLE001 - report, don't 500
             result = {"content": [{"type": "text", "text": f"Server error: {type(e).__name__}"}], "isError": True}
         return {"jsonrpc": "2.0", "id": mid, "result": result}
-    if method in ("resources/list", "prompts/list"):
-        return {"jsonrpc": "2.0", "id": mid, "result": {method.split("/")[0]: []}}
+    if method == "resources/list":
+        return {"jsonrpc": "2.0", "id": mid, "result": {"resources": [ui_resource()[0]]}}
+    if method == "resources/templates/list":
+        return {"jsonrpc": "2.0", "id": mid, "result": {"resourceTemplates": []}}
+    if method == "resources/read":
+        entry, content = ui_resource()
+        if params.get("uri") != entry["uri"]:
+            return _err(mid, -32002, f"Resource not found: {params.get('uri')}")
+        return {"jsonrpc": "2.0", "id": mid, "result": {"contents": [content]}}
+    if method == "prompts/list":
+        return {"jsonrpc": "2.0", "id": mid, "result": {"prompts": []}}
     return _err(mid, -32601, f"Method not found: {method}")
 
 

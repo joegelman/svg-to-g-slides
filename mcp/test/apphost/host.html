@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>MCP Apps test host</title>
+<style>body{margin:0;padding:16px;font:13px system-ui;background:#f4f3ee}#frame{width:640px;border:1px solid #ccc;border-radius:12px;background:#fff;display:block}</style>
+<script src="host-bundle.js"></script></head>
+<body>
+<iframe id="frame" title="app"></iframe>
+<script>
+// A stand-in for an MCP Apps host (Claude, ChatGPT), built on the official AppBridge from
+// @modelcontextprotocol/ext-apps. The test fills window.CASE: { html, csp, args, result, theme,
+// platform, sandbox } and reads window.LOG.
+window.LOG = { initialized: false, sizes: [], context: [], messages: [], links: [] };
+async function start(C) {
+  const f = document.getElementById('frame');
+  f.setAttribute('sandbox', C.sandbox || 'allow-scripts');
+  if (C.allow) f.setAttribute('allow', C.allow);
+  const caps = { openLinks: {}, message: { text: {} }, updateModelContext: { text: {} }, serverTools: {}, logging: {} };
+  const bridge = new AppBridge(null, { name: 'test-host', version: '1.0.0' }, caps, {
+    hostContext: { theme: C.theme || 'light', platform: C.platform || 'web', displayMode: 'inline', containerDimensions: { maxHeight: 2000, width: 640 } } });
+  bridge.oninitialized = () => { LOG.initialized = true; bridge.sendToolInput({ arguments: C.args }); bridge.sendToolResult(C.result); };
+  bridge.onsizechange = ({ width, height }) => { LOG.sizes.push({ width, height }); if (height) f.style.height = height + 'px'; };
+  bridge.onupdatemodelcontext = async (p) => { LOG.context.push(p); return {}; };
+  bridge.onmessage = async (p) => { LOG.messages.push(p); return {}; };
+  bridge.onopenlink = async (p) => { LOG.links.push(p.url); return {}; };
+  bridge.onloggingmessage = (p) => {};
+  await bridge.connect(new PostMessageTransport(f.contentWindow, f.contentWindow));
+  // The host's CSP for the view, from the resource's _meta.ui.csp (the spec's defaults plus declared domains).
+  const d = (C.csp && C.csp.resourceDomains || []).join(' ');
+  const csp = `default-src 'none'; script-src 'self' 'unsafe-inline' ${d}; style-src 'self' 'unsafe-inline' ${d}; img-src 'self' data: ${d}; font-src 'self' ${d}; media-src 'self' data:; connect-src 'none'`;
+  f.srcdoc = C.html.replace('<head>', `<head><meta http-equiv="Content-Security-Policy" content="${csp}">`);
+  window.bridge = bridge;
+}
+window.addEventListener('message', () => {});
+</script>
+</body></html>
