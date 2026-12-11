@@ -50,6 +50,10 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 from icons import router as icons_router  # noqa: E402
 app.include_router(icons_router)
 
+# MCP server for agents (/mcp), the /copy page its links open, and agent discovery files.
+from mcp_server import router as mcp_router  # noqa: E402
+app.include_router(mcp_router)
+
 STATIC = Path("static")
 CANONICAL_HOST = "svgslid.es"
 

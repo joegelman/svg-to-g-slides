@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Protocol and tool checks for the remote MCP server (cloud/mcp_server.py), run in-process.
+
+    python3 mcp/test/test_remote.py
+
+Needs cloud/requirements.txt (plus httpx for FastAPI's TestClient) and an icon database at
+cloud/data/icons.db (tools/icons/build_db.py; a few sets are enough: lucide, tabler, logos,
+simple-icons, twemoji). Drive upload is replaced by a stub.
+"""
+import base64, json, os, sys, zlib
+from pathlib import Path
+
+CLOUD = Path(__file__).resolve().parents[2] / "cloud"
+os.chdir(CLOUD)
+sys.path[:0] = [str(CLOUD), str(CLOUD.parent)]
+
+import drive  # noqa: E402
+uploaded = []
+drive.upload_and_share = lambda p, email=None: (uploaded.append(Path(p).name), "https://drive.google.com/file/d/TEST/view")[1]
+
+from fastapi.testclient import TestClient  # noqa: E402
+import main  # noqa: E402
+
+c = TestClient(main.app)
+n = 0
+
+
+def rpc(method, params=None, notify=False):
+    global n
+    n += 1
+    msg = {"jsonrpc": "2.0", "method": method, **({} if notify else {"id": n}), **({"params": params} if params is not None else {})}
+    r = c.post("/mcp", json=msg, headers={"Accept": "application/json, text/event-stream", "MCP-Protocol-Version": "2025-06-18"})
+    return r
+
+
+def call(name, args):
+    r = rpc("tools/call", {"name": name, "arguments": args})
+    assert r.status_code == 200, r.text
+    return r.json()["result"]
+
+
+ok = 0
+def check(cond, what):
+    global ok
+    assert cond, what
+    ok += 1
+
+
+# --- protocol
+r = rpc("initialize", {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "t", "version": "0"}})
+res = r.json()["result"]
+check(res["protocolVersion"] == "2025-06-18" and res["serverInfo"]["name"] == "svg-to-slides", "initialize")
+check(rpc("initialize", {"protocolVersion": "1999-01-01"}).json()["result"]["protocolVersion"] == "2025-11-25", "version fallback")
+check(rpc("notifications/initialized", notify=True).status_code == 202, "notification -> 202")
+check(rpc("ping").json()["result"] == {}, "ping")
+tools = {t["name"]: t for t in rpc("tools/list").json()["result"]["tools"]}
+check(set(tools) == {"search_icons", "get_icon", "list_icon_sets", "copy_for_slides_link", "make_slides_file", "search_help"}, f"tool list {sorted(tools)}")
+check("files" not in tools["copy_for_slides_link"]["inputSchema"]["properties"], "local-only property stripped")
+check("$ref" not in json.dumps(tools), "refs resolved")
+check(rpc("nope").json()["error"]["code"] == -32601, "unknown method")
+check(rpc("tools/call", {"name": "nope", "arguments": {}}).json()["error"]["code"] == -32602, "unknown tool")
+check(c.post("/mcp", content=b"{bad").status_code == 400, "parse error")
+batch = c.post("/mcp", json=[{"jsonrpc": "2.0", "id": "a", "method": "ping"}, {"jsonrpc": "2.0", "method": "notifications/initialized"}]).json()
+check(isinstance(batch, list) and len(batch) == 1 and batch[0]["id"] == "a", "batch")
+check(c.get("/mcp", headers={"Accept": "text/event-stream"}).status_code == 405, "GET event-stream -> 405")
+page = c.get("/mcp", headers={"Accept": "text/html"})
+check(page.status_code == 200 and "SVG to Slides MCP server" in page.text and "https://svgslid.es/mcp" in page.text, "GET /mcp page")
+check("copy_for_slides" in c.get("/mcp.md").text, "/mcp.md")
+pre = c.options("/mcp", headers={"Origin": "https://example.com", "Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "content-type,mcp-protocol-version"})
+check(pre.status_code == 200 and pre.headers.get("access-control-allow-origin") == "*", "CORS preflight")
+
+# --- discovery
+ard = c.get("/.well-known/ard.json").json()
+e = ard["entries"][0]
+check(e["identifier"].startswith("urn:air:") and e["type"] == "application/mcp-server-card+json" and e["url"].endswith("server-card.json"), "ard")
+check(2 <= len(e["representativeQueries"]) <= 5, "ard queries")
+card = c.get("/.well-known/mcp/server-card.json").json()
+check(card["remotes"][0]["url"] == "https://svgslid.es/mcp", "server card")
+
+# --- icons
+s = call("search_icons", {"query": "house", "limit": 5})
+items = s["structuredContent"]["results"]
+check(not s["isError"] and items and all(":" in i["id"] for i in items) and "lucide:house" in s["content"][0]["text"] + json.dumps(items), "search house")
+s2 = call("search_icons", {"query": "github", "kind": "brand", "limit": 3})
+check(all(i["kind"] == "brand" for i in s2["structuredContent"]["results"]), "kind filter")
+s3 = call("search_icons", {"query": "star", "credit_free": True, "set": "twemoji"})
+check(s3["structuredContent"]["total"] == 0, "twemoji is CC BY, so no credit-free results")
+g = call("get_icon", {"icon": "lucide:house", "color": "#0066ff"})
+d = g["structuredContent"]
+check(d["svg"].startswith("<svg") and "#0066FF" in d["svg"] and "currentColor" not in d["svg"], "get_icon recolor")
+check(d["copy_for_slides_link"] == "https://svgslid.es/copy?icons=lucide:house&color=0066ff", d["copy_for_slides_link"])
+check(call("get_icon", {"icon": "https://svgslid.es/icons/tabler/star"})["structuredContent"]["id"] == "tabler:star", "icon URL form")
+tw = call("get_icon", {"icon": "twemoji:rocket"})["structuredContent"]
+check(tw["credit_required"] and "CC BY" in tw["credit_line"], "credit line")
+bad = call("get_icon", {"icon": "lucide:not-a-real-icon-xyz"})
+check(bad["isError"] and "search_icons" in bad["content"][0]["text"], "missing icon is a tool error")
+check(call("get_icon", {"icon": "lucide:house", "color": "blue"})["isError"], "bad color")
+sets = call("list_icon_sets", {"collection": "Logos"})["structuredContent"]["sets"]
+check(sets and all(x["collection"] == "Logos" for x in sets), "sets by collection")
+
+# --- copy links
+L = call("copy_for_slides_link", {"icons": ["lucide:house", "twemoji:rocket"], "color": "#FF0000", "size": "large"})
+url = L["structuredContent"]["url"]
+check(url == "https://svgslid.es/copy?icons=lucide:house,twemoji:rocket&color=ff0000&size=l", url)
+check(L["structuredContent"]["credit_lines"] and "Credit lines" in L["content"][0]["text"], "credits in link result")
+svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg>'
+L2 = call("copy_for_slides_link", {"svg": [svg], "size_pt": 100})["structuredContent"]["url"]
+frag = L2.split("#svg=")[1]
+back = zlib.decompress(base64.urlsafe_b64decode(frag + "=" * (-len(frag) % 4)), -15).decode()
+check(back == svg and "?size=100" in L2, "svg travels in the fragment")
+check(call("copy_for_slides_link", {})["isError"], "empty request")
+check(call("copy_for_slides_link", {"svg": ["not svg"]})["isError"], "not svg")
+check(call("copy_for_slides_link", {"files": ["/tmp/a.svg"]})["isError"], "files refused remotely")
+big = '<svg xmlns="http://www.w3.org/2000/svg">' + "".join(f'<path d="M{i} {i*7%13} L{i*3%17} {i}"/>' for i in range(20000)) + "</svg>"
+check(call("copy_for_slides_link", {"svg": [big]})["isError"], "oversize link refused")
+for u in ("http://127.0.0.1/x.svg", "http://169.254.169.254/computeMetadata/v1/", "http://localhost:8080/icons/lucide/house.svg", "file:///etc/passwd", "ftp://example.com/a.svg"):
+    rr = call("copy_for_slides_link", {"urls": [u]})
+    check(rr["isError"], f"blocked {u}: {rr}")
+check(c.get("/copy?icons=lucide:house").status_code == 200 and "copy.js" in c.get("/copy").text, "/copy page")
+check('noindex' in c.get("/copy").text, "/copy is noindex")
+
+# --- Slides file (Drive stubbed)
+f = call("make_slides_file", {"icons": ["lucide:house", "tabler:star"], "svg": [svg], "title": "Team icons"})
+check(not f["isError"] and f["structuredContent"]["slides"] == 3 and uploaded[-1] == "Team icons.pptx", f)
+
+# --- help
+h = call("search_help", {"query": "combine shapes"})
+check(h["structuredContent"]["results"] and "svgslid.es" in h["structuredContent"]["results"][0]["url"], "help search")
+
+print(f"remote MCP: {ok} checks passed")
