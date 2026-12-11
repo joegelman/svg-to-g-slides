@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from .fontfiles import face
 
 BULLET_INDENT = 0.95  # em: text indent of a first-level bullet
-SAFETY_EXACT, SAFETY_ESTIMATE = 0.985, 0.95
+SAFETY_EXACT, SAFETY_ESTIMATE = 0.99, 0.95  # kerned widths: within 0.1% (Inter) to 0.5% (Overpass) of Slides
 
 
 @dataclass

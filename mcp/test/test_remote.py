@@ -56,7 +56,7 @@ check(rpc("notifications/initialized", notify=True).status_code == 202, "notific
 check(rpc("ping").json()["result"] == {}, "ping")
 tools = {t["name"]: t for t in rpc("tools/list").json()["result"]["tools"]}
 check(set(tools) == {"search_icons", "get_icon", "list_icon_sets", "copy_for_slides_link", "make_slides_file", "search_help",
-                     "infer_theme", "match_font", "build_deck"}, f"tool list {sorted(tools)}")
+                     "infer_theme", "match_font", "build_deck", "check_deck", "get_presentation_skill"}, f"tool list {sorted(tools)}")
 check("files" not in tools["copy_for_slides_link"]["inputSchema"]["properties"], "local-only property stripped")
 check("$ref" not in json.dumps(tools), "refs resolved")
 check(rpc("nope").json()["error"]["code"] == -32601, "unknown method")
@@ -165,5 +165,41 @@ long = dict(deck, slides=[deck["slides"][0], {"title": "Too much", "items": [{"t
 lw = call("build_deck", long)
 check(not lw["isError"] and lw["structuredContent"]["warnings"] and "characters" in lw["content"][0]["text"], "overflow reported with a budget")
 check(call("build_deck", {"slides": []})["isError"], "empty deck refused")
+
+# --- the presentation-reasoning skill in the flow
+init = rpc("initialize", {"protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": "t", "version": "0"}}).json()["result"]
+check("get_presentation_skill" in init["instructions"] and "prompts" in init["capabilities"], "server instructions point to the skill")
+pl = rpc("prompts/list").json()["result"]["prompts"]
+check([p["name"] for p in pl] == ["presentation-reasoning"], f"prompt listed {pl}")
+pg = rpc("prompts/get", {"name": "presentation-reasoning", "arguments": {"material": "Q3 churn notes", "audience": "CFO"}}).json()["result"]
+check("Pyramid Principle" in pg["messages"][0]["content"]["text"] and "Q3 churn notes" in pg["messages"][0]["content"]["text"]
+      and pg["messages"][1]["content"]["resource"]["mimeType"] == "application/schema+json", "prompt carries the skill, the material and the schema")
+check("error" in rpc("prompts/get", {"name": "nope"}).json(), "unknown prompt refused")
+uris = [r["uri"] for r in rpc("resources/list").json()["result"]["resources"]]
+check({"skill://presentation-reasoning/SKILL.md", "skill://presentation-reasoning/REFERENCE.md", "skill://presentation-reasoning/deck.schema.json"} <= set(uris), f"skill resources {uris}")
+rd = rpc("resources/read", {"uri": "skill://presentation-reasoning/deck.schema.json"}).json()["result"]["contents"][0]
+check(json.loads(rd["text"])["$id"] == "urn:presentation-reasoning:deck:1.0", "schema resource")
+sk = call("get_presentation_skill", {})
+check(not sk["isError"] and "Operating mandate" in sk["content"][0]["text"] and "check_deck" in sk["content"][0]["text"], "skill tool with renderer notes")
+check("Framework router" in call("get_presentation_skill", {"part": "reference"})["content"][0]["text"], "reference part")
+check(call("get_presentation_skill", {"part": "x"})["isError"], "bad part refused")
+pilot = json.loads((CLOUD.parent / "deck" / "test" / "fixtures" / "validation-pilot.deck.json").read_text())
+ck = call("check_deck", {"deck": pilot, "colors": {"accent1": "#0066FF"}})
+cd = ck["structuredContent"]
+check(not ck["isError"] and cd["status"] == "provisional" and len(cd["headlines"]) == 5
+      and any(d["component"] == "S6c1" for d in cd["deviations"]), f"check_deck on the worked example: {ck['content'][0]['text'][:300]}")
+check([x["layout"] for x in cd["slides"]] == ["cover", "statement", "chart", "stats", "table", "closing", "bullets"], f"layouts {[x['layout'] for x in cd['slides']]}")
+check(cd["validation"]["render_status"] == "spec_only" and next(g for g in cd["gates"] if g["id"].startswith("G12"))["status"] == "pass", "check makes no file")
+broken = dict(pilot, root_claim_id="NOPE", slides=pilot["slides"] + [{"id": "S0", "role": "evidence", "headline": "x", "claim_ids": ["C9"], "components": []}])
+bk = call("check_deck", {"deck": broken})
+check(bk["structuredContent"]["status"] == "blocked" and "duplicate id S0" in bk["content"][0]["text"] and "C9" in bk["content"][0]["text"], "broken references block")
+check(call("build_deck", {"deck": broken})["isError"], "build_deck refuses a deck that fails G12")
+bdk = call("build_deck", {"deck": pilot, "colors": {"accent1": "#0066FF"}})
+bv = bdk["structuredContent"]
+check(not bdk["isError"] and uploaded[-1] == "Request approval cycle time.pptx" and bv["validation"]["render_status"] == "rendered_unverified"
+      and bv["validation"]["status"] == "provisional" and bv["slides"][2]["slide"] == "S2", f"build_deck with the deck object: {bdk['content'][0]['text'][:400]}")
+pp = Presentation(io.BytesIO(blobs["Request approval cycle time.pptx"]))
+check(any(sh.has_table for sh in pp.slides[4].shapes) and "Source: Request log" in "".join(sh.text_frame.text for sh in pp.slides[2].shapes if sh.has_text_frame),
+      "table and sources on the slides")
 
 print(f"remote MCP: {ok} checks passed")

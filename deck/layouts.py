@@ -11,7 +11,7 @@ from . import theme as T
 from .fit import Style, fit, fit_group, paragraphs, parse, plain, measure, text_width
 
 LAYOUT_NAMES = ["cover", "section", "statement", "bullets", "two_column", "text_image", "stats", "cards",
-                "process", "comparison", "quote", "agenda", "chart", "closing"]
+                "process", "comparison", "quote", "agenda", "chart", "closing", "table"]
 VARIANTS = {"cover": ["plain", "split"], "cards": ["columns", "grid", "rows"], "text_image": ["right", "left"],
             "process": ["line", "grid"], "stats": ["row"], "bullets": ["plain", "aside"]}
 
@@ -29,6 +29,7 @@ class Ctx:
         self.min = theme["type"].get("min", 11)
         self.radius = theme.get("radius", 8)
         self.icon_fn, self.image_fn = icon, image
+        self.bottom = self.H - self.m  # lowered for a slide with a footer
         bg, tx = deck.hexof("background"), deck.hexof("text")
         self.rule = _mix(tx, bg, 0.16)
         self.muted = _mix(tx, bg, 0.62) if C.contrast(_mix(tx, bg, 0.62), bg) >= 4.5 else deck.hexof("text2")
@@ -57,6 +58,13 @@ class Ctx:
         w = T._available_weight(f["family"], max(600, f.get("weight", 400)))
         s = Style(family=f["family"], weight=w, size=max(self.min, self.sz["caption"]), lh=1.2, tracking=0.08, case="upper")
         return s
+
+    def readable(self, style, width, min_chars=18):
+        """Largest size at which a line of this width holds about min_chars characters of running text.
+        It can bring text down to the theme's small size, never below it: smaller than that is fit()'s call."""
+        from .fontfiles import face
+        em = face(style.family, style.weight).width("the quick brown fox jumps over the lazy dog", 1) / 43
+        return max(width / (min_chars * em), self.sz["small"])
 
     def sizes(self, *names, floor=None):
         lo = floor or self.min
@@ -291,7 +299,7 @@ def bullets(ctx, s, n, variant=None):
     variant = "aside" if aside else "plain"
     out.info["variant"] = variant
     top = header(ctx, out, s)
-    bottom = ctx.H - ctx.m
+    bottom = ctx.bottom
     x, w = ctx.col(0, 8 if aside else 9)
     if aside:
         w -= 8
@@ -328,7 +336,7 @@ def two_column(ctx, s, n, variant=None):
     span = 12 // k
     hs = ctx.heading(ctx.sz["subheading"])
     bs = ctx.body(ctx.sz["body"])
-    bottom = ctx.H - ctx.m
+    bottom = ctx.bottom
     heads = [paragraphs(c.get("title", "")) for c in cols]
     bodies = [paragraphs(c.get("bullets") if c.get("bullets") is not None else c.get("text", "")) for c in cols]
     _, w = ctx.col(0, span)
@@ -362,7 +370,7 @@ def text_image(ctx, s, n, variant=None):
     sub = dict(s)
     top = _header_at(ctx, out, sub, tx, w)
     content = s.get("bullets") if s.get("bullets") is not None else s.get("body")
-    _body_block(ctx, out, content, tx, top, w, ctx.H - ctx.m - top, "body")
+    _body_block(ctx, out, content, tx, top, w, ctx.bottom - top, "body")
     return out
 
 
@@ -389,7 +397,7 @@ def stats(ctx, s, n, variant=None):
     values = [[{"runs": parse(str(it.get("value", ""))), "bullet": None}] for it in items]
     vsz, vf = fit_group(values, vs, w, vs.lh * ctx.sz["display"] * 1.05, ctx.sizes("display", "title", "heading", "subheading"), max_lines=1)
     labels = [paragraphs(it.get("label", "")) for it in items]
-    bottom = ctx.H - ctx.m
+    bottom = ctx.bottom
     vh = vs.lh * vsz
     lsz, lf = fit_group(labels, ls, w, bottom - top - vh - 40, ctx.sizes("body", "small"))
     vcolor = ctx.on("background", "accent1", "text")
@@ -414,7 +422,7 @@ def _cards_variant(ctx, s, n, variant, top):
     out = Out(ctx, n)
     items = (s.get("items") or [])[:6]
     k = len(items)
-    bottom = ctx.H - ctx.m
+    bottom = ctx.bottom
     has_icon = any(it.get("icon") for it in items)
     heads = [paragraphs(it.get("title", "")) for it in items]
     bodies = [paragraphs(it.get("text", "")) for it in items]
@@ -438,6 +446,7 @@ def _cards_variant(ctx, s, n, variant, top):
                 out.add(ic)
             out.add(text(heads[i], hs.at(hsz), x0, y, hw, hf[i].height + 2, name=f"Item {i + 1} heading"))
             out.add(text(bodies[i], bs.at(bsz), x0 + hw + 24, y, bw, min(rh, bf[i].height + 4), color="text", name=f"Item {i + 1} text"))
+        out.info["heading_lines"] = max((f.lines for f in hf), default=1)
         return out, hf + bf, min(hsz, bsz)
     per_row = k if variant == "columns" else (3 if k in (3, 5, 6) else 2)
     rows = math.ceil(k / per_row)
@@ -461,7 +470,8 @@ def _cards_variant(ctx, s, n, variant, top):
         if inline:
             hh = max(hh, ic_sz)
         avail = chh - 2 * pad - ic_block - hh - 8
-        b_sizes = [b for b in ctx.sizes("body", "small", "caption") if b <= h_try]
+        cap = ctx.readable(bs, inner_w)
+        b_sizes = [b for b in ctx.sizes("body", "small", "caption") if b <= h_try and b <= cap] or [ctx.min]
         bsz, bf = fit_group(bodies, bs, inner_w, avail, b_sizes or [ctx.min])
         key = (all(f.fits for f in bf), bsz, h_try)
         if best is None or key > best[0]:
@@ -473,6 +483,7 @@ def _cards_variant(ctx, s, n, variant, top):
     else:
         _, hsz, hf, hh, bsz, bf = best
     out.small(bsz, bodies, bs, inner_w, chh - 2 * pad - ic_block - hh - 8, "card text")
+    out.info["heading_lines"] = max((f.lines for f in hf), default=1)
     need = 2 * pad + ic_block + hh + 8 + max((f.height for f in bf), default=0)
     card_h = min(chh, max(need, 120 if rows == 1 else 0))
     for i, it in enumerate(items):
@@ -503,14 +514,18 @@ def cards(ctx, s, n, variant=None):
     order = [variant] if variant else []
     order += ["columns", "grid", "rows"] if k <= 4 else ["grid", "rows"]
     order = [o for o in dict.fromkeys(order) if o in VARIANTS["cards"] and not (o == "columns" and k > 4)]
+    # Best arrangement: everything fits, text at the theme's small size or larger, headings on one line,
+    # then the larger text, then the earlier variant.
     tried = []
     for v in order:
         out, fits, m = _cards_variant(ctx, s, n, v, top)
         ok = all(f.fits for f in fits)
-        tried.append((ok, m, -order.index(v), v, out, fits))
-        if ok and m >= ctx.sz["small"] - 0.5:
+        one = out.info.get("heading_lines", 1) == 1
+        key = (ok, m >= ctx.sz["small"] - 0.5, one, m, -order.index(v))
+        tried.append((key, v, out, fits))
+        if ok and one and m >= ctx.sz["small"] - 0.5:
             break
-    _, _, _, v, out, fits = max(tried, key=lambda t: t[:3])
+    _, v, out, fits = max(tried, key=lambda t: t[0])
     out.el[:0] = head.el
     out.warn[:0] = head.warn
     for i, f in enumerate(fits):
@@ -524,16 +539,34 @@ def process(ctx, s, n, variant=None):
     top = header(ctx, out, s)
     steps = (s.get("steps") or [])[:6]
     k = max(1, len(steps))
-    bottom = ctx.H - ctx.m
+    bottom = ctx.bottom
     gap = ctx.gut
     cw = (ctx.inner - gap * (k - 1)) / k
     d = 30
     hs, bs = ctx.heading(ctx.sz["body"]), ctx.body(ctx.sz["small"])
     heads = [paragraphs(st.get("title", "")) for st in steps]
     bodies = [paragraphs(st.get("text", "")) for st in steps]
-    hsz, hf = fit_group(heads, hs, cw - 4, hs.lh * ctx.sz["body"] * 2, ctx.sizes("body", "small"), max_lines=2)
-    hh = max((f.height for f in hf), default=0)
-    bsz, bf = fit_group(bodies, bs, cw - 4, bottom - top - d - 18 - hh - 8, ctx.sizes("small", "caption"))
+    cap = ctx.readable(bs, cw - 4)
+    best = None
+    for h_try in ctx.sizes("subheading", "body", "small"):
+        hf = [fit(hp, hs, cw - 4, hs.lh * h_try * 2 + 1, [h_try], max_lines=2) for hp in heads]
+        if not all(f.fits for f in hf):
+            continue
+        hh = max((f.height for f in hf), default=0)
+        b_sizes = [b for b in ctx.sizes("body", "small", "caption") if b <= h_try and b <= cap] or [ctx.min]
+        bsz, bf = fit_group(bodies, bs, cw - 4, bottom - top - d - 18 - hh - 8, b_sizes)
+        one = max((f.lines for f in hf), default=1) == 1
+        key = (all(f.fits for f in bf), one, bsz, h_try)
+        if best is None or key > best[0]:
+            best = (key, h_try, hf, hh, bsz, bf)
+    if best is None:
+        hsz, hf = fit_group(heads, hs, cw - 4, hs.lh * ctx.sz["small"] * 2, [ctx.sz["small"]], max_lines=2)
+        hh = max((f.height for f in hf), default=0)
+        bsz, bf = fit_group(bodies, bs, cw - 4, bottom - top - d - 18 - hh - 8, ctx.sizes("small", "caption"))
+    else:
+        _, hsz, hf, hh, bsz, bf = best
+    block = d + 18 + hh + 8 + max((f.height for f in bf), default=0)
+    top += max(0, (bottom - top - block) * 0.25)
     numc = ctx.on("accent1", "background", "text")
     out.add({"kind": "line", "x1": ctx.m + d / 2, "y1": top + d / 2, "x2": ctx.m + (k - 1) * (cw + gap) + d / 2, "y2": top + d / 2,
              "color": ctx.rule, "w_pt": 1.5, "name": "Connector"})
@@ -558,7 +591,7 @@ def comparison(ctx, s, n, variant=None):
     gap = ctx.gut
     cw = (ctx.inner - gap * (k - 1)) / k
     pad = 18
-    bottom = ctx.H - ctx.m
+    bottom = ctx.bottom
     hs, bs = ctx.heading(ctx.sz["subheading"]), ctx.body(ctx.sz["small"])
     heads = [paragraphs(c.get("title", "")) for c in cols]
     bodies = [paragraphs(c.get("points") or c.get("bullets") or c.get("text") or []) for c in cols]
@@ -611,7 +644,7 @@ def agenda(ctx, s, n, variant=None):
     two = k > 4
     per = math.ceil(k / 2) if two else k
     span = 6 if two else 9
-    bottom = ctx.H - ctx.m
+    bottom = ctx.bottom
     rh = min((bottom - top) / max(per, 1), ctx.sz["subheading"] * 2.6)
     hs = ctx.heading(ctx.sz["subheading"])
     ns = ctx.heading(ctx.sz["subheading"])
@@ -635,7 +668,7 @@ def chart(ctx, s, n, variant=None):
     top = header(ctx, out, s)
     ch = s.get("chart") or {}
     data = [d for d in (ch.get("data") or []) if isinstance(d.get("value"), (int, float))][:12]
-    bottom = ctx.H - ctx.m
+    bottom = ctx.bottom
     has_side = bool(s.get("takeaway") or s.get("body"))
     x, w = ctx.col(0, 8 if has_side else 12)
     if has_side:
@@ -654,7 +687,8 @@ def chart(ctx, s, n, variant=None):
         val_h = vs.size * vs.lh + 6
         plot_top, plot_bottom = top + val_h, bottom - label_h
         gap = max(8, min(24, w / k * 0.28))
-        bw = (w - gap * (k - 1)) / k
+        bw = min((w - gap * (k - 1)) / k, 96)
+        x += (w - (bw * k + gap * (k - 1))) / 2  # few bars: keep them slim and centered
         labels = [paragraphs(str(d.get("label", ""))) for d in data]
         lsz, lf = fit_group(labels, ls, bw + gap - 2, label_h, ctx.sizes("caption", "small", floor=ctx.min), max_lines=2)
         for i, d in enumerate(data):
@@ -667,7 +701,8 @@ def chart(ctx, s, n, variant=None):
             out.add(text([{"runs": [(val + unit, {})], "bullet": None}], vs, bx - gap / 2, by - val_h, bw + gap, val_h, color="text" if i == hi else "text2",
                          align="center", anchor="bottom", name=f"Bar {i + 1} value"))
             out.add(text(labels[i], ls.at(lsz), bx - gap / 2 + 1, plot_bottom + 6, bw + gap - 2, label_h, color="text2", align="center", name=f"Bar {i + 1} label"))
-        out.add({"kind": "line", "x1": x, "y1": plot_bottom, "x2": x + w, "y2": plot_bottom, "color": ctx.rule, "w_pt": 1, "name": "Baseline"})
+        span = bw * k + gap * (k - 1)
+        out.add({"kind": "line", "x1": x - gap / 2, "y1": plot_bottom, "x2": x + span + gap / 2, "y2": plot_bottom, "color": ctx.rule, "w_pt": 1, "name": "Baseline"})
     else:
         out.warn.append(f"slide {n}, chart: no numeric data.")
     if has_side:
@@ -711,9 +746,96 @@ def closing(ctx, s, n, variant=None):
     return out
 
 
+def footer(ctx, s, n):
+    """Sources and caveats under the content, at caption size: (elements, height reserved)."""
+    lines = []
+    if s.get("footnote"):
+        lines.append(str(s["footnote"]))
+    if s.get("source"):
+        src = s["source"]
+        lines.append("Source: " + ("; ".join(src) if isinstance(src, list) else str(src)))
+    if not lines:
+        return [], 0, []
+    fs = ctx.body(max(ctx.min, ctx.sz["caption"]))
+    fs.lh = 1.3
+    fs.space = 0.2
+    paras = [{"runs": parse(l), "bullet": None} for l in lines]
+    w = ctx.inner
+    f = fit(paras, fs, w, fs.lh * fs.size * 3 + 2, [fs.size], max_lines=3)
+    out = Out(ctx, n)
+    out.check(f, "sources and notes")
+    h = f.height
+    y = ctx.H - ctx.m + 10 - h
+    return [text(paras, fs, ctx.m, y, w, h + 2, color="text2", anchor="bottom", name="Sources")], h + 14, out.warn
+
+
+def table(ctx, s, n, variant=None):
+    """A native table: header row, cells fitted with one size, columns sized to their content."""
+    out = Out(ctx, n)
+    top = header(ctx, out, s)
+    tb = s.get("table") or {}
+    cols = [str(c) for c in (tb.get("columns") or [])]
+    rows = [[("" if v is None else str(v)) for v in r] for r in (tb.get("rows") or [])][:14]
+    if len(tb.get("rows") or []) > 14:
+        out.warn.append(f"slide {n}, table: {len(tb['rows'])} rows; 14 fit on a slide. Split it or move the full table to an appendix.")
+    k = max([len(cols)] + [len(r) for r in rows] + [1])
+    cols += [""] * (k - len(cols))
+    rows = [r + [""] * (k - len(r)) for r in rows]
+    bottom = ctx.bottom
+    x, w = ctx.m, ctx.inner
+    pad_x, pad_y = 8, 5
+    hs = ctx.heading(ctx.sz["small"], T._available_weight(ctx.theme["fonts"]["heading"]["family"], max(600, ctx.theme["fonts"]["heading"].get("weight", 400))))
+    bs = ctx.body(ctx.sz["small"])
+    bs.lh = min(bs.lh, 1.3)
+    hs.lh = 1.25
+    numeric = [all(_is_num(r[j]) for r in rows if r[j]) and any(r[j] for r in rows) for j in range(k)]
+    best = None
+    for size in ctx.sizes("body", "small", "caption"):
+        b, h = bs.at(size), hs.at(size)
+        need = [max([text_width(cols[j], h)] + [text_width(r[j], b) for r in rows]) + 2 * pad_x + 2 for j in range(k)]
+        widths = _share(need, w)
+        heights = []
+        ok = True
+        for ri, r in enumerate([cols] + rows):
+            st = h if ri == 0 else b
+            lines = [measure([{"runs": parse(c), "bullet": None}], st, widths[j] - 2 * pad_x)[1] for j, c in enumerate(r)]
+            heights.append(max(lines) * st.lh * st.size + 2 * pad_y)
+        total = sum(heights)
+        ok = total <= bottom - top
+        best = (size, widths, heights) if (best is None or ok) else best
+        if ok:
+            break
+    size, widths, heights = best
+    if sum(heights) > bottom - top:
+        out.warn.append(f"slide {n}, table: {len(rows)} rows don't fit at {size:g} pt. Cut rows or columns, or split the table.")
+    out.add({"kind": "table", "x": x, "y": top, "w": w, "col_widths": widths, "row_heights": heights,
+             "cells": [cols] + rows, "header_style": hs.at(size), "body_style": bs.at(size), "pad": (pad_x, pad_y),
+             "align": ["right" if numeric[j] else "left" for j in range(k)], "rule": ctx.rule, "name": "Table"})
+    return out
+
+
+def _is_num(v):
+    import re as _re
+    return bool(_re.fullmatch(r"[\s$€£¥+\-−]*[\d.,]+\s*(%|[kKmMbB]|pt|x|×|days?|hrs?|h|ms|s)?\s*", v or ""))
+
+
+def _share(need, total):
+    """Column widths: what each needs, scaled to fill the width; wide columns give way first."""
+    s = sum(need)
+    if s <= total:
+        extra = total - s
+        return [n + extra * n / s for n in need]
+    cap = total / len(need)
+    small = [n for n in need if n <= cap]
+    big = [n for n in need if n > cap]
+    left = total - sum(small)
+    bs = sum(big) or 1
+    return [n if n <= cap else left * n / bs for n in need]
+
+
 LAYOUTS = {"cover": cover, "section": section, "statement": statement, "bullets": bullets, "two_column": two_column,
            "text_image": text_image, "stats": stats, "cards": cards, "process": process, "comparison": comparison,
-           "quote": quote, "agenda": agenda, "chart": chart, "closing": closing}
+           "quote": quote, "agenda": agenda, "chart": chart, "closing": closing, "table": table}
 PPTX_LAYOUT = {"cover": "Cover", "section": "Section", "closing": "Section", "quote": "Blank"}
 
 
@@ -723,8 +845,8 @@ def choose(s, i, n):
         return s["layout"]
     if i == 0:
         return "cover"
-    for key, lay in (("quote", "quote"), ("stats", "stats"), ("steps", "process"), ("chart", "chart"), ("agenda", "agenda"),
-                     ("statement", "statement")):
+    for key, lay in (("quote", "quote"), ("stats", "stats"), ("steps", "process"), ("chart", "chart"), ("table", "table"),
+                     ("agenda", "agenda"), ("statement", "statement")):
         if s.get(key):
             return lay
     if s.get("columns"):

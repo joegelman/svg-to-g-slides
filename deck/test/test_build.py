@@ -41,7 +41,15 @@ check(abs(inter.line - 1.21) < 0.01, f"Inter line height {inter.line}")
 check(abs(face("Overpass", 700).line - 1.267) < 0.01, "Overpass line height")
 for s, google in (("Line spacing 0.9. A paragraph long enough to", 301.4), ("wrap onto a second and third line so the", 265.2)):
     ours = inter.width(s, 14)
-    check(abs(ours - google) / google < 0.01, f"Inter width {ours:.1f} vs Google {google}")
+    check(abs(ours - google) / google < 0.002, f"Inter width with kerning {ours:.1f} vs Google {google}")
+# Titles from the release-notes deck built with build_deck (Dec 11), widths from Google's PDF export
+i6 = face("Inter", 600)
+check(len(i6.kern) > 1000, "kerning pairs read from GPOS")
+for s, google in (("Write the headline in the user's words", 637.2), ("Two formats, two readers", 431.9), ("Conventions that make a changelog", 604.2)):
+    check(abs(i6.width(s, 35) - google) / google < 0.002, f"Inter 600 width {i6.width(s, 35):.1f} vs Google {google}")
+check(abs(face("Overpass", 700).width("Text controls", 24) - 144.7) / 144.7 < 0.002, "Overpass 700 width with kerning")
+check(measure(paragraphs("Write the headline in the user's words"), Style("Inter", 600, 35, lh=1.1), 648)[1] == 1,
+      "a title that fills 98% of its box stays on one line, as in Slides")
 v = face("Verdana", 400)
 check(not v.exact and abs(v.width("Verdana 14: the quick brown fox", 14) - 230.9) < 4, "Verdana estimated from a stand-in")
 para = paragraphs("Line spacing 0.9. A paragraph long enough to wrap onto a second and third line so the leading shows.")
@@ -155,6 +163,10 @@ check(len(sizes) == 1, f"one title size for content slides: {sizes}")
 long = {"slides": [{"title": "Cover"}, {"title": "Too long", "items": [{"title": "Card", "text": "word " * 150}] * 4}]}
 _, rep = build(long, theme)
 check(rep["warnings"] and "about" in rep["warnings"][0] and "characters" in rep["warnings"][0], f"budget in warnings: {rep['warnings']}")
+four = {"slides": [{"title": "Cover"}, {"title": "Four", "items": [{"title": t, "text": "One short line."} for t in
+                                                                   ("What changed", "Why it matters", "Who it's for", "What to do next")]}]}
+_, rep = build(four, theme)
+check(rep["slides"][1]["variant"] == "grid", f"four cards whose headings wrap in one row go to a 2×2 grid: {rep['slides'][1]}")
 six = {"slides": [{"title": "Cover"}, {"title": "Six", "items": [{"title": f"Card {i}", "text": "A sentence of medium length that wraps twice."} for i in range(6)]}]}
 _, rep = build(six, theme)
 check(rep["slides"][1]["variant"] in ("grid", "rows"), "six cards use a grid or rows")

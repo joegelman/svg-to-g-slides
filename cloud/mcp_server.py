@@ -121,6 +121,57 @@ def _preview_icon(r, s=None):
             "page": f"{SITE}/icons/{it['set']}/{it['name']}"}
 
 
+# ---------------------------------------------------------------- the presentation-reasoning skill
+
+SKILL_URI = "skill://presentation-reasoning/"
+PROMPT = {
+    "name": "presentation-reasoning",
+    "title": "Plan a deck as an argument",
+    "description": "Compile source material into an evidence-grounded argument (contract, SCQA, pyramid, slides) "
+                   "as a deck object for check_deck and build_deck.",
+    "arguments": [
+        {"name": "material", "description": "Source material, notes or a description of what the deck must do", "required": True},
+        {"name": "audience", "description": "Who it's for and what they already know", "required": False},
+        {"name": "theme_url", "description": "A website to take the theme from", "required": False},
+        {"name": "mode", "description": "outline, spec, render or audit (default render)", "required": False},
+    ],
+}
+
+
+@lru_cache(maxsize=1)
+def skill_resources():
+    from deck import canonical as K
+    out = {}
+    for part, fname in SKILL_PARTS.items():
+        uri = SKILL_URI + fname
+        mime = "application/schema+json" if fname.endswith(".json") else "text/markdown"
+        out[uri] = ({"uri": uri, "name": f"presentation-reasoning/{fname}", "mimeType": mime,
+                     "description": {"skill": "How to reason a deck into an argument (Minto pyramid, adapted)",
+                                     "reference": "Framework router and repair patterns",
+                                     "schema": "The deck object check_deck and build_deck take"}[part]},
+                    {"uri": uri, "mimeType": mime, "text": K.skill_text(part)})
+    return out
+
+
+def prompt_messages(args):
+    from deck import canonical as K
+    mode = args.get("mode") or "render"
+    task = [f"Mode: {mode}."]
+    if args.get("audience"):
+        task.append(f"Audience: {args['audience']}.")
+    if args.get("theme_url"):
+        task.append(f"Theme: call infer_theme with url {args['theme_url']} and show the user the theme first.")
+    task.append("Follow the skill below. Produce the deck object (deck.schema.json), run check_deck and repair until no "
+                "gate it can check fails, then " + ("call build_deck with deck and the theme, and report the validation it returns."
+                                                     if mode == "render" else "return the deck object."))
+    task.append("Material:\n" + str(args.get("material") or ""))
+    text = "\n".join(task) + "\n\n===== SKILL.md =====\n" + K.skill_text("skill") + "\n\n===== REFERENCE.md =====\n" + \
+        K.skill_text("reference") + "\n\n===== Renderer =====\n" + ADAPTER_NOTE
+    return {"description": PROMPT["description"],
+            "messages": [{"role": "user", "content": {"type": "text", "text": text}},
+                         {"role": "user", "content": {"type": "resource", "resource": skill_resources()[SKILL_URI + "deck.schema.json"][1]}}]}
+
+
 # ---------------------------------------------------------------- helpers
 
 class ToolError(Exception):
@@ -538,13 +589,7 @@ def deck_image(src):
         return None
 
 
-def t_build_deck(a):
-    F, I, T, FetchError = _deck()
-    from deck.build import build
-    from drive import upload_and_share
-    spec = {"slides": a.get("slides") or []}
-    if not isinstance(spec["slides"], list) or not spec["slides"]:
-        raise ToolError("slides must be a non-empty list of slide objects.")
+def _theme_for(a, T):
     theme = a.get("theme")
     if isinstance(theme, dict) and theme.get("colors"):
         theme = T.complete({k: theme[k] for k in ("colors", "fonts", "type", "radius", "icons", "logo", "name") if k in theme},
@@ -556,6 +601,96 @@ def t_build_deck(a):
         if not hints:
             hints = {"colors": {"accent1": T.DEFAULT_ACCENT}}
         _, theme = t_infer_theme(hints)
+    return theme
+
+
+SKILL_PARTS = {"skill": "SKILL.md", "reference": "REFERENCE.md", "schema": "deck.schema.json"}
+ADAPTER_NOTE = (
+    "How build_deck renders the deck object: role cover and section use those layouts; a table component → table; "
+    "a chart with exhibit_type bar/column/dot and data [{label, value}] → bar chart (other chart types → table, reported); "
+    "1-4 metric components with data {value, label} → big numbers; a diagram with exhibit_type process/sequence/workflow and "
+    "data [{title, text}] or entities in order → process; a comparison diagram with data {columns: [{title, points, highlight}]} → "
+    "comparison; other diagrams → indented outline (reported); image/ui with asset_ref (https or data: URL) → text beside picture; "
+    "text components carry display text in content (lines starting '- ' become bullets; 'Title: text' items become cards); "
+    "a callout → aside or chart takeaway; decision/close slides with one or two texts → closing slide. Sources come from "
+    "source_ids and the evidence of quantitative components; limitations go in a footnote. Anything else is listed as a "
+    "deviation, never dropped silently.")
+
+
+def t_get_presentation_skill(a):
+    from deck import canonical as K
+    part = a.get("part") or "skill"
+    if part not in (*SKILL_PARTS, "all"):
+        raise ToolError("part must be skill, reference, schema or all.")
+    parts = list(SKILL_PARTS) if part == "all" else [part]
+    text = "\n\n".join(f"===== {SKILL_PARTS[p]} =====\n{K.skill_text(p)}" for p in parts)
+    if part in ("skill", "all"):
+        text += "\n\n===== Renderer: svgslid.es build_deck =====\n" + ADAPTER_NOTE + (
+            " Flow: infer_theme (show the user) → reason with this skill → check_deck with the deck object → repair → "
+            "build_deck with deck and theme → report the validation it returns.")
+    return text, {"part": part, "files": [SKILL_PARTS[p] for p in parts]}
+
+
+def _canonical(a):
+    from deck import canonical as K
+    doc = a.get("deck")
+    if not isinstance(doc, dict):
+        raise ToolError("deck must be the deck object from the presentation-reasoning skill (deck.schema.json).")
+    return K, doc, K.check(doc)
+
+
+def t_check_deck(a):
+    """Gates a machine can check, then a dry run of the layout: no file."""
+    F, I, T, FetchError = _deck()
+    from deck.build import build
+    K, doc, res = _canonical(a)
+    out = {"status": res["status"], "gates": res["gates"], "headlines": res["headlines"]}
+    lines = [f"Status: {res['status']}."]
+    if res["schema_errors"] or res["reference_errors"]:
+        g12 = next(g for g in res["gates"] if g["id"].startswith("G12"))
+        lines.append("G12 Output fails; fix these before anything else:\n- " + "\n- ".join(g12["findings"][:20]))
+        return "\n".join(lines), out
+    spec, dev, mapping = K.adapt(doc)
+    theme = _theme_for(a, T)
+    stub = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==")
+    _, report = build(spec, theme, icon=None, image=lambda src: stub)
+    v = K.gate_report(doc, res, report, dev, rendered=False)
+    out["status"] = v["status"]
+    lines[0] = f"Status: {v['status']}."
+    out.update(validation=v, deviations=dev,
+               slides=[{**m, **({"variant": r["variant"]} if r.get("variant") else {}), "warnings": r["warnings"]}
+                       for m, r in zip(mapping, report["slides"])])
+    fails = [g for g in v["gates"] if g["status"] == "fail"]
+    if fails:
+        lines.append("Failing gates:\n" + "\n".join(f"- {g['id']}: " + "; ".join(g["findings"][:4]) for g in fails))
+    if report["warnings"]:
+        lines.append("Won't fit as written (G11):\n- " + "\n- ".join(report["warnings"]))
+    if dev:
+        lines.append("Shown differently by this renderer:\n- " + "\n- ".join(f"{d['slide']}/{d['component']}: {d['deviation']}" for d in dev))
+    lines.append("Headline-only test (read these in order; they must argue the answer alone):\n" +
+                 "\n".join(f"{i + 1}. {h['headline']}" for i, h in enumerate(res["headlines"])))
+    lines.append("Gates marked not_verified need your judgment (contract, pyramid logic, coverage, exhibit semantics).")
+    return "\n\n".join(lines), out
+
+
+def t_build_deck(a):
+    F, I, T, FetchError = _deck()
+    from deck.build import build
+    from drive import upload_and_share
+    K = doc = res = None
+    dev, mapping = [], []
+    if a.get("deck") is not None:
+        K, doc, res = _canonical(a)
+        if res["schema_errors"] or res["reference_errors"]:
+            g12 = next(g for g in res["gates"] if g["id"].startswith("G12"))
+            raise ToolError("The deck object fails G12 Output; nothing was built. Fix:\n- " + "\n- ".join(g12["findings"][:20]))
+        spec, dev, mapping = K.adapt(doc)
+        a = {**a, "title": a.get("title") or (doc.get("contract") or {}).get("subject")}
+    else:
+        spec = {"slides": a.get("slides") or []}
+    if not isinstance(spec["slides"], list) or not spec["slides"]:
+        raise ToolError("Give slides, or deck (the presentation-reasoning deck object).")
+    theme = _theme_for(a, T)
     icon_set = (theme.get("icons") or {}).get("set") or "lucide"
     try:
         pptx, report = build(spec, theme, icon=lambda n, c: deck_icon(n, c, icon_set), image=deck_image)
@@ -574,13 +709,24 @@ def t_build_deck(a):
         lines.append("Fix before sharing (edit the copy and build again):\n- " + "\n- ".join(report["warnings"]))
     if report.get("notes"):
         lines.append("Could be tighter:\n- " + "\n- ".join(report["notes"]))
-    return "\n".join(lines), {"link": link, "retention_days": 7, "title_size": report["title_size"], "slides": report["slides"],
-                              "warnings": report["warnings"], "notes": report.get("notes", []), "theme": {k: theme[k] for k in ("name", "colors", "fonts") if k in theme}}
+    data = {"link": link, "retention_days": 7, "title_size": report["title_size"], "slides": report["slides"],
+            "warnings": report["warnings"], "notes": report.get("notes", []), "theme": {k: theme[k] for k in ("name", "colors", "fonts") if k in theme}}
+    if doc is not None:
+        v = K.gate_report(doc, res, report, dev, rendered=True)
+        data.update(validation=v, deviations=dev, slides=[{**m, **r} for m, r in zip(mapping, report["slides"])])
+        lines.append(f"Validation: {v['status']}; render_status {v['render_status']} (Slides hasn't been read back).")
+        if dev:
+            lines.append("Shown differently by this renderer:\n- " + "\n- ".join(v["deviations"]))
+        fails = [g for g in v["gates"] if g["status"] == "fail"]
+        if fails:
+            lines.append("Failing gates:\n" + "\n".join(f"- {g['id']}: " + "; ".join(g["findings"][:3]) for g in fails))
+    return "\n".join(lines), data
 
 
 TOOLS = {"search_icons": t_search_icons, "get_icon": t_get_icon, "list_icon_sets": t_list_icon_sets,
          "copy_for_slides_link": t_copy_for_slides_link, "make_slides_file": t_make_slides_file, "search_help": t_search_help,
-         "infer_theme": t_infer_theme, "match_font": t_match_font, "build_deck": t_build_deck}
+         "infer_theme": t_infer_theme, "match_font": t_match_font, "build_deck": t_build_deck,
+         "check_deck": t_check_deck, "get_presentation_skill": t_get_presentation_skill}
 
 
 # ---------------------------------------------------------------- JSON-RPC
@@ -600,10 +746,10 @@ async def _handle(msg):
         want = params.get("protocolVersion")
         return {"jsonrpc": "2.0", "id": mid, "result": {
             "protocolVersion": want if want in PROTOCOLS else PROTOCOLS[0],
-            "capabilities": {"tools": {"listChanged": False}, "resources": {"listChanged": False},
+            "capabilities": {"tools": {"listChanged": False}, "resources": {"listChanged": False}, "prompts": {"listChanged": False},
                              "extensions": {"io.modelcontextprotocol/ui": {"mimeTypes": [UI_MIME]}}},
             "serverInfo": {"name": server["name"], "title": server["title"], "version": VERSION, "websiteUrl": SITE + "/mcp"},
-            "instructions": server["instructions"]}}
+            "instructions": server["instructions"] + " " + server.get("instructions_remote", "")}}
     if method == "ping":
         return {"jsonrpc": "2.0", "id": mid, "result": {}}
     if method == "tools/list":
@@ -629,16 +775,23 @@ async def _handle(msg):
             result = {"content": [{"type": "text", "text": f"Server error: {type(e).__name__}"}], "isError": True}
         return {"jsonrpc": "2.0", "id": mid, "result": result}
     if method == "resources/list":
-        return {"jsonrpc": "2.0", "id": mid, "result": {"resources": [ui_resource()[0]]}}
+        return {"jsonrpc": "2.0", "id": mid, "result": {"resources": [ui_resource()[0]] + [r for r, _ in skill_resources().values()]}}
     if method == "resources/templates/list":
         return {"jsonrpc": "2.0", "id": mid, "result": {"resourceTemplates": []}}
     if method == "resources/read":
         entry, content = ui_resource()
-        if params.get("uri") != entry["uri"]:
-            return _err(mid, -32002, f"Resource not found: {params.get('uri')}")
+        uri = params.get("uri")
+        if uri in skill_resources():
+            return {"jsonrpc": "2.0", "id": mid, "result": {"contents": [skill_resources()[uri][1]]}}
+        if uri != entry["uri"]:
+            return _err(mid, -32002, f"Resource not found: {uri}")
         return {"jsonrpc": "2.0", "id": mid, "result": {"contents": [content]}}
     if method == "prompts/list":
-        return {"jsonrpc": "2.0", "id": mid, "result": {"prompts": []}}
+        return {"jsonrpc": "2.0", "id": mid, "result": {"prompts": [PROMPT]}}
+    if method == "prompts/get":
+        if params.get("name") != PROMPT["name"]:
+            return _err(mid, -32602, f"Unknown prompt: {params.get('name')}")
+        return {"jsonrpc": "2.0", "id": mid, "result": prompt_messages(params.get("arguments") or {})}
     return _err(mid, -32601, f"Method not found: {method}")
 
 

@@ -271,6 +271,8 @@ class Deck:
                 self._svg(slide, el)
             elif k == "image":
                 self._image(slide, el)
+            elif k == "table":
+                self._table(slide, el)
         # unused placeholders would show "Click to add text" in Slides
         for sp in list(slide.placeholders):
             if not any(sp._element is u for u in used):
@@ -455,6 +457,47 @@ class Deck:
             av = pg.find(qn("a:avLst"))
             adj = min(50000, int(el["radius"] / min(el["w"], el["h"]) * 100000))
             _sub(av, "a:gd", name="adj", fmla=f"val {adj}")
+
+    def _table(self, slide, el):
+        """A native table with explicit fills and rules: no table style, so Slides draws no bands."""
+        from .fit import parse
+        cells = el["cells"]
+        nr, nc = len(cells), len(cells[0])
+        gf = slide.shapes.add_table(nr, nc, Emu(emu(el["x"])), Emu(emu(el["y"])), Emu(emu(el["w"])), Emu(emu(sum(el["row_heights"]))))
+        gf.name = el.get("name", "Table")
+        tbl = gf.table
+        tblPr = tbl._tbl.tblPr
+        tblPr.set("firstRow", "1")
+        tblPr.set("bandRow", "0")
+        for sid in tblPr.findall(qn("a:tableStyleId")):
+            tblPr.remove(sid)
+        for j, wd in enumerate(el["col_widths"]):
+            tbl.columns[j].width = Emu(emu(wd))
+        for i, hh in enumerate(el["row_heights"]):
+            tbl.rows[i].height = Emu(emu(hh))
+        px, py = el["pad"]
+        for i in range(nr):
+            for j in range(nc):
+                cell = tbl.cell(i, j)
+                cell.margin_left = cell.margin_right = Emu(emu(px))
+                cell.margin_top = cell.margin_bottom = Emu(emu(py))
+                st = el["header_style"] if i == 0 else el["body_style"]
+                self._text(cell.text_frame, {"paras": [{"runs": parse(cells[i][j]), "bullet": None}], "style": st,
+                                             "color": "text", "align": el["align"][j], "anchor": "top"})
+                tcPr = cell._tc.get_or_add_tcPr()
+                for c in list(tcPr):
+                    tcPr.remove(c)
+                tcPr.set("anchor", "t")
+                for side in ("a:lnL", "a:lnR", "a:lnT", "a:lnB"):
+                    ln = _sub(tcPr, side, w=emu(1.25 if (side == "a:lnB" and i == 0) else 0.75))
+                    if side == "a:lnB" or (side == "a:lnT" and i == 0):
+                        self.color_xml(_sub(ln, "a:solidFill"), "text2" if (i == 0 and side == "a:lnB") else el["rule"])
+                    else:
+                        _sub(ln, "a:noFill")
+                if i == 0:
+                    self.color_xml(_sub(tcPr, "a:solidFill"), "background2")
+                else:
+                    _sub(tcPr, "a:noFill")
 
     def _renumber(self, slide):
         for i, el in enumerate(slide.shapes._spTree.iter(qn("p:cNvPr")), start=2):
