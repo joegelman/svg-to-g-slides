@@ -11,7 +11,6 @@
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi"><img alt="Chrome Web Store version" src="https://img.shields.io/chrome-web-store/v/bdhhnakellmdnbgbdokiojipaebdeioi?label=Chrome%20Web%20Store&color=FFC800&labelColor=1f2328"></a>
-  <a href="https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi"><img alt="Chrome Web Store users" src="https://img.shields.io/chrome-web-store/users/bdhhnakellmdnbgbdokiojipaebdeioi?color=FFC800&labelColor=1f2328"></a>
   <a href="https://chromewebstore.google.com/detail/svg-to-slides/bdhhnakellmdnbgbdokiojipaebdeioi/reviews"><img alt="Chrome Web Store rating" src="https://img.shields.io/chrome-web-store/rating/bdhhnakellmdnbgbdokiojipaebdeioi?color=FFC800&labelColor=1f2328"></a>
   <a href="https://www.figma.com/community/plugin/1712296789522100789"><img alt="Figma plugin" src="https://img.shields.io/badge/Figma-plugin-FFC800?labelColor=1f2328&logo=figma&logoColor=white"></a>
   <a href="https://svgslid.es/mcp"><img alt="MCP server" src="https://img.shields.io/badge/MCP-svgslid.es%2Fmcp-FFC800?labelColor=1f2328"></a>
