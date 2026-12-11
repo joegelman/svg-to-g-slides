@@ -85,6 +85,29 @@ with sync_playwright() as p:
     check('same object, nothing pasted', npaste() == n0)
     shot('auto-width')
 
+    # ── one-press undo counts exactly the undo steps Slides made
+    ev("""()=>{window.__steps=[];const end=SB.endMacro;SB.endMacro=function(){__steps.push(SB.macroSteps());return end.apply(this,arguments);};}""")
+    ev("""()=>{FAKE.textBox('u1',200000,150000,1.2,'Counted steps only please');FAKE.render();}""")
+    select('u1'); h0 = ev('()=>FAKE.hist.length')
+    cmd('textAutoWidth', 1500)
+    made = ev('()=>FAKE.hist.length') - h0
+    counted = ev('()=>__steps.filter(x=>x!==null).pop()')
+    check('auto width counts only real undo steps', counted == made and made >= 3, (counted, made))
+    ev('()=>{__steps.length=0}'); h0 = ev('()=>FAKE.hist.length')
+    cmd('textAutoWidth', 1500)
+    made = ev('()=>FAKE.hist.length') - h0; counted = ev('()=>__steps.filter(x=>x!==null).pop()')
+    check('again on a fitted box: counts match', counted == made, (counted, made))
+    ev('()=>{__steps.length=0}'); h0 = ev('()=>FAKE.hist.length')
+    cmd('textAutoHeight', 600)
+    made = ev('()=>FAKE.hist.length') - h0; counted = ev('()=>__steps.filter(x=>x!==null).pop()')
+    check('a mode already set counts nothing', counted == made == 0 or (counted == made), (counted, made))
+
+    # ── letter-spaced text: every word drawn as its own group
+    ev("""()=>{FAKE.textBox('ls',200000,40000,1.0,'Letter spaced words wrap here');FAKE.spaced.ls=true;FAKE.render();}""")
+    select('ls'); cmd('textAutoWidth', 1500)
+    o = obj('ls'); want = (text_w('Letter spaced words wrap here') + 2 * 3657) / U
+    check('letter-spaced: one line, width = text + padding', lines('ls') == [5] and -0.001 <= width_in(o) - want <= 0.03, (lines('ls'), width_in(o), want))
+
     # ── editing an auto width box fits it again when you finish
     ev("()=>{FAKE.editing='t1';FAKE.render()}"); pg.wait_for_timeout(400)
     ev("()=>FAKE.type('A much longer line of text than before, still one line')"); pg.wait_for_timeout(300)

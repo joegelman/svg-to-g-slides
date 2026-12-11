@@ -1305,21 +1305,27 @@ const SB = (() => {
     });
     return (last ? hits[hits.length - 1] : hits[0]) || null;
   }
+  // Each control that really changes makes one step in Slides' undo; a
+  // value or mode set to what it already was makes none, and the Lock
+  // aspect ratio checkbox never does (checked live, Dec 11, 2026). One-press
+  // undo walks back as many steps as were counted, so count only real ones:
+  // an extra count undoes the person's own work from before.
   function setSheetNumber(input, value) {
     if (!input) return false;
+    const same = Math.abs(parseFloat(input.value) - parseFloat(value)) < 0.005;
     input.focus();
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, String(value));
     input.dispatchEvent(new Event('input', { bubbles: true }));
     input.dispatchEvent(new Event('change', { bubbles: true }));
     input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true }));
     input.blur();
-    tick();
+    if (!same) tick();
     return true;
   }
+  // Only used for Lock aspect ratio, which isn't an undo step.
   function setSheetCheck(input, on) {
     if (!input || input.checked === !!on) return false;
     input.click();
-    tick();
     return true;
   }
   function fitRadio(mode) {
@@ -1328,8 +1334,9 @@ const SB = (() => {
   function setFitRadio(mode) {
     const r = fitRadio(mode);
     if (!r) return false;
+    const was = r.checked;
     r.click();
-    tick();
+    if (!was) tick();
     return true;
   }
 
@@ -1424,7 +1431,7 @@ const SB = (() => {
     convertibleKind, convertSelection, KIND_NOTE, parseRenderedD, solveAffine,
     FIT_KEY, PAD_KEY, ANCHOR_KEY, FIT, UNITS_PER_IN, DEFAULT_PAD, TEXT_BOX, openFormatSheet, formatSheet, sheetSection, sheetField, setSheetNumber, setSheetCheck, setFitRadio, fitRadio,
     removeProp, paintFromProps, applyPaint, sharpen, JOIN_KEY, MITER_KEY, CAP_KEY, JOINS, CAPS, JOIN_NAME, CAP_NAME, gradientGeometry, matchShortcut, SHORTCUT_LABEL, WEIGHTS, IS_MAC: MAC, pathFingerprint,
-    beginMacro, endMacro, tick, slideSig, undoMacro, redoMacro, canUndoMacro, canRedoMacro, isReplaying: () => replaying,
+    beginMacro, endMacro, tick, macroSteps: () => (macro ? macro.steps : null), slideSig, undoMacro, redoMacro, canUndoMacro, canRedoMacro, isReplaying: () => replaying,
     isRecording: () => !!macro, nativeUndo: (redo) => { focusTextbox(); undoKey(!!redo); },
   };
 })();
