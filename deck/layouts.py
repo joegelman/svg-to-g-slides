@@ -29,7 +29,11 @@ class Ctx:
         self.min = theme["type"].get("min", 11)
         self.radius = theme.get("radius", 8)
         self.icon_fn, self.image_fn = icon, image
-        self.bottom = self.H - self.m  # lowered for a slide with a footer
+        from .grid import Grid
+        self.grid = Grid.for_theme(theme)
+        # Content ends at the grid's type area; sources and notes hang in the bottom margin below it.
+        self.area_bottom = self.grid.area[1] + self.grid.area[3]
+        self.bottom = self.area_bottom
         bg, tx = deck.hexof("background"), deck.hexof("text")
         self.rule = _mix(tx, bg, 0.16)
         self.muted = _mix(tx, bg, 0.62) if C.contrast(_mix(tx, bg, 0.62), bg) >= 4.5 else deck.hexof("text2")
@@ -627,7 +631,7 @@ def quote(ctx, s, n, variant=None):
     y = (ctx.H - block) / 2
     ms = ctx.heading(96)
     ms.lh = 1.0
-    out.add(text([{"runs": [("“", {})], "bullet": None}], ms, x - 4, y - 10, 80, 80, color=ctx.on("background", "accent1", "text2"), name="Quote mark"))
+    out.add(text([{"runs": [("“", {})], "bullet": None}], ms, x - 4, y - 10, 80, 80, color=ctx.on("background", "accent1", "text2"), name="Quote mark", decor=True))
     y += 60
     out.add(text(qp, hs.at(f.size), x, y, w, f.height + 2, name="Quote"))
     y += f.height + 24
@@ -765,8 +769,13 @@ def footer(ctx, s, n):
     out = Out(ctx, n)
     out.check(f, "sources and notes")
     h = f.height
-    y = ctx.H - ctx.m + 10 - h
-    return [text(paras, fs, ctx.m, y, w, h + 2, color="text2", anchor="bottom", name="Sources")], h + 14, out.warn
+    # Hang from the rule under the type area, in the bottom margin; take room from the content only if
+    # the notes are deeper than the margin.
+    top = ctx.area_bottom + ctx.grid.unit * 2
+    room = ctx.H - 10 - top
+    reserve = max(0, h - room)
+    y = top - reserve
+    return [text(paras, fs, ctx.m, y, w, h + 2, color="text2", name="Sources")], reserve, out.warn
 
 
 def table(ctx, s, n, variant=None):
@@ -836,6 +845,11 @@ def _share(need, total):
 LAYOUTS = {"cover": cover, "section": section, "statement": statement, "bullets": bullets, "two_column": two_column,
            "text_image": text_image, "stats": stats, "cards": cards, "process": process, "comparison": comparison,
            "quote": quote, "agenda": agenda, "chart": chart, "closing": closing, "table": table}
+
+
+def _library():
+    from . import library
+    return library.LAYOUTS
 PPTX_LAYOUT = {"cover": "Cover", "section": "Section", "closing": "Section", "quote": "Blank"}
 
 
@@ -845,6 +859,23 @@ def choose(s, i, n):
         return s["layout"]
     if i == 0:
         return "cover"
+    # library layouts, by their distinctive fields
+    for key, lay in (("findings", "exec_summary"), ("question", "key_question"), ("situation", "scr"), ("row_labels", "segment_matrix"),
+                     ("criteria", "options_matrix"), ("groups", "results_focus"), ("people", "people"), ("sidebar", "exhibit_sidebar")):
+        if s.get(key):
+            return lay
+    if s.get("left") and s.get("right"):
+        return "dilemma"
+    if s.get("values") and s.get("rows") and s.get("columns"):
+        return "heatmap"
+    if s.get("rows") and any(isinstance(r, dict) and r.get("series") for r in s["rows"]):
+        return "sparkline_rows"
+    if s.get("rows") and any(isinstance(r, dict) and r.get("values") for r in s["rows"]):
+        return "table_bars"
+    if s.get("steps") and all(isinstance(x, str) for x in s["steps"]):
+        return "next_steps"
+    if s.get("items") and all(isinstance(x, dict) and x.get("label") for x in s["items"]):
+        return "feature_trio"
     for key, lay in (("quote", "quote"), ("stats", "stats"), ("steps", "process"), ("chart", "chart"), ("table", "table"),
                      ("agenda", "agenda"), ("statement", "statement")):
         if s.get(key):

@@ -601,6 +601,42 @@ def _theme_for(a, T):
         if not hints:
             hints = {"colors": {"accent1": T.DEFAULT_ACCENT}}
         _, theme = t_infer_theme(hints)
+    return _type_and_grid(a, T, theme)
+
+
+def _grid_arg(a):
+    g = a.get("grid")
+    if g is None or isinstance(g, bool):
+        return {}
+    if not isinstance(g, dict):
+        raise ToolError("grid is true, false or {columns, rows, show}.")
+    out = {}
+    for k, lo, hi in (("columns", 1, 24), ("rows", 1, 12)):
+        if g.get(k) is not None:
+            if not isinstance(g[k], (int, float)) or not lo <= g[k] <= hi:
+                raise ToolError(f"grid.{k} is a whole number from {lo} to {hi}.")
+            out[k] = int(g[k])
+    return out
+
+
+def _type_and_grid(a, T, theme):
+    """type_system (canon | modular) and grid columns/rows: recompute the type sizes and the grid from them."""
+    system = a.get("type_system")
+    if system not in (None, "canon", "modular"):
+        raise ToolError("type_system is canon (Vignelli: body, 2× headings, few sizes) or modular (a ratio scale).")
+    cr = _grid_arg(a)
+    if not system and not cr:
+        return theme
+    ty = dict(theme.get("type") or {})
+    if system:
+        ty["system"] = system
+        ty.pop("sizes", None)
+    keep = {k: theme[k] for k in ("colors", "fonts", "radius", "icons", "name") if k in theme}
+    logo = theme.get("logo")
+    theme = T.complete({**keep, "type": ty, "grid": {k: v for k, v in (theme.get("grid") or {}).items() if k in ("columns", "rows")} | cr},
+                       name=theme.get("name") or "Theme")
+    if logo:
+        theme["logo"] = logo
     return theme
 
 
@@ -627,8 +663,17 @@ def t_get_presentation_skill(a):
     if part in ("skill", "all"):
         text += "\n\n===== Renderer: svgslid.es build_deck =====\n" + ADAPTER_NOTE + (
             " Flow: infer_theme (show the user) → reason with this skill → check_deck with the deck object → repair → "
-            "build_deck with deck and theme → report the validation it returns.")
+            "build_deck with deck and theme → report the validation it returns. list_layouts gives the layout library "
+            "(executive summary, key question, exhibit with key-results panel, options matrix, heatmap, table with bars, "
+            "segment matrix, small multiples, SCR, dilemma, feature trio, results focus, next steps, people) for slides passed directly.")
+        from deck import unslop as U
+        text += "\n\n===== Unslop =====\n" + U.prompt()
     return text, {"part": part, "files": [SKILL_PARTS[p] for p in parts]}
+
+
+def _unslop_lines(report):
+    from deck import unslop as U
+    return U.lines(report.get("unslop") or [])
 
 
 def _canonical(a):
@@ -667,6 +712,9 @@ def t_check_deck(a):
         lines.append("Won't fit as written (G11):\n- " + "\n- ".join(report["warnings"]))
     if dev:
         lines.append("Shown differently by this renderer:\n- " + "\n- ".join(f"{d['slide']}/{d['component']}: {d['deviation']}" for d in dev))
+    out["unslop"] = report.get("unslop", [])
+    if out["unslop"]:
+        lines.append("Reads as machine-made (unslop; fix in the deck object):\n- " + "\n- ".join(_unslop_lines(report)))
     lines.append("Headline-only test (read these in order; they must argue the answer alone):\n" +
                  "\n".join(f"{i + 1}. {h['headline']}" for i, h in enumerate(res["headlines"])))
     lines.append("Gates marked not_verified need your judgment (contract, pyramid logic, coverage, exhibit semantics).")
@@ -690,6 +738,8 @@ def t_build_deck(a):
         spec = {"slides": a.get("slides") or []}
     if not isinstance(spec["slides"], list) or not spec["slides"]:
         raise ToolError("Give slides, or deck (the presentation-reasoning deck object).")
+    if a.get("grid"):
+        spec["grid"] = a["grid"]
     theme = _theme_for(a, T)
     icon_set = (theme.get("icons") or {}).get("set") or "lucide"
     try:
@@ -709,7 +759,9 @@ def t_build_deck(a):
         lines.append("Fix before sharing (edit the copy and build again):\n- " + "\n- ".join(report["warnings"]))
     if report.get("notes"):
         lines.append("Could be tighter:\n- " + "\n- ".join(report["notes"]))
-    data = {"link": link, "retention_days": 7, "title_size": report["title_size"], "slides": report["slides"],
+    if report.get("unslop"):
+        lines.append("Reads as machine-made (unslop):\n- " + "\n- ".join(_unslop_lines(report)))
+    data = {"link": link, "unslop": report.get("unslop", []), "retention_days": 7, "title_size": report["title_size"], "slides": report["slides"],
             "warnings": report["warnings"], "notes": report.get("notes", []), "theme": {k: theme[k] for k in ("name", "colors", "fonts") if k in theme}}
     if doc is not None:
         v = K.gate_report(doc, res, report, dev, rendered=True)
@@ -723,10 +775,99 @@ def t_build_deck(a):
     return "\n".join(lines), data
 
 
+def t_list_layouts(a):
+    _deck()
+    from deck import library as LIB
+    fam, built_only = a.get("family"), bool(a.get("built_only"))
+    if fam not in (None, "core", "consulting", "pitch"):
+        raise ToolError("family is core, consulting or pitch.")
+    rows = [c for c in LIB.CORE + LIB.CATALOG
+            if (fam is None or c["family"] in (fam, "both")) and (not built_only or c["status"] == "built")]
+    built = [c for c in rows if c["status"] == "built"]
+    planned = [c for c in rows if c["status"] != "built"]
+    lines = [f"{len(built)} layouts build_deck can use (set layout, or give the fields and it's inferred):"]
+    lines += [f"- {c['id']} ({c['family']}): {c['use']}" + (f" Fields: {', '.join(f'{k} {v}' for k, v in c['fields'].items())}." if c.get("fields") else "")
+              for c in built]
+    if planned:
+        lines.append("Planned, not built yet (compose them from the built layouts for now):")
+        lines += [f"- {c['id']}: {c['use']}" for c in planned]
+    lines.append("Every library layout sits on the theme's grid; add \"grid\": true to a slide (or to build_deck) to see the guides, "
+                 "and \"tracker\" to label the section in the top-right margin.")
+    return "\n".join(lines), {"layouts": rows}
+
+
+def t_make_grid(a):
+    _deck()
+    from deck import grid as G
+    from deck import theme as T
+    show = a.get("show") or ["margins", "columns", "rows"]
+    bad = [x for x in show if x not in ("margins", "columns", "rows", "baseline", "units")]
+    if bad:
+        raise ToolError(f"show takes margins, columns, rows, baseline and units, not {', '.join(map(str, bad))}.")
+    cr = _grid_arg({"grid": {k: a.get(k) for k in ("columns", "rows")}})
+    if a.get("theme"):
+        th = _type_and_grid({"grid": cr, "type_system": a.get("type_system")}, T, _theme_for({"theme": a["theme"]}, T))
+        g = G.Grid.for_theme(th)
+        sizes = th["type"]["sizes"]
+    else:
+        body = a.get("body", 18)
+        if not isinstance(body, (int, float)) or not 8 <= body <= 48:
+            raise ToolError("body is the body text size in points, 8 to 48.")
+        w, h = a.get("width", 720), a.get("height", 405)
+        if not all(isinstance(v, (int, float)) and 100 <= v <= 3000 for v in (w, h)):
+            raise ToolError("width and height are the slide size in points, 100 to 3000 (Google Slides 16:9 is 720 × 405).")
+        g = G.Grid.make(w, h, body=body, columns=cr.get("columns", 12), rows=cr.get("rows", 4),
+                        gutter_lines=a.get("gutter_lines", 1), interval_lines=a.get("interval_lines", 1), margin_lines=a.get("margin_lines", 1.5))
+        sizes = G.canon_sizes(body)
+    svg = g.svg(tuple(show))
+    url = copy_link([], [svg], None, None, g.width)
+    table = G.type_table(g, sizes)
+    findings = g.check()
+    d = g.to_dict()
+    lines = [f"Grid: {g.name}. Type area {d['type_area'][2]:g} × {d['type_area'][3]:g} pt at {d['type_area'][0]:g}, {d['type_area'][1]:g}; "
+             f"columns {d['column_width']:g} pt with {g.gutter:g} pt gutters; fields {g.row_h:g} pt tall, {g.interval:g} pt apart.",
+             f"Paste it on a slide: open {url} in a desktop browser, click Copy for Slides, click the slide and press Cmd+V (Ctrl+V). "
+             "It arrives as one group of thin guides the size of the slide; move it to the top-left corner if it lands elsewhere, and lock or delete it like any shape.",
+             "Type on this grid (size / leading in pt): " + "; ".join(f"{k} {v['size']:g}/{v['leading']:g}" for k, v in table.items()),
+             "Splits evenly into " + ", ".join(f"{n} parts of {g.columns // n}" for n in g.nests() if 1 < n < g.columns) + f" columns, or {g.columns} single columns."]
+    if findings:
+        lines.append("Against Brockmann and Vignelli: " + " ".join(findings))
+    return "\n".join(lines), {"grid": d, "type": table, "findings": findings, "svg": svg, "copy_for_slides_link": url}
+
+
+def t_unslop(a):
+    _deck()
+    from deck import unslop as U
+    if a.get("slides") or a.get("deck") is not None:
+        F, I, T, FetchError = _deck()
+        from deck.build import build
+        if a.get("deck") is not None:
+            K, doc, res = _canonical(a)
+            if res["schema_errors"] or res["reference_errors"]:
+                raise ToolError("The deck object fails G12 Output; run check_deck first.")
+            spec, _, _ = K.adapt(doc)
+        else:
+            spec = {"slides": a["slides"]}
+        stub = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==")
+        _, report = build(spec, _theme_for(a, T), icon=None, image=lambda src: stub)
+        found = report.get("unslop", [])
+    elif a.get("text") or a.get("titles"):
+        as_list = lambda v: [v] if isinstance(v, str) else [x for x in (v or []) if isinstance(x, str)]  # noqa: E731
+        found = U.merge(U.check_text(as_list(a.get("text")), as_list(a.get("titles"))))
+    else:
+        cat = U.summary()
+        text = U.prompt() + f"\n\nSources ({len(cat['sources'])}): " + "; ".join(f"{x['title']} ({x['added']})" for x in cat["sources"])
+        return text, cat
+    if not found:
+        return "No tells found.", {"findings": []}
+    return "Reads as machine-made:\n- " + "\n- ".join(U.lines(found)), {"findings": found}
+
+
 TOOLS = {"search_icons": t_search_icons, "get_icon": t_get_icon, "list_icon_sets": t_list_icon_sets,
          "copy_for_slides_link": t_copy_for_slides_link, "make_slides_file": t_make_slides_file, "search_help": t_search_help,
          "infer_theme": t_infer_theme, "match_font": t_match_font, "build_deck": t_build_deck,
-         "check_deck": t_check_deck, "get_presentation_skill": t_get_presentation_skill}
+         "check_deck": t_check_deck, "get_presentation_skill": t_get_presentation_skill,
+         "list_layouts": t_list_layouts, "make_grid": t_make_grid, "unslop": t_unslop}
 
 
 # ---------------------------------------------------------------- JSON-RPC

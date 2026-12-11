@@ -1,0 +1,40 @@
+[
+  {
+    "id": "house-rules",
+    "title": "SVG to Slides house copy rules",
+    "kind": "house",
+    "added": "2026-12-10",
+    "url": null,
+    "provided_by": "Joe",
+    "findings": [
+      "No em dashes in copy.",
+      "Stance-led, terse prose. No PR tone, no rhetorical flourish."
+    ]
+  },
+  {
+    "id": "video-ai-slide-tells-1",
+    "title": "Video: why AI-generated slides look AI-made",
+    "kind": "video",
+    "added": "2026-12-11",
+    "url": null,
+    "provided_by": "Joe (pasted transcript)",
+    "method": "The creator took a sample of slides from many AI slide generators and a sample of human-made slides, and had an AI list how the two groups differ.",
+    "findings": [
+      "Something above the title (an all-caps kicker or a pill) on about half the AI slides; human slides sometimes, far less often.",
+      "Text that overlaps other text.",
+      "Formulaic titles on about 40% of AI slides: a topic, a colon and a punchline, or a dash followed by a twist ('but').",
+      "Takeaway boxes far more often than people use them, worded too dramatically. Good uses: lead into the next slide, or point out something in the exhibit that isn't obvious and isn't the title's point.",
+      "Boxes with one colored edge (left or top), often rounded.",
+      "Three of everything, especially three boxes.",
+      "Inflated significance: wording that insists the content matters ('pivotal moment', 'a testament to', 'plays a critical role'), and 'it's not this, it's that' phrasing.",
+      "Oversized numbers borrowed from infographics, used too often.",
+      "Subtitles and running commentary nobody needs: a pre-title, a title and a post-title saying the same thing. Every element costs attention.",
+      "Too many images for a corporate deck."
+    ],
+    "remedies": [
+      "Learn to spot the tells and fix them by hand on decks that matter.",
+      "Start from a template with a real master and layouts: generators read the layouts and do better.",
+      "Run a cleanup pass against a list of tells after generating."
+    ]
+  }
+]

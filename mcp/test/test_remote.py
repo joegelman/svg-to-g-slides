@@ -56,7 +56,8 @@ check(rpc("notifications/initialized", notify=True).status_code == 202, "notific
 check(rpc("ping").json()["result"] == {}, "ping")
 tools = {t["name"]: t for t in rpc("tools/list").json()["result"]["tools"]}
 check(set(tools) == {"search_icons", "get_icon", "list_icon_sets", "copy_for_slides_link", "make_slides_file", "search_help",
-                     "infer_theme", "match_font", "build_deck", "check_deck", "get_presentation_skill"}, f"tool list {sorted(tools)}")
+                     "infer_theme", "match_font", "build_deck", "check_deck", "get_presentation_skill",
+                     "list_layouts", "make_grid", "unslop"}, f"tool list {sorted(tools)}")
 check("files" not in tools["copy_for_slides_link"]["inputSchema"]["properties"], "local-only property stripped")
 check("$ref" not in json.dumps(tools), "refs resolved")
 check(rpc("nope").json()["error"]["code"] == -32601, "unknown method")
@@ -201,5 +202,41 @@ check(not bdk["isError"] and uploaded[-1] == "Request approval cycle time.pptx" 
 pp = Presentation(io.BytesIO(blobs["Request approval cycle time.pptx"]))
 check(any(sh.has_table for sh in pp.slides[4].shapes) and "Source: Request log" in "".join(sh.text_frame.text for sh in pp.slides[2].shapes if sh.has_text_frame),
       "table and sources on the slides")
+
+# --- layout library, grid and unslop
+ll = call("list_layouts", {})
+ids = [x["id"] for x in ll["structuredContent"]["layouts"]]
+check(not ll["isError"] and {"cover", "exec_summary", "heatmap", "scr", "people", "persona_pair"} <= set(ids) and "Planned" in ll["content"][0]["text"], "list_layouts")
+check(all(x["family"] in ("pitch", "both") for x in call("list_layouts", {"family": "pitch", "built_only": True})["structuredContent"]["layouts"]), "family filter")
+check(call("list_layouts", {"family": "x"})["isError"], "bad family")
+mg = call("make_grid", {"columns": 12, "rows": 4, "body": 18, "show": ["margins", "columns", "baseline"]})
+gd = mg["structuredContent"]
+check(not mg["isError"] and gd["grid"]["type_area"] == [36, 36, 648, 312] and gd["findings"] == [] and gd["type"]["body"]["leading"] == 24, f"make_grid {gd['grid']}")
+url = gd["copy_for_slides_link"]
+check(url.startswith("https://svgslid.es/copy?size=720#svg=") and gd["svg"].count("<rect") == 13, "grid paste link")
+back = zlib.decompress(base64.urlsafe_b64decode(url.split("#svg=")[1] + "==="), -15).decode()
+check(back == gd["svg"], "grid SVG travels in the link")
+check(any("32" in f for f in call("make_grid", {"rows": 8})["structuredContent"]["findings"]), "Brockmann field count")
+check(call("make_grid", {"show": ["nope"]})["isError"] and call("make_grid", {"columns": 40})["isError"], "make_grid input checks")
+mt = call("make_grid", {"theme": th["structuredContent"], "type_system": "canon", "columns": 6, "rows": 3})
+check(not mt["isError"] and mt["structuredContent"]["grid"]["columns"] == 6 and mt["structuredContent"]["type"]["title"]["size"] == 2 * mt["structuredContent"]["type"]["body"]["size"], "theme grid, canon type")
+us = call("unslop", {})
+check(not us["isError"] and len(us["structuredContent"]["tells"]) >= 12 and us["structuredContent"]["sources"], "unslop catalog")
+ut = call("unslop", {"titles": ["Churn: the silent killer"], "text": "It's not about price, it's about trust"})
+check({f["tell"] for f in ut["structuredContent"]["findings"]} >= {"formula_title", "contrast_formula"}, f"unslop text {ut['content'][0]['text']}")
+check(call("unslop", {"titles": "Churn fell to 4% after the pricing change"})["content"][0]["text"] == "No tells found.", "clean title")
+usl = call("unslop", {"slides": [{"title": "Cover"}] + [{"eyebrow": "Note", "title": f"Point {i}", "body": "Text."} for i in range(5)]})
+check("above_title" in {f["tell"] for f in usl["structuredContent"]["findings"]}, "unslop on slides")
+check("Unslop" in call("get_presentation_skill", {})["content"][0]["text"], "skill lists the tells")
+gb = call("build_deck", {"title": "Grid deck", "colors": {"accent1": "#0066FF"}, "type_system": "canon", "grid": {"columns": 6},
+                          "slides": [{"title": "Cover"}, {"title": "Findings", "tracker": "Summary",
+                                      "findings": [{"headline": "Usage plans grow fastest.", "points": ["Mid-market most"]},
+                                                   {"headline": "Churn sits in irregular accounts.", "points": ["One in five"]}]}]})
+gbd = gb["structuredContent"]
+check(not gb["isError"] and [x["layout"] for x in gbd["slides"]] == ["cover", "exec_summary"] and "unslop" in gbd, f"build_deck with grid {gb['content'][0]['text'][:300]}")
+gp = Presentation(io.BytesIO(blobs["Grid deck.pptx"]))
+gg = [sh for sh in gp.slides[1].shapes if sh.name.startswith("Grid · 6 ×")]
+check(len(gg) == 1 and any(sh.name == "Tracker" for sh in gp.slides[1].shapes), "grid group and tracker on the slide")
+check(call("build_deck", {"slides": [{"title": "x"}], "type_system": "golden"})["isError"], "bad type_system")
 
 print(f"remote MCP: {ok} checks passed")

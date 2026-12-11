@@ -1,0 +1,121 @@
+[
+  {
+    "id": "above_title",
+    "name": "Label above the title",
+    "category": "structure",
+    "tell": "An all-caps kicker or a pill sits above the title on slide after slide.",
+    "fix": "Drop it. If people need to know where they are in a long deck, use one plain-text tracker per section, never a pill.",
+    "detect": [
+      {"kind": "field_share", "fields": ["eyebrow"], "max_share": 0.25},
+      {"kind": "geometry", "check": "pill_label"}
+    ],
+    "sources": ["video-ai-slide-tells-1"]
+  },
+  {
+    "id": "overlapping_text",
+    "name": "Overlapping or spilling text",
+    "category": "visual",
+    "tell": "Text runs into other text, past its box or off the slide.",
+    "fix": "Cut the copy or split the slide. Don't shrink type below the theme's small size to make it fit.",
+    "detect": [{"kind": "geometry", "check": "text_overlap"}, {"kind": "geometry", "check": "off_slide"}],
+    "severity": "warn",
+    "sources": ["video-ai-slide-tells-1"]
+  },
+  {
+    "id": "formula_title",
+    "name": "Formula titles",
+    "category": "text",
+    "tell": "Titles built as 'Topic: punchline' or as a clause, a dash and a twist.",
+    "fix": "Write the claim as one plain sentence.",
+    "detect": [{"kind": "pattern", "where": "titles", "patterns": {
+      "colon punchline": "^[^:]{2,48}:\\s+\\S",
+      "dash twist": "\\s[\\u2014\\u2013-]\\s|\\u2014"
+    }}],
+    "sources": ["video-ai-slide-tells-1"]
+  },
+  {
+    "id": "contrast_formula",
+    "name": "'Not this, it's that'",
+    "category": "tone",
+    "tell": "A setup knocked down by a reveal: 'it's not about X', 'X aren't A, they're B', 'but not where you think'.",
+    "fix": "State what is true. Mention the wrong belief only if the audience holds it.",
+    "detect": [{"kind": "pattern", "where": "all", "patterns": {
+      "not about": "\\b(it'?s|is|was|this is) not about\\b",
+      "isn't X, it's Y": "\\b(isn'?t|aren'?t|wasn'?t|not)\\b[^.;:!?]{1,40},\\s*(it'?s|they'?re|it is|they are|but)\\b",
+      "not where you think": "\\bnot (where|what|who|why|how) you('d)? (think|expect)\\b"
+    }}],
+    "sources": ["video-ai-slide-tells-1"]
+  },
+  {
+    "id": "takeaway_overuse",
+    "name": "Takeaway boxes everywhere",
+    "category": "structure",
+    "tell": "A takeaway or key-results box on most slides, repeating the title.",
+    "fix": "Keep a box only to point at something in the exhibit that isn't obvious, or to lead into the next slide. The title carries the point.",
+    "detect": [{"kind": "field_share", "fields": ["takeaway", "aside", "sidebar", "takeaways"], "max_share": 0.25}],
+    "sources": ["video-ai-slide-tells-1"]
+  },
+  {
+    "id": "accent_edge",
+    "name": "Box with one colored edge",
+    "category": "visual",
+    "tell": "A (usually rounded) box with a colored bar on its left or top edge.",
+    "fix": "Use a rule above the block, hung from the grid, or no decoration at all.",
+    "detect": [{"kind": "geometry", "check": "accent_edge"}],
+    "sources": ["video-ai-slide-tells-1"]
+  },
+  {
+    "id": "forced_threes",
+    "name": "Three of everything",
+    "category": "structure",
+    "tell": "Most slides with parallel items have exactly three.",
+    "fix": "Use as many items as the content has. Merge or split to two, four or five when that is what it is.",
+    "detect": [{"kind": "count_share", "count": 3, "min_slides": 3, "max_share": 0.5}],
+    "sources": ["video-ai-slide-tells-1"]
+  },
+  {
+    "id": "inflated_significance",
+    "name": "Inflated significance",
+    "category": "tone",
+    "tell": "Wording that insists the content matters instead of showing why.",
+    "fix": "Say what happened and give the number. Let the audience judge how much it matters.",
+    "detect": [{"kind": "phrases", "where": "all", "phrases": ["pivotal moment", "a testament to", "plays a critical role", "plays a pivotal role"]}],
+    "sources": ["video-ai-slide-tells-1"]
+  },
+  {
+    "id": "big_numbers",
+    "name": "Oversized numbers",
+    "category": "visual",
+    "tell": "Giant numbers with a small label, slide after slide.",
+    "fix": "Use a big number once or twice, where one figure is the point. Otherwise put the number in the title or the chart.",
+    "detect": [{"kind": "layout_share", "layouts": ["stats", "dilemma", "results_focus"], "max_share": 0.25}],
+    "sources": ["video-ai-slide-tells-1"]
+  },
+  {
+    "id": "extra_subtitles",
+    "name": "Pre-title, title, post-title",
+    "category": "density",
+    "tell": "A kicker, a title and a subtitle on one slide, or a lead that says the title again.",
+    "fix": "Keep the title. Add a lead only when it says something the title doesn't.",
+    "detect": [{"kind": "fields_all", "fields": ["eyebrow", "title", "lead"]}, {"kind": "restatement", "fields": ["lead", "subtitle"], "min_overlap": 0.6}],
+    "sources": ["video-ai-slide-tells-1"]
+  },
+  {
+    "id": "image_heavy",
+    "name": "Image-heavy deck",
+    "category": "visual",
+    "tell": "Photos on most slides of a working deck.",
+    "fix": "Keep pictures that carry information: the product, the people, the place. Drop decoration.",
+    "detect": [{"kind": "field_share", "fields": ["image"], "max_share": 0.5}],
+    "sources": ["video-ai-slide-tells-1"]
+  },
+  {
+    "id": "em_dash",
+    "name": "Em dashes",
+    "category": "text",
+    "tell": "Em dashes in slide copy.",
+    "fix": "Use two sentences, a comma or a colon.",
+    "detect": [{"kind": "pattern", "where": "all", "patterns": {"em dash": "\\u2014"}}],
+    "sources": ["house-rules"]
+  }
+]

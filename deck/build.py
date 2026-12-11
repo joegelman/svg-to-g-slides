@@ -9,6 +9,11 @@ stats → stats, steps → process, quote → quote, columns → two_column / co
 image + body → text_image, the first slide → cover, a last slide with cta → closing.
 """
 from . import layouts as L
+from . import library as LIB
+from . import unslop as U
+
+L.LAYOUTS.update(LIB.LAYOUTS)
+L.LAYOUT_NAMES += [k for k in LIB.LAYOUTS if k not in L.LAYOUT_NAMES]
 from .fit import fit, paragraphs
 from .pptx_out import Deck
 
@@ -55,6 +60,7 @@ def build(spec, theme, icon=None, image=None):
     deck.emphasis = ctx.emphasis()
     pptx_layouts = deck.build_master(tsize, geometry)
     report = {"title_size": tsize, "slides": [], "warnings": [], "notes": []}
+    tells = []
     prev = None
     heavy = 0
     for i, (s, kind) in enumerate(zip(slides, kinds)):
@@ -66,19 +72,29 @@ def build(spec, theme, icon=None, image=None):
             elif kind == "cards":
                 variant = {"columns": "rows", "rows": "columns", "grid": "rows"}.get(prev[1])
         foot, foot_h, foot_warn = L.footer(ctx, s, i + 1) if kind not in ("cover", "section", "closing") else ([], 0, [])
-        ctx.bottom = g["height"] - g["margin"] - foot_h
+        ctx.bottom = ctx.area_bottom - foot_h
         try:
             out = L.LAYOUTS[kind](ctx, s, i + 1, variant)
         except Exception as e:  # noqa: BLE001 - one bad slide shouldn't sink the deck
             out = L.Out(ctx, i + 1)
             out.warn.append(f"slide {i + 1}: couldn't lay out as {kind} ({e}); left blank.")
-        ctx.bottom = g["height"] - g["margin"]
+        ctx.bottom = ctx.area_bottom
         out.el.extend(foot)
         out.warn.extend(foot_warn)
+        if s.get("tracker") and kind not in ("cover", "section", "closing"):
+            out.el.extend(LIB.tracker(ctx, s["tracker"], out.el))
+        # The grid, as an element: deck-wide (spec "grid") or per slide ("grid" on the slide wins).
+        gs = s.get("grid", spec.get("grid"))
+        if gs:
+            show = gs.get("show") if isinstance(gs, dict) else None
+            out.el.append(ctx.grid.element(tuple(show or ("margins", "columns", "rows"))))
         has_title = any(e.get("placeholder") == "title" for e in out.el)
         lay = L.PPTX_LAYOUT.get(kind) or ("Title Only" if has_title else "Blank")
         if lay == "Cover" and not has_title:
             lay = "Blank"
+        found = U.check_elements(i + 1, [e for e in out.el if e.get("kind") != "grid"], W, H)
+        tells += found
+        out.warn += [f["detail"] + " Cut copy or split the slide." for f in found if f["severity"] == "warn"]
         slide = deck.new_slide(pptx_layouts[lay], background=out.info.get("background"))
         deck.render(slide, out.el, notes=s.get("notes"))
         v = out.info.get("variant")
@@ -89,4 +105,6 @@ def build(spec, theme, icon=None, image=None):
         report["warnings"] += out.warn
         report["notes"] += out.notes
         prev = (kind, v)
+    tells += U.check_spec(slides, kinds)
+    report["unslop"] = U.merge(tells)
     return deck.save(), report

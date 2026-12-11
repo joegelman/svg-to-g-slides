@@ -273,6 +273,8 @@ class Deck:
                 self._image(slide, el)
             elif k == "table":
                 self._table(slide, el)
+            elif k == "grid":
+                self._grid(slide, el)
         # unused placeholders would show "Click to add text" in Slides
         for sp in list(slide.placeholders):
             if not any(sp._element is u for u in used):
@@ -498,6 +500,29 @@ class Deck:
                     self.color_xml(_sub(tcPr, "a:solidFill"), "background2")
                 else:
                     _sub(tcPr, "a:noFill")
+
+    def _grid(self, slide, el):
+        """Guides as one named group of thin outlines and lines: select it, hide it or delete it in Slides
+        like any other object. Not a picture, so it stays crisp and can be recolored."""
+        P_, A_ = P, A
+        grp = etree.fromstring(
+            f'<p:grpSp xmlns:p="{P_}" xmlns:a="{A_}"><p:nvGrpSpPr><p:cNvPr id="0" name="{el.get("name", "Grid")}"/>'
+            f'<p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/>'
+            f'<a:ext cx="{emu(self.W)}" cy="{emu(self.H)}"/><a:chOff x="0" y="0"/><a:chExt cx="{emu(self.W)}" cy="{emu(self.H)}"/>'
+            f'</a:xfrm></p:grpSpPr></p:grpSp>')
+        for i, (x, y, w, h, sw, c) in enumerate(el.get("rects", [])):
+            sp = self._sp_xml({"x": x, "y": y, "w": w, "h": h, "fill": None, "line": c, "line_w": sw},
+                              '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>', f"Guide {i + 1}")
+            grp.append(sp)
+        for i, (x1, y1, x2, y2, sw, c) in enumerate(el.get("lines", [])):
+            cxn = etree.fromstring(
+                f'<p:cxnSp xmlns:p="{P_}" xmlns:a="{A_}"><p:nvCxnSpPr><p:cNvPr id="0" name="Baseline {i + 1}"/><p:cNvCxnSpPr/><p:nvPr/></p:nvCxnSpPr>'
+                f'<p:spPr><a:xfrm><a:off x="{emu(min(x1, x2))}" y="{emu(min(y1, y2))}"/><a:ext cx="{emu(abs(x2 - x1))}" cy="{emu(abs(y2 - y1))}"/></a:xfrm>'
+                f'<a:prstGeom prst="line"><a:avLst/></a:prstGeom></p:spPr></p:cxnSp>')
+            ln = _sub(cxn.find(qn("p:spPr")), "a:ln", w=emu(sw))
+            self.color_xml(_sub(ln, "a:solidFill"), c)
+            grp.append(cxn)
+        slide.shapes._spTree.append(grp)
 
     def _renumber(self, slide):
         for i, el in enumerate(slide.shapes._spTree.iter(qn("p:cNvPr")), start=2):

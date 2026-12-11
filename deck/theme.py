@@ -156,7 +156,14 @@ def complete(partial=None, name=None):
     ty = t.setdefault("type", {})
     ty.setdefault("ratio", 1.25)
     ty.setdefault("min", 11)
-    ty["sizes"] = {**type_scale(ty["ratio"], 18, ty["min"]), **(ty.get("sizes") or {})}
+    ty.setdefault("system", "modular")
+    if ty["system"] == "canon":
+        # Vignelli: few sizes, headings twice the body, subheads at body size in bold.
+        from .grid import canon_sizes
+        base = canon_sizes(ty.get("body", 18), minimum=ty["min"])
+    else:
+        base = type_scale(ty["ratio"], ty.get("body", 18), ty["min"])
+    ty["sizes"] = {**base, **(ty.get("sizes") or {})}
     ty.setdefault("line_height", {})
     ty["line_height"].setdefault("heading", 1.1)
     ty["line_height"].setdefault("body", 1.35)
@@ -165,7 +172,18 @@ def complete(partial=None, name=None):
     ty["tracking"].setdefault("body", 0.0)
     ty.setdefault("heading_case", "none")
 
-    t.setdefault("grid", {"width": SLIDE_W, "height": SLIDE_H, "margin": 36, "columns": 12, "gutter": 16, "baseline": 4})
+    # Grid (deck/grid.py): one line of body text sets the gutters and field intervals; margins are
+    # 1.5 lines; every leading and field height sits on the baseline unit.
+    if "grid" not in t or "line" not in t["grid"]:
+        from .grid import Grid
+        g0 = t.get("grid") or {}
+        G = Grid.make(g0.get("width", SLIDE_W), g0.get("height", SLIDE_H), body=ty["sizes"]["body"],
+                      columns=g0.get("columns", 12), rows=g0.get("rows", 4),
+                      gutter_lines=g0.get("gutter_lines", 1.0), interval_lines=g0.get("interval_lines", 1.0),
+                      margin_lines=g0.get("margin_lines", 1.5), body_ratio=min(1.5, max(1.15, ty["line_height"]["body"])))
+        t["grid"] = {**g0, "width": G.width, "height": G.height, "margin": G.margin["left"], "margins": G.margin,
+                     "columns": G.columns, "rows": G.rows, "gutter": G.gutter, "interval": G.interval,
+                     "baseline": G.unit, "line": G.line, "row_height": G.row_h}
     t.setdefault("radius", 8)
     t.setdefault("icons", {"set": "lucide", "style": "outline"})
     t.setdefault("logo", None)
