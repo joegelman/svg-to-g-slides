@@ -54,7 +54,8 @@ check(rpc("initialize", {"protocolVersion": "1999-01-01"}).json()["result"]["pro
 check(rpc("notifications/initialized", notify=True).status_code == 202, "notification -> 202")
 check(rpc("ping").json()["result"] == {}, "ping")
 tools = {t["name"]: t for t in rpc("tools/list").json()["result"]["tools"]}
-check(set(tools) == {"search_icons", "get_icon", "list_icon_sets", "copy_for_slides_link", "make_slides_file", "search_help"}, f"tool list {sorted(tools)}")
+check(set(tools) == {"search_icons", "get_icon", "list_icon_sets", "copy_for_slides_link", "make_slides_file", "search_help",
+                     "infer_theme", "match_font"}, f"tool list {sorted(tools)}")
 check("files" not in tools["copy_for_slides_link"]["inputSchema"]["properties"], "local-only property stripped")
 check("$ref" not in json.dumps(tools), "refs resolved")
 check(rpc("nope").json()["error"]["code"] == -32601, "unknown method")
@@ -126,5 +127,18 @@ check(not f["isError"] and f["structuredContent"]["slides"] == 3 and uploaded[-1
 # --- help
 h = call("search_help", {"query": "combine shapes"})
 check(h["structuredContent"]["results"] and "svgslid.es" in h["structuredContent"]["results"][0]["url"], "help search")
+
+# --- themes
+th = call("infer_theme", {"colors": {"accent1": "oklch(0.62 0.2 25)"}, "heading_font": "Proxima Nova", "name": "Hints only"})
+d = th["structuredContent"]
+check(not th["isError"] and d["fonts"]["heading"]["family"] == "Montserrat" and d["fonts"]["body"]["family"] == "Montserrat"
+      and d["colors"]["accent1"].startswith("#") and len(d["colors"]) == 11, f"infer_theme from hints {th['content'][0]['text'][:200]}")
+check("Show the user this theme" in th["content"][0]["text"], "infer_theme asks for review")
+check(call("infer_theme", {})["isError"], "infer_theme needs a url or hints")
+check(call("infer_theme", {"colors": {"primary": "#f00"}})["isError"], "unknown color role")
+blocked = call("infer_theme", {"url": "http://127.0.0.1:8080/"})
+check(blocked["isError"] and "public address" in blocked["content"][0]["text"], f"infer_theme won't read private addresses {blocked}")
+mf = call("match_font", {"font": "'Helvetica Neue', Arial, sans-serif", "weight": 700})
+check(mf["structuredContent"]["family"] in ("Arimo", "Arial"), f"match_font {mf}")
 
 print(f"remote MCP: {ok} checks passed")
