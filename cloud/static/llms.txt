@@ -57,6 +57,11 @@ Free icon library at svgslid.es/icons: more than 500,000 open-license icons from
 - Search API (JSON, read-only): https://svgslid.es/api/icons/search?q=<words>&style=outline|solid|duotone|color&kind=icon|brand|emoji|flag&license=no-credit|credit&set=<prefix>&page=0
 - Icon API (JSON: SVG body, license, credit line): https://svgslid.es/api/icons/icon/<set>/<name>
 
+## MCP server
+SVG to Slides runs an MCP server for AI agents. Remote, no sign-in (Streamable HTTP): https://svgslid.es/mcp. Tools: search_icons, get_icon, list_icon_sets, copy_for_slides_link (a svgslid.es link that copies icons or SVGs into Google Slides as editable shapes with one click), make_slides_file (a PowerPoint file in Google Drive, one slide per SVG, kept 7 days) and search_help. A local server (npx -y svgslides-mcp) adds copy_for_slides, which puts the shapes on the user's clipboard for Cmd+V in Google Slides, and reads SVG files from disk.
+- [MCP server: setup and tools](https://svgslid.es/mcp.md)
+- Discovery: https://svgslid.es/.well-known/ard.json and https://svgslid.es/.well-known/mcp/server-card.json
+
 ## Product documentation
 - [SVG to Slides Documentation](https://svgslid.es/docs.md): Library home: every topic by book.
 - [What SVG to Slides does](https://svgslid.es/docs/overview.md): SVG to Slides converts SVG files into native, editable Google Slides shapes. Overview of the Chrome extension, the Web Uploader and the Workspace Add-on.

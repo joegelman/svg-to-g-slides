@@ -1,0 +1,48 @@
+{
+  "name": "svgslides-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for svgslid.es: search about 550,000 open-license icons and put icons or any SVG into Google Slides as native, editable shapes.",
+  "type": "module",
+  "bin": {
+    "svgslides-mcp": "bin/svgslides-mcp.js"
+  },
+  "main": "src/server.js",
+  "files": [
+    "bin/",
+    "src/",
+    "vendor/",
+    "tools.json",
+    "README.md",
+    "LICENSE.md"
+  ],
+  "scripts": {
+    "sync": "node scripts/sync.js",
+    "prepack": "node scripts/sync.js",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "google-slides",
+    "svg",
+    "icons",
+    "vector"
+  ],
+  "homepage": "https://svgslid.es/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joegelman/svg-to-g-slides.git",
+    "directory": "mcp"
+  },
+  "author": "svgslid.es <shares@svgslid.es>",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "mcpName": "es.svgslid/svg-to-slides",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "linkedom": "^0.18.15",
+    "saxes": "^6.0.0"
+  }
+}

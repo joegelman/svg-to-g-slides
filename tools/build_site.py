@@ -1098,6 +1098,7 @@ def main():
               f"# Documentation: {C.SITE}/docs",
               f"# Plain-text index for agents: {C.SITE}/llms.txt (every page also answers at <url>.md)",
               f"# Full text of every guide, doc and post: {C.SITE}/llms-full.txt",
+              f"# MCP server for agents: {C.SITE}/mcp (discovery: {C.SITE}/.well-known/ard.json)",
               "User-agent: *", "Content-Signal: search=yes, ai-input=yes", "Allow: /",
               "Disallow: /cleanup", "Disallow: /insert-svg-clip", "Disallow: /insert-svg-clip-at", "Disallow: /static/_lobby/", "Disallow: /static/_icons/", ""]
     for b in bots:
@@ -1118,6 +1119,14 @@ def main():
         f"- Icon page: {C.SITE}/icons/<set>/<name> (Markdown: .md), e.g. {C.SITE}/icons/lucide/house.md; SVG file: {C.SITE}/icons/<set>/<name>.svg?color=RRGGBB",
         f"- Search API (JSON, read-only): {C.SITE}/api/icons/search?q=<words>&style=outline|solid|duotone|color&kind=icon|brand|emoji|flag&license=no-credit|credit&set=<prefix>&page=0",
         f"- Icon API (JSON: SVG body, license, credit line): {C.SITE}/api/icons/icon/<set>/<name>", ""]
+    MCP_LLMS = [
+        "## MCP server",
+        f"SVG to Slides runs an MCP server for AI agents. Remote, no sign-in (Streamable HTTP): {C.SITE}/mcp. "
+        "Tools: search_icons, get_icon, list_icon_sets, copy_for_slides_link (a svgslid.es link that copies icons or SVGs into Google Slides as editable shapes with one click), "
+        "make_slides_file (a PowerPoint file in Google Drive, one slide per SVG, kept 7 days) and search_help. "
+        "A local server (npx -y svgslides-mcp) adds copy_for_slides, which puts the shapes on the user's clipboard for Cmd+V in Google Slides, and reads SVG files from disk.",
+        f"- [MCP server: setup and tools]({C.SITE}/mcp.md)",
+        f"- Discovery: {C.SITE}/.well-known/ard.json and {C.SITE}/.well-known/mcp/server-card.json", ""]
     llms = [
         "# SVG to Slides", "",
         "> Free Chrome extension (plus web uploader and Google Slides add-on) that inserts SVG files into Google Slides as native, editable shapes. " + C.FREE_LINE, "",
@@ -1146,7 +1155,7 @@ def main():
     llms += [f"- [Web uploader]({C.SITE}/convert.md): upload SVGs, get a Slides-ready Drive file",
              f"- [Google Slides add-on]({C.SITE}/google-slides-addon.md): insert SVGs from a dialog inside Slides",
              f"- [Figma plugin]({C.SITE}/figma-plugin.md): copy Figma layers into Google Slides as native shapes (Figma Community: {C.FIGMA})", ""]
-    llms += ICONS_LLMS + ["## Product documentation"]
+    llms += ICONS_LLMS + MCP_LLMS + ["## Product documentation"]
     llms += [f"- [{t}]({C.SITE}{u}.md): {d}" for u, t, d, _m in docs_listing]
     llms += ["", "## Common questions",
              "Short answers, each linked to the page that explains it."]

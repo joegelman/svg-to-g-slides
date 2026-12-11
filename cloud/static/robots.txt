@@ -2,6 +2,7 @@
 # Documentation: https://svgslid.es/docs
 # Plain-text index for agents: https://svgslid.es/llms.txt (every page also answers at <url>.md)
 # Full text of every guide, doc and post: https://svgslid.es/llms-full.txt
+# MCP server for agents: https://svgslid.es/mcp (discovery: https://svgslid.es/.well-known/ard.json)
 User-agent: *
 Content-Signal: search=yes, ai-input=yes
 Allow: /

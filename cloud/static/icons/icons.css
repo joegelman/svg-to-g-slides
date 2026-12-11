@@ -109,3 +109,20 @@ body:has(.bulk:not([hidden])) .sfoot{padding-bottom:110px}
 body:has(.bulk:not([hidden])) .toast{bottom:96px}
 .toast .tpitch{display:block;margin-top:4px;color:rgba(255,255,255,.85)}
 .toast a{color:#9ecbff}
+/* /copy: the page behind the MCP server's Copy for Slides links (copy.js) */
+.cpwrap h1{margin:8px 0 10px}
+.cp{margin:26px 0 30px}
+.cp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:12px;margin-bottom:22px}
+.cp-it{margin:0;border:1.5px solid var(--rule);border-radius:12px;padding:12px;text-align:center;font-size:12px;color:var(--mute);word-break:break-word}
+.cp-it.bad{border-color:#f2b8b5;color:#b3261e}
+.cp-pv{height:72px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;font:700 28px var(--display)}
+.cp-pv img{max-width:100%;max-height:72px}
+.cp-it a{color:inherit}
+.cp-bar{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.cp-bar .go{width:auto;padding:0 26px}
+.cp-msg{min-height:1.6em;margin-top:12px}
+.cp-msg kbd,.cpwrap .lede kbd{font:600 14px var(--body);background:#f1f2f4;border-radius:4px;padding:1px 6px}
+.cp-credit{margin-top:18px;border-top:1.5px solid var(--rule);padding-top:14px;font-size:14px}
+.cp-credit pre{white-space:pre-wrap;background:#f6f7f8;border-radius:8px;padding:10px;font-size:13px}
+.cp-credit button{border:1.5px solid var(--rule);background:#fff;border-radius:16px;height:32px;padding:0 14px;cursor:pointer;font:13px var(--body)}
+.cpwrap .how{font-size:14px;color:var(--mute);max-width:46em}

@@ -22,6 +22,8 @@ COPY cloud/main.py       ./main.py
 COPY cloud/drive.py      ./drive.py
 COPY cloud/slides_clip.py ./slides_clip.py
 COPY cloud/icons.py      ./icons.py
+COPY cloud/mcp_server.py ./mcp_server.py
+COPY mcp/tools.json      ./mcp_tools.json
 COPY --from=iconsdb /b/icons.db ./data/icons.db
 COPY cloud/static/       ./static/
 COPY cloud/private/      ./private/
