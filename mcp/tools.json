@@ -2,7 +2,7 @@
   "server": {
     "name": "svg-to-slides",
     "title": "SVG to Slides",
-    "instructions_remote": "Decks (this server): for a presentation, first call get_presentation_skill and follow it: it turns material into an argument (contract, SCQA, a pyramid of claims grounded in evidence, slides whose headlines argue the answer) and a deck object. Take the theme from the user's site with infer_theme and show it to them. Run check_deck on the deck object and repair what fails, then build_deck with deck and theme. Report the validation it returns, including gates marked not_verified and anything the renderer showed differently. Don't claim a gate passed that wasn't checked.",
+    "instructions_remote": "Decks (this server): for a presentation, first call get_presentation_skill and follow it: it turns material into an argument (contract, SCQA, a pyramid of claims grounded in evidence, slides whose headlines argue the answer) and a deck object. Take the theme from the user's site with infer_theme and show it to them. Run check_deck on the deck object and repair what fails, then build_deck with deck and theme. Report the validation it returns, including gates marked not_verified and anything the renderer showed differently. Don't claim a gate passed that wasn't checked. Layouts: list_layouts lists the general layouts and the library (executive summary, key question, heatmap, segment matrix and more); every layout sits on the theme's grid. make_grid works out a Brockmann/Vignelli grid and type sizes and pastes the grid onto a slide; build_deck takes grid: true to add it to every slide. unslop checks slides or copy for what makes a deck read as machine-made; build_deck and check_deck report the same tells, and get_presentation_skill lists them so you avoid them while writing.",
     "instructions": "SVG to Slides (svgslid.es) puts vector graphics into Google Slides as native, editable shapes. Google Slides cannot import SVG files and its API cannot draw custom shapes, so shapes reach a deck through the clipboard: the user clicks a slide and presses Cmd+V (Ctrl+V on Windows). Find icons with search_icons (about 550,000 open-license icons, logos, emoji and flags). To deliver icons or SVGs: copy_for_slides puts them on this computer's clipboard (local server only); copy_for_slides_link gives a svgslid.es link that copies them with one click in any desktop browser; make_slides_file makes a PowerPoint file in Google Drive with one slide per SVG. Icons marked credit_required are CC BY: give the user the credit line. Logos belong to their owners."
   },
   "ui": {
@@ -177,7 +177,7 @@
             "items": {
               "type": "object",
               "properties": {
-                "layout": { "type": "string", "enum": ["cover", "section", "statement", "bullets", "two_column", "text_image", "stats", "cards", "process", "comparison", "quote", "agenda", "chart", "closing"], "description": "Optional; inferred from the fields when left out." },
+                "layout": { "type": "string", "enum": ["cover", "section", "statement", "bullets", "two_column", "text_image", "stats", "cards", "process", "comparison", "quote", "agenda", "chart", "table", "closing", "exec_summary", "key_question", "exhibit_sidebar", "options_matrix", "heatmap", "table_bars", "segment_matrix", "sparkline_rows", "scr", "dilemma", "feature_trio", "results_focus", "next_steps", "people"], "description": "Optional; inferred from the fields when left out. The library layouts (exec_summary through people) take the fields list_layouts gives." },
                 "eyebrow": { "type": "string", "description": "Short label above the title." },
                 "title": { "type": "string" },
                 "subtitle": { "type": "string", "description": "Cover and closing slides." },
@@ -202,7 +202,9 @@
                 "number": { "type": ["integer", "string"], "description": "Section number." },
                 "cta": { "type": "string", "description": "Closing slides: the call to action or contact." },
                 "meta": { "type": "string", "description": "Cover: date, presenter or URL." },
-                "notes": { "type": "string", "description": "Speaker notes." }
+                "notes": { "type": "string", "description": "Speaker notes." },
+                "tracker": { "type": "string", "description": "Section label in plain text in the top-right margin, so the slide shows where it sits in a long deck." },
+                "grid": { "description": "Show the grid on this slide as a group of guides: true, false, or {show: [margins, columns, rows, baseline, units]}. Overrides the deck-level grid." }
               }
             }
           },
@@ -211,11 +213,70 @@
           "url": { "type": "string", "description": "No theme: infer one from this website." },
           "colors": { "type": "object", "additionalProperties": {"type": "string"}, "description": "No theme: colors by role, as infer_theme takes them." },
           "heading_font": { "type": "string" },
-          "body_font": { "type": "string" }
+          "body_font": { "type": "string" },
+          "type_system": { "type": "string", "enum": ["canon", "modular"], "description": "canon: Vignelli's restraint (body, headings at twice the body, subheads at body size in bold, few sizes). modular: a ratio scale. Default: the theme's." },
+          "grid": { "description": "Layouts always sit on the theme's grid. true adds the grid to every slide as a group of guides; {columns, rows, show} changes the grid (columns 1-24, rows 1-12) and shows it." }
         },
         "required": []
       },
       "annotations": { "readOnlyHint": false, "openWorldHint": true }
+    },
+    {
+      "name": "list_layouts",
+      "title": "List slide layouts",
+      "surfaces": ["remote"],
+      "description": "The layouts build_deck can use, with when to use each and the fields it reads: the general ones (cover, cards, chart, table...) and a library of structures from consulting and pitch decks (executive summary, key question, exhibit with key-results panel, options matrix, heatmap, table with bars, segment matrix, small multiples, situation-complication-resolution, dilemma, feature trio, results focus, next steps, people), plus planned ones. Every layout is placed on the theme's grid.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "family": { "type": "string", "enum": ["core", "consulting", "pitch"], "description": "Only this family." },
+          "built_only": { "type": "boolean", "description": "Leave out planned layouts." }
+        },
+        "required": []
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": false }
+    },
+    {
+      "name": "make_grid",
+      "title": "Make a layout grid",
+      "surfaces": ["remote"],
+      "description": "A modular grid for a slide, worked out the way Brockmann's Grid Systems and the Vignelli Canon do it: the body text's leading sets the baseline, gutters and field intervals are whole lines, fields are whole lines tall, margins follow from the type area. Returns the grid's measurements, type sizes with their leading on the baseline, findings against the books' rules, an SVG of the guides and a Copy for Slides link that pastes the grid onto a slide as an editable group. Give a theme (from infer_theme) to use its fonts and sizes, or body size and slide size.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "columns": { "type": "integer", "minimum": 1, "maximum": 24, "description": "Columns (default 12)." },
+          "rows": { "type": "integer", "minimum": 1, "maximum": 12, "description": "Rows of fields (default 4)." },
+          "body": { "type": "number", "minimum": 8, "maximum": 48, "description": "Body text size in pt (default 18). Ignored with a theme." },
+          "width": { "type": "number", "description": "Slide width in pt (default 720, Google Slides 16:9)." },
+          "height": { "type": "number", "description": "Slide height in pt (default 405)." },
+          "gutter_lines": { "type": "number", "description": "Gutter in lines of body text (default 1)." },
+          "interval_lines": { "type": "number", "description": "Space between rows of fields in lines (default 1)." },
+          "margin_lines": { "type": "number", "description": "Side margins in lines (default 1.5)." },
+          "show": { "type": "array", "items": { "type": "string", "enum": ["margins", "columns", "rows", "baseline", "units"] }, "description": "Which guides to draw (default margins, columns, rows)." },
+          "theme": { "type": "object", "description": "A theme from infer_theme." },
+          "type_system": { "type": "string", "enum": ["canon", "modular"], "description": "With a theme: recompute its sizes as the canon or a modular scale." }
+        },
+        "required": []
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": false }
+    },
+    {
+      "name": "unslop",
+      "title": "Find what makes slides read as machine-made",
+      "surfaces": ["remote"],
+      "description": "Checks slides or copy against a growing catalog of tells that make a deck read as AI-generated: labels or pills above titles, overlapping text, 'Topic: punchline' and dash-twist titles, 'it's not X, it's Y', takeaway boxes on most slides, boxes with one colored edge, three of everything, inflated significance, oversized numbers, a pre-title, title and post-title, image-heavy decks and em dashes. Each finding names the slides and a fix. With no input, returns the catalog and its sources. build_deck and check_deck run the same checks.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slides": { "type": "array", "description": "Slides as build_deck takes them (laid out with the theme, then checked)." },
+          "deck": { "type": "object", "description": "A presentation-reasoning deck object instead of slides." },
+          "titles": { "description": "Titles to check: a string or a list." },
+          "text": { "description": "Other copy to check: a string or a list." },
+          "theme": { "type": "object", "description": "A theme from infer_theme for the layout check." }
+        },
+        "required": []
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": false }
     },
     {
       "name": "search_help",
