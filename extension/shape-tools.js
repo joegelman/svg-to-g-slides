@@ -1826,25 +1826,35 @@ console.log('[svg2slides] shape-tools.js loaded');
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     return e;
   }
-  // The drawn lines of an object's text, in page units: one per baseline
-  // within each paragraph.
+  // The drawn lines of an object's text, in page units. Lines are found
+  // from where the words sit, not from how Slides groups them: plain text
+  // draws a line as one group, but letter-spaced text draws every word in a
+  // group of its own with the same transform (seen live, Dec 11, 2026). In
+  // drawing order, a word whose middle is more than half its height below
+  // the line so far starts a new line; superscript and subscript stay.
   function drawnLines(id) {
     const ctm = SB.pageCTM();
     if (!ctm) return [];
     const s = Math.hypot(ctm[0], ctm[1]);
-    const lines = new Map();
+    const o = SB.apply(ctm, 0, 0);
+    const out = [];
+    let cur = null;
     textElements(id).forEach((t) => {
       const r = t.getBoundingClientRect();
-      if (!r.width) return;
-      const para = t.closest('[id*="-paragraph-"]');
-      const row = t.closest('.sketchy-text-content-text');
-      const key = (para ? para.id : '') + '|' + (row ? row.getAttribute('transform') : Math.round(r.bottom));
-      const L = lines.get(key) || { para: para ? para.id : '', left: Infinity, right: -Infinity };
-      L.left = Math.min(L.left, r.left); L.right = Math.max(L.right, r.right);
-      lines.set(key, L);
+      if (!r.width || !r.height) return;
+      const p = t.closest('[id*="-paragraph-"]');
+      const para = p ? p.id : '';
+      const mid = r.top + r.height / 2;
+      if (cur && cur.para === para && mid < cur.mid + cur.h / 2) {
+        cur.left = Math.min(cur.left, r.left);
+        cur.right = Math.max(cur.right, r.right);
+        cur.h = Math.max(cur.h, r.height);
+      } else {
+        cur = { para, left: r.left, right: r.right, mid, h: r.height };
+        out.push(cur);
+      }
     });
-    const o = SB.apply(ctm, 0, 0);
-    return [...lines.values()].map((L) => ({ para: L.para, left: (L.left - o.x) / s, right: (L.right - o.x) / s, width: (L.right - L.left) / s }));
+    return out.map((L) => ({ para: L.para, left: (L.left - o.x) / s, right: (L.right - o.x) / s, width: (L.right - L.left) / s }));
   }
   const wraps = (lines) => new Set(lines.map((l) => l.para)).size < lines.length;
   const inches = (u) => u / SB.UNITS_PER_IN;

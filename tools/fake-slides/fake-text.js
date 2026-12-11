@@ -11,7 +11,7 @@
   const P = (pr, k) => { for (let i = 0; i + 1 < pr.length; i += 2) if (pr[i] === k) return pr[i + 1]; };
   const setP = (pr, k, v) => { for (let i = 0; i + 1 < pr.length; i += 2) if (pr[i] === k) { pr[i + 1] = v; return; } pr.push(k, v); };
   const mk = (t, a) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); return n; };
-  Object.assign(FAKE, { texts: {}, align: {}, editing: null, sheetOps: 0, styles: [] });
+  Object.assign(FAKE, { texts: {}, align: {}, spaced: {}, editing: null, sheetOps: 0, styles: [] });
   const isText = (o) => o && o[0] === 3 && o[2] === 108;
   const pad = (o) => P(o[4], 53) || [3657, 3657, 3657, 3657];
   const ctx = document.createElement('canvas').getContext('2d');
@@ -48,6 +48,20 @@
           y += LH;
           const w = ctx.measureText(line).width, a = FAKE.align[o[1]] || 'left';
           const x = m[4] + p[3] + (a === 'center' ? (W - w) / 2 : a === 'right' ? W - w : 0);
+          if (FAKE.spaced[o[1]]) {
+            // Like Slides with letter spacing: every word a row of its own,
+            // all rows with the same transform, placed by a parent group.
+            let wx = x;
+            line.split(' ').forEach((word) => {
+              const at = mk('g', { transform: 'translate(' + wx + ' ' + y + ')' });
+              const row = mk('g', { class: 'sketchy-text-content-text', transform: 'translate(0 23.04)' });
+              const t = mk('text', { x: 0, y: -23.04, 'font-size': FS, 'font-family': 'Arial' });
+              t.textContent = word;
+              row.append(t); at.append(row); pg.append(at);
+              wx += ctx.measureText(word + ' ').width;
+            });
+            return;
+          }
           const row = mk('g', { class: 'sketchy-text-content-text', transform: 'translate(0 ' + y + ')' });
           const t = mk('text', { x, y: 0, 'font-size': FS, 'font-family': 'Arial' });
           t.textContent = line;
@@ -140,7 +154,15 @@
   });
   let lid = 0;
   const targets = () => FAKE.objs.filter((o) => FAKE.sel.includes(o[1]));
-  const apply = (fn) => { FAKE.snap(); FAKE.sheetOps++; targets().forEach(fn); FAKE.render(); };
+  // Like Slides: a change is one undo step, and setting what's already
+  // there is none.
+  const apply = (fn) => {
+    const before = JSON.stringify(FAKE.objs);
+    targets().forEach(fn);
+    FAKE.sheetOps++;
+    if (JSON.stringify(FAKE.objs) !== before) FAKE.hist.push(before);
+    FAKE.render();
+  };
   function field(sec, label, onSet) {
     const l = document.createElement('span'); l.id = 'fl' + (++lid); l.textContent = label;
     const i = document.createElement('input'); i.type = 'number'; i.setAttribute('aria-labelledby', l.id);
@@ -208,7 +230,8 @@
     document.querySelectorAll('input[name="sketchy-auto-fit-radio-button"]').forEach((r, n) => { r.checked = (P(o[4], 165) || 0) === n; });
   };
   FAKE.textBox = (id, x, y, wIn, text, props = []) => {
-    const o = [3, id, 108, [wIn * U / BOX, 0, 0, 0.3, x, y], [166, 1, 44, 0].concat(props)];
+    // Slides' own boxes always carry 165 (0 = don't resize).
+    const o = [3, id, 108, [wIn * U / BOX, 0, 0, 0.3, x, y], (props.includes(165) ? [] : [165, 0]).concat([166, 1, 44, 0], props)];
     FAKE.objs.push(o); FAKE.texts[id] = text;
     return o;
   };
