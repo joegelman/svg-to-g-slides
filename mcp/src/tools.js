@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { bundleFor, describe, MIME } from './convert.js';
 import { layoutFor, sizePt } from './layout.js';
 import { writeSlidesClipboard } from './clipboard.js';
-import { SITE, ToolError, collect, copyLink, hexColor, iconData, iconId, iconSets, iconSvg, makeSlidesFile, searchIcons } from './library.js';
+import { SITE, ToolError, collect, copyLink, creditLine, hexColor, iconData, iconId, iconSets, iconSvg, makeSlidesFile, searchIcons } from './library.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const RAW = JSON.parse(readFileSync(join(HERE, '..', 'tools.json'), 'utf8'));
@@ -27,7 +27,29 @@ function resolveSchema(node, surface) {
 
 export const SERVER = RAW.server;
 export function toolList(surface = 'local') {
-  return RAW.tools.filter((t) => t.surfaces.includes(surface)).map(({ surfaces, ...t }) => resolveSchema(t, surface));
+  return RAW.tools.filter((t) => t.surfaces.includes(surface)).map(({ surfaces, preview, ...t }) => {
+    const out = resolveSchema(t, surface);
+    if (preview) out._meta = { ui: { resourceUri: RAW.ui.uri } };
+    return out;
+  });
+}
+
+// MCP Apps (modelcontextprotocol/ext-apps): hosts that support it render ui/icons.html under preview
+// tools. The icon bodies it draws travel in the result's _meta, which stays out of the model's context.
+export const UI_MIME = 'text/html;profile=mcp-app';
+export function uiResource() {
+  const ui = RAW.ui;
+  return {
+    entry: { uri: ui.uri, name: ui.name, description: ui.description, mimeType: UI_MIME },
+    content: { uri: ui.uri, mimeType: UI_MIME, text: readFileSync(join(HERE, '..', ui.file), 'utf8'), _meta: { ui: ui.meta } },
+  };
+}
+const PREVIEW = 'svgslid.es/preview';
+const previewIcon = (ic) => ({ id: `${ic.set}:${ic.name}`, set: ic.set, name: ic.name, vb: ic.vb, body: ic.body, style: ic.style, kind: ic.kind,
+  credit_required: !!ic.credit, credit_line: ic.credit ? ic.credit_line || null : null, page: `${SITE}/icons/${ic.set}/${ic.name}` });
+function itemsPreview(items, extra) {
+  return { [PREVIEW]: { mode: 'copy', sub: '', icons: items.filter((i) => i.icon).map((i) => previewIcon(i.icon)),
+    svgs: items.filter((i) => !i.icon && i.raw.length <= 300_000).map((i) => ({ label: i.label, svg: i.raw })), ...extra } };
 }
 
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -56,7 +78,12 @@ const handlers = {
     const head = (q ? `${res.total.toLocaleString('en-US')} icons match '${q}'` : `${res.total.toLocaleString('en-US')} icons`) + (results.length ? ` (page ${page}, showing ${results.length})` : '');
     const lines = [head, ...results.map((i) => `- ${i.id} · ${i.style} ${i.kind}${i.credit_required ? ' · credit required' : ''}`)];
     if (results.length) lines.push('Use the ids with get_icon, copy_for_slides, copy_for_slides_link or make_slides_file.');
-    return [lines.join('\n'), { total: res.total, page, results }];
+    const sets = Object.fromEntries((await iconSets().catch(() => [])).map((x) => [x.prefix, x]));
+    const prev = res.items.map((i) => previewIcon({ ...i, credit_line: i.credit && sets[i.set] ? creditLine(sets[i.set], i.name) : null }));
+    const title = q ? `${res.total.toLocaleString('en-US')} icons match “${q}”` : `${res.total.toLocaleString('en-US')} icons`;
+    const sub = (res.total > prev.length ? `showing ${prev.length}` : '') + (page ? `, page ${page}` : '');
+    const meta = { [PREVIEW]: { mode: 'search', title, sub, icons: prev, svgs: [] } };
+    return [lines.join('\n'), { total: res.total, page, results }, meta];
   },
 
   async get_icon(a) {
@@ -74,7 +101,8 @@ const handlers = {
       (data.credit_required ? 'Credit required: ' + data.credit_line : 'No credit needed on the slide.') +
       (ic.kind === 'brand' ? '\nThis is a logo; the mark belongs to its owner.' : '') +
       `\nPage: ${data.page}\nCopy for Slides: ${data.copy_for_slides_link}\n\n${svg}`;
-    return [text, data];
+    const meta = { [PREVIEW]: { mode: 'icon', title: `${s}:${n}`, sub: `${ic.set_name} · ${ic.license_title}`, icons: [previewIcon(ic)], svgs: [], color: custom ? color : null } };
+    return [text, data, meta];
   },
 
   async list_icon_sets(a) {
@@ -103,7 +131,8 @@ const handlers = {
     const text = `Copied ${plural(n, 'item')} (${plural(shapes, 'shape')}) to the clipboard. ` +
       'Tell the user: click a slide in Google Slides and press Cmd+V (Ctrl+V on Windows).' +
       (n > 1 ? ' They land as a grid, each its own group.' : '') + creditText(credits);
-    return [text, { copied: n, shapes, clipboard: res.via, credit_lines: credits }];
+    const meta = itemsPreview(items, { title: `Copied ${plural(n, 'item')}`, color: hexColor(a.color), size: a.size || null });
+    return [text, { copied: n, shapes, clipboard: res.via, credit_lines: credits }, meta];
   },
 
   async copy_for_slides_link(a) {
@@ -115,7 +144,8 @@ const handlers = {
     const text = `Copy for Slides link for ${plural(n, 'item')}:\n${url}\n\n` +
       'Open it in a desktop browser, click Copy for Slides, then click a slide in Google Slides and press Cmd+V (Ctrl+V on Windows).' +
       (n > 1 ? ' Several items land as a grid.' : '') + creditText(credits);
-    return [text, { url, count: n, credit_lines: credits }];
+    const meta = itemsPreview(items, { title: `${plural(n, 'item')} for Google Slides`, color, size: size || (items.every((i) => i.id) ? 'medium' : 'large'), link: url });
+    return [text, { url, count: n, credit_lines: credits }, meta];
   },
 
   async make_slides_file(a) {
@@ -141,8 +171,8 @@ export async function callTool(name, args) {
   const fn = handlers[name];
   if (!fn || !RAW.tools.some((t) => t.name === name && t.surfaces.includes('local'))) return null;
   try {
-    const [text, data] = await fn(args || {});
-    return { content: [{ type: 'text', text }], structuredContent: data, isError: false };
+    const [text, data, meta] = await fn(args || {});
+    return { content: [{ type: 'text', text }], structuredContent: data, isError: false, ...(meta ? { _meta: meta } : {}) };
   } catch (e) {
     const msg = e instanceof ToolError || e?.name === 'ConvertError' || e?.constructor?.name === 'ConvertError' ? e.message : `${e?.name || 'Error'}: ${e?.message || e}`;
     return { content: [{ type: 'text', text: msg }], isError: true };

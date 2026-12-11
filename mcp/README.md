@@ -39,6 +39,16 @@ npx svgslides-mcp payload logo.svg                                # raw clipboar
 npx svgslides-mcp --http --port 8787                              # MCP at http://127.0.0.1:8787/mcp
 ```
 
+## Inline preview
+
+`search_icons`, `get_icon`, `copy_for_slides` and `copy_for_slides_link` carry an [MCP Apps](https://github.com/modelcontextprotocol/ext-apps) view, `ui://svg-to-slides/icons.html` (`ui/icons.html`). Hosts that support MCP Apps draw it under the tool call: an icon grid with color swatches, S/M/L, and Copy for Slides. Other hosts ignore it and show the text.
+
+- Icon bodies travel in the result's `_meta["svgslid.es/preview"]`, which stays out of the model's context. Without them the view loads previews from svgslid.es.
+- Picking icons or a color updates the model's context (`ui/update-model-context`), so "make a file of these" works in the next turn.
+- Copy for Slides loads the site's converter from svgslid.es and writes Slides' drawing format inside the click. If the host blocks the script or the clipboard, it opens the /copy page through the host.
+- On phones, Slides file replaces Copy and asks in the chat (`ui/message`).
+- No build step: one HTML file, JSON-RPC over postMessage by hand (spec 2026-01-26). `test/preview_e2e.py` drives it with the official `AppBridge`.
+
 ## How copy_for_slides reaches the clipboard
 
 When a page copies a type of its own, Chrome stores it in one system clipboard item, "web custom data": a `base::Pickle` with a count, then each type and value as UTF-16. `src/clipboard.js` writes that item directly:
@@ -66,6 +76,7 @@ SVGSLIDES_URL=http://127.0.0.1:8080 xvfb-run -a npm test # stdio and HTTP server
 python3 test/test_remote.py                             # the remote server, in-process
 CHROME=/path/to/chrome python3 test/parity.py --fuzz 300 --iconify DIR
 SVGSLIDES_URL=http://127.0.0.1:8080 xvfb-run -a python3 test/e2e_chrome.py   # /copy links in real Chrome
+test/apphost/build.sh && SVGSLIDES_URL=http://127.0.0.1:8080 xvfb-run -a python3 test/preview_e2e.py   # inline preview via AppBridge
 ```
 
 ## Publishing
