@@ -81,4 +81,4 @@ test/apphost/build.sh && SVGSLIDES_URL=http://127.0.0.1:8080 xvfb-run -a python3
 
 ## Publishing
 
-`npm publish` from `mcp/` (prepack copies the converter into `vendor/` and the repo's LICENSE.md). The package carries the repo's license.
+`npm publish` from `mcp/` (prepack copies the converter into `vendor/`). The package is under the PolyForm Shield License 1.0.0 (`LICENSE.md`): any use, including commercial, except competing with SVG to Slides. The repository stays under PolyForm Strict. `THIRD_PARTY_NOTICES.md` carries the MIT notices for Paper.js and paperjs-offset, which `geo-ops.js` bundles.
