@@ -5,6 +5,7 @@
 *.png
 *.svg
 !assets/icon.png
+!assets/readme/*.png
 !cloud/static/*.png
 !cloud/static/blog/img/*.png
 !cloud/static/guides/img/*.png
