@@ -1242,7 +1242,7 @@ def main():
     # sitemap minus the home page and the icon library.
     rnd = sorted(u for u, _pr in urls if u != "/" and not u.startswith("/icons"))
     nf_css = (".nf{text-align:center;padding:40px 0 88px}"
-              ".nf img{display:block;width:100%;max-width:620px;height:auto;margin:0 auto 28px}"
+              ".nf img{display:block;width:100%;max-width:415px;height:auto;margin:0 auto 24px}"
               ".nf h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1;max-width:15em;margin:0 auto 22px}"
               ".nf .go{font:600 18px var(--display);color:var(--mute)}"
               ".nf .go a{color:var(--blue);text-decoration:none}.nf .go a:hover{text-decoration:underline}"
