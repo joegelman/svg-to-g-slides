@@ -52,16 +52,29 @@ class Ctx:
         st = self.deck.style("heading", size, weight)
         if size <= self.sz["subheading"]:  # smaller headings run to several lines: give them air
             st.lh = max(st.lh, 1.2)
+        if size < self.title_size - 0.5:
+            st = self._tieable(st)
+        return st
+
+    def _tieable(self, st):
+        """Text below title size sits in body placeholders, tied to the master's body font. When the heading and
+        body families are the same, round the weight to regular or bold: a SemiBold is only reachable as
+        "Family SemiBold", which pins the run to that name. Measured at the weight it will be written in."""
+        if st.family == self.theme["fonts"]["body"]["family"] and st.weight not in (400, 700):
+            st.weight = 700 if st.weight >= 600 else 400
+            st.bold_weight = 700
         return st
 
     def body(self, size, weight=None):
         return self.deck.style("body", size, weight)
 
     def eyebrow_style(self):
+        """Small labels (sidebar titles, column heads, trackers): as typed, no capitals or letter-spacing
+        (unslop: an all-caps kicker on slide after slide reads as machine-made)."""
         f = self.theme["fonts"]["heading"]
         w = T._available_weight(f["family"], max(600, f.get("weight", 400)))
-        s = Style(family=f["family"], weight=w, size=max(self.min, self.sz["caption"]), lh=1.2, tracking=0.08, case="upper")
-        return s
+        s = Style(family=f["family"], weight=w, size=max(self.min, self.sz["caption"]), lh=1.2, tracking=0.0, case="none")
+        return self._tieable(s)
 
     def readable(self, style, width, min_chars=18):
         """Largest size at which a line of this width holds about min_chars characters of running text.
@@ -682,7 +695,15 @@ def chart(ctx, s, n, variant=None):
         hi = ch.get("highlight")
         if hi is None:
             hi = max(range(k), key=lambda i: data[i]["value"])
-        unit = ch.get("unit", "")
+        unit = ch.get("unit", "") or ""
+        # A short unit (%, x, pt, " k") rides on each value; a longer one ("installs, Nov 12 to Dec 9") is said
+        # once, above the plot, not repeated on every bar.
+        axis_unit = unit.strip() if len(unit.strip()) > 3 else ""
+        if axis_unit:
+            unit = ""
+            us = ctx.body(ctx.sz["caption"])
+            out.add(text(paragraphs(axis_unit[0].upper() + axis_unit[1:]), us, x, top, w, us.size * us.lh + 2, color="text2", name="Unit"))
+            top += us.size * us.lh + 8
         vmax = max(d["value"] for d in data) or 1
         ls = ctx.body(ctx.sz["caption"])
         vs = ctx.heading(ctx.sz["small"], T._available_weight(ctx.theme["fonts"]["heading"]["family"], 700))
@@ -714,9 +735,10 @@ def chart(ctx, s, n, variant=None):
         sx, sw = sx + 8, sw - 8
         y = top
         if s.get("takeaway"):
-            hs = ctx.heading(ctx.sz["subheading"])
+            # body size: a takeaway points at the chart, it doesn't shout over the title (unslop undue_scale)
+            hs = ctx.heading(ctx.sz["body"])
             tp = paragraphs(s["takeaway"])
-            f = out.check(fit(tp, hs, sw, (bottom - top) * 0.6, ctx.sizes("subheading", "body")), "takeaway")
+            f = out.check(fit(tp, hs, sw, (bottom - top) * 0.6, ctx.sizes("body", "small")), "takeaway")
             out.add({"kind": "rect", "x": sx, "y": y, "w": 32, "h": 3, "fill": "accent1", "name": "Rule"})
             out.add(text(tp, hs.at(f.size), sx, y + 14, sw, f.height + 2, name="Takeaway"))
             y += 14 + f.height + 12

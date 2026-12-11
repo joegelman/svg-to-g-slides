@@ -36,5 +36,19 @@
       "Start from a template with a real master and layouts: generators read the layouts and do better.",
       "Run a cleanup pass against a list of tells after generating."
     ]
+  },
+  {
+    "id": "joe-review-2026-12-11",
+    "title": "Joe's review of the Dec 11 MCP test decks",
+    "kind": "review",
+    "added": "2026-12-11",
+    "url": null,
+    "provided_by": "Joe",
+    "method": "Two decks built through build_deck (deck object and library layouts) read in Google Slides; findings from the files themselves.",
+    "findings": [
+      "Eyebrow headers everywhere: trackers on every slide, rendered in capitals; sidebar headings in capitals. None of it was reported, because the checks read the input text, not what was drawn.",
+      "Undue drama: the key question set at 41 pt against a 27 pt title; a callout larger than the body; an answer slide as one 36 pt statement.",
+      "Copy: 'X, not Y' titles ('…in the web uploader, not at the store'), intensifiers ('at all', 'only the')."
+    ]
   }
 ]

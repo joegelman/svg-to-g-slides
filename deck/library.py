@@ -385,9 +385,11 @@ def key_question(ctx, s, n, variant=None):
     px = g.col(6)[0] - g.gutter / 2
     out.add(_rect(px, 0, ctx.W - px, ctx.H, "accent1", 0, "Question panel"))
     qx, qw = g.col(7, 5)
-    qs = ctx.heading(ctx.sz["title"])
+    # Never louder than the slide's title (unslop undue_scale); without a title, the deck's title size.
+    qs = ctx.heading(ctx.title_size)
     qp = paragraphs(s.get("question", ""))
-    f = out.check(fit(qp, qs, qw, g.area[3], ctx.sizes("display", "title", "heading", "subheading"), max_lines=7), "question")
+    steps = [z for z in ctx.sizes("title", "heading", "subheading", "body") if z <= ctx.title_size] or [ctx.title_size]
+    f = out.check(fit(qp, qs, qw, g.area[3], steps, max_lines=7), "question")
     out.add(text(qp, qs.at(f.size), qx, (ctx.H - f.height) / 2, qw, f.height + 4, color=ctx.on("accent1", "background", "text", need=4.5), name="Question"))
     return out
 
@@ -945,7 +947,7 @@ def people(ctx, s, n, variant=None):
             initials = "".join(p[0] for p in str(pp.get("name", "")).split()[:2]).upper()
             ins = ctx.heading(round(d * 0.32))
             ins.lh = 1.2
-            out.add(text(_p(initials), ins, cx, y0, d, d, color="text2", align="center", anchor="middle", name="Initials"))
+            out.add(text(_p(initials), ins, cx, y0, d, d, color="text2", align="center", anchor="middle", name="Initials", decor=True))
         y = y0 + d + g.unit * 3
         out.add(text(_p(pp.get("name", "")), ns, x, y, w, ns.size * 1.4, align="center", name=f"Person {i + 1} name"))
         y += ns.size * 1.4

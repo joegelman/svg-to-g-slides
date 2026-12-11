@@ -647,7 +647,7 @@ ADAPTER_NOTE = (
     "1-4 metric components with data {value, label} → big numbers; a diagram with exhibit_type process/sequence/workflow and "
     "data [{title, text}] or entities in order → process; a comparison diagram with data {columns: [{title, points, highlight}]} → "
     "comparison; other diagrams → indented outline (reported); image/ui with asset_ref (https or data: URL) → text beside picture; "
-    "text components carry display text in content (lines starting '- ' become bullets; 'Title: text' items become cards); "
+    "text components carry display text in content (lines starting '- ' become bullets, also on opening and key_line slides, under the headline; 'Title: text' items become cards); "
     "a callout → aside or chart takeaway; decision/close slides with one or two texts → closing slide. Sources come from "
     "source_ids and the evidence of quantitative components; limitations go in a footnote. Anything else is listed as a "
     "deviation, never dropped silently.")
@@ -761,7 +761,9 @@ def t_build_deck(a):
         lines.append("Could be tighter:\n- " + "\n- ".join(report["notes"]))
     if report.get("unslop"):
         lines.append("Reads as machine-made (unslop):\n- " + "\n- ".join(_unslop_lines(report)))
-    data = {"link": link, "unslop": report.get("unslop", []), "retention_days": 7, "title_size": report["title_size"], "slides": report["slides"],
+    if report.get("info"):
+        lines.append("Theme and grid:\n- " + "\n- ".join(report["info"]))
+    data = {"link": link, "fonts": report.get("fonts"), "unslop": report.get("unslop", []), "retention_days": 7, "title_size": report["title_size"], "slides": report["slides"],
             "warnings": report["warnings"], "notes": report.get("notes", []), "theme": {k: theme[k] for k in ("name", "colors", "fonts") if k in theme}}
     if doc is not None:
         v = K.gate_report(doc, res, report, dev, rendered=True)
@@ -772,6 +774,10 @@ def t_build_deck(a):
         fails = [g for g in v["gates"] if g["status"] == "fail"]
         if fails:
             lines.append("Failing gates:\n" + "\n".join(f"- {g['id']}: " + "; ".join(g["findings"][:3]) for g in fails))
+        by = {}
+        for g in v["gates"]:
+            by.setdefault(g["status"], []).append(g["id"].split()[0])
+        lines.append("Gates: " + "; ".join(f"{k} {', '.join(by[k])}" for k in ("pass", "fail", "not_verified", "not_applicable") if by.get(k)) + ".")
     return "\n".join(lines), data
 
 
@@ -827,7 +833,7 @@ def t_make_grid(a):
     lines = [f"Grid: {g.name}. Type area {d['type_area'][2]:g} × {d['type_area'][3]:g} pt at {d['type_area'][0]:g}, {d['type_area'][1]:g}; "
              f"columns {d['column_width']:g} pt with {g.gutter:g} pt gutters; fields {g.row_h:g} pt tall, {g.interval:g} pt apart.",
              f"Paste it on a slide: open {url} in a desktop browser, click Copy for Slides, click the slide and press Cmd+V (Ctrl+V). "
-             "It arrives as one group of thin guides the size of the slide; move it to the top-left corner if it lands elsewhere, and lock or delete it like any shape.",
+             "It arrives as one group of thin guides the size of the slide; move it to the top-left corner if it lands elsewhere, and lock or delete it like any shape. For a whole deck, build_deck with grid: true writes the grid as native Slides guides instead.",
              "Type on this grid (size / leading in pt): " + "; ".join(f"{k} {v['size']:g}/{v['leading']:g}" for k, v in table.items()),
              "Splits evenly into " + ", ".join(f"{n} parts of {g.columns // n}" for n in g.nests() if 1 < n < g.columns) + f" columns, or {g.columns} single columns."]
     if findings:

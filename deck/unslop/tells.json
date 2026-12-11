@@ -3,13 +3,14 @@
     "id": "above_title",
     "name": "Label above the title",
     "category": "structure",
-    "tell": "An all-caps kicker or a pill sits above the title on slide after slide.",
+    "tell": "An all-caps kicker, a pill or a small label sits above the title on slide after slide, in the copy or added by the layout.",
     "fix": "Drop it. If people need to know where they are in a long deck, use one plain-text tracker per section, never a pill.",
     "detect": [
       {"kind": "field_share", "fields": ["eyebrow"], "max_share": 0.25},
-      {"kind": "geometry", "check": "pill_label"}
+      {"kind": "geometry", "check": "pill_label"},
+      {"kind": "geometry", "check": "label_above_title"}
     ],
-    "sources": ["video-ai-slide-tells-1"]
+    "sources": ["video-ai-slide-tells-1", "joe-review-2026-12-11"]
   },
   {
     "id": "overlapping_text",
@@ -42,9 +43,10 @@
     "detect": [{"kind": "pattern", "where": "all", "patterns": {
       "not about": "\\b(it'?s|is|was|this is) not about\\b",
       "isn't X, it's Y": "\\b(isn'?t|aren'?t|wasn'?t|not)\\b[^.;:!?]{1,40},\\s*(it'?s|they'?re|it is|they are|but)\\b",
-      "not where you think": "\\bnot (where|what|who|why|how) you('d)? (think|expect)\\b"
+      "not where you think": "\\bnot (where|what|who|why|how) you('d)? (think|expect)\\b",
+      "X, not Y": ",\\s*not\\s+(at|in|on|by|from|for|to|the|a|an|just|only|because|where|what|when|how|with)\\b"
     }}],
-    "sources": ["video-ai-slide-tells-1"]
+    "sources": ["video-ai-slide-tells-1", "joe-review-2026-12-11"]
   },
   {
     "id": "takeaway_overuse",
@@ -117,5 +119,26 @@
     "fix": "Use two sentences, a comma or a colon.",
     "detect": [{"kind": "pattern", "where": "all", "patterns": {"em dash": "\\u2014"}}],
     "sources": ["house-rules"]
+  },
+  {
+    "id": "undue_scale",
+    "name": "Type louder than the title",
+    "category": "visual",
+    "tell": "A question, callout or label set larger than the slide's title, so the biggest thing on the slide isn't its claim.",
+    "fix": "Keep every text on a slide at or below the title size. A single big number is the exception, once or twice a deck.",
+    "detect": [{"kind": "geometry", "check": "type_over_title"}],
+    "sources": ["joe-review-2026-12-11"]
+  },
+  {
+    "id": "intensifiers",
+    "name": "Intensifiers",
+    "category": "tone",
+    "tell": "Words that push the reader to feel the point: 'at all', 'only the', 'every single', 'dramatically', 'the silent killer'.",
+    "fix": "Delete the intensifier and keep the fact. If 'only' is the claim, give the count ('1 of 3 asks reaches new installs').",
+    "detect": [{"kind": "phrases", "where": "all", "phrases": [
+      "at all", "only the", "the only", "every single", "dramatically", "massively", "skyrocket", "skyrocketed",
+      "staggering", "game changer", "game-changer", "silent killer", "make or break", "sheer"
+    ]}],
+    "sources": ["joe-review-2026-12-11"]
   }
 ]

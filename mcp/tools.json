@@ -167,7 +167,7 @@
       "name": "build_deck",
       "title": "Build a slide deck",
       "surfaces": ["remote"],
-      "description": "Build a Google Slides deck. Best input: deck, the deck object from the presentation-reasoning skill (call get_presentation_skill first and run check_deck); the result then reports the skill's validation gates. Simple input: slides, content per slide (items → cards with icons, stats → big numbers, steps → process, columns → two columns or comparison, table, quote, agenda, chart, image + body → text beside a picture; first slide cover, last slide with cta closing). Theme: pass the theme from infer_theme (show it to the user first), or url / colors / fonts hints. Returns a link to a PowerPoint file that opens in Google Slides with the theme's colors, fonts and layouts, icons as editable shapes and every text box fitted with the fonts' real metrics, plus the text that didn't fit and how many characters would.",
+      "description": "Build a Google Slides deck. Best input: deck, the deck object from the presentation-reasoning skill (call get_presentation_skill first and run check_deck); the result then reports the skill's validation gates. Simple input: slides, content per slide (items → cards with icons, stats → big numbers, steps → process, columns → two columns or comparison, table, quote, agenda, chart, image + body → text beside a picture; first slide cover, last slide with cta closing). Theme: pass the theme from infer_theme (show it to the user first), or url / colors / fonts hints. Returns a link to a PowerPoint file that opens in Google Slides with the theme's colors, fonts and layouts, icons as editable shapes and every text fitted with the fonts' real metrics, plus the text that didn't fit and how many characters would. Text sits in placeholders on each slide's own layout and takes its font from the master, so changing the theme's fonts in Slides changes every slide; the result says which text keeps its own font and why.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -203,8 +203,8 @@
                 "cta": { "type": "string", "description": "Closing slides: the call to action or contact." },
                 "meta": { "type": "string", "description": "Cover: date, presenter or URL." },
                 "notes": { "type": "string", "description": "Speaker notes." },
-                "tracker": { "type": "string", "description": "Section label in plain text in the top-right margin, so the slide shows where it sits in a long deck." },
-                "grid": { "description": "Show the grid on this slide as a group of guides: true, false, or {show: [margins, columns, rows, baseline, units]}. Overrides the deck-level grid." }
+                "tracker": { "type": "string", "description": "Section label, as typed, in the top-right margin. Shown on the first slide of each section only (repeat the same label on the section's slides); use it in long decks, not on every slide." },
+                "grid": { "description": "Grid guides: true, false, or {show: [margins, columns, rows, baseline, units]}. Written as Google Slides guides, which are deck-wide (View > Guides > Show guides), so per-slide settings add to the deck's guides; {as: \"shapes\"} draws this slide's grid as a group of shapes instead." }
               }
             }
           },
@@ -215,7 +215,7 @@
           "heading_font": { "type": "string" },
           "body_font": { "type": "string" },
           "type_system": { "type": "string", "enum": ["canon", "modular"], "description": "canon: Vignelli's restraint (body, headings at twice the body, subheads at body size in bold, few sizes). modular: a ratio scale. Default: the theme's." },
-          "grid": { "description": "Layouts always sit on the theme's grid. true adds the grid to every slide as a group of guides; {columns, rows, show} changes the grid (columns 1-24, rows 1-12) and shows it." }
+          "grid": { "description": "Layouts always sit on the theme's grid. true writes it as native Google Slides guides (deck-wide; View > Guides > Show guides); {columns, rows, show} changes the grid (columns 1-24, rows 1-12); {as: \"shapes\"} draws it on every slide as a group of shapes instead." }
         },
         "required": []
       },
@@ -240,7 +240,7 @@
       "name": "make_grid",
       "title": "Make a layout grid",
       "surfaces": ["remote"],
-      "description": "A modular grid for a slide, worked out the way Brockmann's Grid Systems and the Vignelli Canon do it: the body text's leading sets the baseline, gutters and field intervals are whole lines, fields are whole lines tall, margins follow from the type area. Returns the grid's measurements, type sizes with their leading on the baseline, findings against the books' rules, an SVG of the guides and a Copy for Slides link that pastes the grid onto a slide as an editable group. Give a theme (from infer_theme) to use its fonts and sizes, or body size and slide size.",
+      "description": "A modular grid for a slide, worked out the way Brockmann's Grid Systems and the Vignelli Canon do it: the body text's leading sets the baseline, gutters and field intervals are whole lines, fields are whole lines tall, margins follow from the type area. Returns the grid's measurements, type sizes with their leading on the baseline, findings against the books' rules, an SVG of the guides and a Copy for Slides link that pastes the grid onto a slide as an editable group (the clipboard carries shapes only; build_deck with grid: true writes the same grid as native Slides guides). Give a theme (from infer_theme) to use its fonts and sizes, or body size and slide size.",
       "inputSchema": {
         "type": "object",
         "properties": {

@@ -7,7 +7,7 @@ Needs cloud/requirements.txt (plus httpx for FastAPI's TestClient) and an icon d
 cloud/data/icons.db (tools/icons/build_db.py; a few sets are enough: lucide, tabler, logos,
 simple-icons, twemoji). Drive upload is replaced by a stub.
 """
-import base64, json, os, sys, zlib
+import base64, json, os, sys, zipfile, zlib
 from pathlib import Path
 
 CLOUD = Path(__file__).resolve().parents[2] / "cloud"
@@ -158,8 +158,9 @@ bd = b["structuredContent"]
 check(not b["isError"] and uploaded[-1] == "Pilot deck.pptx" and [x["layout"] for x in bd["slides"]] == ["cover", "cards", "stats", "closing"]
       and not bd["warnings"], f"build_deck {b['content'][0]['text'][:400]}")
 prs = Presentation(io.BytesIO(blobs["Pilot deck.pptx"]))
-check(len(prs.slides) == 4 and [l.name for l in prs.slide_layouts] == ["Cover", "Title and Body", "Section", "Two Column", "Title Only", "Blank"],
-      "deck slides and layouts")
+check(len(prs.slides) == 4 and [l.name for l in prs.slide_layouts][:6] == ["Cover", "Title and Body", "Section", "Two Column", "Title Only", "Blank"],
+      "deck slides and base layouts")
+check(bd.get("fonts", {}).get("tied_runs", 0) > 0 and "Theme and grid:" in b["content"][0]["text"], "build_deck reports the theme ties")
 grps = [sh for sh in prs.slides[1].shapes if sh.shape_type == 6]
 check(len(grps) == 3, f"three icons as shape groups, got {len(grps)}")
 long = dict(deck, slides=[deck["slides"][0], {"title": "Too much", "items": [{"title": "x", "text": "word " * 120}] * 3}])
@@ -235,8 +236,11 @@ gb = call("build_deck", {"title": "Grid deck", "colors": {"accent1": "#0066FF"},
 gbd = gb["structuredContent"]
 check(not gb["isError"] and [x["layout"] for x in gbd["slides"]] == ["cover", "exec_summary"] and "unslop" in gbd, f"build_deck with grid {gb['content'][0]['text'][:300]}")
 gp = Presentation(io.BytesIO(blobs["Grid deck.pptx"]))
-gg = [sh for sh in gp.slides[1].shapes if sh.name.startswith("Grid · 6 ×")]
-check(len(gg) == 1 and any(sh.name == "Tracker" for sh in gp.slides[1].shapes), "grid group and tracker on the slide")
+gz = zipfile.ZipFile(io.BytesIO(blobs["Grid deck.pptx"]))
+gpres = gz.read("ppt/presentation.xml").decode()
+check(gpres.count("<p15:guide ") == 12 + 8, f"6 × 4 grid as Slides guides: {gpres.count('<p15:guide ')}")
+check(not [sh for sh in gp.slides[1].shapes if sh.name.startswith("Grid · ")] and any(sh.name == "Tracker" for sh in gp.slides[1].shapes),
+      "no grid shapes; tracker on the section's first slide")
 check(call("build_deck", {"slides": [{"title": "x"}], "type_system": "golden"})["isError"], "bad type_system")
 
 print(f"remote MCP: {ok} checks passed")

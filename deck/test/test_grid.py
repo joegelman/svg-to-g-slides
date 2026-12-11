@@ -64,20 +64,33 @@ check(el["kind"] == "grid" and el["name"].startswith("Grid · 12 × 4") and len(
 t = G.type_table(g, c)
 check(t["body"]["leading"] == 24 and t["title"]["leading"] % 6 == 0, f"type table {t}")
 
-# --- grid on slides, as a named group of editable guides
+# --- grid on slides: Google Slides guides (deck-wide), or a group of shapes when asked for
+import re, zipfile  # noqa: E402
 spec = {"grid": True, "slides": [
     {"title": "Cover", "subtitle": "x"},
     {"title": "A slide with the grid", "body": "Body text."},
-    {"title": "Only the baseline here", "body": "Body.", "grid": {"show": ["baseline"]}},
-    {"title": "No grid here", "body": "Body.", "grid": False}]}
+    {"title": "Baseline too", "body": "Body.", "grid": {"show": ["baseline"]}},
+    {"title": "No grid here", "body": "Body.", "grid": False},
+    {"title": "Grid drawn as shapes", "body": "Body.", "grid": {"as": "shapes", "show": ["margins", "columns"]}}]}
 pptx, rep = build(spec, th)
+z = zipfile.ZipFile(io.BytesIO(pptx))
+pres, view = z.read("ppt/presentation.xml").decode(), z.read("ppt/viewProps.xml").decode()
+gl = re.search(r"<p15:sldGuideLst[^>]*>(.*?)</p15:sldGuideLst>", pres)
+check(gl and "{EFAFB233-063F-42B5-8137-9DF3F51BA10A}" in pres, "guides in presentation.xml, in Slides' extension")
+vert = re.findall(r'<p15:guide id="\d+" pos="(\d+)"', gl.group(1))
+horz = re.findall(r'<p15:guide id="\d+" orient="horz" pos="(\d+)"', gl.group(1))
+gx, gy = g.guides(("margins", "columns", "rows", "baseline"))
+check(len(vert) == len(gx) == 24, f"{len(vert)} vertical guides: both edges of 12 columns")
+check(len(horz) == len(gy) and len(gy) > 8, f"{len(horz)} horizontal guides: rows and baseline")
+check(sorted(int(v) for v in vert) == sorted(round(x * 8) for x in gx), "positions in eighths of a point")
+check(view.count("<p:guide ") == len(vert) + len(horz), "viewProps mirrors them")
+check('pos="2160"' not in view or 270 in gy, "python-pptx's template centre guides are gone")
 prs = Presentation(io.BytesIO(pptx))
-names = [[sh.name for sh in s.shapes] for s in prs.slides]
 grids = [[sh for sh in s.shapes if sh.name.startswith("Grid · ")] for s in prs.slides]
-check(len(grids[1]) == 1 and grids[1][0].shape_type == 6, f"grid group on slide 2: {names[1]}")
-check(len(grids[1][0].shapes) == 12 + 4 + 1, f"{len(grids[1][0].shapes)} guides in the group")
-check(len(grids[2]) == 1 and all(sh.name.startswith("Baseline") for sh in grids[2][0].shapes), "baseline-only grid")
-check(not grids[3], "grid: false wins over the deck")
-check(max(sh.line.width.pt for sh in grids[1][0].shapes) <= 1.01 and not [w for w in rep["warnings"] if "text-heavy" not in w], f"thin guides, no warnings {rep['warnings']}")
+check(not any(grids[:4]), "guides aren't drawn on slides")
+check(len(grids[4]) == 1 and grids[4][0].shape_type == 6 and len(grids[4][0].shapes) == 13, "as: shapes draws the group")
+check(any("Slides guides" in n for n in rep["info"]), "the report says where the guides are")
+none = build({"slides": [{"title": "No grid", "body": "x"}]}, th)[0]
+check("<p:guide " not in zipfile.ZipFile(io.BytesIO(none)).read("ppt/viewProps.xml").decode(), "no grid, no guides at all")
 
 print(f"grid: {ok} checks passed")

@@ -59,10 +59,13 @@ def build(spec, theme, icon=None, image=None):
     }
     deck.emphasis = ctx.emphasis()
     pptx_layouts = deck.build_master(tsize, geometry)
-    report = {"title_size": tsize, "slides": [], "warnings": [], "notes": []}
+    report = {"title_size": tsize, "slides": [], "warnings": [], "notes": [], "info": []}
     tells = []
     prev = None
     heavy = 0
+    last_tracker = None
+    label_hits = {}  # slide → labels drawn above its title (trackers, eyebrows)
+    shows = set()  # grid parts to write as Slides guides (deck-wide)
     for i, (s, kind) in enumerate(zip(slides, kinds)):
         variant = s.get("variant")
         # Variation: alternate the image side; don't repeat the previous card arrangement if another fits.
@@ -81,21 +84,34 @@ def build(spec, theme, icon=None, image=None):
         ctx.bottom = ctx.area_bottom
         out.el.extend(foot)
         out.warn.extend(foot_warn)
-        if s.get("tracker") and kind not in ("cover", "section", "closing"):
-            out.el.extend(LIB.tracker(ctx, s["tracker"], out.el))
-        # The grid, as an element: deck-wide (spec "grid") or per slide ("grid" on the slide wins).
+        # A tracker says where a section starts: shown on the first slide of each section, as typed.
+        tr = s.get("tracker") if kind not in ("cover", "section", "closing") else None
+        if tr and tr != last_tracker:
+            out.el.extend(LIB.tracker(ctx, tr, out.el))
+        if kind in ("cover", "section"):
+            last_tracker = None
+        elif tr:
+            last_tracker = tr
+        # The grid: Slides guides, deck-wide (Slides has no per-slide guides). {"as": "shapes"} on the deck or a
+        # slide draws it as a group of thin shapes instead, for a slide that should show its grid when presented.
         gs = s.get("grid", spec.get("grid"))
         if gs:
-            show = gs.get("show") if isinstance(gs, dict) else None
-            out.el.append(ctx.grid.element(tuple(show or ("margins", "columns", "rows"))))
+            show = tuple((gs.get("show") if isinstance(gs, dict) else None) or ("margins", "columns", "rows"))
+            if isinstance(gs, dict) and gs.get("as") == "shapes":
+                out.el.append(ctx.grid.element(show))
+            else:
+                shows |= set(show)
         has_title = any(e.get("placeholder") == "title" for e in out.el)
         lay = L.PPTX_LAYOUT.get(kind) or ("Title Only" if has_title else "Blank")
         if lay == "Cover" and not has_title:
             lay = "Blank"
-        found = U.check_elements(i + 1, [e for e in out.el if e.get("kind") != "grid"], W, H)
+        label_hits[i + 1] = U.labels_above_title(out.el)
+        found = U.check_elements(i + 1, [e for e in out.el if e.get("kind") != "grid"], W, H, kind=kind)
         tells += found
         out.warn += [f["detail"] + " Cut copy or split the slide." for f in found if f["severity"] == "warn"]
-        slide = deck.new_slide(pptx_layouts[lay], background=out.info.get("background"))
+        # Every text element becomes a placeholder on a layout made for this slide, so it follows the master.
+        layout = deck.text_layout(pptx_layouts[lay], kind, out.el)
+        slide = deck.new_slide(layout, background=out.info.get("background"))
         deck.render(slide, out.el, notes=s.get("notes"))
         v = out.info.get("variant")
         heavy = heavy + 1 if kind in TEXT_HEAVY else 0
@@ -106,5 +122,18 @@ def build(spec, theme, icon=None, image=None):
         report["notes"] += out.notes
         prev = (kind, v)
     tells += U.check_spec(slides, kinds)
+    tells += U.check_labels(label_hits, [i + 1 for i, k in enumerate(kinds) if k not in U.FRAME])
     report["unslop"] = U.merge(tells)
+    if shows:
+        deck.set_guides(*ctx.grid.guides(tuple(sorted(shows))))
+        report["info"].append(f"Grid ({ctx.grid.name}) written as Slides guides, deck-wide: View > Guides > Show guides.")
+    t = deck.ties
+    report["fonts"] = {"tied_runs": t["tied"], "pinned_runs": t["pinned"], "pinned_fonts": sorted(t["why"])}
+    report["info"].append(f"Fonts: {t['tied']} text runs take their font from the master (Slides: Theme builder or "
+                          "Slide > Edit theme), so a theme font change reaches them. Bullet dots keep their font (Slides sets it on import).")
+    if t["pinned"]:
+        report["info"].append(
+            f"{t['pinned']} of {t['tied'] + t['pinned']} text runs keep their own font ({', '.join(sorted(t['why']))}), "
+            "so a theme font change won't reach them: a heading font on text other than the title, or a weight "
+            "Slides only knows by name. Table text is always set per cell.")
     return deck.save(), report

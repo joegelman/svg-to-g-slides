@@ -8,7 +8,20 @@ Rules from the fidelity probe (claude/deck-pipeline.md):
 - text sizes are fitted here: Slides doesn't apply shrink-on-overflow on import;
 - weights other than 400/700 are written as "Family SemiBold" etc., which Slides maps to the weight;
 - uppercase is written as uppercase text, not as a caps attribute.
+
+Theme ties (import probes, Dec 11; claude/grid-guides-theme-fonts.md). Slides keeps a run tied to the master's
+font only when all of these hold, else it stamps the font on the run and a theme change no longer reaches it:
+- the text sits in a placeholder that exists on the slide's own layout (plain text boxes are always stamped);
+- the run has an <a:rPr> (with no rPr Slides stamps every property) and no <a:latin> in it;
+- the font isn't set on the layout placeholder either (that pins it to the layout).
+So every text element is a placeholder: each slide gets a layout of its own (shared when the geometry matches)
+with a body placeholder per text element, idx from 20 up (10-12 are date, footer and slide number). Runs in the
+master's family carry size, colour and bold only. Fonts live once, on the master, as +mj-lt / +mn-lt.
+Known limit: bullet glyphs keep their font (Slides stamps it on import, probe 4).
+Grid guides are written as Slides' own guides (p15:sldGuideLst in presentation.xml, mirrored in viewProps),
+which Slides imports and exports unchanged. They are deck-wide in Slides.
 """
+import copy
 import hashlib
 import io
 import re
@@ -19,7 +32,9 @@ from pathlib import Path
 from lxml import etree
 from pptx import Presentation
 from pptx.oxml.ns import qn
+from pptx.opc.constants import CONTENT_TYPE as CT
 from pptx.opc.constants import RELATIONSHIP_TYPE as RT
+from pptx.parts.slide import SlideLayoutPart
 from pptx.util import Emu, Pt
 
 from . import color as C
@@ -29,6 +44,10 @@ from .fit import Style
 
 A = "http://schemas.openxmlformats.org/drawingml/2006/main"
 P = "http://schemas.openxmlformats.org/presentationml/2006/main"
+P15 = "http://schemas.microsoft.com/office/powerpoint/2012/main"
+R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+GUIDE_EXT = "{EFAFB233-063F-42B5-8137-9DF3F51BA10A}"
+FIRST_IDX = 20   # body placeholders for text elements; 10-12 are date, footer, slide number
 EMU = 12700
 SLOT = {"text": "tx1", "background": "bg1", "text2": "dk2", "background2": "lt2", "link": "hlink",
         **{f"accent{i}": f"accent{i}" for i in range(1, 7)}, "white": "lt1"}
@@ -67,6 +86,9 @@ class Deck:
         self.fonts = theme["fonts"]
         self.title_size = theme["type"]["sizes"]["title"]
         self.emphasis = ("text2", "background")  # set by build() from layouts.Ctx.emphasis()
+        self.guides = None          # (xs, ys) in pt: written as Slides guides by save()
+        self._layouts = {}          # geometry signature → slide layout made for it
+        self.ties = {"tied": 0, "pinned": 0, "why": set()}
         self._theme_xml()
 
     # ------------------------------------------------------------ colors and fonts
@@ -218,11 +240,13 @@ class Deck:
         _sub(l1, "a:spcBef").append(_el("a:spcPts", val=0))
         _sub(l1, "a:buNone")
         fam, bold = run_font(hs.family, hs.weight)
+        self.title_font = (fam, bold)
         d = _sub(l1, "a:defRPr", sz=int(title_size * 100), b="1" if bold else "0", kern="0")
         if hs.tracking:
             d.set("spc", str(int(hs.tracking * title_size * 100)))
         self.color_xml(_sub(d, "a:solidFill"), "text")
-        _sub(d, "a:latin", typeface=fam)
+        # The theme's heading font by reference; a weight Slides only knows as "Family SemiBold" stays by name.
+        _sub(d, "a:latin", typeface="+mj-lt" if fam == hs.family else fam)
         # body: three levels
         b = tx.find(qn("p:bodyStyle"))
         for c in list(b):
@@ -238,7 +262,93 @@ class Deck:
             _sub(l, "a:buChar", char=ch)
             d = _sub(l, "a:defRPr", sz=int(sz * 100), kern="0")
             self.color_xml(_sub(d, "a:solidFill"), "text")
-            _sub(d, "a:latin", typeface=bs.family)
+            _sub(d, "a:latin", typeface="+mn-lt")
+
+    # ------------------------------------------------------------ a layout per slide
+    def text_layout(self, base, kind, els):
+        """The layout for one slide: `base` (one of ours) plus a body placeholder per text element that isn't
+        already a placeholder, at its position. Numbers those elements (el["_idx"]). Same geometry, same layout."""
+        loose = [e for e in els if e.get("kind") == "text" and not e.get("placeholder")]
+        if not loose:
+            return base
+        for i, e in enumerate(loose):
+            e["_idx"] = FIRST_IDX + i
+        sig = (base.name, tuple((round(e["x"]), round(e["y"]), round(e["w"]), round(e["h"])) for e in loose))
+        if sig in self._layouts:
+            return self._layouts[sig]
+        lay = self._clone_layout(base, f"{_label(kind)} {len(self._layouts) + 1}")
+        tree = lay.shapes._spTree
+        for e in loose:
+            x, y, w, h = (emu(e[k]) for k in ("x", "y", "w", "h"))
+            name = (e.get("name") or "Text").replace('"', "'")
+            tree.append(etree.fromstring(
+                f'<p:sp xmlns:p="{P}" xmlns:a="{A}"><p:nvSpPr><p:cNvPr id="{100 + e["_idx"]}" name="{name}"/>'
+                f'<p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="body" idx="{e["_idx"]}"/></p:nvPr></p:nvSpPr>'
+                f'<p:spPr><a:xfrm><a:off x="{x}" y="{y}"/><a:ext cx="{w}" cy="{h}"/></a:xfrm></p:spPr>'
+                f'<p:txBody><a:bodyPr lIns="0" tIns="0" rIns="0" bIns="0"/><a:lstStyle>'
+                f'<a:lvl1pPr marL="0" indent="0"><a:buNone/></a:lvl1pPr></a:lstStyle>'
+                f'<a:p><a:endParaRPr lang="en-US"/></a:p></p:txBody></p:sp>'))
+        self._layouts[sig] = lay
+        return lay
+
+    def _clone_layout(self, base, name):
+        pkg = self.prs.part.package
+        master = self.prs.slide_master
+        partname = pkg.next_partname("/ppt/slideLayouts/slideLayout%d.xml")
+        el = copy.deepcopy(base._element)
+        part = SlideLayoutPart(partname, CT.PML_SLIDE_LAYOUT, pkg, el)
+        part.relate_to(master.part, RT.SLIDE_MASTER)
+        rid = master.part.relate_to(part, RT.SLIDE_LAYOUT)
+        lst = master._element.find(qn("p:sldLayoutIdLst"))
+        used = [int(x.get("id")) for x in lst] + [int(x.get("id")) for x in self.prs.part._element.find(qn("p:sldMasterIdLst"))]
+        new = _sub(lst, "p:sldLayoutId", id=max(used) + 1)
+        new.set(f"{{{R}}}id", rid)
+        el.find(qn("p:cSld")).set("name", name)
+        return part.slide_layout
+
+    # ------------------------------------------------------------ guides
+    def set_guides(self, xs, ys):
+        """Slides guides at these x (vertical) and y (horizontal) positions, in pt."""
+        self.guides = (sorted({round(x * 8) for x in xs}), sorted({round(y * 8) for y in ys}))
+
+    def _write_guides(self):
+        """Guides in presentation.xml (what Slides reads) and viewProps. Always drops python-pptx's template
+        guides (centre lines), which earlier decks carried by accident."""
+        xs, ys = self.guides or ([], [])
+        pres = self.prs.part._element
+        ext_lst = pres.find(qn("p:extLst"))
+        if ext_lst is not None:
+            for ext in ext_lst.findall(qn("p:ext")):
+                if ext.get("uri") == GUIDE_EXT:
+                    ext_lst.remove(ext)
+        if self.guides:
+            if ext_lst is None:
+                ext_lst = _sub(pres, "p:extLst")
+            ext = _sub(ext_lst, "p:ext", uri=GUIDE_EXT)
+            gl = etree.SubElement(ext, f"{{{P15}}}sldGuideLst", nsmap={"p15": P15})
+            for i, (orient, pos) in enumerate([("horz", y) for y in ys] + [(None, x) for x in xs], start=1):
+                g = etree.SubElement(gl, f"{{{P15}}}guide", id=str(i))
+                if orient:
+                    g.set("orient", orient)
+                g.set("pos", str(pos))
+                clr = etree.SubElement(g, f"{{{P15}}}clr")
+                etree.SubElement(clr, qn("a:srgbClr"), val="F26B3A")
+        for part in self.prs.part.package.iter_parts():
+            if str(part.partname) != "/ppt/viewProps.xml":
+                continue
+            root = etree.fromstring(part.blob)
+            csv = root.find(f".//{qn('p:cSldViewPr')}")
+            if csv is None:
+                continue
+            for old in csv.findall(qn("p:guideLst")):
+                csv.remove(old)
+            if self.guides:
+                gl = _sub(csv, "p:guideLst")
+                for y in ys:
+                    _sub(gl, "p:guide", orient="horz", pos=y)
+                for x in xs:
+                    _sub(gl, "p:guide", pos=x)
+            part._blob = etree.tostring(root, xml_declaration=True, encoding="UTF-8", standalone=True)
 
     # ------------------------------------------------------------ slides
     def new_slide(self, layout, background=None):
@@ -253,11 +363,22 @@ class Deck:
         for el in elements:
             k = el["kind"]
             if k == "text":
+                sp = None
                 if el.get("placeholder"):
                     sp = self._placeholder(slide, el["placeholder"])
+                elif el.get("_idx") is not None:
+                    sp = next((p for p in slide.placeholders if p.placeholder_format.idx == el["_idx"]), None)
+                if sp is not None:
                     used.append(sp._element)
+                    # placeholders are cloned to the start of the tree: move each to drawing order
+                    tree = sp._element.getparent()
+                    tree.remove(sp._element)
+                    tree.append(sp._element)
                     self._place(sp, el)
-                    self._text(sp.text_frame, el)
+                    if el.get("name"):
+                        sp.name = el["name"]
+                    tie = "title" if el.get("placeholder") == "title" else "body"
+                    self._text(sp.text_frame, el, tie=tie)
                 else:
                     tb = slide.shapes.add_textbox(Emu(emu(el["x"])), Emu(emu(el["y"])), Emu(emu(el["w"])), Emu(emu(el["h"])))
                     if el.get("name"):
@@ -294,7 +415,26 @@ class Deck:
     def _place(self, sp, el):
         sp.left, sp.top, sp.width, sp.height = (Emu(emu(el[k])) for k in ("x", "y", "w", "h"))
 
-    def _text(self, tf, el):
+    def _tied(self, tie, fam, bold):
+        """Can this run take its font from the master? Returns the b value to write ('' = inherit), or None."""
+        if tie == "title" and fam == getattr(self, "title_font", (None,))[0]:
+            return "" if bold == self.title_font[1] else ("1" if bold else "0")
+        if tie == "body" and fam == self.fonts["body"]["family"]:
+            return "1" if bold else "0"
+        return None
+
+    def _rpr(self, parent, tag, tie, fam, bold, **attrs):
+        """<a:rPr> or <a:endParaRPr>: always present (without one Slides stamps every property on the run);
+        the font only when the master can't supply it."""
+        b = self._tied(tie, fam, bold)
+        rpr = _sub(parent, tag, lang="en-US", **attrs)
+        if b is None:
+            rpr.set("b", "1" if bold else "0")
+        elif b:
+            rpr.set("b", b)
+        return rpr, b is not None
+
+    def _text(self, tf, el, tie=None):
         st = el["style"]
         f = face(st.family, st.weight)
         tf.word_wrap = True
@@ -330,6 +470,8 @@ class Deck:
             if lvl is not None:
                 self.color_xml(_sub(ppr, "a:buClr"), el.get("bullet_color", "accent1"))
                 _sub(ppr, "a:buSzPct", val=100000)
+                # Slides stamps a bullet glyph's font on import whatever is written (buFontTx, +mn-lt, none;
+                # probe 4, Dec 11), so the dot keeps this font after a theme change; its text doesn't.
                 _sub(ppr, "a:buFont", typeface=st.family)
                 _sub(ppr, "a:buChar", char="•" if not lvl else "–")
             else:
@@ -340,19 +482,25 @@ class Deck:
                 w = st.bold_weight if rs.get("bold") else st.weight
                 fam, bold = run_font(st.family, w)
                 r = _sub(p, "a:r")
-                rpr = _sub(r, "a:rPr", lang="en-US", sz=int(round(st.size * 100)), b="1" if bold else "0",
-                           i="1" if rs.get("italic") else "0", dirty="0")
+                rpr, tied = self._rpr(r, "a:rPr", tie, fam, bold, sz=int(round(st.size * 100)),
+                                      i="1" if rs.get("italic") else "0", dirty="0")
                 if st.tracking:
                     rpr.set("spc", str(int(round(st.tracking * st.size * 100))))
                 self.color_xml(_sub(rpr, "a:solidFill"), rs.get("color") or el.get("color", "text"))
-                _sub(rpr, "a:latin", typeface=fam)
-                _sub(rpr, "a:cs", typeface=fam)
+                if not tied:
+                    _sub(rpr, "a:latin", typeface=fam)
+                    _sub(rpr, "a:cs", typeface=fam)
+                if tie:
+                    self.ties["tied" if tied else "pinned"] += 1
+                    if not tied:
+                        self.ties["why"].add(fam)
                 _sub(r, "a:t").text = text
             # The end mark takes the last run's font and weight, so text typed after it matches.
             last = para["runs"][-1][1] if para["runs"] else {}
             fam, bold = run_font(st.family, st.bold_weight if last.get("bold") else st.weight)
-            end = _sub(p, "a:endParaRPr", lang="en-US", sz=int(round(st.size * 100)), b="1" if bold else "0", dirty="0")
-            _sub(end, "a:latin", typeface=fam)
+            end, tied = self._rpr(p, "a:endParaRPr", tie, fam, bold, sz=int(round(st.size * 100)), dirty="0")
+            if not tied:
+                _sub(end, "a:latin", typeface=fam)
 
     def _sp_xml(self, el, geom, name):
         x, y, w, h = (emu(el[k]) for k in ("x", "y", "w", "h"))
@@ -529,9 +677,14 @@ class Deck:
             el.set("id", str(i))
 
     def save(self):
+        self._write_guides()
         buf = io.BytesIO()
         self.prs.save(buf)
         return buf.getvalue()
+
+
+def _label(kind):
+    return str(kind or "slide").replace("_", " ").capitalize()
 
 
 @lru_cache(maxsize=256)

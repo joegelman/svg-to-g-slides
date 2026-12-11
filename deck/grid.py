@@ -16,7 +16,7 @@ Rules taken from them:
 - Line length: about 7 to 10 words for running text. A column's body size follows from that.
 
 Everything is in points. A Grid draws itself as SVG (to paste onto any slide) or as elements for
-pptx_out (an editable group of guides on a slide).
+pptx_out (Slides guides for a deck, or an editable group of shapes on a slide).
 """
 import math
 from dataclasses import dataclass, field
@@ -216,6 +216,17 @@ class Grid:
         if "margins" in show:
             rects.append((x0, y0, w0, h0, 1.0, GUIDE))
         return rects, lines
+
+    def guides(self, show=("margins", "columns", "rows")):
+        """The same geometry as Slides guides: x positions for vertical guides, y for horizontal ones (pt)."""
+        rects, lines = self.lines(show)
+        xs, ys = set(), set()
+        for x, y, w, h, _, _ in rects:
+            xs |= {round(x, 2), round(x + w, 2)}
+            ys |= {round(y, 2), round(y + h, 2)}
+        for _, y, _, _, _, _ in lines:
+            ys.add(round(y, 2))
+        return sorted(xs), sorted(ys)
 
     def svg(self, show=("margins", "columns", "rows")):
         rects, lines = self.lines(show)
