@@ -100,6 +100,40 @@
       "annotations": { "readOnlyHint": true, "openWorldHint": true }
     },
     {
+      "name": "infer_theme",
+      "title": "Infer a slide theme",
+      "surfaces": ["remote"],
+      "description": "Work out a slide theme when the user has no theme or template: colors by role (text, background, a second text and surface color, six accents, link), heading and body fonts matched to Google Fonts (what Google Slides can use), a type scale in points, corner radius, icon set and logo. From a website URL (reads its CSS: brand colors weighted by where they're used, fonts, heading sizes, button corners), from hints (colors and fonts the user named, or ones you chose from their description), or both; hints win. Fills every gap by rule and says where each value came from. Show the user the result before building slides with it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": { "type": "string", "description": "The brand's website, e.g. https://example.com." },
+          "name": { "type": "string", "description": "Theme name. Default: the site's name." },
+          "colors": { "type": "object", "description": "Colors by role, any CSS color: text, background, text2, background2, accent1 to accent6, link. E.g. {\"accent1\": \"#FF5A5F\"}.", "additionalProperties": { "type": "string" } },
+          "heading_font": { "type": "string", "description": "Heading font name or CSS stack, any font; it is matched to a Google Font." },
+          "body_font": { "type": "string", "description": "Body font name or CSS stack." },
+          "type_ratio": { "type": "number", "minimum": 1.1, "maximum": 1.6, "description": "Type scale ratio, e.g. 1.25. Larger means more contrast between titles and body." },
+          "radius": { "type": "number", "minimum": 0, "maximum": 40, "description": "Corner radius in points for cards and buttons." }
+        }
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": true }
+    },
+    {
+      "name": "match_font",
+      "title": "Match a font to Google Fonts",
+      "surfaces": ["remote"],
+      "description": "Find what Google Slides can use for any font name or CSS font stack: the same family when Google Fonts has it, a metric-compatible stand-in (Arial → Arimo keeps line breaks), a look-alike for common commercial fonts (Proxima Nova → Montserrat), or the nearest by measurement (x-height, cap height, width), with alternatives.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "font": { "type": "string", "description": "A font name (\"Helvetica Neue\") or a CSS stack (\"'GT America', Helvetica, sans-serif\")." },
+          "weight": { "type": "integer", "minimum": 100, "maximum": 900, "description": "The weight needed, e.g. 700." }
+        },
+        "required": ["font"]
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": false }
+    },
+    {
       "name": "search_help",
       "title": "Search SVG to Slides help",
       "surfaces": ["remote"],

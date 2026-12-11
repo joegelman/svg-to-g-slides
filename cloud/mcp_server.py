@@ -413,8 +413,79 @@ def t_search_help(a):
     return text, {"results": res}
 
 
+def _deck():
+    """The theme library (deck/), next to this file in the image and at the repo root in development."""
+    import sys
+    for p in (HERE, HERE.parent):
+        if (p / "deck" / "theme.py").is_file() and str(p) not in sys.path:
+            sys.path.insert(0, str(p))
+    from deck import fonts as F, infer as I, theme as T
+    from deck.web import FetchError
+    return F, I, T, FetchError
+
+
+def t_infer_theme(a):
+    F, I, T, FetchError = _deck()
+    partial = {}
+    if a.get("colors"):
+        if not isinstance(a["colors"], dict):
+            raise ToolError("colors must be an object of role → CSS color, e.g. {\"accent1\": \"#FF5A5F\"}")
+        roles = set(T.ROLES)
+        bad = [k for k in a["colors"] if k not in roles]
+        if bad:
+            raise ToolError(f"Unknown color roles: {', '.join(bad)}. Use {', '.join(T.ROLES)}.")
+        partial["colors"] = dict(a["colors"])
+    fonts = {}
+    if a.get("heading_font"):
+        fonts["heading"] = str(a["heading_font"])
+    if a.get("body_font"):
+        fonts["body"] = str(a["body_font"])
+    if fonts:
+        partial["fonts"] = fonts
+    if a.get("type_ratio"):
+        partial["type"] = {"ratio": float(a["type_ratio"])}
+    if a.get("radius") is not None:
+        partial["radius"] = float(a["radius"])
+    if a.get("url"):
+        try:
+            theme = I.infer_url(str(a["url"]), name=a.get("name"), overrides=partial)
+        except FetchError as e:
+            raise ToolError(f"Could not read {a['url']}: {e}. Pass colors and fonts instead.")
+    else:
+        if not partial:
+            raise ToolError("Give a url, or hints: colors, heading_font, body_font.")
+        theme = T.complete(partial, name=a.get("name") or "Custom theme")
+    theme.pop("evidence", None)
+    text = T.summary(theme)
+    notes = (theme.get("source") or {}).get("notes") or []
+    if notes:
+        text += "\nNotes: " + "; ".join(notes[:4])
+    text += "\nShow the user this theme and ask what to change before building slides with it."
+    return text, theme
+
+
+def t_match_font(a):
+    F, _, _, _ = _deck()
+    w = int(a.get("weight") or 400)
+    r = F.match_stack(str(a.get("font") or ""), weights=(w,))
+    google, system = F.catalog()
+    key = r["source"].lower() if r.get("source") else ""
+    known = system.get(key) or google.get(key)
+    alts = r.get("alternatives") or []
+    if not alts and known and "w" in known:
+        alts = [x for x in F.nearest(known, known["cat"], (w,), top=4) if x["family"] != r["family"]][:3]
+    how = {"available": "Google Slides has it", "metric-compatible": "metric-compatible stand-in, same line breaks",
+           "equivalent": "look-alike", "nearest": "nearest by measurement", "generic": "default for the generic family",
+           "default": "unknown font; default for its category"}.get(r["how"], r["how"])
+    text = f"{r.get('source') or a.get('font')} → {r['family']} ({how}, score {r['score']})"
+    if alts:
+        text += "\nAlternatives: " + ", ".join(f"{x['family']} ({x['score']})" for x in alts)
+    return text, {"family": r["family"], "how": r["how"], "score": r["score"], "source": r.get("source"), "alternatives": alts}
+
+
 TOOLS = {"search_icons": t_search_icons, "get_icon": t_get_icon, "list_icon_sets": t_list_icon_sets,
-         "copy_for_slides_link": t_copy_for_slides_link, "make_slides_file": t_make_slides_file, "search_help": t_search_help}
+         "copy_for_slides_link": t_copy_for_slides_link, "make_slides_file": t_make_slides_file, "search_help": t_search_help,
+         "infer_theme": t_infer_theme, "match_font": t_match_font}
 
 
 # ---------------------------------------------------------------- JSON-RPC
