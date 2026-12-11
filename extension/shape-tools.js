@@ -1857,8 +1857,15 @@ console.log('[svg2slides] shape-tools.js loaded');
     return out.map((L) => ({ para: L.para, left: (L.left - o.x) / s, right: (L.right - o.x) / s, width: (L.right - L.left) / s }));
   }
   const wraps = (lines) => new Set(lines.map((l) => l.para)).size < lines.length;
-  const inches = (u) => u / SB.UNITS_PER_IN;
   // One box, with the sheet open on it.
+  // A box's frame width in page units: text boxes and Slides' own shapes
+  // are a 120000-unit square under their matrix, our shapes carry 8/9.
+  const frameW = (e) => ((Array.isArray(e[4]) && SB.getProp(e[4], 8)) || TEXT_UNIT) * e[3][0];
+  // One box, with the sheet open on it. The sheet's fields are in whatever
+  // unit the account uses (inches, centimeters, points or pixels: Joe's
+  // Work account shows pixels, so "30" was 30 px), so the unit is worked
+  // out from the box itself: page units per field unit = frame width over
+  // what the Width field shows.
   async function fitWidth(S, id) {
     const e0 = entryById(SB.readSelection() || [], id);
     if (!e0) return false;
@@ -1866,38 +1873,49 @@ console.log('[svg2slides] shape-tools.js loaded');
     if (Math.abs(m[1]) > 1e-6 || Math.abs(m[2]) > 1e-6) { notes.add('Auto width leaves rotated boxes as they are'); return false; }
     if (!drawnLines(id).length) return false;
     const pad = padOf(e0);
-    const x0 = m[4], w0 = TEXT_UNIT * m[0];
+    const x0 = m[4], w0 = frameW(e0);
     const size = await SB.sheetSection(S.sheet, 'Size & rotation');
     const field = (label) => SB.sheetField(S.sheet, size, label);
-    if (!field('Width')) throw userError('Couldn’t find the width field');
+    const fw = field('Width');
+    if (!fw) throw userError('Couldn’t find the width field');
+    const shown = parseFloat(fw.value);
+    const per = shown > 0 && w0 > 0 ? w0 / shown : SB.UNITS_PER_IN;
+    const max = parseFloat(fw.max) > 0 ? parseFloat(fw.max) : Infinity;
     const locked = !!(field('Lock aspect ratio') && field('Lock aspect ratio').checked);
     if (locked) SB.setSheetCheck(field('Lock aspect ratio'), false);
     const setWidth = async (u) => {
-      const want = Math.ceil(inches(u) * 100) / 100;
+      const want = Math.min(max, Math.ceil((u / per) * 100) / 100);
       SB.setSheetNumber(field('Width'), want.toFixed(2));
-      return settle(id, (e) => Math.abs(inches(TEXT_UNIT * e[3][0]) - want) < 0.006);
+      return settle(id, (e) => Math.abs(frameW(e) - want * per) < per * 0.006 + 2);
     };
     // 1. Wide enough that no paragraph wraps: the widest line is its own
     //    length. 2. That width, plus the padding.
     await setWidth(Math.max(w0 * 3, SB.UNITS_PER_IN * 30));
     const wide = drawnLines(id);
     const eW = entryById(SB.readSelection() || [], id);
-    const left = eW ? eW[3][4] : x0, right = eW ? eW[3][4] + TEXT_UNIT * eW[3][0] : x0;
+    if (!eW || frameW(eW) < Math.max(w0 * 1.5, SB.UNITS_PER_IN * 20) || !wide.length) {
+      // Slides didn't take the wide setting: leave the box as it was.
+      SB.setSheetNumber(field('Width'), (w0 / per).toFixed(2));
+      await settle(id, (e) => Math.abs(frameW(e) - w0) < per * 0.006 + 2);
+      if (locked) SB.setSheetCheck(field('Lock aspect ratio'), true);
+      throw userError('Couldn’t measure the text: Slides didn’t widen the box');
+    }
+    const left = eW[3][4], right = eW[3][4] + frameW(eW);
     const first = wide[0];
     const gapL = first.left - left - pad[3], gapR = right - pad[1] - first.right;
     const align = gapL <= Math.max(gapR, 1) * 0.08 ? 'left' : gapR <= Math.max(gapL, 1) * 0.08 ? 'right' : 'center';
     let need = Math.max(...wide.map((l) => l.width)) + pad[1] + pad[3] + SB.UNITS_PER_IN * 0.01;
     let e1 = await setWidth(need);
     for (let i = 0; i < 2 && wraps(drawnLines(id)); i++) { need += SB.UNITS_PER_IN * 0.02; e1 = await setWidth(need); }
-    const w1 = e1 ? TEXT_UNIT * e1[3][0] : need;
+    const w1 = e1 ? frameW(e1) : need;
     // Keep the edge the text hangs from.
     if (align !== 'left') {
       const pos = await SB.sheetSection(S.sheet, 'Position');
       const fx = SB.sheetField(S.sheet, pos, 'X');
       const x1 = align === 'center' ? x0 + w0 / 2 - w1 / 2 : x0 + w0 - w1;
       if (fx && fx.value !== '') {
-        SB.setSheetNumber(fx, (parseFloat(fx.value) + inches(x1 - (e1 ? e1[3][4] : x0))).toFixed(2));
-        await settle(id, (e) => Math.abs(e[3][4] - x1) < SB.UNITS_PER_IN * 0.006);
+        SB.setSheetNumber(fx, (parseFloat(fx.value) + (x1 - (e1 ? e1[3][4] : x0)) / per).toFixed(2));
+        await settle(id, (e) => Math.abs(e[3][4] - x1) < per * 0.006 + 2);
       }
     }
     // Slides refits the height when the resize mode is set, not when the

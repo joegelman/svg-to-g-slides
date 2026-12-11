@@ -102,6 +102,13 @@ with sync_playwright() as p:
     made = ev('()=>FAKE.hist.length') - h0; counted = ev('()=>__steps.filter(x=>x!==null).pop()')
     check('a mode already set counts nothing', counted == made == 0 or (counted == made), (counted, made))
 
+    # ── an account whose sheet shows pixels (Joe's Work account): "30" is 30 px
+    ev("""()=>{FAKE.fieldPerIn=96;FAKE.textBox('px1',200000,180000,1.5,'Pixels in the sheet, not inches');FAKE.render();}""")
+    select('px1'); cmd('textAutoWidth', 1500)
+    o = obj('px1'); want = (text_w('Pixels in the sheet, not inches') + 2 * 3657) / U
+    check('sheet in pixels: one line, width = text + padding', lines('px1') == [1] and -0.001 <= width_in(o) - want <= 0.03, (lines('px1'), width_in(o), want))
+    ev('()=>{FAKE.fieldPerIn=1}')
+
     # ── letter-spaced text: every word drawn as its own group
     ev("""()=>{FAKE.textBox('ls',200000,40000,1.0,'Letter spaced words wrap here');FAKE.spaced.ls=true;FAKE.render();}""")
     select('ls'); cmd('textAutoWidth', 1500)

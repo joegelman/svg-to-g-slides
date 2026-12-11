@@ -166,7 +166,8 @@
   function field(sec, label, onSet) {
     const l = document.createElement('span'); l.id = 'fl' + (++lid); l.textContent = label;
     const i = document.createElement('input'); i.type = 'number'; i.setAttribute('aria-labelledby', l.id);
-    i.addEventListener('change', () => { const v = parseFloat(i.value); if (!isNaN(v)) apply((o) => onSet(o, Math.round(v * 100) / 100)); });
+    // The account's unit: inches unless FAKE.fieldPerIn says otherwise (96 = pixels).
+    i.addEventListener('change', () => { const v = parseFloat(i.value); if (!isNaN(v)) apply((o) => onSet(o, Math.round(v * 100) / 100 / (FAKE.fieldPerIn || 1))); });
     sec.append(l, i);
     return i;
   }
@@ -223,7 +224,7 @@
   FAKE.syncSheet = () => {
     const F = FAKE.sheet, o = targets()[0];
     if (!F || !o) return;
-    const inch = (u) => (u / U).toFixed(2);
+    const inch = (u) => (u / U * (FAKE.fieldPerIn || 1)).toFixed(2);
     F.w.value = inch(BOX * o[3][0]); F.h.value = inch(BOX * o[3][3]); F.x.value = inch(o[3][4]); F.y.value = inch(o[3][5]);
     F.lock.checked = FAKE.lock;
     const p = pad(o); F.pt.value = inch(p[0]); F.pr.value = inch(p[1]); F.pb.value = inch(p[2]); F.pl.value = inch(p[3]);
