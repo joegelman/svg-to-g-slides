@@ -74,12 +74,29 @@ const SB = (() => {
   }
 
   // ── Synthetic clipboard / keyboard ────────────────────────────────────
+  // The last read's `unresolved` list is kept: it's the only place a
+  // placeholder says it is one (props 54/55, see below).
+  let lastUnresolved = [];
   function readSelection() {
     const tb = textbox();
     if (!tb) return null;
     const dt = new DataTransfer();
     tb.dispatchEvent(new ClipboardEvent('copy', { clipboardData: dt, bubbles: true, cancelable: true }));
-    return unwrap(dt.getData(MIME));
+    const str = dt.getData(MIME);
+    try { const d = JSON.parse(JSON.parse(str).data); lastUnresolved = (d && d.unresolved) || []; } catch { lastUnresolved = []; }
+    return unwrap(str);
+  }
+  // Placeholders in the last read: id → { kind, index }. Kind follows the
+  // Slides API's PlaceholderType order (1 body, 4 centered title, 12 slide
+  // number, 13 subtitle, 15 title…; checked live for 1, 12 and 15).
+  function placeholdersInLastRead() {
+    const out = new Map();
+    lastUnresolved.forEach((e) => {
+      if (e[0] !== 3 || !Array.isArray(e[4])) return;
+      const kind = getProp(e[4], 54);
+      if (kind !== undefined) out.set(e[1], { kind, index: getProp(e[4], 55) || 0 });
+    });
+    return out;
   }
 
   // Both lists of a copy. Slides keeps what an object inherits from its
@@ -1505,7 +1522,7 @@ const SB = (() => {
 
   return {
     MIME, iframe, textbox, focusTextbox, wrap, unwrap,
-    forceMacro, exactMacro, untick, holdSig, readSelection, readSelectionRaw, placeholderIds, readClip, withClip, hasClip: () => !!pasteClip, paste, pressKey, sleep, waitForSelection,
+    forceMacro, exactMacro, untick, holdSig, readSelection, readSelectionRaw, placeholderIds, placeholdersInLastRead, readClip, withClip, hasClip: () => !!pasteClip, paste, pressKey, sleep, waitForSelection,
     getProp, setProp, newId, pathRecord, isEditableShape,
     matMul, matInv, apply, localToPage, pageCTM, elementFor, currentPageGroup, visibleWorkspaceRect,
     topLevelOrder, topLevelIdOf, pressArrange, moveToIndex,

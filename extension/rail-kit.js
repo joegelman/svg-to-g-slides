@@ -176,6 +176,9 @@ const RK = (() => {
   // 'editor' is Edit Shape's rail, which never sets a context: it shows the
   // shape groups as before, all of their items.
   const ON = (...ctxs) => (st) => st.ctx === 'editor' || ctxs.includes(st.ctx);
+  // Stroke position and corners mean nothing without a stroke, so they
+  // wait for one (color, weight and on/off add one). Edit Shape keeps them.
+  const STROKED = (st) => st.ctx === 'editor' || !st.ctx || st.stroked !== false;
   const SECTIONS = [
     { id: 'create', show: (st) => st.ctx === 'none', items: [
       { act: 'textNew', tip: 'New text box (click for auto width, drag for a fixed size)' },
@@ -217,9 +220,9 @@ const RK = (() => {
     { id: 'paint', show: ON('text', 'shape', 'multi'), items: [
       { act: 'fill', tip: 'Fill color', key: L('fillColor') }, { act: 'stroke', icon: 'strokeColor', tip: 'Stroke color', key: L('strokeColor') },
       { act: 'weight', field: true, icon: 'weight', unit: 'px', tip: 'Stroke weight (0 = none) · ⌥-drag to scrub', key: L('strokeThinner') + ' ' + L('strokeThicker') },
-      { act: 'strokeAlign', icon: 'strokeCenter', tip: 'Stroke position', key: '', fly: [
+      { act: 'strokeAlign', icon: 'strokeCenter', tip: 'Stroke position', key: '', show: STROKED, fly: [
         { act: 'strokeCenter', tip: 'Center stroke' }, { act: 'strokeInside', tip: 'Inside stroke' }, { act: 'strokeOutside', tip: 'Outside stroke' }] },
-      { act: 'strokeStyle', icon: 'joinMiter', tip: 'Stroke corners and ends', key: '', fly: [
+      { act: 'strokeStyle', icon: 'joinMiter', tip: 'Stroke corners and ends', key: '', show: STROKED, fly: [
         { act: 'joinMiter', tip: 'Sharp corners' }, { act: 'joinRound', tip: 'Round corners' }, { act: 'joinBevel', tip: 'Beveled corners' },
         { sep: true },
         { act: 'capButt', tip: 'Flat ends' }, { act: 'capRound', tip: 'Round ends' }, { act: 'capSquare', tip: 'Square ends' }] },

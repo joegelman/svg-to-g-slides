@@ -3006,6 +3006,220 @@ console.log('[svg2slides] shape-tools.js loaded');
     });
   }
 
+  // ── Style label ─────────────────────────────────────────────────────────
+  // Slides' named styles are its placeholders: a title or body box takes its
+  // look from the matching box on its layout (and that from the master). The
+  // copy says which kind and which one (props 54/55); the Layout menu says
+  // which layout the slide uses. From the two, a rough role: "Slide title"
+  // on Title and body, "Big number" on Big number. A small blue tab on the
+  // box's edge names it; clicking it offers a reset to that style and a jump
+  // to the style in the theme builder. Layers shows the same names.
+  const PH_KIND = { 1: 'Body', 2: 'Chart', 3: 'Clip art', 4: 'Title', 5: 'Diagram', 6: 'Date', 7: 'Footer', 8: 'Header', 9: 'Media',
+    10: 'Content', 11: 'Picture', 12: 'Slide number', 13: 'Subtitle', 14: 'Table', 15: 'Title', 16: 'Slide image' };
+  // Slides' stock layouts (any theme that keeps their names). Keys: kind, or
+  // kind.index where the index matters. Others fall back to the kind.
+  const PH_ROLE = {
+    'Title slide': { 4: 'Deck title', 15: 'Deck title', 13: 'Deck subtitle' },
+    'Section header': { 4: 'Section title', 15: 'Section title' },
+    'Title and body': { 15: 'Slide title', 1: 'Body text' },
+    'Title and two columns': { 15: 'Slide title', '1.0': 'Left column', '1.1': 'Right column' },
+    'Title only': { 15: 'Slide title' },
+    'One column text': { 15: 'Column heading', 1: 'Column text' },
+    'Main point': { 15: 'Main point' },
+    'Section title and description': { 15: 'Section title', 13: 'Section subtitle', 1: 'Description' },
+    'Caption': { 1: 'Caption' },
+    'Big number': { 15: 'Big number', 1: 'Number label' },
+  };
+  const phByPage = new Map(); // page id → Map(object id → { kind, index })
+  const layoutByPage = new Map(); // page id → layout name
+  function phRole(ph, layout) {
+    const kind = PH_KIND[ph.kind] || 'Placeholder';
+    const named = layout && PH_ROLE[layout];
+    const role = (named && (named[ph.kind + '.' + ph.index] || named[ph.kind])) || (kind + (ph.index ? ' ' + (ph.index + 1) : ''));
+    return { role, kind };
+  }
+  function phOf(id) {
+    const page = SB.currentPageGroup();
+    const m = page && phByPage.get(page.id);
+    return (m && m.get(id)) || null;
+  }
+  function notePlaceholders(ids, found, replace) {
+    const page = SB.currentPageGroup();
+    if (!page) return;
+    const m = replace ? new Map() : (phByPage.get(page.id) || new Map());
+    ids.forEach((id) => { if (found.has(id)) m.set(id, found.get(id)); else m.delete(id); });
+    phByPage.set(page.id, m);
+  }
+  // The slide's layout, from the Layout menu opened out of sight (~50 ms,
+  // the selection stays). Once per slide.
+  let layoutReading = null;
+  function readLayoutName() {
+    const page = SB.currentPageGroup();
+    if (!page) return Promise.resolve(null);
+    if (layoutByPage.has(page.id)) return Promise.resolve(layoutByPage.get(page.id));
+    if (layoutReading) return layoutReading;
+    if (busy || editingText() || inThemeBuilder()) return Promise.resolve(null);
+    layoutReading = (async () => {
+      const btn = document.getElementById('slideLayoutMenuButton');
+      if (!btn) return null;
+      const shown = (n) => n && n.getBoundingClientRect().width > 0;
+      const hide = document.createElement('style');
+      hide.textContent = '.goog-menu, .goog-menu * { opacity: 0 !important; transition: none !important; }';
+      document.documentElement.appendChild(hide);
+      let name = null;
+      try {
+        pressEl(btn);
+        for (let i = 0; i < 20 && !name; i++) {
+          await sleep(25);
+          const l = document.querySelector('.punch-layouts-palette .goog-palette-cell-selected .punch-layouts-palette-label');
+          if (shown(l)) name = l.textContent.trim();
+        }
+        if (btn.classList.contains('goog-toolbar-menu-button-open')) pressEl(btn);
+        await sleep(60);
+        await closeSlidesMenus();
+      } finally { setTimeout(() => hide.remove(), 100); }
+      SB.focusTextbox();
+      if (name && SB.currentPageGroup() === page) layoutByPage.set(page.id, name);
+      return name;
+    })().finally(() => { layoutReading = null; });
+    return layoutReading;
+  }
+
+  // A new layout picked for the slide: read it again.
+  document.addEventListener('mouseup', (e) => {
+    if (!e.isTrusted || !(e.target instanceof Element) || !e.target.closest('.punch-layouts-palette')) return;
+    const page = SB.currentPageGroup();
+    if (page) { layoutByPage.delete(page.id); phByPage.delete(page.id); themeCache.delete(page.id); }
+  }, true);
+  const styleLabel = { node: null, menu: null, id: null, ph: null, raf: 0 };
+  function styleLabelUpdate(ctx, ids) {
+    // While typing the copy reads nothing: keep the box we had.
+    const id = ids.length === 1 ? ids[0] : (editingText() && styleLabel.id ? styleLabel.id : null);
+    const ph = id && (ctx === 'text' || ctx === 'shape') ? phOf(id) : null;
+    if (!ph || collapsed) { styleLabelHide(); return; }
+    styleLabel.id = id; styleLabel.ph = ph;
+    if (!styleLabel.node) {
+      const node = el('div', { class: 'slabel', role: 'button', 'aria-haspopup': 'true' });
+      node.addEventListener('mousedown', (e) => { e.preventDefault(); e.stopPropagation(); });
+      node.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); toggleStyleMenu(); });
+      node.addEventListener('pointerenter', () => { readLayoutName().then(() => styleLabelText()); });
+      root.append(node);
+      rk.attachTips(node, 'above');
+      styleLabel.node = node;
+      (function follow() {
+        if (!styleLabel.node) return;
+        styleLabelPosition();
+        styleLabel.raf = requestAnimationFrame(follow);
+      })();
+    }
+    styleLabelText();
+    const page = SB.currentPageGroup();
+    if (page && !layoutByPage.has(page.id) && !editingText()) setTimeout(() => readLayoutName().then(() => { styleLabelText(); if (panel && panel.classList.contains('show')) renderList(true); }), 250);
+  }
+  function styleLabelText() {
+    if (!styleLabel.node || !styleLabel.ph) return;
+    const page = SB.currentPageGroup();
+    const layout = page ? layoutByPage.get(page.id) : null;
+    const { role, kind } = phRole(styleLabel.ph, layout);
+    styleLabel.node.textContent = role;
+    styleLabel.node.setAttribute('aria-label', role + ' style');
+    styleLabel.node.dataset.tip = kind + ' placeholder' + (layout ? ' on the “' + layout + '” layout' : '') + '. Its look comes from the theme. Click for style options.';
+  }
+  function styleLabelPosition() {
+    const n = styleLabel.node;
+    const fr = SB.selectionFrame();
+    if (!fr) { n.style.display = 'none'; return; }
+    n.style.display = '';
+    const r = SB.visibleWorkspaceRect();
+    // On the frame's top edge, left end: a tab poking out of the box.
+    const top = fr.top - n.offsetHeight;
+    n.style.left = Math.max(r.left + 2, fr.left) + 'px';
+    n.style.top = Math.max(r.top + 2, top) + 'px';
+    if (styleLabel.menu && styleLabel.menu.classList.contains('show')) {
+      const b = n.getBoundingClientRect();
+      styleLabel.menu.style.left = b.left + 'px';
+      styleLabel.menu.style.top = (b.bottom + 4) + 'px';
+    }
+  }
+  function styleLabelHide() {
+    if (styleLabel.node) { cancelAnimationFrame(styleLabel.raf); styleLabel.node.remove(); styleLabel.node = null; }
+    if (styleLabel.menu) { styleLabel.menu.remove(); styleLabel.menu = null; }
+    styleLabel.id = null; styleLabel.ph = null;
+  }
+  function toggleStyleMenu() {
+    if (styleLabel.menu && styleLabel.menu.classList.contains('show')) { styleLabel.menu.classList.remove('show'); return; }
+    readLayoutName().then(() => {
+      if (!styleLabel.node || !styleLabel.ph) return;
+      styleLabelText();
+      const page = SB.currentPageGroup();
+      const layout = page ? layoutByPage.get(page.id) : null;
+      const { role, kind } = phRole(styleLabel.ph, layout);
+      if (!styleLabel.menu) {
+        const m = el('div', { class: 'slmenu', role: 'menu' });
+        m.addEventListener('mousedown', (e) => { e.preventDefault(); e.stopPropagation(); });
+        m.addEventListener('pointerdown', (e) => e.stopPropagation());
+        window.addEventListener('pointerdown', (e) => {
+          const path = e.composedPath ? e.composedPath() : [];
+          if (styleLabel.menu && !path.includes(styleLabel.menu) && !path.includes(styleLabel.node)) styleLabel.menu.classList.remove('show');
+        }, true);
+        root.append(m);
+        styleLabel.menu = m;
+      }
+      const item = (label, sub, fn) => {
+        const b = el('div', { class: 'it', role: 'menuitem' }, el('span', { class: 't' }, label), sub ? el('span', { class: 's' }, sub) : '');
+        b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); styleLabel.menu.classList.remove('show'); fn(); });
+        return b;
+      };
+      const ph = styleLabel.ph;
+      styleLabel.menu.replaceChildren(
+        el('div', { class: 'hd' }, el('span', { class: 't' }, role), el('span', { class: 's' }, kind + ' placeholder' + (layout ? ' · ' + layout + ' layout' : ''))),
+        item('Reset to ' + role.toLowerCase() + ' style', 'Clears this box’s own text formatting', () => resetToThemeStyle()),
+        item('Edit ' + role.toLowerCase() + ' style in the theme', 'Changes every ' + (layout ? '“' + layout + '” ' : '') + 'slide', () => openThemeBuilder(null, ph)));
+      styleLabel.menu.classList.add('show');
+      styleLabelPosition();
+    });
+  }
+  function resetToThemeStyle() {
+    return run('reset to theme style', async () => {
+      await outOfText();
+      const ids = topIdsOf(SB.readSelection());
+      if (!ids.length) throw userError('Select the box first');
+      const hide = document.createElement('style');
+      hide.textContent = PILL_HIDE;
+      document.documentElement.appendChild(hide);
+      try {
+        await frozenWhile(null, async () => {
+          if (!(await formatMenu(['Clear formatting']))) throw userError('Couldn’t reach Slides’ Clear formatting here');
+        });
+      } finally { await closeSlidesMenus(); setTimeout(() => hide.remove(), 150); }
+      SB.focusTextbox();
+      touched = true;
+    });
+  }
+  // In the theme builder (open on the slide's layout): the layout's own box
+  // of the same kind, found by selecting everything on the layout.
+  async function layoutPlaceholderId(ph) {
+    const tb = SB.textbox();
+    const spot = emptyCanvasPoint();
+    if (!tb || !spot) return null;
+    clickAt(spot, false);
+    await sleep(60);
+    SB.focusTextbox();
+    const o = Object.assign({ key: 'a', code: 'KeyA', keyCode: 65, which: 65, bubbles: true, cancelable: true }, SB.IS_MAC ? { metaKey: true } : { ctrlKey: true });
+    tb.dispatchEvent(new KeyboardEvent('keydown', o));
+    tb.dispatchEvent(new KeyboardEvent('keyup', o));
+    for (let i = 0; i < 10; i++) {
+      await sleep(i ? 60 : 120);
+      SB.readSelection();
+      const found = SB.placeholdersInLastRead();
+      let hit = null;
+      found.forEach((v, id) => { if (!hit && v.kind === ph.kind && v.index === ph.index) hit = id; });
+      if (!hit) found.forEach((v, id) => { if (!hit && PH_KIND[v.kind] === PH_KIND[ph.kind]) hit = id; });
+      if (hit) return hit;
+    }
+    return null;
+  }
+
   // ── Command palette ─────────────────────────────────────────────────────
   let pal = null;
   function openPalette() {
@@ -3143,7 +3357,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       try {
         const prior = topIdsOf(SB.readSelection());
         const seen = new Set(SB.topLevelOrder());
-        let own = null;
+        let own = null, allPh = null, allIds = [];
         const hash0 = location.hash;
         // Wherever the keyboard was (the filmstrip, say), it goes back there.
         const focus0 = document.activeElement;
@@ -3168,8 +3382,9 @@ console.log('[svg2slides] shape-tools.js loaded');
           let last = null;
           for (let i = 0; i < 12; i++) {
             await sleep(i ? 60 : 120);
-            const ids = topIdsOf(SB.readSelection()).sort().join(' ');
-            if (ids && ids === last) break;
+            const read = topIdsOf(SB.readSelection());
+            const ids = read.slice().sort().join(' ');
+            if (ids && ids === last) { allPh = SB.placeholdersInLastRead(); allIds = read; break; }
             last = ids;
           }
           own = new Set(last ? last.split(' ') : []);
@@ -3188,6 +3403,7 @@ console.log('[svg2slides] shape-tools.js loaded');
           const firstOwn = order.findIndex((id) => own.has(id));
           order.forEach((id, i) => { if (i > firstOwn) own.add(id); });
           themeCache.set(page.id, { own, seen });
+          if (allPh) notePlaceholders(allIds, allPh, true);
         }
         else if (location.hash !== hash0) { location.hash = hash0; }
       } finally {
@@ -3256,10 +3472,10 @@ console.log('[svg2slides] shape-tools.js loaded');
   let returnTo = null;
   const inThemeBuilder = () => !!document.querySelector('g[id^="filmstrip-layout-"], g[id^="filmstrip-master-"]') &&
     [...document.querySelectorAll('g[id^="filmstrip-layout-"], g[id^="filmstrip-master-"]')].some((g) => g.getBoundingClientRect().width > 0);
-  async function openThemeBuilder(objId) {
+  async function openThemeBuilder(objId, ph) {
     if (busy) return;
     busy = true;
-    toast(objId ? 'Opening the theme builder on its layout…' : 'Opening the theme builder…', 6000);
+    toast(objId || ph ? 'Opening the theme builder on its layout…' : 'Opening the theme builder…', 6000);
     try {
       const page = SB.currentPageGroup();
       themeCache.clear(); // the theme may change; sort the slides again after
@@ -3295,6 +3511,16 @@ console.log('[svg2slides] shape-tools.js loaded');
         }
         for (let i = 0; i < 60 && !inThemeBuilder(); i++) await sleep(80);
         if (!inThemeBuilder()) throw userError('The theme builder didn’t open');
+      }
+      // A placeholder's style: the theme builder opens on the slide's
+      // layout; its box of the same kind is the one to select.
+      if (!objId && ph) {
+        await sleep(300);
+        busy = false;
+        const hit = await layoutPlaceholderId(ph);
+        busy = true;
+        if (!hit) { toast('In the theme builder, on this slide’s layout: its ' + (PH_KIND[ph.kind] || 'placeholder').toLowerCase() + ' box holds the style', 5000); return; }
+        objId = hit;
       }
       if (!objId) return;
       // The layout or master that holds the object.
@@ -4569,6 +4795,19 @@ console.log('[svg2slides] shape-tools.js loaded');
     .row .kd svg { width: 16px; height: 16px; display: block; }
     .row .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .row .nm.auto { color: #444746; }
+    .row .ph { flex: none; max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 10px/16px 'Google Sans', Roboto, sans-serif;
+               padding: 0 6px; border-radius: 4px; background: #1a73e8; color: #fff; margin-left: 4px; }
+    .slabel { position: fixed; z-index: 4; font: 500 11px/18px 'Google Sans', Roboto, sans-serif; padding: 0 7px; height: 18px; white-space: nowrap;
+              background: #1a73e8; color: #fff; border-radius: 4px 4px 0 0; cursor: pointer; user-select: none; }
+    .slabel:hover { background: #1765cc; }
+    .slmenu { position: fixed; z-index: 5; display: none; flex-direction: column; min-width: 220px; padding: 6px 0; background: ${GM.surface};
+              border-radius: 12px; box-shadow: ${GM.elev2}; font: 13px/18px 'Google Sans', Roboto, sans-serif; color: #1f1f1f; }
+    .slmenu.show { display: flex; }
+    .slmenu .hd { padding: 4px 14px 8px; border-bottom: 1px solid ${GM.outline}; margin-bottom: 4px; display: flex; flex-direction: column; }
+    .slmenu .hd .t { font-weight: 500; }
+    .slmenu .s { font-size: 11px; line-height: 15px; color: #5e5e5e; }
+    .slmenu .it { padding: 6px 14px; cursor: pointer; display: flex; flex-direction: column; }
+    .slmenu .it:hover { background: ${GM.hover}; }
     .row .eye { width: 24px; height: 24px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
                 color: #5e5e5e; visibility: hidden; flex: none; cursor: pointer; }
     .row .eye svg { width: 16px; height: 16px; }
@@ -4664,7 +4903,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     collapsed = v;
     rail.classList.toggle('min', v);
     rk.setTip('toggleRail', v ? 'SVG to Slides tools' : 'Hide the toolbar', v ? L_PAL : SB.SHORTCUT_LABEL.toggleRail);
-    if (v) { togglePanel(false); rk.closeFly(); closeTextPill(); }
+    if (v) { togglePanel(false); rk.closeFly(); closeTextPill(); styleLabelHide(); }
     if (persist) { try { chrome.storage.local.set({ shapeToolsCollapsed: v }); } catch { /* storage unavailable */ } }
     place();
   }
@@ -4710,6 +4949,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     const sel = SB.readSelection();
     const ids = topIdsOf(sel);
     lastSel = ids;
+    if (ids.length) notePlaceholders(ids, SB.placeholdersInLastRead());
     const single = ids.length === 1 && sel ? entryById(sel, ids[0]) : null;
     const isGroup = !!single && single[0] === 2;
     const multi = ids.length >= 2 || (isGroup && (single[2] || []).length >= 2);
@@ -4719,13 +4959,15 @@ console.log('[svg2slides] shape-tools.js loaded');
     const masked0 = maskedPicture(sel);
     const tids0 = textIdsOf(sel);
     const ctx = editingText() ? 'text' : !ids.length ? 'none' : (tids0.length === ids.length && !isGroup) ? 'text' : (ids.length === 1 && !isGroup) ? 'shape' : 'multi';
-    if (rk.setContext({ ctx, isGroup, masked: !!masked0, maskable: ids.length === 2 && ids.some((id) => pictureOf(sel, id)) })) place();
+    const inv = pageInv() || [1, 0, 0, 1, 0, 0];
+    const paths = ids.flatMap((id) => objectPaths(id, inv) || []);
+    const stroked = paths.some((p) => p.hasStroke);
+    if (rk.setContext({ ctx, isGroup, masked: !!masked0, maskable: ids.length === 2 && ids.some((id) => pictureOf(sel, id)), stroked })) place();
+    styleLabelUpdate(ctx, ids);
     // The text pill comes back with a text box when you left it open.
     if (ctx === 'text' && pillPinned && !textPill && !collapsed) openTextPill();
     else if (ctx !== 'text' && textPill) closeTextPill();
     const shp = (sel || []).filter((x) => x[0] === 3);
-    const inv = pageInv() || [1, 0, 0, 1, 0, 0];
-    const paths = ids.flatMap((id) => objectPaths(id, inv) || []);
     set('edit', shp.length > 0 && shp.every((x) => SB.isEditableShape(x) || SB.convertibleKind(sel, x)));
     set('group', ids.length >= 2);
     set('ungroup', isGroup);
@@ -4892,12 +5134,16 @@ console.log('[svg2slides] shape-tools.js loaded');
       const kids = d.kind === 'kGroup' ? childOrder(id).slice().reverse() : [];
       const open = kids.length > 0 && expanded.has(id);
       const nm = nameFor(id);
-      model.push({ id, depth, kind: d.kind, label: nm || d.label, custom: !!nm, hid: hidden.has(id), group: kids.length > 0, open });
+      const ph = phOf(id);
+      const role = ph ? phRole(ph, layoutByPage.get(page && page.id)).role : null;
+      model.push({ id, depth, kind: d.kind, label: nm || d.label, custom: !!nm, hid: hidden.has(id), group: kids.length > 0, open, role });
       if (open) kids.forEach((k) => walk(k, depth + 1));
     };
     order.forEach((id) => walk(id, 0));
     model.forEach((r) => { r.theme = isThemeObject(r.id); });
     if (!themeKnown()) setTimeout(() => probeTheme(), 0);
+    // Names need the slide's layout: read it once there are placeholders.
+    if (model.some((r) => r.role) && page && !layoutByPage.has(page.id)) setTimeout(() => readLayoutName().then((n) => { if (n) renderList(true); }), 0);
     // Slides redraws text all the time; only rebuild when the list changes.
     const sig = JSON.stringify(model);
     if (!force && sig === lastModel && list.querySelector('.row, .empty')) { markSelectedRows(); return; }
@@ -4910,6 +5156,7 @@ console.log('[svg2slides] shape-tools.js loaded');
           'aria-label': r.open ? 'Close group' : 'Open group', 'data-tip': r.group ? (r.open ? 'Close group' : 'Show what’s in the group') : undefined }, r.group ? RK.icon('caret') : ''),
         el('span', { class: 'kd' }, ic(r.kind)),
         el('span', { class: 'nm' + (r.custom ? '' : ' auto') }, r.label),
+        ...(r.role ? [el('span', { class: 'ph', 'data-tip': 'Placeholder: its look comes from the theme' }, r.role)] : []),
         ...(r.theme && !r.depth ? [el('span', { class: 'th' }, ic('kTheme'))] : []),
         el('span', { class: 'eye', role: 'button', 'aria-label': 'Hide while you work', 'data-tip': r.hid ? 'Show' : "Hide while you work (doesn't change the slide)" }, ic(r.hid ? 'eyeOff' : 'eye')));
       row.style.paddingLeft = (4 + r.depth * 16) + 'px';
