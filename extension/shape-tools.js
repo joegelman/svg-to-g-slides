@@ -2797,11 +2797,37 @@ console.log('[svg2slides] shape-tools.js loaded');
         if (!fr) { node.style.display = 'none'; return; }
         node.style.display = '';
         const w = node.offsetWidth, h = node.offsetHeight;
-        // Clear of the rotation handle (about 24px above the frame).
-        let top = fr.top - h - 34;
-        if (top < r.top + 4) top = fr.bottom + 14;
-        node.style.left = Math.max(r.left + 4, Math.min(r.right - w - 4, fr.left)) + 'px';
-        node.style.top = Math.max(r.top + 4, Math.min(r.bottom - h - 4, top)) + 'px';
+        const left = Math.max(r.left + 4, Math.min(r.right - w - 4, fr.left));
+        // Above (clear of the rotation handle, about 24px over the frame) or
+        // below: whichever hides less of the slide's other objects; above
+        // when it's a tie. Worked out again only when the frame moves.
+        const key = [fr.left, fr.top, fr.right, fr.bottom, w].map(Math.round).join(',');
+        if (key !== textPill.placedFor) {
+          textPill.placedFor = key;
+          const above = fr.top - h - 34, below = fr.bottom + 14;
+          const fits = (t) => t >= r.top + 4 && t + h <= r.bottom - 4;
+          const hidden = (t) => {
+            const page = SB.currentPageGroup();
+            if (!page) return 0;
+            const sel = new Set(lastSel);
+            let a = 0;
+            page.querySelectorAll(':scope > g[id^="editor-"]').forEach((g) => {
+              const id = g.id.slice('editor-'.length);
+              if (g.id.endsWith('-bg') || sel.has(id)) return;
+              const b = g.getBoundingClientRect();
+              const x = Math.min(b.right, left + w) - Math.max(b.left, left), y = Math.min(b.bottom, t + h) - Math.max(b.top, t);
+              if (x > 0 && y > 0) a += x * y;
+            });
+            return a;
+          };
+          let top;
+          if (!fits(above)) top = below;
+          else if (!fits(below)) top = above;
+          else top = hidden(below) < hidden(above) ? below : above;
+          textPill.top = top;
+        }
+        node.style.left = left + 'px';
+        node.style.top = Math.max(r.top + 4, Math.min(r.bottom - h - 4, textPill.top)) + 'px';
       },
     };
     rk.setOn('textPill', true);
@@ -2816,39 +2842,53 @@ console.log('[svg2slides] shape-tools.js loaded');
     const shownEl = (n) => n && n.getBoundingClientRect().width > 0 && getComputedStyle(n).visibility !== 'hidden' && getComputedStyle(n).display !== 'none';
     const t = performance.now();
     let dlg;
-    while (!(dlg = [...document.querySelectorAll('.javascriptMaterialdesignGm3WizDialog-dialog__surface')].find(shownEl)) && performance.now() - t < 1000) await sleep(16);
+    while (!(dlg = [...document.querySelectorAll('.javascriptMaterialdesignGm3WizDialog-dialog__surface')].find(shownEl)) && performance.now() - t < 1800) await sleep(16);
     return dlg || null;
   }
   // Format › … along the menu path, unseen; true once the last item is pressed.
+  // Slides builds a submenu the first time it opens, which can take longer
+  // than a later open: a walk that finds nothing closes the menus and goes
+  // again, with more patience.
   async function formatMenu(path) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const r = await formatMenuOnce(path, attempt ? 1600 : 900);
+      if (r !== null) return r;
+      await closeSlidesMenus();
+      await sleep(60);
+    }
+    return false;
+  }
+  // true: pressed; false: the item is there but off; null: not found in time.
+  async function formatMenuOnce(path, wait) {
     const shownEl = (n) => n && n.getBoundingClientRect().width > 0 && getComputedStyle(n).visibility !== 'hidden' && getComputedStyle(n).display !== 'none';
     const until = async (f, ms) => { const t = performance.now(); let v; while (!(v = f()) && performance.now() - t < ms) await sleep(16); return v; };
     const menus = () => [...document.querySelectorAll('.goog-menu')].filter(shownEl);
     const itemIn = (m, label) => m && [...m.querySelectorAll('.goog-menuitem')].find((it) => shownEl(it) && (it.textContent || '').replace(/\s+/g, ' ').trim().startsWith(label));
     const fm = document.getElementById('docs-format-menu');
     if (!fm) return false;
-    // Slides opens its menus for the document it thinks is active: after a
-    // pill field had the keyboard that's nowhere, and the menu stays shut.
-    // Give the slide the keyboard first, and the menu a few tries.
+    // Slides opens its menus for the document it thinks is active, and a
+    // pill field may have the keyboard: give it to the slide first, and the
+    // menu a few tries.
     let menu = null;
     for (let attempt = 0; attempt < 3 && !menu; attempt++) {
       if (root && root.activeElement && root.activeElement.blur) root.activeElement.blur();
       SB.focusTextbox();
       await sleep(attempt ? 80 : 20);
       pressEl(fm);
-      menu = await until(() => menus().find((m) => itemIn(m, path[0])), attempt ? 500 : 400);
+      menu = await until(() => menus().find((m) => itemIn(m, path[0])), attempt ? 600 : 400);
       if (!menu) { await closeSlidesMenus(); }
     }
     for (let i = 0; menu && i < path.length; i++) {
       const it = itemIn(menu, path[i]);
-      if (!it || it.getAttribute('aria-disabled') === 'true') return false;
+      if (!it) return null;
+      if (it.getAttribute('aria-disabled') === 'true') return false;
       if (i === path.length - 1) { pressEl(it); return true; }
       const o = { bubbles: true, cancelable: true, view: window };
       it.dispatchEvent(new MouseEvent('mouseover', o));
       it.dispatchEvent(new MouseEvent('mousemove', o));
-      menu = await until(() => menus().find((m) => m !== menu && itemIn(m, path[i + 1])), 800);
+      menu = await until(() => menus().find((m) => m !== menu && itemIn(m, path[i + 1])), wait);
     }
-    return false;
+    return null;
   }
   async function dialogSet(dlg, value, index = 0) {
     const inp = dlg.querySelectorAll('input')[index];
