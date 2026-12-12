@@ -3436,7 +3436,7 @@ console.log('[svg2slides] shape-tools.js loaded');
   }
 
   // Shortcuts that work with nothing selected.
-  const ANYTIME = new Set(['palette', 'toggleRail', 'layers', 'themeBuilder', 'pen', 'fillColor', 'fill', 'textNew', 'replaceColor']);
+  const ANYTIME = new Set(['palette', 'toggleRail', 'layers', 'icons', 'themeBuilder', 'pen', 'fillColor', 'fill', 'textNew', 'replaceColor']);
   // Shortcuts that also work while typing in a text box (they leave the
   // text first). ⌥⇧ letters would otherwise type a character there.
   const IN_TEXT = new Set(['textNew', 'textFitCycle', 'textAlignCycle', 'textAnchorCycle']);
@@ -4834,6 +4834,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     switch (act) {
       case 'edit': return editShape('direct');
       case 'pen': return editShape('pen');
+      case 'icons': if (self.SVG2S_ICONS) self.SVG2S_ICONS.toggle(); return undefined;
       case 'layers':
         // From the closed toolbar: open it, then the panel.
         if (collapsed) { setCollapsed(false); return togglePanel(true); }
@@ -5087,6 +5088,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     rk = RK.mountRail(root, [
       [{ act: 'toggleRail', tip: 'Hide the toolbar', key: SB.SHORTCUT_LABEL.toggleRail, cls: 'keep logo', node: logoNode() }, { act: 'layers', tip: 'Layers panel', key: SB.SHORTCUT_LABEL.layers },
         { act: 'edit', tip: 'Edit Shape (double-click a shape)' }, { act: 'pen', tip: 'Pen: draw a shape anywhere', key: SB.SHORTCUT_LABEL.pen },
+        { act: 'icons', tip: 'Icons: search and place', key: SB.SHORTCUT_LABEL.icons },
         { act: 'palette', tip: 'Commands', key: SB.SHORTCUT_LABEL.palette }],
     ], [], (act) => command(act), {
       label: 'Shape tools', onEnter: () => refreshSelection(),
@@ -5788,5 +5790,10 @@ console.log('[svg2slides] shape-tools.js loaded');
     hasText: (id, includeHidden) => hasRenderedText(id, includeHidden),
     takeNotes: () => { const t = [...notes].join(' · '); notes.clear(); return t; },
     refresh: () => refreshSelection(), commitPill, textStyleOf, openTextPill, pill: () => textPill,
+    // What icon-finder.js builds on.
+    host: {
+      root: () => root, rk: () => rk, run, userError, topIdsOf, selectIds, replaceSelection,
+      deckColours: () => deckColours(), busy: () => busy,
+    },
   };
 })();

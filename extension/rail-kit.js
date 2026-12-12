@@ -123,6 +123,7 @@ const RK = (() => {
   // the path, tint = inside). Pop-out buttons get their corner triangle from
   // CSS (.hasfly), so their glyphs carry none.
   Object.assign(P, {
+    icons: [['M10 2.9 13.9 9.4H6.1Z M3.4 11.6h5.7v5.7H3.4Z M14.2 11.6a2.85 2.85 0 1 0 0 5.7 2.85 2.85 0 1 0 0-5.7Z', { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.5', 'stroke-linejoin': 'round' }]],
     // Text alignment inside the box (the text pill's Align pop-out).
     alignTextLeft: [['M3 4h14v1.5H3Zm0 4h9v1.5H3Zm0 4h14v1.5H3Zm0 4h9v1.5H3Z']],
     alignTextCenter: [['M3 4h14v1.5H3Zm2.5 4h9v1.5h-9ZM3 12h14v1.5H3Zm2.5 4h9v1.5h-9Z']],

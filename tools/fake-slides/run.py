@@ -37,7 +37,7 @@ with sync_playwright() as p:
     rail_acts=lambda: pg.evaluate("()=>[...document.querySelector('#svg2slides-shape-tools').shadowRoot.querySelectorAll('.rail > [data-act]')].map(n=>n.dataset.act)")
     pg.evaluate("()=>{FAKE.sel=['a'];FAKE.render();SVG2S_SHAPES.refresh()}"); pg.wait_for_timeout(200)
     acts=rail_acts()
-    check('one shape: core, align, outline, paint; no combine or group', acts[:5]==['toggleRail','layers','edit','pen','palette'] and all(x in acts for x in ['arrange','align','fill','outlineStroke']) and 'union' not in acts and 'combine' not in acts and 'group' not in acts and 'textPill' not in acts, acts)
+    check('one shape: core, align, outline, paint; no combine or group', acts[:6]==['toggleRail','layers','edit','pen','icons','palette'] and all(x in acts for x in ['arrange','align','fill','outlineStroke']) and 'union' not in acts and 'combine' not in acts and 'group' not in acts and 'textPill' not in acts, acts)
     # stroke position and corners wait for a stroke
     setp="(a)=>{const e=FAKE.objs.find(o=>o[1]===a.id);const p=e[4];for(let i=0;i<p.length;i+=2){if(p[i]===a.k){p[i+1]=a.v;FAKE.render();SVG2S_SHAPES.refresh();return}}p.push(a.k,a.v);FAKE.render();SVG2S_SHAPES.refresh()}"
     pg.evaluate(setp,{'id':'a','k':18,'v':0}); pg.wait_for_timeout(250)

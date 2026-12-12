@@ -1468,6 +1468,7 @@ const SB = (() => {
     // and the Layers panel (Figma's ⌥1).
     if (altOnly && !e.shiftKey && c === 'Backslash') return 'toggleRail';
     if (altOnly && !e.shiftKey && c === 'Digit1') return 'layers';
+    if (altOnly && !e.shiftKey && c === 'Digit2') return 'icons'; // Figma's ⌥2 is Assets
     if (altOnly && e.shiftKey && c === 'KeyM') return 'themeBuilder'; // M for master
     // Align and distribute: Figma's keys.
     if (altOnly && !e.shiftKey) {
@@ -1498,6 +1499,7 @@ const SB = (() => {
     alignTop: K.alt + 'W', alignVMiddle: K.alt + 'V', alignBottom: K.alt + 'S',
     distH: K.alt + K.shift + 'H', distV: K.alt + K.shift + 'V',
     palette: K.cmd + '\\',
+    icons: K.alt + '2',
     toggleRail: K.alt + '\\',
     layers: K.alt + '1',
     themeBuilder: K.alt + K.shift + 'M',
@@ -1526,7 +1528,7 @@ const SB = (() => {
   const WEIGHTS = [1, 2, 3, 4, 8, 12, 16, 24];
 
   return {
-    MIME, iframe, textbox, focusTextbox, wrap, unwrap,
+    MIME, iframe, textbox, focusTextbox, wrap, unwrap, currentPageBg,
     forceMacro, exactMacro, untick, holdSig, readSelection, readSelectionRaw, placeholderIds, placeholdersInLastRead, ownStyleInLastRead, readClip, withClip, hasClip: () => !!pasteClip, paste, pressKey, sleep, waitForSelection,
     getProp, setProp, newId, pathRecord, isEditableShape,
     matMul, matInv, apply, localToPage, pageCTM, elementFor, currentPageGroup, visibleWorkspaceRect,

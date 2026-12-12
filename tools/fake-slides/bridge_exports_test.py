@@ -12,7 +12,7 @@ for part in re.split(r',\s*(?![^()]*\))', body):
     m = re.match(r'\s*(?:get\s+)?([A-Za-z_$][\w$]*)', part)
     if m: keys.add(m.group(1))
 fails = []
-for f in ['shape-tools.js', 'svg-editor.js']:
+for f in ['shape-tools.js', 'svg-editor.js', 'icon-finder.js']:
     used = set(re.findall(r'\bSB\.([A-Za-z_]\w*)', open(os.path.join(EXT, f)).read()))
     missing = sorted(n for n in used if n not in keys)
     print(('ok   ' if not missing else 'FAIL ') + f + ' uses only exported bridge names' + ('' if not missing else ' :: missing ' + ', '.join(missing)))
