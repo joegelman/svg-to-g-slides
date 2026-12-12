@@ -3016,13 +3016,13 @@ console.log('[svg2slides] shape-tools.js loaded');
   // to the style in the theme builder. Layers shows the same names.
   const PH_KIND = { 1: 'Body', 2: 'Chart', 3: 'Clip art', 4: 'Title', 5: 'Diagram', 6: 'Date', 7: 'Footer', 8: 'Header', 9: 'Media',
     10: 'Content', 11: 'Picture', 12: 'Slide number', 13: 'Subtitle', 14: 'Table', 15: 'Title', 16: 'Slide image' };
-  // Slides' stock layouts (any theme that keeps their names). Keys: kind, or
-  // kind.index where the index matters. Others fall back to the kind.
+  // Slides' stock layouts (any theme that keeps their names), by kind. One
+  // name per kind: both body boxes of a two-column slide are just body.
   const PH_ROLE = {
     'Title slide': { 4: 'Deck title', 15: 'Deck title', 13: 'Deck subtitle' },
     'Section header': { 4: 'Section title', 15: 'Section title' },
     'Title and body': { 15: 'Slide title', 1: 'Body text' },
-    'Title and two columns': { 15: 'Slide title', '1.0': 'Left column', '1.1': 'Right column' },
+    'Title and two columns': { 15: 'Slide title', 1: 'Body text' },
     'Title only': { 15: 'Slide title' },
     'One column text': { 15: 'Column heading', 1: 'Column text' },
     'Main point': { 15: 'Main point' },
@@ -3035,7 +3035,7 @@ console.log('[svg2slides] shape-tools.js loaded');
   function phRole(ph, layout) {
     const kind = PH_KIND[ph.kind] || 'Placeholder';
     const named = layout && PH_ROLE[layout];
-    const role = (named && (named[ph.kind + '.' + ph.index] || named[ph.kind])) || (kind + (ph.index ? ' ' + (ph.index + 1) : ''));
+    const role = (named && named[ph.kind]) || kind;
     return { role, kind };
   }
   function phOf(id) {
@@ -4795,8 +4795,12 @@ console.log('[svg2slides] shape-tools.js loaded');
     .row .kd svg { width: 16px; height: 16px; display: block; }
     .row .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .row .nm.auto { color: #444746; }
-    .row .ph { flex: none; max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 10px/16px 'Google Sans', Roboto, sans-serif;
-               padding: 0 6px; border-radius: 4px; background: #1a73e8; color: #fff; margin-left: 4px; }
+    .row .nm { flex: 0 1 auto; }
+    .row .fill { flex: 1 1 0; min-width: 0; }
+    .row .ptag { flex: 0 0 auto; align-self: center; box-sizing: border-box; height: 16px; padding: 0 5px; border-radius: 4px;
+                 font: 500 10px/16px 'Google Sans', Roboto, sans-serif; letter-spacing: .1px; white-space: nowrap;
+                 background: #1a73e8; color: #fff; }
+    .row.theme .ptag, .row.hid .ptag { opacity: .45; }
     .slabel { position: fixed; z-index: 4; font: 500 11px/18px 'Google Sans', Roboto, sans-serif; padding: 0 7px; height: 18px; white-space: nowrap;
               background: #1a73e8; color: #fff; border-radius: 4px 4px 0 0; cursor: pointer; user-select: none; }
     .slabel:hover { background: #1765cc; }
@@ -5135,15 +5139,13 @@ console.log('[svg2slides] shape-tools.js loaded');
       const open = kids.length > 0 && expanded.has(id);
       const nm = nameFor(id);
       const ph = phOf(id);
-      const role = ph ? phRole(ph, layoutByPage.get(page && page.id)).role : null;
+      const role = ph ? (ph.kind === 12 ? 'Slide #' : phRole(ph, null).kind) : null;
       model.push({ id, depth, kind: d.kind, label: nm || d.label, custom: !!nm, hid: hidden.has(id), group: kids.length > 0, open, role });
       if (open) kids.forEach((k) => walk(k, depth + 1));
     };
     order.forEach((id) => walk(id, 0));
     model.forEach((r) => { r.theme = isThemeObject(r.id); });
     if (!themeKnown()) setTimeout(() => probeTheme(), 0);
-    // Names need the slide's layout: read it once there are placeholders.
-    if (model.some((r) => r.role) && page && !layoutByPage.has(page.id)) setTimeout(() => readLayoutName().then((n) => { if (n) renderList(true); }), 0);
     // Slides redraws text all the time; only rebuild when the list changes.
     const sig = JSON.stringify(model);
     if (!force && sig === lastModel && list.querySelector('.row, .empty')) { markSelectedRows(); return; }
@@ -5156,7 +5158,8 @@ console.log('[svg2slides] shape-tools.js loaded');
           'aria-label': r.open ? 'Close group' : 'Open group', 'data-tip': r.group ? (r.open ? 'Close group' : 'Show what’s in the group') : undefined }, r.group ? RK.icon('caret') : ''),
         el('span', { class: 'kd' }, ic(r.kind)),
         el('span', { class: 'nm' + (r.custom ? '' : ' auto') }, r.label),
-        ...(r.role ? [el('span', { class: 'ph', 'data-tip': 'Placeholder: its look comes from the theme' }, r.role)] : []),
+        ...(r.role ? [el('span', { class: 'ptag', 'data-tip': r.role + ' placeholder: its look comes from the theme' }, r.role)] : []),
+        el('span', { class: 'fill' }),
         ...(r.theme && !r.depth ? [el('span', { class: 'th' }, ic('kTheme'))] : []),
         el('span', { class: 'eye', role: 'button', 'aria-label': 'Hide while you work', 'data-tip': r.hid ? 'Show' : "Hide while you work (doesn't change the slide)" }, ic(r.hid ? 'eyeOff' : 'eye')));
       row.style.paddingLeft = (4 + r.depth * 16) + 'px';
