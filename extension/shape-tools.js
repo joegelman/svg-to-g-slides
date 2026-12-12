@@ -2633,6 +2633,28 @@ console.log('[svg2slides] shape-tools.js loaded');
     textPill = null;
     rk.setOn('textPill', false);
   }
+  // A field as wide as its number, so the unit sits right after it.
+  function fitInput(inp) { inp.style.width = Math.max(1.2, (inp.value || inp.placeholder || '').length + 0.3) + 'ch'; }
+  // Scrubbing the size: the text scales on the slide as you drag (a preview
+  // drawn over Slides' own; the real change lands on release).
+  function previewSize(ids, k) {
+    ids.forEach((id) => {
+      const g = SB.elementFor(id);
+      if (!g) return;
+      const paras = [...g.querySelectorAll('g[id*="-paragraph-"]')];
+      if (!paras.length) return;
+      if (k === null) { paras.forEach((p) => { p.style.transform = ''; p.style.transformOrigin = ''; p.style.transformBox = ''; }); return; }
+      if (!g._pv) {
+        // Around the text's top edge, on the side it's aligned to.
+        let x0 = Infinity, x1 = -Infinity, y0 = Infinity;
+        paras.forEach((p) => { try { const b = p.getBBox(); x0 = Math.min(x0, b.x); x1 = Math.max(x1, b.x + b.width); y0 = Math.min(y0, b.y); } catch { /* not drawn */ } });
+        const st = textStyleOf(selCache.get(id) || [], [id]);
+        g._pv = { x: st.hAlign === 'center' ? (x0 + x1) / 2 : st.hAlign === 'right' ? x1 : x0, y: y0 };
+      }
+      paras.forEach((p) => { p.style.transformBox = 'view-box'; p.style.transformOrigin = g._pv.x + 'px ' + g._pv.y + 'px'; p.style.transform = 'scale(' + k + ')'; });
+    });
+    if (k === null) ids.forEach((id) => { const g = SB.elementFor(id); if (g) delete g._pv; });
+  }
   function openTextPill() {
     if (textPill) return;
     const fields = new Map();
@@ -2643,6 +2665,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       const grip = el('span', { class: 'grip', 'data-tip': f.tip + ' · drag sideways to change' }, icon(f.icon));
       const wrap = el('label', { class: 'pf' }, grip, inp, el('span', { class: 'u' }, f.unit));
       fields.set(f.key, { f, inp, grip, start: '' });
+      inp.addEventListener('input', () => fitInput(inp));
       inp.addEventListener('focus', () => { fields.get(f.key).start = inp.value; setTimeout(() => inp.select(), 0); });
       inp.addEventListener('keydown', (e) => {
         e.stopPropagation();
@@ -2665,16 +2688,22 @@ console.log('[svg2slides] shape-tools.js loaded');
         try { grip.setPointerCapture(e.pointerId); } catch { /* fine */ }
         const x0 = e.clientX;
         let moved = false;
+        const pvIds = f.key === 'size' ? lastSel.slice() : [];
         const move = (ev) => {
           const raw = v0 + (ev.clientX - x0) * f.per * (ev.shiftKey ? 10 : 1);
           const v = Math.min(f.max, Math.max(f.min, Math.round(raw / f.step) * f.step));
           moved = moved || Math.abs(ev.clientX - x0) > 2;
           inp.value = String(Number(v.toFixed(2)));
+          fitInput(inp);
+          if (pvIds.length && v0 > 0) previewSize(pvIds, v / v0);
         };
         const up = () => {
           grip.removeEventListener('pointermove', move);
           grip.removeEventListener('pointerup', up);
           grip.removeEventListener('pointercancel', up);
+          // The preview goes before Slides redraws at the new size, so the
+          // two never stack.
+          previewSize(pvIds, null);
           if (moved && parseFloat(inp.value) !== v0) commitPill(f.key, inp.value);
         };
         grip.addEventListener('pointermove', move);
@@ -2778,6 +2807,7 @@ console.log('[svg2slides] shape-tools.js loaded');
           const val = v[key];
           rec.inp.value = val === null || val === undefined ? '' : String(val);
           rec.inp.placeholder = val === null ? '–' : '';
+          fitInput(rec.inp);
         });
         const modes = new Set(ids.map((id) => fitOf(entryById(sel, id), id)));
         modes.delete(null);
@@ -4975,12 +5005,12 @@ console.log('[svg2slides] shape-tools.js loaded');
     .tpill .pf:hover { background: ${GM.hover}; }
     .tpill .grip { width: 24px; height: 28px; display: flex; align-items: center; justify-content: center; cursor: ew-resize; touch-action: none; flex: none; }
     .tpill .grip svg { width: 16px; height: 16px; display: block; }
-    .tpill input { width: 34px; height: 24px; box-sizing: border-box; border: 0; border-radius: 4px; padding: 0 2px; margin: 0; background: transparent;
-             color: #1f1f1f; font: 500 12px/1 ${FONT}; text-align: right; -moz-appearance: textfield; }
+    .tpill input { width: 3ch; min-width: 1.2ch; height: 24px; box-sizing: content-box; border: 0; border-radius: 4px; padding: 0 2px; margin: 0; background: transparent;
+             color: #1f1f1f; font: 500 12px/1 ${FONT}; text-align: left; -moz-appearance: textfield; }
     .tpill input::-webkit-inner-spin-button, .tpill input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
     .tpill input:focus { outline: 1.5px solid ${ACCENT}; background: #fff; }
     .tpill input::placeholder { color: #8a8d8c; }
-    .tpill .u { font: 400 11px/1 ${FONT}; opacity: .75; margin-left: 2px; }
+    .tpill .u { font: 400 11px/1 ${FONT}; opacity: .75; margin-left: 0; }
     .tpill .fsep { width: 1px; height: 20px; background: ${GM.outline}; margin: 0 3px; }
     .tpill .btn { width: 32px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .tpill .btn:hover { background: ${GM.hover}; }
