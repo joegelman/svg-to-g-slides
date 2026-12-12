@@ -5794,6 +5794,15 @@ console.log('[svg2slides] shape-tools.js loaded');
     host: {
       root: () => root, rk: () => rk, run, userError, topIdsOf, selectIds, replaceSelection,
       deckColours: () => deckColours(), busy: () => busy,
+      // ⌘Z from inside a panel: our one-step undo when the last change was
+      // ours, else Slides' own.
+      undo: async (redo) => {
+        if (busy || SB.isReplaying()) return;
+        if (redo ? SB.canRedoMacro() : SB.canUndoMacro()) {
+          busy = true;
+          try { await frozenWhile(null, () => (redo ? SB.redoMacro() : SB.undoMacro())); } finally { busy = false; scheduleRefresh(150); }
+        } else { SB.nativeUndo(!!redo); scheduleRefresh(250); }
+      },
     },
   };
 })();

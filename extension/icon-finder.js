@@ -23,7 +23,11 @@ console.log('[svg2slides] icon-finder.js loaded');
   const H = self.SVG2S_SHAPES.host;
   const FONT = "'Google Sans', Roboto, Arial, sans-serif";
   const ACCENT = '#0b57d0';
-  const EMU_PER_PT = 12700;
+  // Slides' page units: 36,576 an inch, 508 a point (a 16:9 slide is 365,760
+  // wide). The converter's "points" land at 12700/30 units each (it counts 30
+  // EMU a unit, the page 25), so its inputs are scaled to that.
+  const EMU_PER_PT = (SB.UNITS_PER_IN || 36576) / 72;
+  const CONV_PER_PT = 12700 / 30;
   const SIZES = { S: 28, M: 40, L: 64 }; // points, on a 720-point-wide slide
   const SPOT_SCALE = 1.6; // color illustrations land bigger
   const presId = (location.pathname.match(/\/presentation\/d\/([^/]+)/) || [])[1] || 'deck';
@@ -66,6 +70,8 @@ console.log('[svg2slides] icon-finder.js loaded');
   ];
   const SET = Object.fromEntries(HOUSE.map((h) => [h.p, h]));
   const SPOT_SET = 'fluent-emoji-flat';
+  // What a slide reaches for, before you type.
+  const SPOT_PICKS = ['rocket', 'light-bulb', 'chart-increasing', 'handshake', 'trophy', 'bullseye', 'busts-in-silhouette', 'globe-showing-americas', 'money-bag', 'high-voltage', 'locked', 'seedling'];
   // Words people type for slides that icon names rarely use: also searched
   // when the word alone finds little.
   const SYN = {
@@ -101,7 +107,10 @@ console.log('[svg2slides] icon-finder.js loaded');
   const cache = new Map();
   async function api(path) {
     if (cache.has(path)) return cache.get(path);
-    const p = fetcher(path).then((j) => { if (!j) cache.delete(path); return j; });
+    // A request the service worker never answers (it can be stopped
+    // mid-fetch) gives up after 8 s and isn't kept.
+    const timeout = new Promise((res) => setTimeout(() => res(null), 8000));
+    const p = Promise.race([fetcher(path), timeout]).then((j) => { if (!j) cache.delete(path); return j; });
     cache.set(path, p);
     if (cache.size > 120) cache.delete(cache.keys().next().value);
     return p;
@@ -208,8 +217,8 @@ console.log('[svg2slides] icon-finder.js loaded');
   function build(list, st) {
     const out = [];
     list.forEach((p) => {
-      const sizePt = p.sizeEmu / EMU_PER_PT;
-      const b = SVG2S_CONVERT.buildClipBundleAt([svgFor(p.it, st)], p.cx / EMU_PER_PT, p.cy / EMU_PER_PT, sizePt, sizePt);
+      const sizePt = p.sizeEmu / CONV_PER_PT;
+      const b = SVG2S_CONVERT.buildClipBundleAt([svgFor(p.it, st)], p.cx / CONV_PER_PT, p.cy / CONV_PER_PT, sizePt, sizePt);
       const r = SB.unwrap(b[SB.MIME]);
       if (r) out.push(...r);
     });
@@ -317,11 +326,24 @@ console.log('[svg2slides] icon-finder.js loaded');
     const ds = deckStyle();
     S.style = Object.assign({}, DEFAULT_STYLE, store.prefs[presId] || {}, ds || {});
     S.q = ''; S.picks = []; S.note = ''; S.credit = null; S.lastPlaced = null;
-    input.addEventListener('input', () => { S.q = input.value; S.picks = []; schedule(); });
+    input.addEventListener('input', () => { S.q = input.value; S.picks = []; S.enterPending = false; schedule(); });
     input.addEventListener('keydown', (e) => {
       e.stopPropagation();
+      // ⌘Z here undoes the slide (the last icon placed), not the typing.
+      const prim = SB.IS_MAC ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey;
+      if (prim && !e.altKey && (e.code === 'KeyZ' || e.code === 'KeyY')) {
+        e.preventDefault();
+        H.undo(e.code === 'KeyY' || e.shiftKey).then(() => { S.note = ''; S.lastPlaced = null; setTimeout(() => { syncReplace(); render(); }, 300); });
+        return;
+      }
       if (e.key === 'Escape') { e.preventDefault(); if (input.value) { input.value = ''; S.q = ''; schedule(0); } else close(); }
-      else if (e.key === 'Enter') { e.preventDefault(); const t = node.querySelector('.tile'); if (t) t.click(); }
+      else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (!S.q.trim()) return;
+        // Results for what's typed already showing: place the first; else when they come.
+        const t = !S.loading && S.q === S.shownQ ? node.querySelector('.bd .tile') : null;
+        if (t) t.click(); else S.enterPending = true;
+      }
       else if (e.key === 'ArrowDown') { e.preventDefault(); const t = node.querySelector('.tile'); if (t) t.focus(); }
     });
     input.addEventListener('keyup', (e) => e.stopPropagation());
@@ -347,7 +369,9 @@ console.log('[svg2slides] icon-finder.js loaded');
     syncReplace();
     render();
     schedule(0);
-    setTimeout(() => input.focus(), 0);
+    // The rail's click gives the keyboard back to the slide after this
+    // runs: take it once that's done.
+    [0, 80, 220].forEach((ms) => setTimeout(() => { if (ui && ui.input === input) { input.focus(); } }, ms));
   }
   function close() {
     if (!ui) return;
@@ -363,10 +387,11 @@ console.log('[svg2slides] icon-finder.js loaded');
   function position() {
     if (!ui) return;
     const r = SB.visibleWorkspaceRect();
-    const h = Math.max(320, Math.min(640, r.bottom - r.top - 24));
+    // Bottom right of the canvas by default: slide titles sit top left.
+    const h = Math.max(320, Math.min(520, r.bottom - r.top - 24));
     ui.node.style.height = h + 'px';
     const left = placedAt ? placedAt.left : r.right - 372 - 16;
-    const top = placedAt ? placedAt.top : r.top + 12;
+    const top = placedAt ? placedAt.top : r.bottom - h - 12;
     ui.node.style.left = Math.max(r.left + 8, Math.min(innerWidth - 380, left)) + 'px';
     ui.node.style.top = Math.max(8, Math.min(innerHeight - h - 8, top)) + 'px';
   }
@@ -403,9 +428,10 @@ console.log('[svg2slides] icon-finder.js loaded');
     if (!q) {
       S.results = []; S.others = {}; S.loading = false;
       if (!S.spots.length || S.spotsFor !== '') {
-        const sp = await api('/api/icons/search?' + qs({ set: SPOT_SET, limit: 12, facets: 0 }));
+        const got = await Promise.all(SPOT_PICKS.map((n) => api(`/api/icons/icon/${SPOT_SET}/${n}`)));
         if (!ui || gen !== ui.gen) return;
-        S.spots = (sp && sp.items) || []; S.spotsFor = '';
+        S.spots = got.filter((d) => d && d.body).map((d) => ({ set: d.set, name: d.name, vb: d.vb, body: d.body, style: d.style, kind: d.kind, credit: !!d.credit }));
+        S.spotsFor = '';
       }
       render();
       return;
@@ -414,32 +440,32 @@ console.log('[svg2slides] icon-finder.js loaded');
     const st = S.style;
     const setParam = S.all ? '' : st.set;
     const main = (term) => api('/api/icons/search?' + qs({ q: term, set: setParam, kind: S.all ? 'icon' : '', limit: S.all ? 60 : 120, facets: 0 }));
-    const [a, sp, fc] = await Promise.all([
+    // A slide word ("growth") also searches what icons call it, all at once.
+    const syn = (SYN[q] || SYN[q.replace(/s$/, '')] || []).slice(0, 3);
+    const [a, sp, fc, ...alts] = await Promise.all([
       main(q),
       api('/api/icons/search?' + qs({ q, set: SPOT_SET, limit: 12, facets: 0 })),
       S.all ? null : api('/api/icons/search?' + qs({ q, set: HOUSE.map((h) => h.p).join(','), limit: 1, facets: 1 })),
+      ...syn.map((term) => main(term)),
     ]);
     if (!ui || gen !== ui.gen) return;
-    let items = (a && a.items) || [];
-    if (!S.all) items = tidy(items, st.set, st.variant);
-    // Few hits for a slide word ("growth"): add what icons call it.
-    const syn = SYN[q] || SYN[q.replace(/s$/, '')];
-    if (items.length < 12 && syn) {
-      for (const term of syn.slice(0, 3)) {
-        const more = await main(term);
-        if (!ui || gen !== ui.gen) return;
-        let m = (more && more.items) || [];
-        if (!S.all) m = tidy(m, st.set, st.variant);
-        const have = new Set(items.map(keyOf));
-        items = items.concat(m.filter((x) => !have.has(keyOf(x))));
-      }
+    const clean = (r) => { const m = (r && r.items) || []; return S.all ? m : tidy(m, st.set, st.variant); };
+    let items = clean(a);
+    // The word's own hits first, then the others taken in turn, so one
+    // broad word ("chart") doesn't bury the rest.
+    const lists = alts.map(clean);
+    const have = new Set(items.map(keyOf));
+    for (let i = 0; lists.some((l) => i < l.length); i++) {
+      lists.forEach((l) => { const x = l[i]; if (x && !have.has(keyOf(x))) { have.add(keyOf(x)); items.push(x); } });
     }
     S.results = items.slice(0, 96);
     S.spots = (sp && sp.items) || []; S.spotsFor = q;
     S.others = (fc && fc.facets && fc.facets.set) || {};
     S.loading = false;
     S.failed = !a;
+    S.shownQ = S.q;
     render();
+    if (S.enterPending) { S.enterPending = false; const t = ui.node.querySelector('.bd .tile'); if (t) t.click(); }
   }
 
   // ── Replace mode: one placed icon selected ──────────────────────────────
@@ -451,40 +477,89 @@ console.log('[svg2slides] icon-finder.js loaded');
     const ids = H.topIdsOf(SB.readSelection());
     const id = ids.length === 1 && store.meta[ids[0]] && store.meta[ids[0]].p === presId ? ids[0] : null;
     if (id !== S.replace) {
-      S.replace = id; S.replaceAll = false;
+      S.replace = id; S.replaceAll = false; S.note = '';
       if (ui) { render(); schedule(0); }
     }
   }
 
   // ── Placing ─────────────────────────────────────────────────────────────
   function sizeEmuFor(it, st) { return (SIZES[st.size] || SIZES.M) * EMU_PER_PT * (isMono(it) ? 1 : SPOT_SCALE); }
-  // Where one new icon goes, in page units:
-  //   a box selected → above it, left-aligned (the icon-over-heading look);
-  //     no room above → to its left;
-  //   just placed one here → the next spot to its right;
-  //   else → the middle of the slide.
-  function spotFor(sizeEmu, idsSel) {
+  // Where one new icon goes, in page units. Each candidate must sit on the
+  // slide clear of everything else on it:
+  //   a box selected → above it, left-aligned (the icon-over-heading look),
+  //     else to its left;
+  //   just placed one here → the next spot to its right (then the row below);
+  //   else → the middle of the slide, or the free spot nearest to it.
+  // Several at once: the same, for the whole block (cols × rows, gap apart);
+  // the point returned is the block's middle.
+  function spotFor(sizeEmu, idsSel, cols = 1, rows = 1, gapEmu = 0) {
     const pm = pageMap();
     if (!pm) return null;
     const toPage = (x, y) => SB.apply(pm.inv, x, y);
     const px = sizeEmu * pm.scale; // icon size on screen
+    const gp = gapEmu * pm.scale;
+    const bw = cols * px + (cols - 1) * gp, bh = rows * px + (rows - 1) * gp;
     const sr = pm.slide;
     const margin = px * 0.6;
+    const page = SB.currentPageGroup();
+    const skip = new Set(idsSel);
+    // What's taken: a text box by its text (an empty body placeholder's
+    // frame covers half the slide but blocks nothing), anything else whole.
+    const textExtent = (id) => {
+      let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity;
+      document.querySelectorAll(`[id^="editor-${CSS.escape(id)}-paragraph-"]`).forEach((p) => {
+        const q = p.getBoundingClientRect();
+        if (q.width > 0 && q.height > 0) { l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); b = Math.max(b, q.bottom); }
+      });
+      return isFinite(l) ? { left: l, top: t, right: r, bottom: b } : null;
+    };
+    const others = page ? [...page.querySelectorAll(':scope > g[id^="editor-"]')]
+      .filter((g) => !g.id.endsWith('-bg') && !skip.has(g.id.slice(7)))
+      .map((g) => {
+        const id = g.id.slice(7);
+        const box = g.getBoundingClientRect();
+        const hasText = !!document.querySelector(`[id^="editor-${CSS.escape(id)}-paragraph-"]`);
+        // A frame drawn with a border still counts as itself.
+        const framed = [...g.querySelectorAll('path')].some((p) => { const sw = parseFloat(p.getAttribute('stroke-width')); return p.getAttribute('stroke') && p.getAttribute('stroke') !== 'none' && p.getAttribute('stroke-opacity') !== '0' && sw > 0; });
+        return hasText && !framed ? textExtent(id) : box;
+      }).filter((r) => r && r.right > r.left && r.bottom > r.top) : [];
+    // The palette hides what's under it: don't put anything there.
+    if (ui) others.push(ui.node.getBoundingClientRect());
+    const pad = px * 0.15;
+    const inSlide = (l, t, rr, b) => l >= sr.left + margin * 0.5 && t >= sr.top + margin * 0.5 && rr <= sr.right - margin * 0.5 && b <= sr.bottom - margin * 0.5;
+    const overlap = (cx, cy) => {
+      const l = cx - bw / 2, t = cy - bh / 2, rr = l + bw, b = t + bh;
+      if (!inSlide(l, t, rr, b)) return Infinity;
+      let a = 0;
+      others.forEach((o) => { const w = Math.min(rr, o.right + pad) - Math.max(l, o.left - pad), h = Math.min(b, o.bottom + pad) - Math.max(t, o.top - pad); if (w > 0 && h > 0) a += w * h; });
+      return a;
+    };
+    const free = (cx, cy) => overlap(cx, cy) === 0;
+    const tries = [];
     if (idsSel.length === 1 && !store.meta[idsSel[0]]) {
       const r = clientRectOf(idsSel[0]);
       if (r) {
         const gap = px * 0.35;
-        if (r.top - gap - px >= sr.top + margin * 0.5) return toPage(r.left + px / 2, r.top - gap - px / 2);
-        return toPage(Math.max(sr.left + margin, r.left - gap - px / 2), r.top + Math.min(r.height, px) / 2);
+        tries.push([r.left + bw / 2, r.top - gap - bh / 2, 'above'], [r.left - gap - bw / 2, r.top + Math.min(r.height, bh) / 2, 'left']);
       }
     }
-    const last = S.lastPlaced && clientRectOf(S.lastPlaced);
-    if (last && Math.abs(last.width - px) < px * 0.3) {
-      let cx = last.left + last.width / 2 + px * 1.75, cy = last.top + last.height / 2;
-      if (cx + px / 2 > sr.right - margin) { cx = sr.left + sr.width / 2 - px * 1.75; cy += px * 1.75; }
-      return toPage(cx, cy);
+    const last = cols * rows === 1 && S.lastPlaced && clientRectOf(S.lastPlaced);
+    if (last) {
+      const cx = last.left + last.width / 2, cy = last.top + last.height / 2;
+      tries.push([cx + px * 1.75, cy, 'next'], [cx, cy + px * 1.75, 'next'], [sr.left + sr.width / 2, cy + px * 1.75, 'next']);
     }
-    return toPage(sr.left + sr.width / 2, sr.top + sr.height / 2);
+    const at = (x, y, where) => Object.assign(toPage(x, y), { where });
+    for (const [x, y, w] of tries) if (free(x, y)) return at(x, y, w);
+    // Nearest free spot to the middle, on a grid of icon-and-a-half steps.
+    const cx0 = sr.left + sr.width / 2, cy0 = sr.top + sr.height / 2, step = px * 1.5;
+    const grid = [];
+    for (let i = -8; i <= 8; i++) for (let j = -5; j <= 5; j++) grid.push([cx0 + i * step, cy0 + j * step]);
+    grid.sort((a, b) => Math.hypot(a[0] - cx0, (a[1] - cy0) * 1.6) - Math.hypot(b[0] - cx0, (b[1] - cy0) * 1.6));
+    const hit = grid.find(([x, y]) => free(x, y));
+    if (hit) return at(hit[0], hit[1], hit[0] === cx0 && hit[1] === cy0 ? 'middle' : 'free');
+    // A full slide: the spot that covers least.
+    const least = grid.map(([x, y]) => [x, y, overlap(x, y)]).filter((g) => isFinite(g[2])).sort((a, b) => a[2] - b[2])[0];
+    return least ? at(least[0], least[1], 'free') : at(cx0, cy0, 'middle');
   }
   function remember(ids, picks, st) {
     const t = Date.now();
@@ -520,7 +595,8 @@ console.log('[svg2slides] icon-finder.js loaded');
       if (!ids.length) throw H.userError('The icon didn’t land. Try again, or paste it from svgslid.es/icons');
       remember(ids, [it], st);
       S.lastPlaced = ids[0];
-      S.note = `Placed ${it.name.replace(/-/g, ' ')}.` + (ids0.length === 1 && !store.meta[ids0[0]] ? ' Above the box you had selected.' : ' Pick another to keep going.');
+      const WHERE = { above: ' Above the box you had selected.', left: ' Left of the box you had selected.', free: ' In the nearest open space.' };
+      S.note = `Placed ${it.name.replace(/-/g, ' ')}.` + (WHERE[c.where] || ' Pick another to keep going.');
       noteCredit(it);
     }).then(after);
   }
@@ -535,11 +611,11 @@ console.log('[svg2slides] icon-finder.js loaded');
       const n = list.length;
       const cols = S.arrange === 'row' ? n : Math.ceil(Math.sqrt(n));
       const rows = Math.ceil(n / cols);
-      // Centered where one icon would go (the middle, or above a selected box).
-      const c = spotFor(sizeEmu, ids0.length === 1 && !store.meta[ids0[0]] ? ids0 : []);
+      // The whole block where it fits: above a selected box, else the open
+      // space nearest the middle.
+      const c = spotFor(sizeEmu, ids0.length === 1 && !store.meta[ids0[0]] ? ids0 : [], cols, rows, gap);
       const w = cols * sizeEmu + (cols - 1) * gap, h = rows * sizeEmu + (rows - 1) * gap;
-      const aboveBox = ids0.length === 1 && !store.meta[ids0[0]];
-      const x0 = aboveBox ? c.x - sizeEmu / 2 : c.x - w / 2, y0 = aboveBox ? c.y - sizeEmu / 2 - (rows - 1) * (sizeEmu + gap) : c.y - h / 2;
+      const x0 = c.x - w / 2, y0 = c.y - h / 2;
       const parts = list.map((it, i) => ({ it, sizeEmu: sizeEmuFor(it, st), cx: x0 + (i % cols) * (sizeEmu + gap) + sizeEmu / 2, cy: y0 + Math.floor(i / cols) * (sizeEmu + gap) + sizeEmu / 2 }));
       const ids = await pasteAndRead(build(parts, st), n);
       if (!ids.length) throw H.userError('The icons didn’t land. Try again');

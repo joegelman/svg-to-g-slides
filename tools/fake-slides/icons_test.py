@@ -11,6 +11,7 @@ def check(name, ok, detail=''):
     if not ok: fails.append(name)
 FIX=open(os.path.join(HERE,'icon_fixture.json')).read()
 STUB="""(fix)=>{const items=JSON.parse(fix);window.__calls=[];SVG2S_ICONS._setFetcher(async(path)=>{window.__calls.push(path);
+ const one=path.match(/^\\/api\\/icons\\/icon\\/([^/]+)\\/([^/?]+)/);if(one){const it=items.find(i=>i.set===one[1]&&i.name===one[2]);return it?Object.assign({credit_line:''},it):null;}
  const u=new URL('https://x'+path);const q=(u.searchParams.get('q')||'').toLowerCase();const sets=(u.searchParams.get('set')||'').split(',').filter(Boolean);
  const words=q.split(/\\s+/).filter(Boolean);
  let it=items.filter(i=>(!sets.length||sets.includes(i.set))&&words.every(w=>i.name.includes(w)));
