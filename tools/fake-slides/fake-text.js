@@ -69,19 +69,35 @@
         });
         g.append(pg);
       });
-      if (FAKE.editing === o[1]) g.append(mk('rect', { class: 'docs-text-ui-cursor-blink', x: m[4] + p[3], y: m[5] + p[0], width: 10, height: FS }));
-      if (FAKE.sel.includes(o[1])) g.append(mk('rect', { width: BOX, height: BOX, transform: 'matrix(' + m.join(' ') + ')', fill: 'none', stroke: '#8ab4f8', 'stroke-width': 600 / m[0], 'pointer-events': 'none' }));
+      if (FAKE.editing === o[1]) {
+        // The caret: where the box was double-clicked, else after the text.
+        const ls = wrapLines(o), last = ls[ls.length - 1], tail = last[last.length - 1] || '';
+        const cx = FAKE.caretAt != null ? FAKE.caretAt : m[4] + p[3] + ctx.measureText(tail).width;
+        const nl = ls.reduce((a, l) => a + l.length, 0);
+        g.append(mk('rect', { class: 'docs-text-ui-cursor-blink', x: cx, y: m[5] + p[0] + (FAKE.caretAt != null ? 0 : (nl - 1) * LH), width: 600, height: FS }));
+      }
+      if (FAKE.sel.includes(o[1])) g.append(mk('path', { d: 'M0 0H' + BOX + 'V' + BOX + 'H0Z', transform: 'matrix(' + m.join(' ') + ')', fill: 'none', stroke: '#8ab4f8', 'stroke-width': 600 / m[0], 'pointer-events': 'none' }));
       old.replaceWith(g);
     }
     document.querySelectorAll('.docs-text-selectionhandle, #fake-sel-layer').forEach((n) => n.remove());
     if (FAKE.editing) {
-      const h = document.createElement('div'); h.className = 'docs-text-selectionhandle'; document.body.append(h);
-      // Slides' selection layer keeps drawing the edited box's frame.
-      const st = document.getElementById('stage'), o = FAKE.objs.find((x) => x[1] === FAKE.editing);
-      const lay = mk('svg', { id: 'fake-sel-layer', width: st.getAttribute('width'), height: st.getAttribute('height') });
-      lay.style.cssText = 'position:absolute;left:40px;top:30px;pointer-events:none';
-      const k = 0.0026246719, m = o[3];
-      lay.append(mk('path', { d: `M${m[4] * k} ${m[5] * k}h${BOX * m[0] * k}v${BOX * m[3] * k}h${-BOX * m[0] * k}Z`, fill: 'none', stroke: '#1a73e8' }));
+      const h = document.createElement('div'); h.className = 'docs-text-selectionhandle'; document.getElementById('workspace').append(h);
+    }
+    // Slides' selection layer: the sibling of the page's SVG in #workspace,
+    // drawing the selected box's frame and handles (also while editing).
+    const one = FAKE.editing || (FAKE.sel.length === 1 && FAKE.sel[0]);
+    const o = one && FAKE.objs.find((x) => x[1] === one && isText(x));
+    if (o) {
+      const st = document.getElementById('stage');
+      const lay = mk('svg', { id: 'fake-sel-layer', width: 4000, height: st.getAttribute('height') });
+      lay.style.cssText = 'position:absolute;left:40px;top:30px;pointer-events:none;overflow:visible';
+      const k = 0.0026246719, m = o[3], x = m[4] * k, y = m[5] * k, w = BOX * m[0] * k, hh = BOX * m[3] * k;
+      lay.append(mk('path', { d: `M${x} ${y}h${w}v${hh}h${-w}Z`, fill: 'none', stroke: '#1a73e8' }));
+      [['left', x], ['right', x + w]].forEach(([side, hx]) => {
+        const hd = mk('path', { d: `M${hx - 3} ${y + hh / 2 - 6}h6v12h-6Z`, fill: '#fff', stroke: '#1a73e8', 'data-side': side });
+        hd.addEventListener('mousedown', (e) => startDrag(e, o[1], side));
+        lay.append(hd);
+      });
       document.getElementById('workspace').append(lay);
     }
     FAKE.syncSheet();
@@ -92,13 +108,56 @@
     const g = e.target.closest && e.target.closest('g[id^="editor-"]:not([id*="-paragraph-"])');
     if (!g || !g.querySelector('[id*="-paragraph-"]')) return;
     const id = g.id.slice(7);
+    const was = JSON.stringify([FAKE.sel, FAKE.editing]);
     if (FAKE.editing && FAKE.editing !== id) FAKE.editing = null;
     FAKE.sel = e.shiftKey ? (FAKE.sel.includes(id) ? FAKE.sel.filter((x) => x !== id) : [...FAKE.sel, id]) : [id];
-    FAKE.render();
+    // Drawn again on release, and only if something changed: a click (and a
+    // double-click) needs the press and the release on the same element.
+    if (JSON.stringify([FAKE.sel, FAKE.editing]) !== was) document.addEventListener('mouseup', () => FAKE.render(), { once: true, capture: true });
     e.stopPropagation();
   }, true);
+  // Dragging a side handle, like Slides: Alt resizes from the center; with
+  // resize-to-fit the height follows; one undo step; editing ends. Moves and
+  // the release arrive at the handle (that's where the extension sends them).
+  let drag = null;
+  FAKE.drags = 0;
+  function startDrag(e, id, side) {
+    drag = { id, side, x0: e.clientX, alt: e.altKey, el: e.target };
+    const move = (ev) => { if (drag) drag.x1 = ev.clientX; };
+    const up = (ev) => {
+      drag.el.removeEventListener('mousemove', move); drag.el.removeEventListener('mouseup', up);
+      document.removeEventListener('mousemove', move, true); document.removeEventListener('mouseup', up, true);
+      const d = drag; drag = null;
+      const dx = ((d.x1 != null ? d.x1 : ev.clientX) - d.x0) * 381;
+      const ob = FAKE.objs.find((x) => x[1] === d.id);
+      if (!ob || !dx) return;
+      FAKE.snap(); FAKE.drags++;
+      let w = BOX * ob[3][0];
+      if (d.side === 'right') { if (d.alt) { ob[3][4] -= dx; w += 2 * dx; } else w += dx; }
+      else if (d.alt) { ob[3][4] += dx; w -= 2 * dx; } else { ob[3][4] += dx; w -= dx; }
+      ob[3][4] = Math.round(ob[3][4]); ob[3][0] = w / BOX;
+      FAKE.refit(ob);
+      FAKE.editing = null; FAKE.caretAt = null;
+      FAKE.render();
+    };
+    drag.el.addEventListener('mousemove', move); drag.el.addEventListener('mouseup', up);
+    document.addEventListener('mousemove', move, true); document.addEventListener('mouseup', up, true);
+    e.stopPropagation();
+  }
+  // A double-click on a text box edits it, the caret where it was clicked.
+  document.addEventListener('dblclick', (e) => {
+    const g = e.target.closest && e.target.closest('g[id^="editor-"]:not([id*="-paragraph-"])');
+    const ob = g && FAKE.objs.find((x) => 'editor-' + x[1] === g.id && isText(x));
+    if (!ob) return;
+    const page = document.getElementById('editor-p').getScreenCTM();
+    FAKE.sel = [ob[1]]; FAKE.editing = ob[1]; FAKE.caretAt = (e.clientX - page.e) / page.a; FAKE.render();
+    // Slides scrolls the view to bring a frame wider than it into sight.
+    if (FAKE.autoScroll) setTimeout(() => { document.getElementById('workspace-container').scrollLeft = FAKE.autoScroll; }, 80);
+  }, true);
+  // Room to scroll sideways, as Slides' workspace has.
+  { const sp = document.createElement('div'); sp.style.cssText = 'position:absolute;left:0;top:0;width:3000px;height:1px'; document.getElementById('workspace').append(sp); }
   // Typing, as far as the tests need it.
-  FAKE.type = (text) => { FAKE.texts[FAKE.editing] = text; FAKE.render(); };
+  FAKE.type = (text) => { FAKE.texts[FAKE.editing] = text; FAKE.caretAt = null; FAKE.render(); };
 
   const d = document.querySelector('iframe').contentDocument;
   d.addEventListener('copy', (e) => {
@@ -106,7 +165,16 @@
     const sel = FAKE.objs.filter((o) => FAKE.sel.includes(o[1]));
     if (!sel.some(isText)) return;
     const ents = [];
-    sel.forEach((o) => { ents.push(o); if (isText(o)) ents.push([15, o[1], null, 0, FAKE.texts[o[1]] || '']); });
+    sel.forEach((o) => {
+      ents.push(o);
+      if (!isText(o)) return;
+      const t = FAKE.texts[o[1]] || '';
+      ents.push([15, o[1], null, 0, t]);
+      // Like Slides: each paragraph's alignment on its end mark (prop 12).
+      const a = { left: 1, center: 2, right: 3 }[FAKE.align[o[1]] || 'left'];
+      let at = 0;
+      t.split('\n').forEach((para) => { at += para.length; ents.push([17, o[1], null, at, at + 1, [], [12, a]]); at += 1; });
+    });
     e.clipboardData.setData(MIME, JSON.stringify({ data: JSON.stringify({ resolved: ents, unresolved: ents }) }));
     e.preventDefault(); e.stopImmediatePropagation();
   }, true);
@@ -129,9 +197,10 @@
   }, true);
   d.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !FAKE.editing && FAKE.sel.length === 1 && isText(FAKE.objs.find((o) => o[1] === FAKE.sel[0]))) {
-      FAKE.editing = FAKE.sel[0]; FAKE.render(); e.preventDefault(); e.stopImmediatePropagation();
+      FAKE.editing = FAKE.sel[0]; FAKE.caretAt = null; FAKE.render(); e.preventDefault(); e.stopImmediatePropagation();
+      if (FAKE.autoScroll) setTimeout(() => { document.getElementById('workspace-container').scrollLeft = FAKE.autoScroll; }, 80);
     } else if (e.key === 'Escape' && FAKE.editing) {
-      FAKE.editing = null; FAKE.render(); e.preventDefault(); e.stopImmediatePropagation();
+      FAKE.editing = null; FAKE.caretAt = null; FAKE.render(); e.preventDefault(); e.stopImmediatePropagation();
     }
   }, true);
 

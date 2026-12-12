@@ -3,12 +3,14 @@ Format options sheet, modelled on what was found live on Dec 11, 2026).
 
     CHROME=/path/to/chrome python3 tools/fake-slides/text_test.py [screenshot-dir]
 
-Checks: the Text box flyout; a new text box (click = auto width, drag = that
-width), pasted with no padding, resize-to-fit and Slides' own text style,
-opened for typing; auto width fitted again after editing; the four resizing
-modes through the sheet without replacing the object; auto width keeping
-the left, center or right edge; the aspect lock put back; remove padding;
-several boxes at once; rotated boxes left alone; the cycle shortcut.
+Checks: the Text box flyout; a new text box, pasted with no padding,
+resize-to-fit and Slides' own text style, opened for typing; while typing in
+an auto width box, Slides' frame kept wide and hidden and our outline
+hugging the text, the view held still, one resize when editing ends; the
+four resizing modes through the sheet without replacing the object; auto
+width by Slides' resize handle keeping the left, center or right edge;
+remove padding; several boxes at once; rotated boxes left alone; the cycle
+shortcut; undo steps counted exactly.
 """
 import os, sys
 from playwright.sync_api import sync_playwright
@@ -92,7 +94,7 @@ with sync_playwright() as p:
     cmd('textAutoWidth', 1500)
     made = ev('()=>FAKE.hist.length') - h0
     counted = ev('()=>__steps.filter(x=>x!==null).pop()')
-    check('auto width counts only real undo steps', counted == made and made >= 3, (counted, made))
+    check('auto width counts only real undo steps (mode + one resize)', counted == made == 2, (counted, made))
     ev('()=>{__steps.length=0}'); h0 = ev('()=>FAKE.hist.length')
     cmd('textAutoWidth', 1500)
     made = ev('()=>FAKE.hist.length') - h0; counted = ev('()=>__steps.filter(x=>x!==null).pop()')
@@ -113,7 +115,8 @@ with sync_playwright() as p:
     ev("""()=>{FAKE.textBox('ls',200000,40000,1.0,'Letter spaced words wrap here');FAKE.spaced.ls=true;FAKE.render();}""")
     select('ls'); cmd('textAutoWidth', 1500)
     o = obj('ls'); want = (text_w('Letter spaced words wrap here') + 2 * 3657) / U
-    check('letter-spaced: one line, width = text + padding', lines('ls') == [5] and -0.001 <= width_in(o) - want <= 0.03, (lines('ls'), width_in(o), want))
+    # (the mock draws each word measured on its own, a hair wider than the line it wraps by)
+    check('letter-spaced: one line, width = text + padding', lines('ls') == [5] and -0.001 <= width_in(o) - want <= 0.05, (lines('ls'), width_in(o), want))
 
     # ── editing an auto width box fits it again when you finish
     ev("()=>{FAKE.editing='t1';FAKE.render()}"); pg.wait_for_timeout(400)
@@ -177,13 +180,61 @@ with sync_playwright() as p:
     check('clicked box: fitted to its text after typing', -0.001 <= width_in(o) - text_w('Hello') / U <= 0.03, (width_in(o), text_w('Hello') / U))
     check('clicked box: left where it was clicked', abs(o[3][4] - 400 * 381) < 400)
 
-    # ── drag = that width, auto height
+    # ── typing: Slides' frame wide and hidden, our outline on the text
+    K = 1 / 381  # px per page unit in fake.html
+    outline_w = lambda: sh('.tlive').evaluate('n=>n.style.display==="block"?n.getBoundingClientRect().width:0') if sh('.tlive').count() else 0
+    layer_hidden = lambda: ev("()=>{const l=document.getElementById('fake-sel-layer');return !!l&&getComputedStyle(l).visibility==='hidden'}")
+    light_hidden = lambda id: ev("(id)=>{const r=document.querySelector('[id=\"editor-'+id+'\"] [stroke=\"#8ab4f8\"]');return !r||getComputedStyle(r).visibility==='hidden'}", id)
     select(); cmd('textNew', 300)
-    pg.mouse.move(stage['x'] + 100, stage['y'] + 420); pg.mouse.down(); pg.mouse.move(stage['x'] + 300, stage['y'] + 425, steps=4); pg.mouse.up(); pg.wait_for_timeout(900)
-    new2 = ev('()=>FAKE.objs[FAKE.objs.length-1][1]'); o = obj(new2)
-    check('dragged box: as wide as the drag', abs(BOX * o[3][0] - 200 * 381) < 400, BOX * o[3][0] / 381)
-    check('dragged box: auto height, not auto width', props(o).get(165) == 2 and new2 not in ev('()=>SVG2S_SHAPES.autoWidthIds()'))
-    ev("()=>{FAKE.editing=null;FAKE.render()}")
+    pg.mouse.click(stage['x'] + 100, stage['y'] + 420); pg.wait_for_timeout(500)
+    nb = ev('()=>FAKE.objs[FAKE.objs.length-1][1]')
+    check('new box: wide underneath while typing', width_in(obj(nb)) >= 9.9, width_in(obj(nb)))
+    check('new box: outline drawn, Slides\' frames hidden', ev('()=>SVG2S_SHAPES.liveId()') == nb and layer_hidden() and light_hidden(nb), (ev('()=>SVG2S_SHAPES.liveId()'), layer_hidden(), light_hidden(nb)))
+    ev("()=>FAKE.type('Typed and hugged')"); pg.wait_for_timeout(120)
+    check('outline hugs the text as you type', abs(outline_w() - text_w('Typed and hugged') * K) < 3, (outline_w(), text_w('Typed and hugged') * K))
+    ev("()=>FAKE.type('Typed and hugged, then longer')"); pg.wait_for_timeout(120)
+    check('outline follows the next keystrokes', abs(outline_w() - text_w('Typed and hugged, then longer') * K) < 3, (outline_w(), text_w('Typed and hugged, then longer') * K))
+    d0, h0 = ev('()=>FAKE.drags'), ev('()=>FAKE.hist.length')
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(500)
+    o = obj(nb)
+    check('editing ends: one resize to the text', ev('()=>FAKE.drags') - d0 == 1 and -0.001 <= width_in(o) - text_w('Typed and hugged, then longer') / U <= 0.03, (ev('()=>FAKE.drags') - d0, width_in(o)))
+    check('editing ends: outline gone, Slides\' frame back', ev('()=>SVG2S_SHAPES.liveId()') is None and not layer_hidden() and outline_w() == 0)
+
+    # ── editing a fitted box again: widened underneath, caret where clicked
+    tb = pg.locator('[id="editor-' + nb + '"] text').first.bounding_box()
+    d0, h0 = ev('()=>FAKE.drags'), ev('()=>FAKE.hist.length')
+    pg.mouse.dblclick(tb['x'] + tb['width'] * 0.4, tb['y'] + tb['height'] / 2); pg.wait_for_timeout(500)
+    o = obj(nb)
+    check('re-edit: editing the box again', ev('()=>FAKE.editing') == nb, ev('()=>FAKE.editing'))
+    check('re-edit: frame widened underneath by one resize', width_in(o) >= 10 and ev('()=>FAKE.drags') - d0 == 1, (width_in(o), ev('()=>FAKE.drags') - d0))
+    check('re-edit: caret back where it was clicked', abs(ev('()=>FAKE.caretAt||0') * K + stage['x'] - (tb['x'] + tb['width'] * 0.4)) < 3, ev('()=>FAKE.caretAt'))
+    check('re-edit: outline hugs the text, not the wide frame', abs(outline_w() - tb['width']) < 4 and layer_hidden(), (outline_w(), tb['width']))
+    ev("()=>FAKE.type('Edited again and kept on one line')"); pg.wait_for_timeout(100)
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(500)
+    o = obj(nb)
+    check('re-edit: fitted when done (one line)', lines(nb) == [1] and -0.001 <= width_in(o) - text_w('Edited again and kept on one line') / U <= 0.03, (lines(nb), width_in(o)))
+    check('re-edit: two undo steps (room, fit)', ev('()=>FAKE.hist.length') - h0 == 2, ev('()=>FAKE.hist.length') - h0)
+
+    # ── the view holds still while you type (Slides scrolls to the wide frame)
+    ev("()=>{FAKE.autoScroll=150;document.getElementById('workspace-container').scrollLeft=0}")
+    tb = pg.locator('[id="editor-' + nb + '"] text').first.bounding_box()
+    pg.mouse.dblclick(tb['x'] + 5, tb['y'] + tb['height'] / 2); pg.wait_for_timeout(500)
+    check('view held while typing', ev("()=>document.getElementById('workspace-container').scrollLeft") == 0 and ev('()=>FAKE.editing') == nb, ev("()=>document.getElementById('workspace-container').scrollLeft"))
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(500)
+    check('view held after the fit', ev("()=>document.getElementById('workspace-container').scrollLeft") == 0)
+    ev("()=>{FAKE.autoScroll=0}")
+
+    # ── centered text, edited: the center stays put
+    ev("()=>{FAKE.textBox('c9',100000,170000,2,'Mid',[165,2,53,[0,0,0,0]]);FAKE.align.c9='center';FAKE.render()}")
+    select('c9'); cmd('textAutoWidth', 800)
+    o0 = obj('c9'); mid0 = o0[3][4] + BOX * o0[3][0] / 2
+    tb = pg.locator('[id="editor-c9"] text').first.bounding_box()
+    pg.mouse.dblclick(tb['x'] + 3, tb['y'] + tb['height'] / 2); pg.wait_for_timeout(500)
+    o = obj('c9')
+    check('centered re-edit: widened about its center', abs(o[3][4] + BOX * o[3][0] / 2 - mid0) < 400 and width_in(o) > 9, (o[3], mid0))
+    ev("()=>FAKE.type('Middle of the road')"); pg.keyboard.press('Escape'); pg.wait_for_timeout(500)
+    o = obj('c9')
+    check('centered re-edit: fitted, center kept', abs(o[3][4] + BOX * o[3][0] / 2 - mid0) < 400 and -0.001 <= width_in(o) - text_w('Middle of the road') / U <= 0.03, (o[3], mid0, width_in(o)))
 
     # ── Esc cancels placing
     cmd('textNew', 200); n0 = npaste()
