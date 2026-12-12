@@ -533,6 +533,40 @@ export function webCustomData(entries) {
 }
 """
 
+S_TIES = r"""
+Theme ties (import probes, Dec 11; claude/grid-guides-theme-fonts.md). Slides keeps a run tied to the master's
+font only when all of these hold, else it stamps the font on the run and a theme change no longer reaches it:
+- the text sits in a placeholder that exists on the slide's own layout (plain text boxes are always stamped);
+- the run has an <a:rPr> (with no rPr Slides stamps every property) and no <a:latin> in it;
+- the font isn't set on the layout placeholder either (that pins it to the layout).
+"""
+
+S_DRAG = r"""
+  // Drags the selected object's left or right handle by dx screen pixels.
+  function dragHandle(side, dx, opts = {}) {
+    const h = frameHandle(side);
+    if (!h || !isFinite(dx)) return false;
+    const alt = !!opts.alt;
+    // Every event goes to the handle itself: Slides follows the drag from
+    // there, and a move sent to whatever is under an off-screen point is
+    // ignored (a box made wider than the window).
+    const fire = (type, x, buttons) => {
+      const el = h.el;
+      const o = { bubbles: true, cancelable: true, composed: true, clientX: x, clientY: h.y, button: 0, buttons, view: window, detail: 1, altKey: alt };
+      el.dispatchEvent(new (type.startsWith('pointer') ? PointerEvent : MouseEvent)(type, o));
+    };
+    // Mouse events carry whole pixels, so the press and the release are put
+    // on whole pixels and the move is what they say (a step only if it moves).
+    const x0 = Math.round(h.x), x1 = x0 + Math.round(dx);
+    if (x1 === x0) return true;
+    fire('pointerdown', x0, 1); fire('mousedown', x0, 1);
+    fire('pointermove', x1, 1); fire('mousemove', x1, 1);
+    fire('pointerup', x1, 0); fire('mouseup', x1, 0);
+    tick();
+    return true;
+  }
+"""
+
 
 def code_label(path, h):
     return f'{path} &middot; <a href="{GH(h)}">{h}</a>'
@@ -540,6 +574,54 @@ def code_label(path, h):
 
 # ------------------------------------------------------------- entries
 ENTRIES = [
+    dict(id="2026-12-11-1231", date="2026-12-11", time="12:31", title="Grab the handle", blocks=[
+        P("I wanted Figma's text boxes in Slides. No padding. Auto width, auto height or fixed, one click apart."),
+        P("Slides already does auto height. That's Resize shape to fit text: prop `165` set to 2."),
+        P("Auto width? Not a thing. The prop right after it, `166`, is always 1. Paste a 0 and Slides puts the 1 back. There's no &ldquo;don't wrap.&rdquo;"),
+        P("So auto width gets measured."),
+        P("Version one went through Slides' own Format options sheet, driven unseen, so the box stays the same object. Same id, animation and link. Widen it to 30 inches, measure the longest line, set that width."),
+        P("Then I tried it in my Work account. Every box collapsed to one character."),
+        P("Format options shows sizes in the account's unit. That account shows pixels. So the 30 inches went in as 30 px, and the result as 0.3 px."),
+        P("Now the unit comes from the box itself: its frame width over whatever the Width field says."),
+        P("Same afternoon: one ⌘Z after Auto width undid my own work too. The tool counted 6 undo steps where Slides made 3. A field set to the value it already has isn't a step."),
+        P("And every fit took seconds."),
+        P("22:17. New plan: grab Slides' own resize handle."),
+        P("A synthetic drag on a side handle resizes just like a real one. One undo step, and the height refits. The trick is sending every event to the handle path itself."),
+        CODE(code_label("extension/slides-bridge.js", "4b1c03c"), S_DRAG),
+        P("A fit takes 10 to 100 ms now."),
+        P("Left-aligned text drags the right handle. Right-aligned, the left. Centered holds Alt, which resizes from the center."),
+        P("Alignment comes from Slides' data, prop `12` on each paragraph's end mark. A box that hugs its text has no slack left to show it."),
+        P("While you type, the box sits 10 inches wide underneath, hidden, so nothing wraps. An outline hugs the text every frame. One fit when you stop."),
+        P("22:44. No more flashes to full width."),
+        P("Slides' selection frame kept showing up around the wide box for a moment. When editing ended, while re-editing, and as a new box was pasted. I'd been hiding it with an inline style every frame. One redraw undid that."),
+        P("Now a single stylesheet rule goes up before the box goes wide and comes down after the fit."),
+        P("Not in a store build yet. ⌥⇧T drops in a new box. ⌥⇧R cycles auto width, auto height and fixed."),
+        COMMITS_("3379334", "2fa01a8", "466a91d", "4b1c03c", "c456126"),
+    ]),
+    dict(id="2026-12-11-0452", date="2026-12-11", time="04:52", title="86 for 86", blocks=[
+        P("New on the MCP server: `build_deck`. Slide content and a theme go in. A Google Slides deck comes out."),
+        P("The theme can come from a website. `infer_theme` reads its stylesheets and matches its fonts to Google Fonts."),
+        P("The deck itself is a PowerPoint file that Slides converts on import. So first, a probe. One deck with everything a builder might put in a file. Import it. See what survives."),
+        P("Most of it does. Theme colors. Theme fonts. Google Fonts by name. Even `Family SemiBold`, which comes back as weight 600."),
+        P("Some doesn't. Native charts turn into pictures. Shrink-on-overflow is ignored. And TEXT2 and BACKGROUND2 come back swapped."),
+        P("So the builder fits the text itself, with the real font files. Its line breaks were checked against Slides' own PDF export of the probe."),
+        P("06:49. Fixes from the first live deck: &ldquo;Release notes people actually read,&rdquo; themed from linear.app."),
+        P("A 35 pt title filled 98% of its box. The fit predicted a wrap. Slides kept it on one line. So everything under it sat 40 pt low, and the bullets dropped to 14 pt."),
+        P("Fix: GPOS pair kerning in the measurement, and a 1% safety margin instead of 1.5%. Inter now lands within 0.1% of Google's own PDF."),
+        P("07:26. My presentation-reasoning skill joins the flow. Material becomes an argument before it becomes slides. Gates a machine can check get checked. Anything it can't judge reads `not_verified`. Never pass."),
+        P("10:44. A grid module, after Brockmann and Vignelli. 14 library layouts, structure only. And unslop: a catalog of the tells that make a deck read as machine-made."),
+        P("Then I went through the test decks. Three notes. The grid should be Slides' own guides, not a group of shapes. Changing the theme font should change every slide. And unslop wasn't being respected."),
+        P("The fonts first. 855 text runs had a font name written right into them. Only the titles were placeholders."),
+        P("So, what gives? Four more import probes, read back through the Slides API. Turns out Slides stamps the font onto a run on import. Unless all of this holds:"),
+        CODE(code_label("deck/pptx_out.py", "6a0a045"), S_TIES),
+        P("12:03. Every text element is a placeholder now, on a layout made for its slide. Runs carry size, color and bold. The font lives once, on the master."),
+        P("Read back: 86 of 86 runs inherit. Swap the master's fonts and every character moves."),
+        P("Except 11 bullet dots. Slides stamps those whatever you write."),
+        P("The grid became real guides. `p15:sldGuideLst`, in eighths of a point. Slides imports it and exports it unchanged."),
+        P("Bonus find: python-pptx's default template carries two center guides. Every deck so far had them. By accident."),
+        P("And unslop? It only read the input text. So it missed an ALL CAPS section label on every slide, and a 41 pt key question under a 27 pt title. Now it reads what's drawn."),
+        COMMITS_("02e1629", "ae86066", "a8872ba", "68501af", "773e92a", "50d41f2", "6a0a045"),
+    ]),
     dict(id="2026-12-11", date="2026-12-11", time="02:13", title="One rocket. One license.", blocks=[
         P("Until tonight, every MCP paste had been checked in Chrome on Linux. Matching bytes, pasting into a test page. Never a real deck."),
         P("Then, on my Mac: `node bin/svgslides-mcp.js copy lucide:rocket`. Click a slide in a real Google Slides deck. ⌘V."),

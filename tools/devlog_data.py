@@ -6,6 +6,18 @@ DAYS: commits per day across every branch, for the cadence strip.
 """
 
 COMMITS = {
+    '3379334': ('3379334baec4cd89e7ea72224736d5a266c9c5d4', 'Text box tools: new no-padding text box, Figma-style auto width / auto height / fixed', '2026-12-11 12:31'),
+    '2fa01a8': ('2fa01a80b1e9cd6ee541f0dbd9a9f650cdb324c0', 'Text box tools: one-press undo counts only real steps; lines found from word positions', '2026-12-11 12:58'),
+    '466a91d': ('466a91d65a0fe9d85ec67233ac261ab57d8ffa42', "Auto width: work in the sheet's own unit (pixels in some accounts)", '2026-12-11 13:17'),
+    '4b1c03c': ('4b1c03c07652b0f847018d8c3b4ed1ac224b7d6a', "Text boxes: fit by Slides' resize handle, live outline while typing, drop-in auto width", '2026-12-11 22:17'),
+    'c456126': ('c45612623a0fab98ff9678887d6d591b687aee19', "Text boxes: never show Slides' frame around a box that's wide underneath", '2026-12-11 22:44'),
+    '02e1629': ('02e16291d8dcd5d5179b6cbc228c14350a1b4d0c', 'Add a PPTX-to-Google-Slides fidelity probe (tools/deck/probe.py)', '2026-12-11 02:27'),
+    'ae86066': ('ae860668d9baf97ebb12719cc17cf2ddfc30d137', 'Theme inference: website or hints → slide theme, fonts matched to Google Fonts', '2026-12-11 03:03'),
+    'a8872ba': ('a8872ba0de00b8b8befa11ee4f117484c179a6a2', 'build_deck: slide content + theme → Google Slides deck, text fitted with real fonts', '2026-12-11 04:52'),
+    '68501af': ('68501af3a9a2fb2a2551b87ef33ed170eada225b', 'Fit closer to Slides; better card and step choices (from the first live deck)', '2026-12-11 06:49'),
+    '773e92a': ('773e92a5af159b8213da26211a65bb190996ad70', 'Layer the presentation-reasoning skill into the MCP deck flow', '2026-12-11 07:26'),
+    '50d41f2': ('50d41f2122c28aebe99832fce95e450bfb67eda1', 'Grid and type module, layout library, unslop', '2026-12-11 10:44'),
+    '6a0a045': ('6a0a045949297aeadb0c944288f24495dd47899f', "build_deck: text tied to the theme's fonts, grid as native Slides guides, unslop on what's drawn", '2026-12-11 12:03'),
     'ec2e82c': ('ec2e82c9737600f339932912829e9e715eeaf13f', 'svgslides-mcp: license the package under PolyForm Shield, add third-party notices', '2026-12-11 02:13'),
     'e5927d5': ('e5927d583311b163b44d426514f16b9a9b53dc8e', 'Add an MCP server: remote at /mcp, local npm package, and /copy links', '2026-12-10 19:22'),
     '066e39f': ('066e39f339ed99771b2e0385986dcc635c848616', 'MCP: inline icon preview (MCP Apps)', '2026-12-10 21:00'),
@@ -109,5 +121,5 @@ DAYS = {
     '2026-12-07': 14,
     '2026-12-08': 13,
     '2026-12-10': 34,
-    '2026-12-11': 4,
+    '2026-12-11': 41,
 }
