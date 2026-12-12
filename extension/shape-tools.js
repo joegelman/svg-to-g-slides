@@ -2861,6 +2861,8 @@ console.log('[svg2slides] shape-tools.js loaded');
         }
         node.style.left = left + 'px';
         node.style.top = Math.max(r.top + 4, Math.min(r.bottom - h - 4, textPill.top)) + 'px';
+        // Tips away from the box, so they don't cover its text.
+        node.dataset.tipSide = textPill.top < fr.top ? 'above' : 'below';
       },
     };
     rk.setOn('textPill', true);
@@ -3232,6 +3234,28 @@ console.log('[svg2slides] shape-tools.js loaded');
     return layoutReading;
   }
 
+  // Escape closes our pop-outs and the style menu first. Slides may see the
+  // key too and drop the selection: it comes back.
+  function onEscapeMenus(e) {
+    if (e.key !== 'Escape' || !root) return;
+    const open = [...root.querySelectorAll('.tfly.show, .slmenu.show')];
+    if (!open.length) return;
+    open.forEach((n) => n.classList.remove('show'));
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const keep = lastSel.slice();
+    setTimeout(async () => {
+      if (busy || !keep.length || editingText() || topIdsOf(SB.readSelection()).length) return;
+      if (keep.every((id) => SB.elementFor(id))) { await selectIds(keep); refreshSelection(); }
+    }, 120);
+  }
+  window.addEventListener('keydown', onEscapeMenus, true);
+  const hookIframeEsc = () => {
+    const ifr = SB.iframe && SB.iframe();
+    const w = ifr && ifr.contentWindow;
+    if (w && !w.__svg2sEsc) { w.__svg2sEsc = true; w.addEventListener('keydown', onEscapeMenus, true); }
+  };
+  setTimeout(hookIframeEsc, 1500);
   // A new layout picked for the slide: read it again.
   document.addEventListener('mouseup', (e) => {
     if (!e.isTrusted || !(e.target instanceof Element) || !e.target.closest('.punch-layouts-palette')) return;
@@ -3332,6 +3356,7 @@ console.log('[svg2slides] shape-tools.js loaded');
         item('Reset to ' + role.toLowerCase() + ' style', resetSub, () => resetToThemeStyle()),
         item('Edit ' + role.toLowerCase() + ' style in the theme', 'Changes every ' + (layout ? '“' + layout + '” ' : '') + 'slide', () => openThemeBuilder(null, ph)));
       styleLabel.menu.classList.add('show');
+      hookIframeEsc();
       if (rk.hideTip) rk.hideTip();
       styleLabelPosition();
     });
@@ -3392,9 +3417,21 @@ console.log('[svg2slides] shape-tools.js loaded');
       { act: 'restoreText', label: 'Restore outlined text', group: 'Outline', key: SB.SHORTCUT_LABEL.outlineText, icon: 'restoreText' },
       { act: 'textFitCycle', label: 'Text resizing: next mode (auto width, auto height, fixed)', group: 'Text box', key: SB.SHORTCUT_LABEL.textFitCycle, icon: 'textAutoWidth' },
     ]).map((c) => Object.assign(c, { enabled: ['layers', 'toggleRail', 'themeBuilder', 'pen', 'fill', 'fillColor', 'textNew', 'replaceColor'].includes(c.act) || n > 0 }));
-    pal = RK.palette(root, cmds, (act) => { SB.focusTextbox(); command(act); }, {
+    // Escape that closes the palette can reach Slides too and drop the
+    // selection (seen live): closed without running anything, the
+    // selection comes back.
+    const prior = topIdsOf(sel);
+    let ran = false;
+    pal = RK.palette(root, cmds, (act) => { ran = true; SB.focusTextbox(); command(act); }, {
       rect: SB.visibleWorkspaceRect(),
-      onClose: () => { pal = null; SB.focusTextbox(); },
+      onClose: () => {
+        pal = null;
+        SB.focusTextbox();
+        setTimeout(async () => {
+          if (ran || busy || !prior.length || editingText() || topIdsOf(SB.readSelection()).length) return;
+          if (prior.every((id) => SB.elementFor(id))) { await selectIds(prior); refreshSelection(); }
+        }, 120);
+      },
     });
   }
 

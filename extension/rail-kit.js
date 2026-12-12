@@ -423,6 +423,9 @@ const RK = (() => {
 
     // where: 'rail' (to the right of the rail), 'below', 'above', 'right'.
     function showTip(t, where) {
+      // A host can say per moment which side its tips go (data-tip-side).
+      const side = t.closest && t.closest('[data-tip-side]');
+      if (side) where = side.dataset.tipSide;
       const rr = t.getBoundingClientRect();
       tip.replaceChildren(t.dataset.tip || '', ...(t.dataset.key ? [el('span', { class: 'k' }, t.dataset.key)] : []));
       tip.classList.add('show');
