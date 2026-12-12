@@ -2641,7 +2641,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     ids.forEach((id) => {
       const g = SB.elementFor(id);
       if (!g) return;
-      const paras = [...g.querySelectorAll('g[id*="-paragraph-"]')];
+      const paras = [...document.querySelectorAll('[id^="editor-' + id + '-paragraph-"]')];
       if (!paras.length) return;
       if (k === null) { paras.forEach((p) => { p.style.transform = ''; p.style.transformOrigin = ''; p.style.transformBox = ''; }); return; }
       if (!g._pv) {
