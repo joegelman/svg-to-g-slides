@@ -907,6 +907,9 @@ console.log('[svg2slides] shape-tools.js loaded');
       rail && rail.classList.remove('busy');
       SB.focusTextbox();
       scheduleRefresh(150);
+      // Slides redraws a changed object a little later: read it again then.
+      setTimeout(() => { if (!busy) refreshSelection(); }, 600);
+      setTimeout(() => { if (!busy) refreshSelection(); }, 1400);
     }
   }
   const userError = (msg) => Object.assign(new Error(msg), { userMessage: msg });
@@ -2944,23 +2947,42 @@ console.log('[svg2slides] shape-tools.js loaded');
     });
   }
   // ⌥⇧A / ⌥⇧B: the next paragraph alignment or anchor for the selected boxes.
+  const typedAlign = new Map();
   async function cycleAlign(axis) {
-    await outOfText();
-    const sel = SB.readSelection();
-    const ids = textIdsOf(sel);
+    // Paragraph alignment while typing stays in the text, as Slides' own
+    // ⌘⇧L/E/R do (it applies to the paragraphs under the caret).
+    const typing = axis === 'h' && editingText();
+    if (!typing) await outOfText();
+    const cur = selNow();
+    const sel = cur.sel;
+    const ids = cur.typing ? cur.ids : textIdsOf(sel);
     if (!ids.length) { toast('Select a text box first'); return undefined; }
     const list = axis === 'h' ? H_ALIGN : V_ALIGN;
-    const now = textStyleOf(sel, ids)[axis === 'h' ? 'hAlign' : 'vAlign'];
+    // While typing the copy can't say what the last press set: remember it.
+    const now = (typing && typedAlign.get(ids[0])) || textStyleOf(sel, ids)[axis === 'h' ? 'hAlign' : 'vAlign'];
     const next = list[(list.findIndex((x) => x[0] === now) + 1) % list.length];
-    await commitAlign(axis, next[0]);
+    await commitAlign(axis, next[0], typing);
+    if (typing) typedAlign.set(ids[0], next[0]); else typedAlign.clear();
     toast((axis === 'h' ? 'Align ' : 'Anchor ') + next[1].toLowerCase(), 1200);
     return undefined;
   }
   // Format › Align & indent › Left … Bottom. A vertical anchor turns Slides'
   // resize-to-fit off, so each box's fit mode is put back afterwards.
-  function commitAlign(axis, key) {
+  function commitAlign(axis, key, inText = false) {
     const item = (axis === 'h' ? H_ALIGN : V_ALIGN).find((x) => x[0] === key);
     if (!item) return undefined;
+    if (inText && editingText()) {
+      return run('text align', async () => {
+        touched = true;
+        const hide = document.createElement('style');
+        hide.textContent = PILL_HIDE;
+        document.documentElement.appendChild(hide);
+        try {
+          if (!(await formatMenu(['Align & indent', item[1]]))) throw userError('Couldn’t reach Slides’ alignment here');
+        } finally { await closeSlidesMenus(); setTimeout(() => hide.remove(), 150); }
+        SB.focusTextbox();
+      });
+    }
     return run('text align', async () => {
       await outOfText();
       const sel0 = SB.readSelection();
@@ -4647,7 +4669,15 @@ console.log('[svg2slides] shape-tools.js loaded');
   function selectionStroke() {
     const inv = pageInv() || [1, 0, 0, 1, 0, 0];
     let best = null;
-    topIdsOf(SB.readSelection()).forEach((id) => (objectPaths(id, inv) || []).forEach((p) => { if (p.hasStroke && (!best || p.sw > best.sw)) best = p; }));
+    const sel = SB.readSelection() || [];
+    topIdsOf(sel).forEach((id) => (objectPaths(id, inv) || []).forEach((p) => { if (p.hasStroke && (!best || p.sw > best.sw)) best = p; }));
+    // A text box's border: from its data.
+    if (!best) textIdsOf(sel).forEach((id) => {
+      const e = entryById(sel, id);
+      if (!e || !Array.isArray(e[4]) || SB.getProp(e[4], 18) !== 1) return;
+      const sw = SB.getProp(e[4], 22) || 9525;
+      if (!best || sw > best.sw) best = { hasStroke: true, sw, stroke: SB.getProp(e[4], 19) || '#000000' };
+    });
     return best;
   }
   // Several menu picks (stroke back on, then a weight) undo as one.
@@ -5069,7 +5099,8 @@ console.log('[svg2slides] shape-tools.js loaded');
   // reads nothing then, so its last read stands in (or, never read, just
   // its id, so the rail still offers what applies to it).
   const selCache = new Map(); // object id → its entries from the last read
-  let idleProbeT = 0;
+  let idleProbeT = 0, lastActivity = 0;
+  ['pointerdown', 'pointermove', 'keydown', 'wheel'].forEach((t) => document.addEventListener(t, () => { lastActivity = performance.now(); }, { capture: true, passive: true }));
   const ownCache = new Map(); // object id → its own (not inherited) style entries
   function selNow() {
     const sel = SB.readSelection();
@@ -5092,6 +5123,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     const sel = now.sel;
     const ids = now.ids;
     lastSel = ids;
+    if (!now.typing) typedAlign.clear();
     const single = ids.length === 1 && sel ? entryById(sel, ids[0]) : null;
     const isGroup = !!single && single[0] === 2;
     const multi = ids.length >= 2 || (isGroup && (single[2] || []).length >= 2);
@@ -5103,7 +5135,15 @@ console.log('[svg2slides] shape-tools.js loaded');
     const ctx = editingText() ? 'text' : !ids.length ? 'none' : (tids0.length === ids.length && !isGroup) ? 'text' : (ids.length === 1 && !isGroup) ? 'shape' : 'multi';
     const inv = pageInv() || [1, 0, 0, 1, 0, 0];
     const paths = ids.flatMap((id) => objectPaths(id, inv) || []);
-    const stroked = paths.some((p) => p.hasStroke);
+    // A text box's border isn't one of the drawn paths read here: take it
+    // from the data (18 on/off, 19 color, 22 weight).
+    const boxStroke = ids.map((id) => entryById(sel || [], id)).filter((e) => e && e[0] === 3 && Array.isArray(e[4]) && textIdsOf(sel || []).includes(e[1]))
+      .filter((e) => { const on = SB.getProp(e[4], 18); return on === 1 || (on === undefined && typeof SB.getProp(e[4], 19) === 'string' && SB.getProp(e[4], 22) > 0); })
+      .map((e) => Math.round((SB.getProp(e[4], 22) || 9525) / 381 * 100) / 100);
+    // Position and corners reshape a shape's outline; a text box border has
+    // neither, so only shapes' strokes bring them.
+    const textSet = new Set(now.typing ? ids : textIdsOf(sel || []));
+    const stroked = ids.some((id) => !textSet.has(id) && (objectPaths(id, inv) || []).some((p) => p.hasStroke));
     if (rk.setContext({ ctx, isGroup, masked: !!masked0, maskable: ids.length === 2 && ids.some((id) => pictureOf(sel, id)), stroked })) place();
     styleLabelUpdate(ctx, ids);
     // Nothing selected and the slide not read yet: once things are quiet,
@@ -5112,10 +5152,15 @@ console.log('[svg2slides] shape-tools.js loaded');
     clearTimeout(idleProbeT);
     if (ctx === 'none') {
       const pg = SB.currentPageGroup();
-      if (pg && !themeCache.has(pg.id)) idleProbeT = setTimeout(() => {
-        if (busy || editingText() || lastSel.length || SB.currentPageGroup() !== pg || inThemeBuilder()) return;
+      const tryProbe = (tries) => {
+        if (busy || editingText() || lastSel.length || SB.currentPageGroup() !== pg || inThemeBuilder() || themeCache.has(pg.id)) return;
+        // Only when you've left the page alone a moment: the read selects
+        // everything for an instant, which a click or key would land on.
+        const quiet = performance.now() - lastActivity;
+        if (quiet < 1500) { if (tries < 4) idleProbeT = setTimeout(() => tryProbe(tries + 1), 1600 - quiet); return; }
         probeTheme();
-      }, 900);
+      };
+      if (pg && !themeCache.has(pg.id)) idleProbeT = setTimeout(() => tryProbe(0), 900);
     }
     // The text pill comes back with a text box when you left it open.
     if (ctx === 'text' && pillPinned && !textPill && !collapsed) openTextPill();
@@ -5159,7 +5204,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     Object.keys(FIT_ACT).forEach((a2) => rk.setOn(a2, fit === FIT_ACT[a2]));
     ['textPill', 'textColor'].forEach((a2) => set(a2, tids.length > 0 || editingText()));
     if (textPill && ctx === 'text') textPill.sync();
-    const wts = [...new Set(paths.filter((q) => q.hasStroke).map((q) => Math.round(q.sw / 381 * 100) / 100))];
+    const wts = [...new Set(paths.filter((q) => q.hasStroke).map((q) => Math.round(q.sw / 381 * 100) / 100).concat(boxStroke))];
     rk.setField('weight', !ids.length ? '' : !wts.length ? 0 : wts.length === 1 ? wts[0] : null);
     if (panel.classList.contains('show')) markSelectedRows();
   }
