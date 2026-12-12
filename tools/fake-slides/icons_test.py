@@ -16,7 +16,7 @@ STUB="""(fix)=>{const items=JSON.parse(fix);window.__calls=[];SVG2S_ICONS._setFe
  const words=q.split(/\\s+/).filter(Boolean);
  let it=items.filter(i=>(!sets.length||sets.includes(i.set))&&words.every(w=>i.name.includes(w)));
  const facets={set:{}};it.forEach(i=>{facets.set[i.set]=(facets.set[i.set]||0)+1});
- return {total:it.length,page:0,items:it.slice(0,+(u.searchParams.get('limit')||60)),facets};});}"""
+ const lim=+(u.searchParams.get('limit')||60),pgn=+(u.searchParams.get('page')||0);return {total:it.length,page:pgn,items:it.slice(pgn*lim,pgn*lim+lim),facets};});}"""
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME') or None)
     pg=b.new_page(viewport={'width':1280,'height':680})
@@ -34,6 +34,13 @@ with sync_playwright() as p:
     check('rail has Icons in its core', 'icons' in acts[:6], acts)
     pg.evaluate("()=>SVG2S_SHAPES.command('icons')"); pg.wait_for_timeout(400)
     check('palette opens', pg.evaluate(f"()=>!!{sr}.querySelector('.ifp')"))
+    # typing keeps the box focused across re-renders
+    pg.evaluate(f"()=>{sr}.querySelector('.ifp .sb input').focus()")
+    for ch in 'rock':
+        pg.keyboard.type(ch); pg.wait_for_timeout(260)
+    pg.wait_for_timeout(500)
+    foc=pg.evaluate(f"()=>{{const r={sr};const i=r.querySelector('.ifp .sb input');return [r.activeElement===i, i.value]}}")
+    check('search box keeps focus while typing', foc==[True,'rock'], foc)
     # search
     pg.evaluate(f"()=>{{const i={sr}.querySelector('.ifp .sb input');i.value='rocket';i.dispatchEvent(new Event('input'))}}"); pg.wait_for_timeout(700)
     tiles=pg.evaluate(f"()=>[...{sr}.querySelectorAll('.ifp .tile')].map(t=>t.getAttribute('aria-label'))")
@@ -45,6 +52,9 @@ with sync_playwright() as p:
     phs=pg.evaluate("()=>SVG2S_ICONS._tidy([{name:'rocket'},{name:'rocket-fill'}],'ph','solid').map(x=>x.name)")
     check('Phosphor solid prefers fill', phs==['rocket-fill'], phs)
     pg.evaluate("()=>{SVG2S_ICONS._state().style.set='lucide'}")
+    secs=pg.evaluate(f"()=>[...{sr}.querySelectorAll('.ifp .sec .st .t')].map(t=>t.textContent)")
+    other=pg.evaluate(f"()=>[...{sr}.querySelectorAll('.ifp .evg .tile')].map(t=>t.getAttribute('aria-label'))")
+    check('every other set listed below the recommended one', secs[-1:]==['Every set'] and other and all('·' in t and 'Lucide' not in t for t in other), (secs,other[:4]))
     # synonyms: "growth" finds nothing by name, then trending-up etc.
     pg.evaluate(f"()=>{{const i={sr}.querySelector('.ifp .sb input');i.value='growth';i.dispatchEvent(new Event('input'))}}"); pg.wait_for_timeout(900)
     tiles=pg.evaluate(f"()=>[...{sr}.querySelectorAll('.ifp .tile')].map(t=>t.getAttribute('aria-label'))")
@@ -74,6 +84,8 @@ with sync_playwright() as p:
     pg.evaluate(f"()=>{{const i={sr}.querySelector('.ifp .sb input');i.value='';i.dispatchEvent(new Event('input'))}}"); pg.wait_for_timeout(700)
     secs=pg.evaluate(f"()=>[...{sr}.querySelectorAll('.ifp .sec .st .t')].map(t=>t.textContent)")
     check('browse shows In this deck, Recent, Browse, Spots', secs[:3]==['In this deck','Recent','Browse'] and 'Spot illustrations' in secs, secs)
+    allset=pg.evaluate(f"()=>[...{sr}.querySelectorAll('.ifp .evg .tile')].length")
+    check('empty search ends with the whole recommended set', secs[-1:]==['All Lucide icons'] and allset>0, (secs,allset))
     # replace: select a placed icon
     pid=pg.evaluate("()=>Object.keys(SVG2S_ICONS._store().meta)[0]")
     pg.evaluate("(id)=>{FAKE.sel=[id];FAKE.render();document.dispatchEvent(new MouseEvent('mouseup',{bubbles:true}))}", pid); pg.wait_for_timeout(600)

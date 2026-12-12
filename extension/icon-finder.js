@@ -232,6 +232,8 @@ console.log('[svg2slides] icon-finder.js loaded');
     q: '', style: Object.assign({}, DEFAULT_STYLE), styleOpen: false, all: false,
     results: [], spots: [], others: {}, loading: false, picks: [], arrange: 'row', note: '', credit: null,
     replace: null, replaceAll: false, lastPlaced: null, seq: 0,
+    // Everything below the recommended set, a page at a time.
+    ev: { key: '', items: [], page: 0, total: 0, loading: false, done: true },
   };
   const el = (tag, attrs = {}, ...kids) => {
     const e = document.createElement(tag);
@@ -291,6 +293,8 @@ console.log('[svg2slides] icon-finder.js loaded');
     .ifp .stp .acts { display: flex; gap: 6px; }
     .ifp .pb { height: 30px; padding: 0 14px; border: 0; border-radius: 15px; background: ${ACCENT}; color: #fff; font-size: 12px; font-weight: 500; cursor: pointer; }
     .ifp .gb { height: 30px; padding: 0 12px; border: 1px solid #c4c7c5; border-radius: 15px; background: #fff; color: #444746; font-size: 12px; font-weight: 500; cursor: pointer; }
+    .ifp .slot { display: contents; }
+    .ifp [hidden] { display: none !important; }
     .ifp .bd { flex: 1; min-height: 0; overflow-y: auto; padding: 2px 16px 12px; display: flex; flex-direction: column; gap: 14px; }
     .ifp .sec .st { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
     .ifp .sec .st .t { font-size: 12px; font-weight: 500; }
@@ -322,6 +326,14 @@ console.log('[svg2slides] icon-finder.js loaded');
     const node = el('div', { class: 'ifp', role: 'dialog', 'aria-label': 'Icons' });
     const input = el('input', { type: 'text', placeholder: 'Search 549,380 icons', 'aria-label': 'Search icons', spellcheck: 'false', autocomplete: 'off' });
     ui = { node, st, input, timer: 0, gen: 0 };
+    // The search box is built once and never leaves the page: a focused box
+    // that's detached, even for a moment, hands the keyboard back to Slides.
+    ui.clear = el('button', { class: 'ib', 'aria-label': 'Clear search', hidden: true }, sv(GL.x, 15));
+    ui.clear.addEventListener('click', () => { input.value = ''; S.q = ''; schedule(0); input.focus(); });
+    ui.sb = el('label', { class: 'sb' }, sv(GL.search, 18), input, ui.clear);
+    ui.top = el('div', { class: 'slot' });
+    ui.rest = el('div', { class: 'slot' });
+    node.append(ui.top, ui.sb, ui.rest);
     // Deck style first; your last style here if the deck has none yet.
     const ds = deckStyle();
     S.style = Object.assign({}, DEFAULT_STYLE, store.prefs[presId] || {}, ds || {});
@@ -425,8 +437,10 @@ console.log('[svg2slides] icon-finder.js loaded');
     if (!ui) return;
     const gen = ++ui.gen;
     const q = (S.replace && !S.q.trim() ? replaceWords() : S.q).trim().toLowerCase();
+    S.effQ = q;
     if (!q) {
       S.results = []; S.others = {}; S.loading = false;
+      resetEvery();
       if (!S.spots.length || S.spotsFor !== '') {
         const got = await Promise.all(SPOT_PICKS.map((n) => api(`/api/icons/icon/${SPOT_SET}/${n}`)));
         if (!ui || gen !== ui.gen) return;
@@ -464,11 +478,73 @@ console.log('[svg2slides] icon-finder.js loaded');
     S.loading = false;
     S.failed = !a;
     S.shownQ = S.q;
+    resetEvery();
     render();
     if (S.enterPending) { S.enterPending = false; const t = ui.node.querySelector('.bd .tile'); if (t) t.click(); }
   }
 
   // ── Replace mode: one placed icon selected ──────────────────────────────
+  // Every set for a word (minus the recommended set's hits, shown above);
+  // with no word, the whole recommended set.
+  const EV_MAX = 1200;
+  function evKey() {
+    const st = S.style;
+    if (S.all && S.effQ) return '';
+    return S.effQ ? `q:${S.effQ}|${st.set}` : `set:${st.set}:${st.variant}`;
+  }
+  function resetEvery() {
+    const key = evKey();
+    if (key === S.ev.key && S.ev.items.length) return;
+    S.ev = { key, items: [], page: 0, total: 0, loading: false, done: !key };
+    if (key) loadMore();
+  }
+  async function loadMore() {
+    const ev = S.ev;
+    if (!ui || ev.loading || ev.done || ev.items.length >= EV_MAX) return;
+    ev.loading = true;
+    const st = S.style, q = S.effQ;
+    const lim = q ? 60 : 120;
+    const r = await api('/api/icons/search?' + qs(q ? { q, kind: 'icon', limit: lim, page: ev.page, facets: 0 } : { set: st.set, limit: lim, page: ev.page, facets: 0 }));
+    if (!ui || S.ev !== ev) return;
+    ev.loading = false;
+    if (!r) { ev.done = true; appendEvery([]); return; }
+    ev.total = r.total || 0;
+    let got = r.items || [];
+    if (q) got = got.filter((x) => x.set !== st.set && x.set !== SPOT_SET);
+    else got = tidy(got, st.set, st.variant);
+    const have = new Set(ev.items.map(keyOf).concat(S.results.map(keyOf)));
+    const fresh = got.filter((x) => !have.has(keyOf(x)) && (have.add(keyOf(x)), true));
+    ev.items.push(...fresh);
+    ev.page++;
+    if (!(r.items || []).length || ev.page * lim >= ev.total || ev.items.length >= EV_MAX) ev.done = true;
+    appendEvery(fresh);
+    // Too few to scroll yet: keep going.
+    const bd = ui.node.querySelector('.bd');
+    if (bd && !ev.done && bd.scrollHeight - bd.scrollTop - bd.clientHeight < 300) loadMore();
+  }
+  // New tiles go onto the grid already showing, so scrolling isn't disturbed.
+  function appendEvery(fresh) {
+    const g = ui && ui.node.querySelector('.evg');
+    if (!g) { render(); return; }
+    g.append(...fresh.map((x) => tile(x, { showSet: !!S.effQ })));
+    const n = ui.node.querySelector('.evn'); if (n) n.textContent = everyNote();
+    const m = ui.node.querySelector('.evm'); if (m) m.hidden = !S.ev.loading && S.ev.done;
+  }
+  function everyNote() {
+    const ev = S.ev;
+    if (!ev.total) return '';
+    return S.effQ ? `${ev.total.toLocaleString()} matches` : `${ev.total.toLocaleString()} icons`;
+  }
+  function everySection() {
+    const ev = S.ev;
+    if (!ev.key || (!ev.items.length && ev.done)) return null;
+    const h1 = SET[S.style.set];
+    const title = S.effQ ? 'Every set' : `All ${h1 ? h1.name : ''} icons`;
+    return el('div', { class: 'sec' },
+      el('div', { class: 'st' }, el('span', { class: 't' }, title), el('span', { class: 'n evn' }, everyNote())),
+      el('div', { class: 'grid evg' }, ...ev.items.map((x) => tile(x, { showSet: !!S.effQ }))),
+      el('div', { class: 'msg evm', hidden: ev.done && !ev.loading }, 'Loading more…'));
+  }
   function replaceWords() {
     const m = S.replace && store.meta[S.replace];
     return m ? m.k.split(':')[1].replace(/-(outline|rounded|regular|filled|fill|line|solid|\d+)/g, '').replace(/-/g, ' ') : '';
@@ -735,8 +811,8 @@ console.log('[svg2slides] icon-finder.js loaded');
           btn(S.replaceAll ? 'on' : '', `All ${n} here`, () => { S.replaceAll = true; render(); })) : null,
         btn('gb', 'Place new', () => { S.replace = null; render(); schedule(0); })));
     }
-    const clear = btn('ib', sv(GL.x, 15), () => { ui.input.value = ''; S.q = ''; schedule(0); ui.input.focus(); }, { 'aria-label': 'Clear search' });
-    kids.push(el('label', { class: 'sb' }, sv(GL.search, 18), ui.input, S.q ? clear : null));
+    ui.clear.hidden = !S.q;
+    const top = kids.splice(0);
     ui.input.placeholder = S.replace ? 'Search for a replacement' : S.all ? 'Search all 257 sets' : `Search ${h1 ? h1.name : ''} and more`;
 
     // The deck's look, and the controls behind it.
@@ -768,6 +844,8 @@ console.log('[svg2slides] icon-finder.js loaded');
         el('div', { class: 'chips' }, ...CHIPS.map(([name, term]) => btn('ch', name, () => { ui.input.value = term; S.q = term; schedule(0); })))));
       const sp = section('Spot illustrations', 'full color, for an empty corner', S.spots.slice(0, 12), {});
       if (sp) bd.append(sp);
+      const ev = everySection();
+      if (ev) bd.append(ev);
       if (!used.length && !recent.length) bd.prepend(el('div', { class: 'msg' }, 'Type what the slide is about: growth, team, security, launch. Click places, ⇧-click picks several.'));
     } else if (S.loading && !S.results.length) {
       bd.append(el('div', { class: 'msg' }, 'Searching…'));
@@ -780,10 +858,11 @@ console.log('[svg2slides] icon-finder.js loaded');
       const others = Object.entries(S.others).filter(([p, n]) => p !== st.set && SET[p] && n > 0).sort((a, b) => b[1] - a[1]);
       if (!S.all) {
         bd.append(el('div', { class: 'more' }, others.length ? 'Also in' : '',
-          ...others.slice(0, 5).map(([p, n]) => btn('ch', `${SET[p].name} ${n}`, () => { setStyle({ set: p, variant: SET[p].solid || st.variant !== 'solid' ? st.variant : 'outline' }); S.styleOpen = true; })),
-          btn('ch', 'All 257 sets', () => { S.all = true; render(); schedule(0); })));
+          ...others.slice(0, 5).map(([p, n]) => btn('ch', `${SET[p].name} ${n}`, () => { setStyle({ set: p, variant: SET[p].solid || st.variant !== 'solid' ? st.variant : 'outline' }); S.styleOpen = true; }))));
       }
-      if (!s1 && !s2 && !S.loading) bd.append(el('div', { class: 'msg' }, S.failed ? 'Couldn’t reach svgslid.es. Check the connection and try again.' : `Nothing for “${q}” here. Try a simpler word, or all 257 sets.`));
+      const ev = everySection();
+      if (ev) bd.append(ev);
+      if (!s1 && !s2 && !ev && !S.loading) bd.append(el('div', { class: 'msg' }, S.failed ? 'Couldn’t reach svgslid.es. Check the connection and try again.' : `Nothing for “${q}” here. Try a simpler word.`));
     }
     kids.push(bd);
 
@@ -802,12 +881,14 @@ console.log('[svg2slides] icon-finder.js loaded');
       ft = el('div', { class: 'ft' }, el('span', { class: 't' }, S.note || (S.replace ? (S.replaceAll ? 'Pick one: it replaces each match on this slide, keeping places and sizes.' : 'Pick one: it takes this icon’s place and size.') : 'Click places · ⇧-click picks several · select a placed icon to swap it')));
     }
     kids.push(ft);
-    const keep = ui.input === document.activeElement || (ui.node.getRootNode().activeElement === ui.input);
     const scroll = node.querySelector('.bd') ? node.querySelector('.bd').scrollTop : 0;
-    node.replaceChildren(...kids);
+    ui.top.replaceChildren(...top);
+    ui.rest.replaceChildren(...kids);
     const nb = node.querySelector('.bd');
-    if (nb) nb.scrollTop = scroll;
-    if (keep) ui.input.focus();
+    if (nb) {
+      nb.scrollTop = scroll;
+      nb.addEventListener('scroll', () => { if (nb.scrollHeight - nb.scrollTop - nb.clientHeight < 300) loadMore(); }, { passive: true });
+    }
   }
   const SIZE_NAME = { S: 'small', M: 'medium', L: 'large' };
   const CHIPS = [['Growth', 'growth'], ['Team', 'team'], ['Ideas', 'idea'], ['Security', 'security'], ['Speed', 'speed'], ['Time', 'time'], ['Money', 'money'], ['Goals', 'goal'], ['Tech', 'tech'], ['Places', 'location'], ['Talk', 'communication'], ['Launch', 'launch']];
