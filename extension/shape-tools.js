@@ -1946,12 +1946,19 @@ console.log('[svg2slides] shape-tools.js loaded');
     if (!resizeTo(e, neededWidth(L, e), align, L)) return fitWidthBySheet(id);
     // Slides lays the text out again by the next frame. A wrap left over
     // (a word broken mid-way while the box was narrow) gets a little more.
-    for (let i = 0; i < 3; i++) {
+    // Slides also snaps the edge to other objects' edges and centres (Snap to
+    // guides, on by default): a drag that lands within a few px of one ends
+    // on it, short of the text, and a 1px nudge snaps back. When a drag
+    // leaves the width as it was, the next step is bigger, past the guide.
+    let step = 1, w = frameW(e);
+    for (let i = 0; i < 4; i++) {
       await nextFrame();
       L = textLayout(id);
       e = entryById(SB.readSelection() || [], id);
       if (!L || !e || !wraps(L.lines)) break;
-      if (!resizeTo(e, Math.max(neededWidth(L, e), frameW(e) + 1 / L.s), align, L)) break;
+      if (i && Math.abs(frameW(e) - w) * L.s < 0.5) step = step < 4 ? 4 : 8;
+      w = frameW(e);
+      if (!resizeTo(e, Math.max(neededWidth(L, e), w + step / L.s), align, L)) break;
     }
     return true;
   }
@@ -2054,58 +2061,124 @@ console.log('[svg2slides] shape-tools.js loaded');
     const v = SB.visibleWorkspaceRect();
     const ov = el('div', { class: 'tplace', role: 'presentation' });
     Object.assign(ov.style, { left: v.left + 'px', top: v.top + 'px', width: (v.right - v.left) + 'px', height: (v.bottom - v.top) + 'px' });
-    root.append(ov);
+    const box = el('div', { class: 'tbox' });
+    root.append(ov, box);
     rk.setOn('textNew', true);
-    toast('Click where the text goes · Esc cancels', 5000);
+    toast('Click to type · drag for a fixed size · Esc cancels', 5000);
     const docs = () => { const d = [document]; try { const f = SB.iframe(); if (f && f.contentDocument) d.push(f.contentDocument); } catch { /* cross-origin */ } return d; };
     const onKey = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cancel(); } };
     const cancel = () => {
       ov.remove();
+      box.remove();
       docs().forEach((d) => d.removeEventListener('keydown', onKey, true));
       rk.setOn('textNew', false);
       if (hint) hint.classList.remove('show');
       placing = null;
     };
     docs().forEach((d) => d.addEventListener('keydown', onKey, true));
+    // As in Figma: a click makes an auto width box, a drag a box of exactly
+    // that size (fixed), and a click on existing text edits it there.
+    let down = null;
+    const rectOf = (e) => ({ x: Math.min(down.x, e.clientX), y: Math.min(down.y, e.clientY), w: Math.abs(e.clientX - down.x), h: Math.abs(e.clientY - down.y) });
+    const dragged = (r) => r.w >= 4 || r.h >= 4;
     ov.addEventListener('pointerdown', (e) => {
       if (e.button !== 0) return;
       e.preventDefault(); e.stopPropagation();
-      const at = { x: e.clientX, y: e.clientY };
+      down = { x: e.clientX, y: e.clientY };
+      try { ov.setPointerCapture(e.pointerId); } catch { /* synthetic */ }
+    });
+    ov.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const r = rectOf(e);
+      if (!dragged(r)) { box.style.display = 'none'; return; }
+      Object.assign(box.style, { display: 'block', left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' });
+    });
+    ov.addEventListener('pointerup', (e) => {
+      if (!down) return;
+      e.preventDefault(); e.stopPropagation();
+      const r = rectOf(e), at = down;
+      down = null;
       cancel();
-      placeTextBox(at);
+      if (dragged(r)) { placeTextBox(at, r); return; }
+      const hit = textObjectAt(at.x, at.y);
+      if (hit) SB.dblclickAt(at.x, at.y);
+      else placeTextBox(at);
     });
     placing = { cancel };
   }
-  function placeTextBox(at) {
+  // The object with text under a point, if any (the text tool edits it).
+  function textObjectAt(x, y) {
+    const page = SB.currentPageGroup();
+    let n = document.elementFromPoint(x, y);
+    while (n && n !== page && n !== document.body) {
+      if (n.id && n.id.startsWith('editor-') && !/-paragraph-|-bg$/.test(n.id) && n.parentNode === page) {
+        const id = n.id.slice('editor-'.length);
+        return hasRenderedText(id, true) ? id : null;
+      }
+      n = n.parentNode;
+    }
+    return null;
+  }
+  // A new box is pasted holding one invisible character in Slides' own text
+  // box style (18 pt, theme color 3, theme font), with no padding; Enter
+  // opens it with that character selected and Backspace leaves it empty with
+  // the caret in it, keeping the style (Slides won't take an empty paste).
+  // Auto width boxes are pasted 10 in wide so nothing wraps while you type;
+  // a box left empty is deleted when you leave it, as in Figma.
+  const fresh = new Set();
+  function placeTextBox(at, rect) {
     return run('new text box', async () => {
       const ctm = SB.pageCTM();
       const inv = ctm && SB.matInv(ctm);
       if (!inv) throw userError('Open a slide first');
-      const p0 = SB.apply(inv, at.x, at.y);
+      const s = Math.hypot(ctm[0], ctm[1]);
+      const fixed = !!rect;
+      const p0 = SB.apply(inv, fixed ? rect.x : at.x, fixed ? rect.y : at.y);
       const id = SB.newId();
-      const text = 'Text';
+      const text = '​';
+      const m = fixed
+        ? [Math.max(rect.w, 8) / s / TEXT_UNIT, 0, 0, Math.max(rect.h, 8) / s / TEXT_UNIT, Math.round(p0.x), Math.round(p0.y)]
+        : [TYPING_ROOM / TEXT_UNIT, 0, 0, 0.05, Math.round(p0.x), Math.round(p0.y)];
       const ents = [
-        [3, id, SB.TEXT_BOX, [TYPING_ROOM / TEXT_UNIT, 0, 0, 0.05, Math.round(p0.x), Math.round(p0.y)], [SB.FIT_KEY, SB.FIT.grow, SB.ANCHOR_KEY, 0, SB.PAD_KEY, [0, 0, 0, 0]]],
+        [3, id, SB.TEXT_BOX, m, [SB.FIT_KEY, fixed ? SB.FIT.fixed : SB.FIT.grow, SB.ANCHOR_KEY, 0, SB.PAD_KEY, [0, 0, 0, 0]]],
         [15, id, null, 0, text],
         [17, id, null, 0, text.length + 1, [], [4, [null, 3], 6, 18]],
       ];
       touched = true;
       const putBack = viewScroll();
       { const c = document.getElementById('workspace-container'); pinNext = c ? { x: c.scrollLeft, y: c.scrollTop } : null; }
-      liveStart(null, false); // the wide new box's frame is never seen
+      if (!fixed) liveStart(null, false); // the wide new box's frame is never seen
       SB.paste(ents, ents);
-      const sel = await SB.waitForSelection((s) => s.some((x) => x[0] === 3 && x[2] === SB.TEXT_BOX));
+      const sel = await SB.waitForSelection((x) => x.some((o) => o[0] === 3 && o[2] === SB.TEXT_BOX));
       const made = sel && topIdsOf(sel)[0];
       if (!made) { liveStop(); throw userError('Slides didn’t take the new text box'); }
-      liveStart(made, false);
-      autoW.add(made);
-      saveAutoW();
-      freshWide.add(made);
+      fresh.add(made);
+      if (!fixed) {
+        liveStart(made, false);
+        autoW.add(made);
+        saveAutoW();
+        freshWide.add(made);
+      }
       SB.focusTextbox();
-      SB.pressKey('Enter'); // typing replaces the placeholder
+      SB.pressKey('Enter'); // opens it with the character selected
+      SB.pressKey('Backspace'); // and leaves it empty, caret in place
       putBack();
       await nextFrame();
       putBack();
+    });
+  }
+  // Leaving a new box empty deletes it. It's still selected (Escape, or a
+  // click off caught below), so Delete takes it.
+  function isEmptyBox(id) { return !!SB.elementFor(id) && !hasRenderedText(id, true); }
+  function removeEmpty(id) {
+    return run('empty text box', async () => {
+      liveStop();
+      if (sameSet(topIdsOf(SB.readSelection()), [id])) {
+        SB.focusTextbox();
+        SB.pressKey('Delete');
+        autoW.delete(id);
+        saveAutoW();
+      }
     });
   }
 
@@ -2119,7 +2192,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     if (!page || !fr) return null;
     let best = null, bestD = 6;
     page.querySelectorAll(':scope > g[id^="editor-"]').forEach((g) => {
-      if (g.id.endsWith('-bg') || !g.querySelector('text')) return;
+      if (g.id.endsWith('-bg')) return; // (a new box being typed into can be empty)
       const r = g.getBoundingClientRect();
       const d = Math.abs(r.left - fr.left) + Math.abs(r.top - fr.top);
       if (d < bestD) { bestD = d; best = g.id.slice('editor-'.length); }
@@ -2159,10 +2232,18 @@ console.log('[svg2slides] shape-tools.js loaded');
       c.scrollTop = live.pin.y;
     } else live.pin = { x: c.scrollLeft, y: c.scrollTop };
   }
+  let wheelAt = 0;
   document.addEventListener('wheel', () => {
+    wheelAt = performance.now();
     const c = document.getElementById('workspace-container');
     if (live.pin && c) requestAnimationFrame(() => { if (live.pin) live.pin = { x: c.scrollLeft, y: c.scrollTop }; });
   }, { capture: true, passive: true });
+  // Slides' own scrolls are undone in the scroll event, which runs before the
+  // frame is painted; undone in the next rAF instead, one frame went out at
+  // the scrolled position and the slide jumped. Your own scrolling is left be.
+  document.addEventListener('scroll', (e) => {
+    if (live.pin && e.target && e.target.id === 'workspace-container' && performance.now() - wheelAt > 200) holdView();
+  }, true);
   function liveDraw() {
     live.raf = 0;
     if (!live.hide) return;
@@ -2211,6 +2292,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     }
     pinNext = null;
     live.typing = typing;
+    if (typing && live.id) catcherStart(live.id);
     live.until = performance.now() + 3000;
     if (!live.raf) liveDraw();
   }
@@ -2277,8 +2359,8 @@ console.log('[svg2slides] shape-tools.js loaded');
   // Fitting when editing ends.
   function refitAfterEdit(id, tries = 0) {
     if (busy) {
-      if (tries < 40) setTimeout(() => refitAfterEdit(id, tries + 1), 50);
-      else if (!live.typing) liveStop();
+      if (tries < 40) return new Promise((done) => setTimeout(() => done(refitAfterEdit(id, tries + 1)), 50));
+      if (!live.typing) liveStop();
       return;
     }
     return run('text fit', async () => {
@@ -2304,12 +2386,93 @@ console.log('[svg2slides] shape-tools.js loaded');
       }
     }
   }
+  // ── Clicking off, as in Figma
+  // While you type in a new box or an auto width one, a click on the canvas
+  // anywhere outside the text ends editing; the box is fitted (or deleted,
+  // if it's still empty) and then the click is given to whatever is under
+  // it. Without this, Slides would keep a click inside the hidden wide frame
+  // in the box. A transparent layer over the canvas, around the text, takes
+  // those clicks; the toolbar and menus are outside it, wheel scrolling is
+  // passed on.
+  const catcher = { id: null, raf: 0, parts: [], click: null, until: 0 };
+  function catcherStart(id) {
+    if (catcher.id === id && catcher.parts.length) return;
+    catcherStop();
+    catcher.id = id;
+    catcher.parts = [0, 1, 2, 3].map(() => {
+      const d = el('div', { class: 'tcatch' });
+      d.addEventListener('pointerdown', catcherDown, true);
+      d.addEventListener('wheel', (e) => {
+        if (e.ctrlKey) return;
+        const c = document.getElementById('workspace-container');
+        if (c) { c.scrollLeft += e.deltaX; c.scrollTop += e.deltaY; }
+        e.preventDefault();
+      }, { passive: false });
+      d.addEventListener('contextmenu', (e) => e.preventDefault());
+      root.append(d);
+      return d;
+    });
+    catcherDraw();
+  }
+  function catcherStop() {
+    if (catcher.raf) cancelAnimationFrame(catcher.raf);
+    catcher.raf = 0;
+    catcher.parts.forEach((d) => d.remove());
+    catcher.parts = [];
+    catcher.id = null;
+  }
+  // Around the text: our outline while it's up, else Slides' own frame (a
+  // fixed box shows its real size).
+  function catcherDraw() {
+    catcher.raf = 0;
+    if (!catcher.id) return;
+    if (!editingText() && !live.entering) { catcherStop(); return; }
+    const v = SB.visibleWorkspaceRect();
+    const lb = live.id === catcher.id && live.box && live.box.style.display === 'block' ? live.box.getBoundingClientRect() : null;
+    const fr = lb || SB.selectionFrame();
+    if (fr) {
+      const p = 4, l = Math.max(v.left, fr.left - p), r = Math.min(v.right, fr.right + p), t = Math.max(v.top, fr.top - p), b = Math.min(v.bottom, fr.bottom + p);
+      const set = (d, x0, y0, x1, y1) => Object.assign(d.style, { display: x1 > x0 && y1 > y0 ? 'block' : 'none', left: x0 + 'px', top: y0 + 'px', width: Math.max(0, x1 - x0) + 'px', height: Math.max(0, y1 - y0) + 'px' });
+      set(catcher.parts[0], v.left, v.top, v.right, t);
+      set(catcher.parts[1], v.left, b, v.right, v.bottom);
+      set(catcher.parts[2], v.left, t, l, b);
+      set(catcher.parts[3], r, t, v.right, b);
+    }
+    catcher.raf = requestAnimationFrame(catcherDraw);
+  }
+  function catcherDown(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    catcher.click = { x: e.clientX, y: e.clientY, button: e.button, shiftKey: e.shiftKey, metaKey: e.metaKey, ctrlKey: e.ctrlKey };
+    catcher.until = performance.now() + 1500;
+    catcherStop();
+    SB.focusTextbox();
+    SB.pressKey('Escape'); // editing ends; checkEdit fits or deletes, then replays
+    setTimeout(replayClick, 1500); // in case nothing else does
+  }
+  // The caught click, given to whatever is under it now. If the button is
+  // still held, the real release follows on its own.
+  function replayClick() {
+    const c = catcher.click;
+    if (!c) return;
+    catcher.click = null;
+    if (c.button !== 0) return;
+    const fire = (type, buttons, detail = 1) => {
+      const t = document.elementFromPoint(c.x, c.y) || document.body;
+      const o = { bubbles: true, cancelable: true, composed: true, clientX: c.x, clientY: c.y, button: 0, buttons, detail, view: window, shiftKey: c.shiftKey, metaKey: c.metaKey, ctrlKey: c.ctrlKey };
+      t.dispatchEvent(new (type.startsWith('pointer') ? PointerEvent : MouseEvent)(type, o));
+    };
+    fire('pointerdown', 1); fire('mousedown', 1);
+    if (!mouse.down) { fire('pointerup', 0); fire('mouseup', 0); fire('click', 0); }
+  }
+
   let editId = null;
   function checkEdit() {
     if (live.entering || placing || (self.SVG2S_EDIT && self.SVG2S_EDIT.isOpen())) return;
     const editing = editingText();
     if (editing && !editId) {
       editId = editedObjectId();
+      if (editId && fresh.has(editId)) catcherStart(editId);
       if (!editId || !autoW.has(editId)) return;
       if (freshWide.delete(editId)) { liveStart(editId); return; }
       const e = entryById(SB.readSelection() || [], editId);
@@ -2318,13 +2481,20 @@ console.log('[svg2slides] shape-tools.js loaded');
     } else if (!editing && editId) {
       const id = editId;
       editId = null;
+      catcherStop();
+      // A new box left empty goes, as in Figma. Once typed into, it's an
+      // ordinary box.
+      if (fresh.delete(id) && isEmptyBox(id)) {
+        Promise.resolve(removeEmpty(id)).then(replayClick);
+        return;
+      }
       const was = live.id === id;
       if ((was || autoW.has(id)) && SB.elementFor(id)) {
         // The box is still wide: Slides' frame stays hidden and the outline
         // stays on the text until the fit lands.
         if (was) liveStart(id, false);
-        refitAfterEdit(id);
-      } else liveStop();
+        Promise.resolve(refitAfterEdit(id)).then(replayClick);
+      } else { liveStop(); replayClick(); }
     }
   }
   // Slides adds its text handles to #workspace when editing starts and takes
@@ -2337,6 +2507,66 @@ console.log('[svg2slides] shape-tools.js loaded');
     editWatch.observe(ws, { childList: true });
   }
   setInterval(() => { watchEditing(); if (autoW.size && !busy) checkEdit(); }, 400);
+
+  // ── Slides' handles do what Figma's do
+  // Dragging a side (or corner) handle of an auto width box sets its width,
+  // so it becomes auto height: we stop fitting it. A double-click on the
+  // frame's left or right edge (or a corner) sets auto width; on its top or
+  // bottom edge, auto height. (Slides does nothing with a double-click on
+  // its handles.) Only real pointer events count: our own drags are
+  // synthetic.
+  function frameEdgeAt(x, y, handlesOnly) {
+    const layer = SB.selectionLayer(), fr = SB.selectionFrame();
+    if (!layer || !fr) return null;
+    const near = (a, b) => Math.abs(a - b) <= 7;
+    const atL = near(x, fr.left), atR = near(x, fr.right), atT = near(y, fr.top), atB = near(y, fr.bottom);
+    const inX = x > fr.left - 7 && x < fr.right + 7, inY = y > fr.top - 7 && y < fr.bottom + 7;
+    if ((atL || atR) && (atT || atB)) return 'corner';
+    if (handlesOnly) {
+      const midY = near(y, fr.top + fr.height / 2) || Math.abs(y - (fr.top + fr.height / 2)) <= 12;
+      const midX = Math.abs(x - (fr.left + fr.width / 2)) <= 12;
+      if ((atL || atR) && midY) return atL ? 'left' : 'right';
+      if ((atT || atB) && midX) return atT ? 'top' : 'bottom';
+      return null;
+    }
+    if ((atL || atR) && inY) return atL ? 'left' : 'right';
+    if ((atT || atB) && inX) return atT ? 'top' : 'bottom';
+    return null;
+  }
+  const inLayer = (t) => { const l = SB.selectionLayer(); return !!l && !!t && l.contains(t); };
+  let userResize = null;
+  document.addEventListener('pointerdown', (e) => {
+    userResize = null;
+    if (!e.isTrusted || e.button !== 0 || busy || !autoW.size || !inLayer(e.target)) return;
+    const edge = frameEdgeAt(e.clientX, e.clientY, true);
+    if (!edge || edge === 'top' || edge === 'bottom') return;
+    const sel = SB.readSelection() || [];
+    const ids = textIdsOf(sel);
+    if (ids.length !== 1 || !autoW.has(ids[0])) return;
+    userResize = { id: ids[0], w0: frameW(entryById(sel, ids[0])) };
+  }, true);
+  document.addEventListener('pointerup', (e) => {
+    const r = userResize;
+    userResize = null;
+    if (!r || !e.isTrusted) return;
+    setTimeout(async () => {
+      await nextFrame();
+      const e1 = entryById(SB.readSelection() || [], r.id);
+      const ctm = SB.pageCTM();
+      if (!e1 || !ctm || Math.abs(frameW(e1) - r.w0) * Math.hypot(ctm[0], ctm[1]) < 1) return;
+      autoW.delete(r.id);
+      saveAutoW();
+      refreshSelection();
+      toast(FIT_NAME.autoHeight, 1500);
+    }, 40);
+  }, true);
+  document.addEventListener('dblclick', (e) => {
+    if (!e.isTrusted || busy || !inLayer(e.target)) return;
+    const edge = frameEdgeAt(e.clientX, e.clientY, false);
+    if (!edge) return;
+    if (textIdsOf(SB.readSelection() || []).length !== 1) return;
+    textFitOp(edge === 'top' || edge === 'bottom' ? 'autoHeight' : 'autoWidth');
+  }, true);
 
   // ── Command palette ─────────────────────────────────────────────────────
   let pal = null;
@@ -3828,6 +4058,8 @@ console.log('[svg2slides] shape-tools.js loaded');
     .panel.show { display: flex; }
     .panel.dock { border-radius: 0; box-shadow: 1px 0 0 #dadce0, 4px 0 8px rgba(60,64,67,.08); }
     .tplace { position: fixed; z-index: 2; cursor: text; }
+    .tbox { position: fixed; z-index: 2; display: none; pointer-events: none; box-sizing: border-box; border: 1px solid #1a73e8; }
+    .tcatch { position: fixed; z-index: 1; display: none; background: transparent; cursor: default; }
     .tlive { position: fixed; z-index: 2; display: none; pointer-events: none; box-sizing: border-box; border: 1px solid #1a73e8; }
     .ph { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 8px 0 14px;
           font: 500 14px/1 ${FONT}; border-bottom: 1px solid #e3e3e3; flex: none; }

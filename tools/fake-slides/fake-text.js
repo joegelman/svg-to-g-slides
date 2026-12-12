@@ -93,9 +93,14 @@
       lay.style.cssText = 'position:absolute;left:40px;top:30px;pointer-events:none;overflow:visible';
       const k = 0.0026246719, m = o[3], x = m[4] * k, y = m[5] * k, w = BOX * m[0] * k, hh = BOX * m[3] * k;
       lay.append(mk('path', { d: `M${x} ${y}h${w}v${hh}h${-w}Z`, fill: 'none', stroke: '#1a73e8' }));
-      [['left', x], ['right', x + w]].forEach(([side, hx]) => {
-        const hd = mk('path', { d: `M${hx - 3} ${y + hh / 2 - 6}h6v12h-6Z`, fill: '#fff', stroke: '#1a73e8', 'data-side': side });
-        hd.addEventListener('mousedown', (e) => startDrag(e, o[1], side));
+      // Slides' nine handles: corners, mid-edges and the rotation knob; a
+      // real pointer can hit them (the layer itself lets clicks through).
+      const hs = [['left', x, y + hh / 2, 6, 22], ['right', x + w, y + hh / 2, 6, 22], ['top', x + w / 2, y, 22, 6], ['bottom', x + w / 2, y + hh, 22, 6],
+        ['corner', x, y, 12, 12], ['corner', x + w, y, 12, 12], ['corner', x, y + hh, 12, 12], ['corner', x + w, y + hh, 12, 12], ['rotate', x + w / 2, y - 29, 18, 18]];
+      hs.forEach(([side, cx, cy, hw, hh2]) => {
+        const hd = mk('path', { d: `M${cx - hw / 2} ${cy - hh2 / 2}h${hw}v${hh2}h${-hw}Z`, fill: '#fff', stroke: '#1a73e8', 'data-side': side });
+        hd.style.pointerEvents = 'all';
+        if (side === 'left' || side === 'right') hd.addEventListener('mousedown', (e) => startDrag(e, o[1], side));
         lay.append(hd);
       });
       document.getElementById('workspace').append(lay);
@@ -197,8 +202,12 @@
   }, true);
   d.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && !FAKE.editing && FAKE.sel.length === 1 && isText(FAKE.objs.find((o) => o[1] === FAKE.sel[0]))) {
-      FAKE.editing = FAKE.sel[0]; FAKE.caretAt = null; FAKE.render(); e.preventDefault(); e.stopImmediatePropagation();
+      FAKE.editing = FAKE.sel[0]; FAKE.caretAt = null; FAKE.allSelected = true; FAKE.render(); e.preventDefault(); e.stopImmediatePropagation();
       if (FAKE.autoScroll) setTimeout(() => { document.getElementById('workspace-container').scrollLeft = FAKE.autoScroll; }, 80);
+    } else if (e.key === 'Backspace' && FAKE.editing) {
+      const t = FAKE.texts[FAKE.editing] || '';
+      FAKE.texts[FAKE.editing] = FAKE.allSelected ? '' : t.slice(0, -1);
+      FAKE.allSelected = false; FAKE.snap(); FAKE.render(); e.preventDefault(); e.stopImmediatePropagation();
     } else if (e.key === 'Escape' && FAKE.editing) {
       FAKE.editing = null; FAKE.caretAt = null; FAKE.render(); e.preventDefault(); e.stopImmediatePropagation();
       // Slides scrolls to the selected (still wide) frame as editing ends, too.

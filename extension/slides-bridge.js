@@ -1396,6 +1396,9 @@ const SB = (() => {
     const x0 = Math.round(h.x), x1 = x0 + Math.round(dx);
     if (x1 === x0) return true;
     fire('pointerdown', x0, 1); fire('mousedown', x0, 1);
+    // Slides ignores a press that moves less than about 3px (not a drag yet),
+    // so a small correction first goes out 12px and comes back.
+    if (Math.abs(x1 - x0) < 8) { const xo = x0 + Math.sign(x1 - x0) * 12; fire('pointermove', xo, 1); fire('mousemove', xo, 1); }
     fire('pointermove', x1, 1); fire('mousemove', x1, 1);
     fire('pointerup', x1, 0); fire('mouseup', x1, 0);
     tick();
