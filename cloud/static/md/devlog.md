@@ -2,6 +2,136 @@
 
 Notes from building SVG to Slides, as it happened. Newest first.
 
+## Grab the handle
+
+Fri, Dec 11, 2026 12:31
+
+I wanted Figma's text boxes in Slides. No padding. Auto width, auto height or fixed, one click apart.
+
+Slides already does auto height. That's Resize shape to fit text: prop `165` set to 2.
+
+Auto width? Not a thing. The prop right after it, `166`, is always 1. Paste a 0 and Slides puts the 1 back. There's no “don't wrap.”
+
+So auto width gets measured.
+
+Version one went through Slides' own Format options sheet, driven unseen, so the box stays the same object. Same id, animation and link. Widen it to 30 inches, measure the longest line, set that width.
+
+Then I tried it in my Work account. Every box collapsed to one character.
+
+Format options shows sizes in the account's unit. That account shows pixels. So the 30 inches went in as 30 px, and the result as 0.3 px.
+
+Now the unit comes from the box itself: its frame width over whatever the Width field says.
+
+Same afternoon: one ⌘Z after Auto width undid my own work too. The tool counted 6 undo steps where Slides made 3. A field set to the value it already has isn't a step.
+
+And every fit took seconds.
+
+22:17. New plan: grab Slides' own resize handle.
+
+A synthetic drag on a side handle resizes just like a real one. One undo step, and the height refits. The trick is sending every event to the handle path itself.
+
+extension/slides-bridge.js · 4b1c03c:
+
+```
+  // Drags the selected object's left or right handle by dx screen pixels.
+  function dragHandle(side, dx, opts = {}) {
+    const h = frameHandle(side);
+    if (!h || !isFinite(dx)) return false;
+    const alt = !!opts.alt;
+    // Every event goes to the handle itself: Slides follows the drag from
+    // there, and a move sent to whatever is under an off-screen point is
+    // ignored (a box made wider than the window).
+    const fire = (type, x, buttons) => {
+      const el = h.el;
+      const o = { bubbles: true, cancelable: true, composed: true, clientX: x, clientY: h.y, button: 0, buttons, view: window, detail: 1, altKey: alt };
+      el.dispatchEvent(new (type.startsWith('pointer') ? PointerEvent : MouseEvent)(type, o));
+    };
+    // Mouse events carry whole pixels, so the press and the release are put
+    // on whole pixels and the move is what they say (a step only if it moves).
+    const x0 = Math.round(h.x), x1 = x0 + Math.round(dx);
+    if (x1 === x0) return true;
+    fire('pointerdown', x0, 1); fire('mousedown', x0, 1);
+    fire('pointermove', x1, 1); fire('mousemove', x1, 1);
+    fire('pointerup', x1, 0); fire('mouseup', x1, 0);
+    tick();
+    return true;
+  }
+```
+
+A fit takes 10 to 100 ms now.
+
+Left-aligned text drags the right handle. Right-aligned, the left. Centered holds Alt, which resizes from the center.
+
+Alignment comes from Slides' data, prop `12` on each paragraph's end mark. A box that hugs its text has no slack left to show it.
+
+While you type, the box sits 10 inches wide underneath, hidden, so nothing wraps. An outline hugs the text every frame. One fit when you stop.
+
+22:44. No more flashes to full width.
+
+Slides' selection frame kept showing up around the wide box for a moment. When editing ended, while re-editing, and as a new box was pasted. I'd been hiding it with an inline style every frame. One redraw undid that.
+
+Now a single stylesheet rule goes up before the box goes wide and comes down after the fit.
+
+Not in a store build yet. ⌥⇧T drops in a new box. ⌥⇧R cycles auto width, auto height and fixed.
+
+Commits: [3379334](https://github.com/joegelman/svg-to-g-slides/commit/3379334baec4cd89e7ea72224736d5a266c9c5d4), [2fa01a8](https://github.com/joegelman/svg-to-g-slides/commit/2fa01a80b1e9cd6ee541f0dbd9a9f650cdb324c0), [466a91d](https://github.com/joegelman/svg-to-g-slides/commit/466a91d65a0fe9d85ec67233ac261ab57d8ffa42), [4b1c03c](https://github.com/joegelman/svg-to-g-slides/commit/4b1c03c07652b0f847018d8c3b4ed1ac224b7d6a), [c456126](https://github.com/joegelman/svg-to-g-slides/commit/c45612623a0fab98ff9678887d6d591b687aee19)
+
+## 86 for 86
+
+Fri, Dec 11, 2026 04:52
+
+New on the MCP server: `build_deck`. Slide content and a theme go in. A Google Slides deck comes out.
+
+The theme can come from a website. `infer_theme` reads its stylesheets and matches its fonts to Google Fonts.
+
+The deck itself is a PowerPoint file that Slides converts on import. So first, a probe. One deck with everything a builder might put in a file. Import it. See what survives.
+
+Most of it does. Theme colors. Theme fonts. Google Fonts by name. Even `Family SemiBold`, which comes back as weight 600.
+
+Some doesn't. Native charts turn into pictures. Shrink-on-overflow is ignored. And TEXT2 and BACKGROUND2 come back swapped.
+
+So the builder fits the text itself, with the real font files. Its line breaks were checked against Slides' own PDF export of the probe.
+
+06:49. Fixes from the first live deck: “Release notes people actually read,” themed from linear.app.
+
+A 35 pt title filled 98% of its box. The fit predicted a wrap. Slides kept it on one line. So everything under it sat 40 pt low, and the bullets dropped to 14 pt.
+
+Fix: GPOS pair kerning in the measurement, and a 1% safety margin instead of 1.5%. Inter now lands within 0.1% of Google's own PDF.
+
+07:26. My presentation-reasoning skill joins the flow. Material becomes an argument before it becomes slides. Gates a machine can check get checked. Anything it can't judge reads `not_verified`. Never pass.
+
+10:44. A grid module, after Brockmann and Vignelli. 14 library layouts, structure only. And unslop: a catalog of the tells that make a deck read as machine-made.
+
+Then I went through the test decks. Three notes. The grid should be Slides' own guides, not a group of shapes. Changing the theme font should change every slide. And unslop wasn't being respected.
+
+The fonts first. 855 text runs had a font name written right into them. Only the titles were placeholders.
+
+So, what gives? Four more import probes, read back through the Slides API. Turns out Slides stamps the font onto a run on import. Unless all of this holds:
+
+deck/pptx_out.py · 6a0a045:
+
+```
+Theme ties (import probes, Dec 11; claude/grid-guides-theme-fonts.md). Slides keeps a run tied to the master's
+font only when all of these hold, else it stamps the font on the run and a theme change no longer reaches it:
+- the text sits in a placeholder that exists on the slide's own layout (plain text boxes are always stamped);
+- the run has an <a:rPr> (with no rPr Slides stamps every property) and no <a:latin> in it;
+- the font isn't set on the layout placeholder either (that pins it to the layout).
+```
+
+12:03. Every text element is a placeholder now, on a layout made for its slide. Runs carry size, color and bold. The font lives once, on the master.
+
+Read back: 86 of 86 runs inherit. Swap the master's fonts and every character moves.
+
+Except 11 bullet dots. Slides stamps those whatever you write.
+
+The grid became real guides. `p15:sldGuideLst`, in eighths of a point. Slides imports it and exports it unchanged.
+
+Bonus find: python-pptx's default template carries two center guides. Every deck so far had them. By accident.
+
+And unslop? It only read the input text. So it missed an ALL CAPS section label on every slide, and a 41 pt key question under a 27 pt title. Now it reads what's drawn.
+
+Commits: [02e1629](https://github.com/joegelman/svg-to-g-slides/commit/02e16291d8dcd5d5179b6cbc228c14350a1b4d0c), [ae86066](https://github.com/joegelman/svg-to-g-slides/commit/ae860668d9baf97ebb12719cc17cf2ddfc30d137), [a8872ba](https://github.com/joegelman/svg-to-g-slides/commit/a8872ba0de00b8b8befa11ee4f117484c179a6a2), [68501af](https://github.com/joegelman/svg-to-g-slides/commit/68501af3a9a2fb2a2551b87ef33ed170eada225b), [773e92a](https://github.com/joegelman/svg-to-g-slides/commit/773e92a5af159b8213da26211a65bb190996ad70), [50d41f2](https://github.com/joegelman/svg-to-g-slides/commit/50d41f2122c28aebe99832fce95e450bfb67eda1), [6a0a045](https://github.com/joegelman/svg-to-g-slides/commit/6a0a045949297aeadb0c944288f24495dd47899f)
+
 ## One rocket. One license.
 
 Fri, Dec 11, 2026 02:13
