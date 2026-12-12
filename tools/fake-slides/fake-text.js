@@ -201,6 +201,8 @@
       if (FAKE.autoScroll) setTimeout(() => { document.getElementById('workspace-container').scrollLeft = FAKE.autoScroll; }, 80);
     } else if (e.key === 'Escape' && FAKE.editing) {
       FAKE.editing = null; FAKE.caretAt = null; FAKE.render(); e.preventDefault(); e.stopImmediatePropagation();
+      // Slides scrolls to the selected (still wide) frame as editing ends, too.
+      if (FAKE.autoScroll) setTimeout(() => { document.getElementById('workspace-container').scrollLeft = FAKE.autoScroll; }, 20);
     }
   }, true);
 

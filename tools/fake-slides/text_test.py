@@ -185,6 +185,16 @@ with sync_playwright() as p:
     outline_w = lambda: sh('.tlive').evaluate('n=>n.style.display==="block"?n.getBoundingClientRect().width:0') if sh('.tlive').count() else 0
     layer_hidden = lambda: ev("()=>{const l=document.getElementById('fake-sel-layer');return !!l&&getComputedStyle(l).visibility==='hidden'}")
     light_hidden = lambda id: ev("(id)=>{const r=document.querySelector('[id=\"editor-'+id+'\"] [stroke=\"#8ab4f8\"]');return !r||getComputedStyle(r).visibility==='hidden'}", id)
+    # Every frame from here on: Slides' frames must never show around a box
+    # that's wide underneath (a new box, a widen, the moment editing ends).
+    ev("""()=>{window.__glitch=[];const W=(o)=>o[3][0]*120000/36576;(function f(){
+      const o=FAKE.objs.find(x=>x[1]===(FAKE.editing||FAKE.sel[0]));
+      if(o&&o[2]===108&&W(o)>6){
+        const l=document.getElementById('fake-sel-layer');
+        if(l&&getComputedStyle(l).visibility!=='hidden')__glitch.push('frame '+o[1]+' '+W(o).toFixed(1));
+        const lf=document.querySelector('[id="editor-'+o[1]+'"] [stroke="#8ab4f8"]');
+        if(lf&&getComputedStyle(lf).visibility!=='hidden')__glitch.push('light '+o[1]+' '+W(o).toFixed(1));}
+      requestAnimationFrame(f);})();}""")
     select(); cmd('textNew', 300)
     pg.mouse.click(stage['x'] + 100, stage['y'] + 420); pg.wait_for_timeout(500)
     nb = ev('()=>FAKE.objs[FAKE.objs.length-1][1]')
@@ -235,6 +245,10 @@ with sync_playwright() as p:
     ev("()=>FAKE.type('Middle of the road')"); pg.keyboard.press('Escape'); pg.wait_for_timeout(500)
     o = obj('c9')
     check('centered re-edit: fitted, center kept', abs(o[3][4] + BOX * o[3][0] / 2 - mid0) < 400 and -0.001 <= width_in(o) - text_w('Middle of the road') / U <= 0.03, (o[3], mid0, width_in(o)))
+
+    g = ev('()=>__glitch.slice(0,5)')
+    check("Slides' frames never shown around a box that's wide underneath", not g, g)
+    check('page itself never hidden', ev("()=>getComputedStyle(document.getElementById('stage')).visibility") == 'visible')
 
     # ── Esc cancels placing
     cmd('textNew', 200); n0 = npaste()

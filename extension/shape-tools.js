@@ -2092,10 +2092,12 @@ console.log('[svg2slides] shape-tools.js loaded');
       touched = true;
       const putBack = viewScroll();
       { const c = document.getElementById('workspace-container'); pinNext = c ? { x: c.scrollLeft, y: c.scrollTop } : null; }
+      liveStart(null, false); // the wide new box's frame is never seen
       SB.paste(ents, ents);
       const sel = await SB.waitForSelection((s) => s.some((x) => x[0] === 3 && x[2] === SB.TEXT_BOX));
       const made = sel && topIdsOf(sel)[0];
-      if (!made) throw userError('Slides didn’t take the new text box');
+      if (!made) { liveStop(); throw userError('Slides didn’t take the new text box'); }
+      liveStart(made, false);
       autoW.add(made);
       saveAutoW();
       freshWide.add(made);
@@ -2130,19 +2132,26 @@ console.log('[svg2slides] shape-tools.js loaded');
     return c ? { x: c.left + c.width / 2, y: c.top + c.height / 2 } : null;
   }
   // The outline: drawn over Slides' (hidden) frame, as wide as the text plus
-  // padding, as tall as Slides' frame.
-  // Slides draws two frames while you type: the selection layer's (blue,
-  // with handles) and a light one inside the box's own group (#8ab4f8).
-  // Both are hidden; the light one by a rule, since Slides redraws it.
-  // The view stays where it was while you type: Slides scrolls to bring the
-  // hidden wide frame into view, and that scroll is undone as long as the
-  // caret stays in sight. A wheel or trackpad scroll of yours moves the pin.
-  const live = { id: null, raf: 0, box: null, layer: null, pad: null, hide: null, pin: null, entering: false };
+  // padding, as tall as Slides' frame. Slides draws two frames: the selection
+  // layer's (blue, with handles; the #workspace SVG that isn't the page's)
+  // and, while you type, a light one in the box's own group (#8ab4f8). Both
+  // are hidden by a stylesheet rule, not per frame, so a redraw of Slides'
+  // can't show them for a frame. The rule goes up before the box is made
+  // wide (a new box, a widen) and comes down only after the fit lands, so
+  // the wide frame is never seen; the outline stays up through it all.
+  // While you type (live.typing) the outline takes in the caret and the view
+  // stays where it was: Slides scrolls to bring the hidden wide frame into
+  // view, and that scroll is undone as long as the caret stays in sight. A
+  // wheel or trackpad scroll of yours moves the pin.
+  const LAYER_HIDE = '#workspace > svg:not(:has(g[id$="-bg"])) { visibility: hidden !important; }';
+  const live = { id: null, raf: 0, box: null, pad: null, hide: null, pin: null, typing: false, until: 0, entering: false };
   let pinNext = null;
   function holdView() {
     const c = document.getElementById('workspace-container');
     if (!c || !live.pin) return;
     if (c.scrollLeft === live.pin.x && c.scrollTop === live.pin.y) return;
+    // Between steps (a box wide underneath, no caret) the view simply stays.
+    if (!live.typing) { c.scrollLeft = live.pin.x; c.scrollTop = live.pin.y; return; }
     const v = SB.visibleWorkspaceRect(), cp = caretPoint(live.id);
     const dx = c.scrollLeft - live.pin.x, dy = c.scrollTop - live.pin.y;
     if (cp && cp.x + dx > v.left + 16 && cp.x + dx < v.right - 16 && cp.y + dy > v.top + 16 && cp.y + dy < v.bottom - 16) {
@@ -2156,50 +2165,64 @@ console.log('[svg2slides] shape-tools.js loaded');
   }, { capture: true, passive: true });
   function liveDraw() {
     live.raf = 0;
-    if (!live.id) return;
+    if (!live.hide) return;
+    // A veil left up by a step that didn't finish comes down by itself.
+    if (!live.typing && !busy && performance.now() > live.until) { liveStop(); return; }
     holdView();
-    const layer = SB.selectionLayer();
-    if (layer !== live.layer) { if (live.layer) live.layer.style.visibility = ''; live.layer = layer; }
-    if (layer) layer.style.visibility = 'hidden';
-    const fr = SB.selectionFrame();
-    const g = SB.elementFor(live.id);
-    if (fr && g) {
-      const s = (SB.pageCTM() || [1])[0];
-      let l = Infinity, r = -Infinity;
-      textElements(live.id).forEach((t) => { const b = t.getBoundingClientRect(); if (b.width) { l = Math.min(l, b.left); r = Math.max(r, b.right); } });
-      const c = caretPoint(live.id);
-      if (c) { l = Math.min(l, c.x - 1); r = Math.max(r, c.x + 1); }
-      if (l < r) {
-        const pad = live.pad || [0, 0, 0, 0];
-        Object.assign(live.box.style, { display: 'block', left: (l - pad[3] * s) + 'px', top: fr.top + 'px', width: (r - l + (pad[1] + pad[3]) * s) + 'px', height: fr.height + 'px' });
+    if (live.id) {
+      const fr = SB.selectionFrame();
+      const g = SB.elementFor(live.id);
+      if (fr && g) {
+        const s = (SB.pageCTM() || [1])[0];
+        let l = Infinity, r = -Infinity;
+        textElements(live.id).forEach((t) => { const b = t.getBoundingClientRect(); if (b.width) { l = Math.min(l, b.left); r = Math.max(r, b.right); } });
+        const c = live.typing && caretPoint(live.id);
+        if (c) { l = Math.min(l, c.x - 1); r = Math.max(r, c.x + 1); }
+        if (l < r) {
+          const pad = live.pad || [0, 0, 0, 0];
+          Object.assign(live.box.style, { display: 'block', left: (l - pad[3] * s) + 'px', top: fr.top + 'px', width: (r - l + (pad[1] + pad[3]) * s) + 'px', height: fr.height + 'px' });
+        }
       }
     }
     live.raf = requestAnimationFrame(liveDraw);
   }
-  function liveStart(id) {
-    liveStop();
-    const e = entryById(SB.readSelection() || [], id);
-    live.id = id;
-    live.pad = e ? padOf(e) : null;
-    const c = document.getElementById('workspace-container');
-    live.pin = pinNext || (c ? { x: c.scrollLeft, y: c.scrollTop } : null);
+  // Hides Slides' frames (and draws the outline once the box is known).
+  // typing: follow the caret and hold the view; otherwise the veil holds for
+  // the step in hand (or 3 s at most).
+  function liveStart(id, typing = true) {
+    if (!live.hide) {
+      live.hide = document.createElement('style');
+      document.head.append(live.hide);
+    }
+    if (id && id !== live.id) {
+      const e = entryById(SB.readSelection() || [], id);
+      live.pad = e ? padOf(e) : null;
+    }
+    if (id) live.id = id;
+    // Before the box is known (a paste on its way), every box's light frame.
+    const light = live.id ? `[id="editor-${String(live.id).replace(/["\\]/g, '')}"]` : 'g[id^="editor-"]';
+    live.hide.textContent = `${LAYER_HIDE} ${light} path[stroke="#8ab4f8"] { visibility: hidden !important; }`;
+    if (live.id && !live.box) { live.box = el('div', { class: 'tlive' }); root.append(live.box); }
+    // The view is held from the first step to the last: the pin is taken
+    // once (before a paste or a widen, when pinNext says where) and kept.
+    if (!live.pin) {
+      const c = document.getElementById('workspace-container');
+      live.pin = pinNext || (c ? { x: c.scrollLeft, y: c.scrollTop } : null);
+    }
     pinNext = null;
-    live.box = el('div', { class: 'tlive' });
-    root.append(live.box);
-    live.hide = document.createElement('style');
-    live.hide.textContent = `[id="editor-${String(id).replace(/["\\]/g, '')}"] path[stroke="#8ab4f8"] { visibility: hidden !important; }`;
-    document.head.append(live.hide);
-    liveDraw();
+    live.typing = typing;
+    live.until = performance.now() + 3000;
+    if (!live.raf) liveDraw();
   }
   function liveStop() {
     if (live.raf) cancelAnimationFrame(live.raf);
     live.raf = 0;
-    if (live.layer) live.layer.style.visibility = '';
-    live.layer = null;
+    if (live.pin && !live.typing) holdView(); // once more, as the veil comes down
     if (live.box) live.box.remove();
     if (live.hide) live.hide.remove();
     live.box = live.hide = live.pin = null;
     live.id = null;
+    live.typing = false;
   }
   // Editing an auto width box that's already fitted: make Slides' frame
   // wide underneath first, so nothing wraps while you type. The resize ends
@@ -2223,13 +2246,12 @@ console.log('[svg2slides] shape-tools.js loaded');
         for (let i = 0; i < 40 && mouse.down; i++) await sleep(15);
         await nextFrame(); // as when editing ends: let Slides finish entering
         const at = caretPoint(id);
+        liveStart(id, false); // the widened frame is never seen
         const putBack = viewScroll();
-        { const c = document.getElementById('workspace-container'); pinNext = c ? { x: c.scrollLeft, y: c.scrollTop } : null; }
         SB.focusTextbox();
         SB.pressKey('Escape');
-        // Slides takes a moment to finish leaving the text; a drag before
-        // that can come to nothing (seen with Alt, from the center). Checked,
-        // and tried once more.
+        // Slides takes a moment to finish leaving the text. The widen is
+        // checked, and tried once more if it didn't take.
         for (let attempt = 0; attempt < 2; attempt++) {
           await sleep(attempt ? 80 : 30);
           await nextFrame();
@@ -2249,16 +2271,24 @@ console.log('[svg2slides] shape-tools.js loaded');
         for (let i = 0; i < 20 && !editingText(); i++) await sleep(15);
         putBack();
       } finally { live.entering = false; }
-      if (editingText()) { editId = id; liveStart(id); }
+      if (editingText()) { editId = id; liveStart(id); } else liveStop();
     });
   }
   // Fitting when editing ends.
   function refitAfterEdit(id, tries = 0) {
-    if (busy) { if (tries < 40) setTimeout(() => refitAfterEdit(id, tries + 1), 50); return; }
+    if (busy) {
+      if (tries < 40) setTimeout(() => refitAfterEdit(id, tries + 1), 50);
+      else if (!live.typing) liveStop();
+      return;
+    }
     return run('text fit', async () => {
-      // Editing ends inside Slides' own key or click handling, and Slides
-      // finishes leaving the text a moment later: a drag before that lands
-      // on a half-updated box (a centered one flipped inside out).
+      try { await refitNow(id); } finally { if (!live.typing) liveStop(); }
+    });
+  }
+  async function refitNow(id) {
+    {
+      // Editing ends inside Slides' own key or click handling; Slides
+      // finishes leaving the text a moment later.
       await sleep(30);
       await nextFrame();
       const before = topIdsOf(SB.readSelection());
@@ -2272,7 +2302,7 @@ console.log('[svg2slides] shape-tools.js loaded');
         if (before.length) await selectIds(before);
         else { SB.focusTextbox(); SB.pressKey('Escape'); }
       }
-    });
+    }
   }
   let editId = null;
   function checkEdit() {
@@ -2289,8 +2319,12 @@ console.log('[svg2slides] shape-tools.js loaded');
       const id = editId;
       editId = null;
       const was = live.id === id;
-      liveStop();
-      if ((was || autoW.has(id)) && SB.elementFor(id)) refitAfterEdit(id);
+      if ((was || autoW.has(id)) && SB.elementFor(id)) {
+        // The box is still wide: Slides' frame stays hidden and the outline
+        // stays on the text until the fit lands.
+        if (was) liveStart(id, false);
+        refitAfterEdit(id);
+      } else liveStop();
     }
   }
   // Slides adds its text handles to #workspace when editing starts and takes
