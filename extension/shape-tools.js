@@ -2586,6 +2586,7 @@ console.log('[svg2slides] shape-tools.js loaded');
   ];
   const H_ALIGN = [['left', 'Left', 'alignTextLeft', 1], ['center', 'Center', 'alignTextCenter', 2], ['right', 'Right', 'alignTextRight', 3], ['justify', 'Justified', 'alignTextJustify', 4]];
   const V_ALIGN = [['top', 'Top', 'anchorTop', 0], ['middle', 'Middle', 'anchorMiddle', 1], ['bottom', 'Bottom', 'anchorBottom', 2]];
+  const CASES = [['upper', 'UPPERCASE', 'AA'], ['lower', 'lowercase', 'aa'], ['title', 'Title Case', 'Aa']];
   const PILL_FITS = [['textAutoWidth', 'autoWidth', 'Auto width'], ['textAutoHeight', 'autoHeight', 'Auto height'], ['textFixed', 'fixed', 'Fixed size']];
   let textPill = null;
   let pillPinned = false;
@@ -2623,7 +2624,7 @@ console.log('[svg2slides] shape-tools.js loaded');
   function closeTextPill() {
     if (!textPill) return;
     textPill.node.remove();
-    textPill.afly.remove();
+    textPill.pops.forEach((p) => p.fly.remove());
     window.removeEventListener('pointerdown', textPill.offFly, true);
     textPill = null;
     rk.setOn('textPill', false);
@@ -2680,33 +2681,67 @@ console.log('[svg2slides] shape-tools.js loaded');
       node.append(wrap);
     });
     node.append(el('span', { class: 'fsep' }));
-    // Align: one button (showing the current alignment) with a pop-out of
-    // the four horizontal and three vertical alignments.
-    const alignBtn = el('div', { class: 'btn more', role: 'button', 'aria-haspopup': 'true', 'data-tip': 'Align text', 'aria-label': 'Align text' }, RK.icon('alignTextLeft'));
-    const afly = el('div', { class: 'tfly', role: 'toolbar', 'aria-label': 'Align text' });
+    // Two pop-outs, each showing its current setting: paragraph alignment
+    // (left, center, right, justified; ⌥⇧A cycles) and the anchor inside
+    // the box (top, middle, bottom; ⌥⇧B cycles).
     const alignBtns = new Map();
-    const addAlign = ([key, tip, ic], axis) => {
-      const b = el('div', { class: 'btn', role: 'button', 'data-tip': (axis === 'h' ? 'Align ' : 'Anchor ') + tip.toLowerCase(), 'aria-label': tip }, RK.icon(ic));
-      b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); afly.classList.remove('show'); commitAlign(axis, key); });
-      alignBtns.set(axis + key, b);
-      afly.append(b);
+    const pops = [];
+    const makePop = (axis, list, tip, key) => {
+      const btn = el('div', { class: 'btn more', role: 'button', 'aria-haspopup': 'true', 'data-tip': tip, 'data-key': key, 'aria-label': tip }, RK.icon(list[0][2]));
+      const fly = el('div', { class: 'tfly', role: 'toolbar', 'aria-label': tip });
+      list.forEach(([k, name, ic]) => {
+        const sc = axis === 'h' ? SB.SHORTCUT_LABEL['textAlign' + name.replace('Justified', 'Justify')] : '';
+        const b = el('div', { class: 'btn', role: 'button', 'data-tip': (axis === 'h' ? (k === 'justify' ? 'Justify' : 'Align ' + name.toLowerCase()) : 'Anchor ' + name.toLowerCase()), 'data-key': sc || undefined, 'aria-label': name }, RK.icon(ic));
+        b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); fly.classList.remove('show'); commitAlign(axis, k); });
+        alignBtns.set(axis + k, b);
+        fly.append(b);
+      });
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault(); e.stopPropagation();
+        pops.forEach((p) => { if (p.fly !== fly) p.fly.classList.remove('show'); });
+        if (fly.classList.toggle('show')) {
+          const r = btn.getBoundingClientRect();
+          fly.style.left = Math.max(4, r.left - 8) + 'px';
+          fly.style.top = (r.bottom + 8) + 'px';
+        }
+      });
+      fly.addEventListener('mousedown', (e) => { e.preventDefault(); e.stopPropagation(); });
+      fly.addEventListener('pointerdown', (e) => e.stopPropagation());
+      pops.push({ axis, btn, fly, list });
+      node.append(btn);
     };
-    H_ALIGN.forEach((h) => addAlign(h, 'h'));
-    afly.append(el('span', { class: 'fsep' }));
-    V_ALIGN.forEach((v) => addAlign(v, 'v'));
-    alignBtn.addEventListener('pointerdown', (e) => {
-      e.preventDefault(); e.stopPropagation();
-      if (afly.classList.toggle('show')) {
-        const r = alignBtn.getBoundingClientRect();
-        afly.style.left = Math.max(4, Math.min(innerWidth - 300, r.left - 8)) + 'px';
-        afly.style.top = (r.bottom + 8) + 'px';
-      }
-    });
-    afly.addEventListener('mousedown', (e) => { e.preventDefault(); e.stopPropagation(); });
-    afly.addEventListener('pointerdown', (e) => e.stopPropagation());
-    const offFly = (e) => { const path = e.composedPath ? e.composedPath() : []; if (!path.includes(afly) && !path.includes(alignBtn)) afly.classList.remove('show'); };
+    makePop('h', H_ALIGN, 'Paragraph alignment', SB.SHORTCUT_LABEL.textAlignCycle);
+    makePop('v', V_ALIGN, 'Text anchor (top, middle, bottom)', SB.SHORTCUT_LABEL.textAnchorCycle);
+    // Case: Slides' Format › Text › Capitalization. It rewrites the letters
+    // (there's no all-caps style to toggle), so ⌘Z is the way back.
+    {
+      const btn = el('div', { class: 'btn more txt', role: 'button', 'aria-haspopup': 'true', 'data-tip': 'Change case', 'aria-label': 'Change case' }, 'Aa');
+      const fly = el('div', { class: 'tfly', role: 'toolbar', 'aria-label': 'Change case' });
+      CASES.forEach(([k, name, label]) => {
+        const b = el('div', { class: 'btn txt', role: 'button', 'data-tip': name, 'aria-label': name }, label);
+        b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); fly.classList.remove('show'); commitCase(k); });
+        alignBtns.set('c' + k, b);
+        fly.append(b);
+      });
+      btn.addEventListener('pointerdown', (e) => {
+        e.preventDefault(); e.stopPropagation();
+        pops.forEach((p) => { if (p.fly !== fly) p.fly.classList.remove('show'); });
+        if (fly.classList.toggle('show')) {
+          const r = btn.getBoundingClientRect();
+          fly.style.left = Math.max(4, r.left - 8) + 'px';
+          fly.style.top = (r.bottom + 8) + 'px';
+        }
+      });
+      fly.addEventListener('mousedown', (e) => { e.preventDefault(); e.stopPropagation(); });
+      fly.addEventListener('pointerdown', (e) => e.stopPropagation());
+      pops.push({ axis: 'c', btn, fly, list: CASES });
+      node.append(btn);
+    }
+    const offFly = (e) => {
+      const path = e.composedPath ? e.composedPath() : [];
+      pops.forEach((p) => { if (!path.includes(p.fly) && !path.includes(p.btn)) p.fly.classList.remove('show'); });
+    };
     window.addEventListener('pointerdown', offFly, true);
-    node.append(alignBtn);
     node.append(el('span', { class: 'fsep' }));
     PILL_FITS.forEach(([act, mode, tip]) => {
       const b = el('div', { class: 'btn', role: 'button', 'data-act': act, 'data-tip': tip, 'data-key': SB.SHORTCUT_LABEL.textFitCycle || undefined, 'aria-label': tip }, RK.icon(act));
@@ -2716,11 +2751,11 @@ console.log('[svg2slides] shape-tools.js loaded');
     });
     node.addEventListener('mousedown', (e) => { if (e.target.tagName !== 'INPUT') e.preventDefault(); e.stopPropagation(); });
     node.addEventListener('pointerdown', (e) => e.stopPropagation());
-    root.append(node, afly);
+    root.append(node, ...pops.map((p) => p.fly));
     rk.attachTips(node, 'above');
-    rk.attachTips(afly, 'below');
+    pops.forEach((p) => rk.attachTips(p.fly, 'below'));
     textPill = {
-      node, fields, fitBtns, afly, offFly,
+      node, fields, fitBtns, pops, offFly,
       // Values and the lit fit mode from the current selection.
       sync() {
         if (!textPill) return;
@@ -2738,7 +2773,12 @@ console.log('[svg2slides] shape-tools.js loaded');
         const fit = modes.size === 1 ? [...modes][0] : null;
         fitBtns.forEach((b, mode) => b.classList.toggle('on', mode === fit));
         alignBtns.forEach((b, k) => b.classList.toggle('on', k === 'h' + v.hAlign || k === 'v' + v.vAlign));
-        alignBtn.replaceChildren(RK.icon((H_ALIGN.find((h) => h[0] === v.hAlign) || H_ALIGN[0])[2]));
+        pops.forEach((p) => { if (p.axis === 'c') return; const cur = v[p.axis === 'h' ? 'hAlign' : 'vAlign']; p.btn.replaceChildren(RK.icon((p.list.find((x) => x[0] === cur) || p.list[0])[2])); });
+        // Case from the words themselves.
+        const words = ids.flatMap((id) => (sel || []).filter((x) => x[0] === 15 && x[1] === id).map((x) => x[4] || '')).join(' ');
+        const caseNow = !/[A-Za-z]/.test(words) ? null : words === words.toUpperCase() ? 'upper' : words === words.toLowerCase() ? 'lower'
+          : words.split(/\s+/).filter(Boolean).every((w) => !/[a-z]/.test(w[0])) ? 'title' : null;
+        CASES.forEach(([k]) => { const b = alignBtns.get('c' + k); if (b) b.classList.toggle('on', k === caseNow); });
         textPill.position();
       },
       // Just above the box's frame, inside the visible canvas.
@@ -2818,6 +2858,46 @@ console.log('[svg2slides] shape-tools.js loaded');
   }
   const PILL_HIDE = '.goog-menu, .goog-menu *, [class*="javascriptMaterialdesignGm3WizDialog"], [class*="javascriptMaterialdesignGm3WizDialog"] *, .modal-dialog-bg { opacity: 0 !important; transition: none !important; }';
 
+  function commitCase(key) {
+    const item = CASES.find((c) => c[0] === key);
+    if (!item) return undefined;
+    return run('text case', async () => {
+      await outOfText();
+      const ids = textIdsOf(SB.readSelection());
+      if (!ids.length) throw userError('Select a text box first');
+      touched = true;
+      const hide = document.createElement('style');
+      hide.textContent = PILL_HIDE;
+      document.documentElement.appendChild(hide);
+      try {
+        await frozenWhile(null, async () => {
+          if (!(await formatMenu(['Text', 'Capitalization', item[1]]))) throw userError('Couldn’t reach Slides’ capitalization here');
+        });
+      } finally { await closeSlidesMenus(); setTimeout(() => hide.remove(), 150); }
+      SB.focusTextbox();
+      await sleep(150);
+      const aw = ids.filter((id) => autoW.has(id));
+      for (const id of aw) {
+        if (ids.length > 1) await selectIds([id]);
+        await nextFrame();
+        await fitWidth(id);
+      }
+      if (aw.length && ids.length > 1) await selectIds(ids);
+    });
+  }
+  // ⌥⇧A / ⌥⇧B: the next paragraph alignment or anchor for the selected boxes.
+  async function cycleAlign(axis) {
+    await outOfText();
+    const sel = SB.readSelection();
+    const ids = textIdsOf(sel);
+    if (!ids.length) { toast('Select a text box first'); return undefined; }
+    const list = axis === 'h' ? H_ALIGN : V_ALIGN;
+    const now = textStyleOf(sel, ids)[axis === 'h' ? 'hAlign' : 'vAlign'];
+    const next = list[(list.findIndex((x) => x[0] === now) + 1) % list.length];
+    await commitAlign(axis, next[0]);
+    toast((axis === 'h' ? 'Align ' : 'Anchor ') + next[1].toLowerCase(), 1200);
+    return undefined;
+  }
   // Format › Align & indent › Left … Bottom. A vertical anchor turns Slides'
   // resize-to-fit off, so each box's fit mode is put back afterwards.
   function commitAlign(axis, key) {
@@ -2951,7 +3031,7 @@ console.log('[svg2slides] shape-tools.js loaded');
   const ANYTIME = new Set(['palette', 'toggleRail', 'layers', 'themeBuilder', 'pen', 'fillColor', 'fill', 'textNew', 'replaceColor']);
   // Shortcuts that also work while typing in a text box (they leave the
   // text first). ⌥⇧ letters would otherwise type a character there.
-  const IN_TEXT = new Set(['textNew', 'textFitCycle']);
+  const IN_TEXT = new Set(['textNew', 'textFitCycle', 'textAlignCycle', 'textAnchorCycle']);
 
   // ── ⌘Z / ⌘⇧Z over our multi-step changes ──────────────────────────────
   // See SB.beginMacro: right after one of ours, one press walks Slides'
@@ -4341,6 +4421,18 @@ console.log('[svg2slides] shape-tools.js loaded');
       case 'replaceColor': return openPaint('fill', 'replaceColor');
       case 'textColor': return openPaint('textColor');
       case 'textPill': return toggleTextPill();
+      case 'textAlignCycle': return cycleAlign('h');
+      case 'textAnchorCycle': return cycleAlign('v');
+      case 'textAlignLeft': return commitAlign('h', 'left');
+      case 'textAlignCenter': return commitAlign('h', 'center');
+      case 'textAlignRight': return commitAlign('h', 'right');
+      case 'textAlignJustify': return commitAlign('h', 'justify');
+      case 'textAnchorTop': return commitAlign('v', 'top');
+      case 'textAnchorMiddle': return commitAlign('v', 'middle');
+      case 'textAnchorBottom': return commitAlign('v', 'bottom');
+      case 'textCaseUpper': return commitCase('upper');
+      case 'textCaseLower': return commitCase('lower');
+      case 'textCaseTitle': return commitCase('title');
       case 'stroke': case 'strokeColor': return openPaint('stroke');
       case 'strokeToggle': return strokeToggle();
       case 'strokeThinner': return asOne('stroke', () => strokeStep(-1));
@@ -4505,6 +4597,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     .tpill .btn.on { background: ${GM.selected}; color: #1f1f1f; }
     .tpill .btn svg, .tfly .btn svg { width: 20px; height: 20px; display: block; }
     .tpill .btn.more { position: relative; }
+    .tpill .btn.txt, .tfly .btn.txt { font: 600 12px/1 ${FONT}; letter-spacing: .02em; }
     .tpill .btn.more::after { content: ''; position: absolute; right: 3px; bottom: 3px; border: 3px solid transparent;
            border-right-color: currentColor; border-bottom-color: currentColor; opacity: .55; }
     .tfly { position: fixed; z-index: 5; display: none; align-items: center; gap: 2px; height: 40px; padding: 0 4px; background: ${GM.surface};
@@ -4536,7 +4629,8 @@ console.log('[svg2slides] shape-tools.js loaded');
     // is the whole toolbar when closed and the first button when open.
     rk = RK.mountRail(root, [
       [{ act: 'toggleRail', tip: 'Hide the toolbar', key: SB.SHORTCUT_LABEL.toggleRail, cls: 'keep logo', node: logoNode() }, { act: 'layers', tip: 'Layers panel', key: SB.SHORTCUT_LABEL.layers },
-        { act: 'edit', tip: 'Edit Shape (double-click a shape)' }, { act: 'palette', tip: 'Commands', key: SB.SHORTCUT_LABEL.palette }],
+        { act: 'edit', tip: 'Edit Shape (double-click a shape)' }, { act: 'pen', tip: 'Pen: draw a shape anywhere', key: SB.SHORTCUT_LABEL.pen },
+        { act: 'palette', tip: 'Commands', key: SB.SHORTCUT_LABEL.palette }],
     ], [], (act) => command(act), {
       label: 'Shape tools', onEnter: () => refreshSelection(),
       onField: (act, v, how) => {
@@ -4549,6 +4643,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     });
     rail = rk.rail;
     tip = rk.tip;
+    rk.setContext({ ctx: 'none', isGroup: false, masked: false, maskable: false });
     root.append(panel, hint);
     rk.attachTips(panel, 'right');
 

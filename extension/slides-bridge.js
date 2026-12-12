@@ -1455,7 +1455,8 @@ const SB = (() => {
     if (altOnly && e.shiftKey) {
       return ({ KeyU: 'union', KeyS: 'subtract', KeyI: 'intersect', KeyE: 'exclude', Slash: 'strokeToggle',
         BracketLeft: 'strokeThinner', BracketRight: 'strokeThicker', KeyF: 'fillColor', KeyL: 'strokeColor',
-        KeyP: 'pen', KeyH: 'distH', KeyV: 'distV', KeyK: 'mask', KeyT: 'textNew', KeyR: 'textFitCycle' })[c] || null;
+        KeyP: 'pen', KeyH: 'distH', KeyV: 'distV', KeyK: 'mask', KeyT: 'textNew', KeyR: 'textFitCycle',
+        KeyA: 'textAlignCycle', KeyB: 'textAnchorCycle' })[c] || null;
     }
     return null;
   }
@@ -1480,6 +1481,8 @@ const SB = (() => {
     themeBuilder: K.alt + K.shift + 'M',
     mask: K.alt + K.shift + 'K',
     textNew: K.alt + K.shift + 'T', textFitCycle: K.alt + K.shift + 'R',
+    textAlignCycle: K.alt + K.shift + 'A', textAnchorCycle: K.alt + K.shift + 'B',
+    textAlignLeft: K.cmd + K.shift + 'L', textAlignCenter: K.cmd + K.shift + 'E', textAlignRight: K.cmd + K.shift + 'R', textAlignJustify: K.cmd + K.shift + 'J',
   };
 
   // A stable id for a path's geometry, independent of object ids (Slides

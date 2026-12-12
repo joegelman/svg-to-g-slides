@@ -179,7 +179,6 @@ const RK = (() => {
   const SECTIONS = [
     { id: 'create', show: (st) => st.ctx === 'none', items: [
       { act: 'textNew', tip: 'New text box (click for auto width, drag for a fixed size)' },
-      { act: 'pen', tip: 'Pen: draw a shape anywhere' },
       { act: 'replaceColor', tip: 'Replace a color on this slide or every slide' }] },
     // Text boxes, the Figma way: the three resizing modes up front, then the
     // text pill (size and spacing), padding, color and outline.
@@ -193,7 +192,9 @@ const RK = (() => {
       { act: 'outlineText', tip: 'Outline text' }] },
     // Arrange and Align are pop-out menus (Illustrator's Object menu and
     // Figma's align bar), side by side.
-    { id: 'place', show: ON('multi'), items: [
+    // Arrange and Align apply to anything selected (one object aligns to the
+    // slide), so they stay whenever something is.
+    { id: 'place', show: ON('text', 'shape', 'multi'), items: [
       { act: 'arrange', tip: 'Arrange', fly: [
         { act: 'front', tip: 'Bring to front' }, { act: 'forward', tip: 'Bring forward' },
         { act: 'backward', tip: 'Send backward' }, { act: 'back', tip: 'Send to back' }] },
@@ -212,7 +213,8 @@ const RK = (() => {
       { act: 'ungroup', tip: 'Ungroup', show: (st) => st.isGroup && !st.masked },
       { act: 'mask', tip: 'Mask image with shape (the shape on top cuts out the picture under it)', show: (st) => st.maskable || st.masked }] },
     { id: 'outline', show: ON('shape', 'multi'), fold: { act: 'outline', tip: 'Outline' }, items: [{ act: 'outlineStroke', tip: 'Outline stroke' }, { act: 'outlineText', tip: 'Outline text' }] },
-    { id: 'paint', show: ON('shape', 'multi'), items: [
+    // Text boxes take a fill and a border too.
+    { id: 'paint', show: ON('text', 'shape', 'multi'), items: [
       { act: 'fill', tip: 'Fill color', key: L('fillColor') }, { act: 'stroke', icon: 'strokeColor', tip: 'Stroke color', key: L('strokeColor') },
       { act: 'weight', field: true, icon: 'weight', unit: 'px', tip: 'Stroke weight (0 = none) · ⌥-drag to scrub', key: L('strokeThinner') + ' ' + L('strokeThicker') },
       { act: 'strokeAlign', icon: 'strokeCenter', tip: 'Stroke position', key: '', fly: [
@@ -331,6 +333,7 @@ const RK = (() => {
     let items = new Map();
     let folded = new Set();
     let lastAvail = null;
+    let topKept = null;
     const rail = el('div', { class: 'rail', role: 'toolbar', 'aria-label': opts.label || 'Shape tools' });
     const fly = el('div', { class: 'fly', role: 'toolbar' });
     const tip = el('div', { class: 'tip' });
@@ -514,7 +517,12 @@ const RK = (() => {
         const h = rail.offsetHeight; // open height, either way
         if (min) rail.classList.add('min');
         rail.style.left = (r.left + 12) + 'px';
-        rail.style.top = (r.top + Math.max(12, Math.min(56, (r.bottom - r.top - h) / 2))) + 'px';
+        // The top stays put while the rail fits, so a rail that grows or
+        // shrinks with the selection doesn't jump under the pointer.
+        const want = r.top + Math.max(12, Math.min(56, (r.bottom - r.top - h) / 2));
+        const keep = topKept !== null && topKept >= r.top + 12 && topKept + h <= r.bottom - 12;
+        topKept = keep ? topKept : want;
+        rail.style.top = topKept + 'px';
       },
       // What the selection is ({ ctx, isGroup, masked, maskable }); the rail
       // shows the sections that serve it. True when the rail changed.
@@ -1113,7 +1121,16 @@ const RK = (() => {
     const seen = new Set();
     const add = (it, group) => { if (it.act && !it.sep && !it.field && !seen.has(it.act)) { seen.add(it.act); out.push({ act: it.act, label: it.tip.replace(/ \(.*\)$/, ''), group, key: it.key !== undefined ? it.key : L(it.act), icon: it.icon }); } };
     extra.forEach((c) => { seen.add(c.act); out.push(c); });
-    SECTIONS.forEach((sec) => sec.items.concat(sec.id === 'text' ? [{ act: 'textShrink', tip: 'Shrink text to fit', key: '' }] : []).forEach((it) => {
+    const TEXT_EXTRA = [{ act: 'textShrink', tip: 'Shrink text to fit', key: '' },
+      { act: 'textAlignCycle', tip: 'Paragraph alignment: next (left, center, right, justified)', icon: 'alignTextLeft' },
+      { act: 'textAlignLeft', tip: 'Align text left', icon: 'alignTextLeft' }, { act: 'textAlignCenter', tip: 'Align text center', icon: 'alignTextCenter' },
+      { act: 'textAlignRight', tip: 'Align text right', icon: 'alignTextRight' }, { act: 'textAlignJustify', tip: 'Justify text', icon: 'alignTextJustify' },
+      { act: 'textAnchorCycle', tip: 'Text anchor: next (top, middle, bottom)', icon: 'anchorTop' },
+      { act: 'textAnchorTop', tip: 'Anchor text to the top', icon: 'anchorTop', key: '' }, { act: 'textAnchorMiddle', tip: 'Anchor text to the middle', icon: 'anchorMiddle', key: '' },
+      { act: 'textAnchorBottom', tip: 'Anchor text to the bottom', icon: 'anchorBottom', key: '' },
+      { act: 'textCaseUpper', tip: 'Change case: UPPERCASE', icon: 'textPill', key: '' }, { act: 'textCaseLower', tip: 'Change case: lowercase', icon: 'textPill', key: '' },
+      { act: 'textCaseTitle', tip: 'Change case: Title Case', icon: 'textPill', key: '' }];
+    SECTIONS.forEach((sec) => sec.items.concat(sec.id === 'text' ? TEXT_EXTRA : []).forEach((it) => {
       const group = { create: 'Create', place: 'Arrange and align', combine: 'Combine', group: 'Group', outline: 'Outline', text: 'Text box', paint: 'Fill and stroke' }[sec.id];
       if (it.fly) it.fly.forEach((f) => add(f, it.act === 'arrange' ? 'Arrange' : it.act === 'align' ? 'Align and distribute' : group));
       else add(it, group);

@@ -56,12 +56,12 @@ with sync_playwright() as p:
     rail_acts = lambda: ev("()=>[...document.querySelector('#svg2slides-shape-tools').shadowRoot.querySelectorAll('.rail > [data-act]')].map(n=>n.dataset.act)")
     select(); ev("()=>SVG2S_SHAPES.refresh()"); pg.wait_for_timeout(150)
     acts = rail_acts()
-    check('nothing selected: core plus create', acts == ['toggleRail', 'layers', 'edit', 'palette', 'textNew', 'pen', 'replaceColor'], acts)
+    check('nothing selected: core (with Pen) plus create', acts == ['toggleRail', 'layers', 'edit', 'pen', 'palette', 'textNew', 'replaceColor'], acts)
     select('t1'); ev("()=>SVG2S_SHAPES.refresh()"); pg.wait_for_timeout(150)
     acts = rail_acts()
-    check('a text box: core plus the text group, in order', acts == ['toggleRail', 'layers', 'edit', 'palette', 'textAutoWidth', 'textAutoHeight', 'textFixed', 'textPill', 'textNoPadding', 'textColor', 'outlineText'], acts)
+    check('a text box: core, the text group in order, then align and paint', acts[:12] == ['toggleRail', 'layers', 'edit', 'pen', 'palette', 'textAutoWidth', 'textAutoHeight', 'textFixed', 'textPill', 'textNoPadding', 'textColor', 'outlineText'] and acts.index('align') > 11 and 'fill' in acts and 'union' not in acts, acts)
     select('t1', 't2'); ev("()=>SVG2S_SHAPES.refresh()"); pg.wait_for_timeout(150)
-    check('two text boxes: still the text group', 'textPill' in rail_acts() and 'align' not in rail_acts(), rail_acts())
+    check('two text boxes: still the text group', 'textPill' in rail_acts() and 'union' not in rail_acts(), rail_acts())
     shot('rail-text')
 
     # ── resizing modes through the sheet: same object, nothing pasted
