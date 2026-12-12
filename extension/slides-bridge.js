@@ -86,6 +86,11 @@ const SB = (() => {
     try { const d = JSON.parse(JSON.parse(str).data); lastUnresolved = (d && d.unresolved) || []; } catch { lastUnresolved = []; }
     return unwrap(str);
   }
+  // What the last read says an object sets for itself rather than takes
+  // from its layout: its `unresolved` entries (box, then text runs).
+  function ownStyleInLastRead(id) {
+    return lastUnresolved.filter((e) => e[1] === id && (e[0] === 3 || e[0] === 17));
+  }
   // Placeholders in the last read: id → { kind, index }. Kind follows the
   // Slides API's PlaceholderType order (1 body, 4 centered title, 12 slide
   // number, 13 subtitle, 15 title…; checked live for 1, 12 and 15).
@@ -1522,7 +1527,7 @@ const SB = (() => {
 
   return {
     MIME, iframe, textbox, focusTextbox, wrap, unwrap,
-    forceMacro, exactMacro, untick, holdSig, readSelection, readSelectionRaw, placeholderIds, placeholdersInLastRead, readClip, withClip, hasClip: () => !!pasteClip, paste, pressKey, sleep, waitForSelection,
+    forceMacro, exactMacro, untick, holdSig, readSelection, readSelectionRaw, placeholderIds, placeholdersInLastRead, ownStyleInLastRead, readClip, withClip, hasClip: () => !!pasteClip, paste, pressKey, sleep, waitForSelection,
     getProp, setProp, newId, pathRecord, isEditableShape,
     matMul, matInv, apply, localToPage, pageCTM, elementFor, currentPageGroup, visibleWorkspaceRect,
     topLevelOrder, topLevelIdOf, pressArrange, moveToIndex,

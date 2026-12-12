@@ -128,9 +128,9 @@ const RK = (() => {
     alignTextCenter: [['M3 4h14v1.5H3Zm2.5 4h9v1.5h-9ZM3 12h14v1.5H3Zm2.5 4h9v1.5h-9Z']],
     alignTextRight: [['M3 4h14v1.5H3Zm5 4h9v1.5H8ZM3 12h14v1.5H3Zm5 4h9v1.5H8Z']],
     alignTextJustify: [['M3 4h14v1.5H3Zm0 4h14v1.5H3Zm0 4h14v1.5H3Zm0 4h9v1.5H3Z']],
-    anchorTop: [['M3 2.5h14V4H3Zm0 13.5h14v1.5H3Z', { opacity: '.45' }], ['M6 6h8v1.5H6Zm0 3h5v1.5H6Z']],
-    anchorMiddle: [['M3 2.5h14V4H3Zm0 13.5h14v1.5H3Z', { opacity: '.45' }], ['M6 8.25h8v1.5H6Zm0 3h5v1.5H6Z']],
-    anchorBottom: [['M3 2.5h14V4H3Zm0 13.5h14v1.5H3Z', { opacity: '.45' }], ['M6 10.5h8V12H6Zm0 3h5v1.5H6Z']],
+    anchorTop: [['M3.75 3.75h12.5v12.5H3.75Z', { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.5', opacity: '.5' }], ['M6.5 6h7v3h-7Z']],
+    anchorMiddle: [['M3.75 3.75h12.5v12.5H3.75Z', { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.5', opacity: '.5' }], ['M6.5 8.5h7v3h-7Z']],
+    anchorBottom: [['M3.75 3.75h12.5v12.5H3.75Z', { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.5', opacity: '.5' }], ['M6.5 11h7v3h-7Z']],
     textColor: [['M8.9 2.5h2.2l4.4 11.5h-2l-1.05-3H7.55l-1.05 3h-2Zm-.75 6.9h3.7L10 4.4Z'], BAR],
     palette: [["M3 4.5h14v11H3Z",{"fill":"none","stroke":"currentColor","stroke-width":"1.5","stroke-linejoin":"round"}],["M6.25 8l2.25 2-2.25 2",{"fill":"none","stroke":"currentColor","stroke-width":"1.5","stroke-linejoin":"round","stroke-linecap":"round"}],["M10 12.25h3.75v1.5H10Z"]],
     textNew: [["M3 4h9v2.5h-1.5v-1H8.25v9.25H9.5v1.5h-4v-1.5h1.25V5.5H4.5v1H3Z",{"transform":"translate(0 4) scale(.8)"}],["M16.25 0.5h1.5v2.25H20v1.5h-2.25v2.25h-1.5V4.25H14v-1.5h2.25Z"]],
@@ -390,6 +390,8 @@ const RK = (() => {
 
     function render() {
       closeFly();
+      // The buttons are rebuilt: a tooltip shown for one would stay behind.
+      if (tip) hideTip();
       items = new Map();
       const kids = [];
       let prevFolded = false;
