@@ -2584,6 +2584,8 @@ console.log('[svg2slides] shape-tools.js loaded');
     { key: 'spacing', tip: 'Letter spacing', unit: 'pt', step: 0.5, per: 0.1, min: -20, max: 100, icon: [['M2.5 4h1.5v12H2.5Zm13.5 0h1.5v12H16Z'], ['M10 4.5l3.4 9.5h-1.6l-.7-2.1H8.9L8.2 14H6.6Zm-.7 6h1.4L10 8.1Z']] },
     { key: 'pad', tip: 'Padding (all sides)', unit: 'in', step: 0.01, per: 0.002, min: 0, max: 2, icon: [['M3 3h14v14H3Zm1.5 1.5v11h11v-11Z', { 'fill-rule': 'evenodd' }], ['M7.5 7.5h5v5h-5Z', { opacity: '.5' }]] },
   ];
+  const H_ALIGN = [['left', 'Left', 'alignTextLeft', 1], ['center', 'Center', 'alignTextCenter', 2], ['right', 'Right', 'alignTextRight', 3], ['justify', 'Justified', 'alignTextJustify', 4]];
+  const V_ALIGN = [['top', 'Top', 'anchorTop', 0], ['middle', 'Middle', 'anchorMiddle', 1], ['bottom', 'Bottom', 'anchorBottom', 2]];
   const PILL_FITS = [['textAutoWidth', 'autoWidth', 'Auto width'], ['textAutoHeight', 'autoHeight', 'Auto height'], ['textFixed', 'fixed', 'Fixed size']];
   let textPill = null;
   let pillPinned = false;
@@ -2599,7 +2601,13 @@ console.log('[svg2slides] shape-tools.js loaded');
     const tracks = runs.filter((x) => SB.getProp(x[6], 6) !== undefined).map((x) => { const t = SB.getProp(x[6], 72); return Array.isArray(t) ? t[1] : 0; });
     const pads = ids.map((id) => { const e = entryById(sel, id); return e ? padOf(e) : null; }).filter(Boolean);
     const padIn = pads.map((p) => (p.every((v) => v === p[0]) ? Math.round(p[0] / SB.UNITS_PER_IN * 100) / 100 : NaN));
+    // Alignment: 12 on each paragraph's end mark (absent = left), anchor 44
+    // on the box (absent = top).
+    const hs = runs.map((x) => SB.getProp(x[6], 12)).filter((v) => v !== undefined).map((v) => (H_ALIGN.find((h) => h[3] === v) || H_ALIGN[0])[0]);
+    const vs = ids.map((id) => { const e = entryById(sel, id); const a = e && Array.isArray(e[4]) ? SB.getProp(e[4], SB.ANCHOR_KEY) : undefined; return (V_ALIGN.find((v) => v[3] === a) || V_ALIGN[0])[0]; });
     return {
+      hAlign: hs.length ? one(hs) : 'left',
+      vAlign: one(vs),
       size: one(sizes),
       line: lines.length ? one(lines) : 1,
       spacing: one(tracks),
@@ -2615,6 +2623,8 @@ console.log('[svg2slides] shape-tools.js loaded');
   function closeTextPill() {
     if (!textPill) return;
     textPill.node.remove();
+    textPill.afly.remove();
+    window.removeEventListener('pointerdown', textPill.offFly, true);
     textPill = null;
     rk.setOn('textPill', false);
   }
@@ -2670,6 +2680,34 @@ console.log('[svg2slides] shape-tools.js loaded');
       node.append(wrap);
     });
     node.append(el('span', { class: 'fsep' }));
+    // Align: one button (showing the current alignment) with a pop-out of
+    // the four horizontal and three vertical alignments.
+    const alignBtn = el('div', { class: 'btn more', role: 'button', 'aria-haspopup': 'true', 'data-tip': 'Align text', 'aria-label': 'Align text' }, RK.icon('alignTextLeft'));
+    const afly = el('div', { class: 'tfly', role: 'toolbar', 'aria-label': 'Align text' });
+    const alignBtns = new Map();
+    const addAlign = ([key, tip, ic], axis) => {
+      const b = el('div', { class: 'btn', role: 'button', 'data-tip': (axis === 'h' ? 'Align ' : 'Anchor ') + tip.toLowerCase(), 'aria-label': tip }, RK.icon(ic));
+      b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); afly.classList.remove('show'); commitAlign(axis, key); });
+      alignBtns.set(axis + key, b);
+      afly.append(b);
+    };
+    H_ALIGN.forEach((h) => addAlign(h, 'h'));
+    afly.append(el('span', { class: 'fsep' }));
+    V_ALIGN.forEach((v) => addAlign(v, 'v'));
+    alignBtn.addEventListener('pointerdown', (e) => {
+      e.preventDefault(); e.stopPropagation();
+      if (afly.classList.toggle('show')) {
+        const r = alignBtn.getBoundingClientRect();
+        afly.style.left = Math.max(4, Math.min(innerWidth - 300, r.left - 8)) + 'px';
+        afly.style.top = (r.bottom + 8) + 'px';
+      }
+    });
+    afly.addEventListener('mousedown', (e) => { e.preventDefault(); e.stopPropagation(); });
+    afly.addEventListener('pointerdown', (e) => e.stopPropagation());
+    const offFly = (e) => { const path = e.composedPath ? e.composedPath() : []; if (!path.includes(afly) && !path.includes(alignBtn)) afly.classList.remove('show'); };
+    window.addEventListener('pointerdown', offFly, true);
+    node.append(alignBtn);
+    node.append(el('span', { class: 'fsep' }));
     PILL_FITS.forEach(([act, mode, tip]) => {
       const b = el('div', { class: 'btn', role: 'button', 'data-act': act, 'data-tip': tip, 'data-key': SB.SHORTCUT_LABEL.textFitCycle || undefined, 'aria-label': tip }, RK.icon(act));
       b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); command(act); });
@@ -2678,10 +2716,11 @@ console.log('[svg2slides] shape-tools.js loaded');
     });
     node.addEventListener('mousedown', (e) => { if (e.target.tagName !== 'INPUT') e.preventDefault(); e.stopPropagation(); });
     node.addEventListener('pointerdown', (e) => e.stopPropagation());
-    root.append(node);
+    root.append(node, afly);
     rk.attachTips(node, 'above');
+    rk.attachTips(afly, 'below');
     textPill = {
-      node, fields, fitBtns,
+      node, fields, fitBtns, afly, offFly,
       // Values and the lit fit mode from the current selection.
       sync() {
         if (!textPill) return;
@@ -2698,6 +2737,8 @@ console.log('[svg2slides] shape-tools.js loaded');
         const modes = new Set(ids.map((id) => fitOf(entryById(sel, id), id)));
         const fit = modes.size === 1 ? [...modes][0] : null;
         fitBtns.forEach((b, mode) => b.classList.toggle('on', mode === fit));
+        alignBtns.forEach((b, k) => b.classList.toggle('on', k === 'h' + v.hAlign || k === 'v' + v.vAlign));
+        alignBtn.replaceChildren(RK.icon((H_ALIGN.find((h) => h[0] === v.hAlign) || H_ALIGN[0])[2]));
         textPill.position();
       },
       // Just above the box's frame, inside the visible canvas.
@@ -2723,24 +2764,33 @@ console.log('[svg2slides] shape-tools.js loaded');
   // Format › … › Custom spacing, unseen: opens Slides' dialog along the
   // menu path and gives back its surface.
   async function formatDialog(path) {
+    if (!(await formatMenu(path))) return null;
+    const shownEl = (n) => n && n.getBoundingClientRect().width > 0 && getComputedStyle(n).visibility !== 'hidden' && getComputedStyle(n).display !== 'none';
+    const t = performance.now();
+    let dlg;
+    while (!(dlg = [...document.querySelectorAll('.javascriptMaterialdesignGm3WizDialog-dialog__surface')].find(shownEl)) && performance.now() - t < 1000) await sleep(16);
+    return dlg || null;
+  }
+  // Format › … along the menu path, unseen; true once the last item is pressed.
+  async function formatMenu(path) {
     const shownEl = (n) => n && n.getBoundingClientRect().width > 0 && getComputedStyle(n).visibility !== 'hidden' && getComputedStyle(n).display !== 'none';
     const until = async (f, ms) => { const t = performance.now(); let v; while (!(v = f()) && performance.now() - t < ms) await sleep(16); return v; };
     const menus = () => [...document.querySelectorAll('.goog-menu')].filter(shownEl);
     const itemIn = (m, label) => m && [...m.querySelectorAll('.goog-menuitem')].find((it) => shownEl(it) && (it.textContent || '').replace(/\s+/g, ' ').trim().startsWith(label));
     const fm = document.getElementById('docs-format-menu');
-    if (!fm) return null;
+    if (!fm) return false;
     pressEl(fm);
     let menu = await until(() => menus().find((m) => itemIn(m, path[0])), 800);
     for (let i = 0; menu && i < path.length; i++) {
       const it = itemIn(menu, path[i]);
-      if (!it || it.getAttribute('aria-disabled') === 'true') return null;
-      if (i === path.length - 1) { pressEl(it); break; }
+      if (!it || it.getAttribute('aria-disabled') === 'true') return false;
+      if (i === path.length - 1) { pressEl(it); return true; }
       const o = { bubbles: true, cancelable: true, view: window };
       it.dispatchEvent(new MouseEvent('mouseover', o));
       it.dispatchEvent(new MouseEvent('mousemove', o));
       menu = await until(() => menus().find((m) => m !== menu && itemIn(m, path[i + 1])), 800);
     }
-    return until(() => [...document.querySelectorAll('.javascriptMaterialdesignGm3WizDialog-dialog__surface')].find(shownEl), 1000);
+    return false;
   }
   async function dialogSet(dlg, value, index = 0) {
     const inp = dlg.querySelectorAll('input')[index];
@@ -2768,6 +2818,48 @@ console.log('[svg2slides] shape-tools.js loaded');
   }
   const PILL_HIDE = '.goog-menu, .goog-menu *, [class*="javascriptMaterialdesignGm3WizDialog"], [class*="javascriptMaterialdesignGm3WizDialog"] *, .modal-dialog-bg { opacity: 0 !important; transition: none !important; }';
 
+  // Format › Align & indent › Left … Bottom. A vertical anchor turns Slides'
+  // resize-to-fit off, so each box's fit mode is put back afterwards.
+  function commitAlign(axis, key) {
+    const item = (axis === 'h' ? H_ALIGN : V_ALIGN).find((x) => x[0] === key);
+    if (!item) return undefined;
+    return run('text align', async () => {
+      await outOfText();
+      const sel0 = SB.readSelection();
+      const ids = textIdsOf(sel0);
+      if (!ids.length) throw userError('Select a text box first');
+      const modes = new Map(ids.map((id) => [id, fitOf(entryById(sel0, id), id)]));
+      touched = true;
+      const hide = document.createElement('style');
+      hide.textContent = PILL_HIDE;
+      document.documentElement.appendChild(hide);
+      try {
+        await frozenWhile(null, async () => {
+          if (!(await formatMenu(['Align & indent', item[1]]))) throw userError('Couldn’t reach Slides’ alignment here');
+        });
+      } finally { await closeSlidesMenus(); setTimeout(() => hide.remove(), 150); }
+      SB.focusTextbox();
+      for (let t = performance.now(); performance.now() - t < 700;) {
+        const v = textStyleOf(SB.readSelection(), ids);
+        if ((axis === 'h' ? v.hAlign : v.vAlign) === key) break;
+        await sleep(40);
+      }
+      if (axis === 'v') {
+        const grow = ids.filter((id) => modes.get(id) === 'autoWidth' || modes.get(id) === 'autoHeight');
+        const sel1 = SB.readSelection() || [];
+        if (grow.some((id) => fitOf(entryById(sel1, id), id) === 'fixed')) {
+          await frozenWhile(null, () => withFormatSheet(async () => { SB.setFitRadio(SB.FIT.grow); }));
+        }
+      }
+      const aw = ids.filter((id) => autoW.has(id));
+      for (const id of aw) {
+        if (ids.length > 1) await selectIds([id]);
+        await nextFrame();
+        await fitWidth(id);
+      }
+      if (aw.length && ids.length > 1) await selectIds(ids);
+    });
+  }
   function commitPill(key, raw) {
     const f = PILL_FIELDS.find((x) => x.key === key);
     const v = parseFloat(raw);
@@ -4411,7 +4503,17 @@ console.log('[svg2slides] shape-tools.js loaded');
     .tpill .btn { width: 32px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .tpill .btn:hover { background: ${GM.hover}; }
     .tpill .btn.on { background: ${GM.selected}; color: #1f1f1f; }
-    .tpill .btn svg { width: 20px; height: 20px; display: block; }
+    .tpill .btn svg, .tfly .btn svg { width: 20px; height: 20px; display: block; }
+    .tpill .btn.more { position: relative; }
+    .tpill .btn.more::after { content: ''; position: absolute; right: 3px; bottom: 3px; border: 3px solid transparent;
+           border-right-color: currentColor; border-bottom-color: currentColor; opacity: .55; }
+    .tfly { position: fixed; z-index: 5; display: none; align-items: center; gap: 2px; height: 40px; padding: 0 4px; background: ${GM.surface};
+            border-radius: 20px; box-shadow: ${GM.elev2}; color: ${GM.icon}; }
+    .tfly.show { display: flex; }
+    .tfly .fsep { width: 1px; height: 20px; background: ${GM.outline}; margin: 0 3px; }
+    .tfly .btn { width: 32px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .tfly .btn:hover { background: ${GM.hover}; }
+    .tfly .btn.on { background: ${GM.selected}; color: #1f1f1f; }
     .foot { padding: 8px 14px 10px; color: #5e5e5e; font-size: 11px; line-height: 15px; border-top: 1px solid #e3e3e3; flex: none; }`;
 
   function build() {
