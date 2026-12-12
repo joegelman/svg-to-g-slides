@@ -2708,7 +2708,8 @@ console.log('[svg2slides] shape-tools.js loaded');
         if (!fr) { node.style.display = 'none'; return; }
         node.style.display = '';
         const w = node.offsetWidth, h = node.offsetHeight;
-        let top = fr.top - h - 14;
+        // Clear of the rotation handle (about 24px above the frame).
+        let top = fr.top - h - 34;
         if (top < r.top + 4) top = fr.bottom + 14;
         node.style.left = Math.max(r.left + 4, Math.min(r.right - w - 4, fr.left)) + 'px';
         node.style.top = Math.max(r.top + 4, Math.min(r.bottom - h - 4, top)) + 'px';
@@ -2728,12 +2729,12 @@ console.log('[svg2slides] shape-tools.js loaded');
     const itemIn = (m, label) => m && [...m.querySelectorAll('.goog-menuitem')].find((it) => shownEl(it) && (it.textContent || '').replace(/\s+/g, ' ').trim().startsWith(label));
     const fm = document.getElementById('docs-format-menu');
     if (!fm) return null;
-    SB.pressNode(fm);
+    pressEl(fm);
     let menu = await until(() => menus().find((m) => itemIn(m, path[0])), 800);
     for (let i = 0; menu && i < path.length; i++) {
       const it = itemIn(menu, path[i]);
       if (!it || it.getAttribute('aria-disabled') === 'true') return null;
-      if (i === path.length - 1) { SB.pressNode(it); break; }
+      if (i === path.length - 1) { pressEl(it); break; }
       const o = { bubbles: true, cancelable: true, view: window };
       it.dispatchEvent(new MouseEvent('mouseover', o));
       it.dispatchEvent(new MouseEvent('mousemove', o));
@@ -2756,6 +2757,15 @@ console.log('[svg2slides] shape-tools.js loaded');
     while (dlg.getBoundingClientRect().width > 0 && performance.now() - t < 800) await sleep(16);
     return true;
   }
+  // Closes any Slides menu left open (a press on the page, off the canvas).
+  async function closeSlidesMenus() {
+    const open = () => [...document.querySelectorAll('.goog-menu')].filter((m) => m.getBoundingClientRect().width > 0 && getComputedStyle(m).visibility !== 'hidden' && getComputedStyle(m).display !== 'none');
+    if (!open().length) return;
+    const o = { bubbles: true, cancelable: true, view: window, clientX: 4, clientY: Math.round(window.innerHeight / 2), button: 0 };
+    document.body.dispatchEvent(new MouseEvent('mousedown', o));
+    document.body.dispatchEvent(new MouseEvent('mouseup', o));
+    for (let t = performance.now(); open().length && performance.now() - t < 400;) await sleep(16);
+  }
   const PILL_HIDE = '.goog-menu, .goog-menu *, [class*="javascriptMaterialdesignGm3WizDialog"], [class*="javascriptMaterialdesignGm3WizDialog"] *, .modal-dialog-bg { opacity: 0 !important; transition: none !important; }';
 
   function commitPill(key, raw) {
@@ -2776,11 +2786,18 @@ console.log('[svg2slides] shape-tools.js loaded');
           if (key === 'size') {
             const inp = document.querySelector('#fontSizeSelect input');
             if (!inp) throw userError('Couldn’t reach Slides’ font size here');
+            // Focus opens Slides' size list under the box; it's closed again
+            // (Escape, then a press outside) before the menus are shown again.
             inp.focus();
             Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(inp, String(val));
             inp.dispatchEvent(new Event('input', { bubbles: true }));
             const k = { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true };
             ['keydown', 'keypress', 'keyup'].forEach((t) => inp.dispatchEvent(new KeyboardEvent(t, k)));
+            await sleep(30);
+            const esc = { key: 'Escape', code: 'Escape', keyCode: 27, which: 27, bubbles: true, cancelable: true };
+            ['keydown', 'keyup'].forEach((t) => inp.dispatchEvent(new KeyboardEvent(t, esc)));
+            inp.blur();
+            await closeSlidesMenus();
           } else if (key === 'line' || key === 'spacing') {
             const dlg = await formatDialog(key === 'line' ? ['Line & paragraph spacing', 'Custom spacing'] : ['Text', 'Letter spacing', 'Custom spacing']);
             if (!dlg || !(await dialogSet(dlg, val))) throw userError('Couldn’t reach Slides’ ' + (key === 'line' ? 'line spacing' : 'letter spacing') + ' here');
@@ -2800,7 +2817,11 @@ console.log('[svg2slides] shape-tools.js loaded');
             });
           }
         });
-      } finally { setTimeout(() => hide.remove(), 150); }
+      } finally { await closeSlidesMenus(); setTimeout(() => hide.remove(), 150); }
+      SB.focusTextbox();
+      // Slides applies the value a moment later; the refit waits for it.
+      const landed = () => { const v = textStyleOf(SB.readSelection(), ids); return key === 'pad' || v[key] === null || Math.abs(v[key] - val) < 0.011; };
+      for (let t = performance.now(); !landed() && performance.now() - t < 900;) await sleep(40);
       // Auto-width boxes hug their text again.
       await nextFrame();
       const aw = ids.filter((id) => autoW.has(id));
