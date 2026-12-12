@@ -51,14 +51,18 @@ with sync_playwright() as p:
     width_in = lambda o: BOX * o[3][0] / U
     text_w = lambda s: ev("(s)=>FAKE.measure(s)", s)
 
-    # ── the flyout
+    # ── the rail follows the selection
     ev("()=>{SVG2S_SHAPES.command('expand')}"); pg.wait_for_timeout(200)
-    sh('[data-act="textBox"]').click(); pg.wait_for_timeout(200)
-    acts = sh('.fly [data-act]').evaluate_all('ns=>ns.map(n=>n.dataset.act)')
-    check('Text box flyout has new box, four modes, remove padding',
-          acts == ['textNew', 'textAutoWidth', 'textAutoHeight', 'textFixed', 'textShrink', 'textNoPadding'], acts)
-    shot('flyout')
-    sh('[data-act="textBox"]').click(); pg.wait_for_timeout(100)
+    rail_acts = lambda: ev("()=>[...document.querySelector('#svg2slides-shape-tools').shadowRoot.querySelectorAll('.rail > [data-act]')].map(n=>n.dataset.act)")
+    select(); ev("()=>SVG2S_SHAPES.refresh()"); pg.wait_for_timeout(150)
+    acts = rail_acts()
+    check('nothing selected: core plus create', acts == ['toggleRail', 'layers', 'edit', 'palette', 'textNew', 'pen', 'replaceColor'], acts)
+    select('t1'); ev("()=>SVG2S_SHAPES.refresh()"); pg.wait_for_timeout(150)
+    acts = rail_acts()
+    check('a text box: core plus the text group, in order', acts == ['toggleRail', 'layers', 'edit', 'palette', 'textAutoWidth', 'textAutoHeight', 'textFixed', 'textPill', 'textNoPadding', 'textColor', 'outlineText'], acts)
+    select('t1', 't2'); ev("()=>SVG2S_SHAPES.refresh()"); pg.wait_for_timeout(150)
+    check('two text boxes: still the text group', 'textPill' in rail_acts() and 'align' not in rail_acts(), rail_acts())
+    shot('rail-text')
 
     # ── resizing modes through the sheet: same object, nothing pasted
     select('t1')

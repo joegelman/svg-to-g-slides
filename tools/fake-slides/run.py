@@ -32,6 +32,19 @@ with sync_playwright() as p:
     npaste=lambda: pg.evaluate('()=>FAKE.pastes.length')
     OP='input[aria-label="Opacity, percent"]'
     cmd=lambda a: (pg.evaluate("(a)=>{SVG2S_SHAPES.command(a)}",a), pg.wait_for_timeout(450))
+    # ── the rail follows the selection: one shape, then several
+    pg.evaluate("()=>{SVG2S_SHAPES.command('expand')}"); pg.wait_for_timeout(200)
+    rail_acts=lambda: pg.evaluate("()=>[...document.querySelector('#svg2slides-shape-tools').shadowRoot.querySelectorAll('.rail > [data-act]')].map(n=>n.dataset.act)")
+    pg.evaluate("()=>{FAKE.sel=['a'];FAKE.render();SVG2S_SHAPES.refresh()}"); pg.wait_for_timeout(200)
+    acts=rail_acts()
+    check('one shape: core, outline, paint; no align or combine', acts[:4]==['toggleRail','layers','edit','palette'] and 'fill' in acts and 'outlineStroke' in acts and 'align' not in acts and 'union' not in acts and 'textPill' not in acts, acts)
+    pg.evaluate("()=>{FAKE.sel=['a','b'];FAKE.render();SVG2S_SHAPES.refresh()}"); pg.wait_for_timeout(200)
+    acts=rail_acts()
+    check('two shapes: arrange, align, combine, group join', all(x in acts for x in ['arrange','align','group','fill']) and ('union' in acts or 'combine' in acts) and 'ungroup' not in acts and 'pen' not in acts, acts)
+    check('sections keep their order', acts.index('align') < acts.index('group') < acts.index('fill'), acts)
+    pg.evaluate("()=>{FAKE.sel=[];FAKE.render();SVG2S_SHAPES.refresh()}"); pg.wait_for_timeout(200)
+    check('nothing selected: no paint or text groups', 'fill' not in rail_acts() and 'textPill' not in rail_acts(), rail_acts())
+    pg.evaluate("()=>{SVG2S_SHAPES.command('collapse')}"); pg.wait_for_timeout(200)
     # ── fill: solid with opacity goes through Slides' own colour dialog; the object is never deleted
     pg.mouse.click(230+40+80,60+30+90); pg.wait_for_timeout(300)
     cmd('fill')
@@ -110,8 +123,9 @@ with sync_playwright() as p:
     # ── nothing selected: replace a colour everywhere on the slide
     pg.evaluate("()=>{FAKE.objs.push([3,'c',1,[1,0,0,1,130000,90000],[8,80000,9,50000,12,[[1,1,[0,2,1,6,5,0],[0,0,80000,0,80000,50000,0,50000],[],0]],14,1,15,'#34A853',18,1,19,'#EA4335',22,1500]]);FAKE.sel=[];FAKE.render()}")
     pg.wait_for_timeout(300)
-    check('the paint bucket is live with nothing selected', pg.evaluate("()=>!document.querySelector('#svg2slides-shape-tools').shadowRoot.querySelector('.rail [data-act=fill]').classList.contains('dim')"))
-    cmd('fill')
+    pg.evaluate("()=>SVG2S_SHAPES.refresh && SVG2S_SHAPES.refresh()"); pg.wait_for_timeout(200)
+    check('nothing selected: the rail offers Replace a color', pg.evaluate("()=>{const b=document.querySelector('#svg2slides-shape-tools').shadowRoot.querySelector('.rail [data-act=replaceColor]');return !!b&&!b.classList.contains('dim')}"))
+    cmd('replaceColor')
     check('with nothing selected the panel offers to replace a colour', sh('.cpop').get_attribute('aria-label')=='Replace a color' and sh('.cpop .pb.ok').is_disabled(), sh('.cpop').get_attribute('aria-label') if sh('.cpop').count() else None)
     shot('picker-replace-wait')
     check('the slide colours are listed', sh('.cpop .sw[data-hex="#EA4335"]').count()>=1, sh('.cpop .sw').evaluate_all('ns=>ns.map(n=>n.dataset.hex)'))

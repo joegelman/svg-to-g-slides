@@ -117,6 +117,34 @@ const RK = (() => {
     textNoPadding: [['M3 3h14v14H3Z', { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.2', 'stroke-dasharray': '2 1.6' }], ['M3 3h14v3.5h-1.5V4.75h-4.75V15.5H13V17H7v-1.5h2.25V4.75H4.5V6.5H3Z']],
     logo: [['M2 2h16v16H2Z', { fill: '#f9ab00' }], ['M5 7.5h5.5V9H5Zm0 3.5h3.5v1.5H5Z', { fill: '#fff' }], ['M13 9h1.5v2.25h2.25v1.5H14.5V15H13v-2.25h-2.25v-1.5H13Z', { fill: '#fff' }]],
   };
+  // Dec 12 icon pass (see the Icon matrix board): one base shape per family,
+  // chevrons for stacking order (arrows mean size), a plus at top right for
+  // "makes something new", stroke position as a zoomed corner (dashed line =
+  // the path, tint = inside). Pop-out buttons get their corner triangle from
+  // CSS (.hasfly), so their glyphs carry none.
+  Object.assign(P, {
+    textColor: [['M8.9 2.5h2.2l4.4 11.5h-2l-1.05-3H7.55l-1.05 3h-2Zm-.75 6.9h3.7L10 4.4Z'], BAR],
+    palette: [["M3 4.5h14v11H3Z",{"fill":"none","stroke":"currentColor","stroke-width":"1.5","stroke-linejoin":"round"}],["M6.25 8l2.25 2-2.25 2",{"fill":"none","stroke":"currentColor","stroke-width":"1.5","stroke-linejoin":"round","stroke-linecap":"round"}],["M10 12.25h3.75v1.5H10Z"]],
+    textNew: [["M3 4h9v2.5h-1.5v-1H8.25v9.25H9.5v1.5h-4v-1.5h1.25V5.5H4.5v1H3Z",{"transform":"translate(0 4) scale(.8)"}],["M16.25 0.5h1.5v2.25H20v1.5h-2.25v2.25h-1.5V4.25H14v-1.5h2.25Z"]],
+    replaceColor: [["M2.5 2.5h6.5v6.5H2.5Z"],["M11 11h6.5v6.5H11Z",{"opacity":".45"}],["M11.5 4.5h2.5a2 2 0 0 1 2 2v1.5",{"fill":"none","stroke":"currentColor","stroke-width":"1.4","stroke-linejoin":"round","stroke-linecap":"round"}],["M13.9 7.4 16 9.9l2.1-2.5Z"],["M8.5 15.5H6a2 2 0 0 1-2-2V12",{"fill":"none","stroke":"currentColor","stroke-width":"1.4","stroke-linejoin":"round","stroke-linecap":"round"}],["M1.9 12.6 4 10.1l2.1 2.5Z"]],
+    textBox: [["M4.25 4.25h11.5v11.5H4.25Z",{"fill":"none","stroke":"currentColor","stroke-width":"1.2","stroke-linejoin":"round"}],["M2.75 2.75h3v3h-3Zm11.5 0h3v3h-3Zm-11.5 11.5h3v3h-3Z"],["M7 7h5v1.5h-1.75v4.5h-1.5V8.5H7Z"]],
+    textPill: [["M2.5 4h8v1.75H7.4V16H5.6V5.75H2.5Z"],["M11.5 9h6.5v1.5h-2.5V16H14v-5.5h-2.5Z"]],
+    textNoPadding: [["M2 2h4v1.5H3.5V6H2Zm12 0h4v4h-1.5V3.5H14ZM2 14h1.5v2.5H6V18H2Zm14.5 0H18v4h-4v-1.5h2.5Z"],["M4 4.25h12v2.25h-4.85v9.25h-2.3V6.5H4Z"]],
+    arrange: [["M3.75 3.75h9.5v1.5h-9.5Z",{"fill":"none","stroke":"currentColor","stroke-width":"1.2","stroke-linejoin":"round"}],["M3 8.5h11v3H3Z"],["M3.75 14.75h9.5v1.5h-9.5Z",{"fill":"none","stroke":"currentColor","stroke-width":"1.2","stroke-linejoin":"round"}],["M15.5 6.5l2-2 2 2",{"fill":"none","stroke":"currentColor","stroke-width":"1.6","stroke-linejoin":"round","stroke-linecap":"round"}],["M15.5 10.5l2 2 2-2",{"fill":"none","stroke":"currentColor","stroke-width":"1.6","stroke-linejoin":"round","stroke-linecap":"round"}]],
+    front: [["M3 3h11v3H3Z"],["M3.75 9.25h9.5v1.5h-9.5Z",{"fill":"none","stroke":"currentColor","stroke-width":"1.2","stroke-linejoin":"round"}],["M3.75 14.75h9.5v1.5h-9.5Z",{"fill":"none","stroke":"currentColor","stroke-width":"1.2","stroke-linejoin":"round"}],["M15.5 6l2-2 2 2M15.5 10l2-2 2 2",{"fill":"none","stroke":"currentColor","stroke-width":"1.6","stroke-linejoin":"round","stroke-linecap":"round"}]],
+    forward: [["M3.75 3.75h9.5v1.5h-9.5Z",{"fill":"none","stroke":"currentColor","stroke-width":"1.2","stroke-linejoin":"round"}],["M3 8.5h11v3H3Z"],["M3.75 14.75h9.5v1.5h-9.5Z",{"fill":"none","stroke":"currentColor","stroke-width":"1.2","stroke-linejoin":"round"}],["M15.5 7.5l2-2 2 2",{"fill":"none","stroke":"currentColor","stroke-width":"1.6","stroke-linejoin":"round","stroke-linecap":"round"}]],
+    backward: [["M3.75 3.75h9.5v1.5h-9.5Z",{"fill":"none","stroke":"currentColor","stroke-width":"1.2","stroke-linejoin":"round"}],["M3 8.5h11v3H3Z"],["M3.75 14.75h9.5v1.5h-9.5Z",{"fill":"none","stroke":"currentColor","stroke-width":"1.2","stroke-linejoin":"round"}],["M15.5 12.5l2 2 2-2",{"fill":"none","stroke":"currentColor","stroke-width":"1.6","stroke-linejoin":"round","stroke-linecap":"round"}]],
+    back: [["M3.75 3.75h9.5v1.5h-9.5Z",{"fill":"none","stroke":"currentColor","stroke-width":"1.2","stroke-linejoin":"round"}],["M3.75 9.25h9.5v1.5h-9.5Z",{"fill":"none","stroke":"currentColor","stroke-width":"1.2","stroke-linejoin":"round"}],["M3 14h11v3H3Z"],["M15.5 10l2 2 2-2M15.5 14l2 2 2-2",{"fill":"none","stroke":"currentColor","stroke-width":"1.6","stroke-linejoin":"round","stroke-linecap":"round"}]],
+    distH: [["M2.5 3H4v14H2.5Zm13.5 0h1.5v14H16Z"],["M6.25 6h2.5v8h-2.5Zm5 0h2.5v8h-2.5Z"]],
+    distV: [["M3 2.5h14V4H3Zm0 13.5h14v1.5H3Z"],["M6 6.25h8v2.5H6Zm0 5h8v2.5H6Z"]],
+    ungroup: [["M2.75 2.75h14.5v14.5H2.75Z",{"fill":"none","stroke":"currentColor","stroke-width":"1.2","stroke-dasharray":"2.2 2.6","stroke-linejoin":"round"}],["M5.5 5.5h4v4h-4Zm5 5h4v4h-4Z"]],
+    outline: [["M3.5 8.25h13v3.5h-13Z",{"fill":"none","stroke":"currentColor","stroke-width":"1.2"}],["M2 6.75h3v3H2Zm13 0h3v3h-3ZM2 10.25h3v3H2Zm13 0h3v3h-3Z"]],
+    outlineStroke: [["M3.5 8.25h13v3.5h-13Z",{"fill":"none","stroke":"currentColor","stroke-width":"1.2"}],["M2 6.75h3v3H2Zm13 0h3v3h-3ZM2 10.25h3v3H2Zm13 0h3v3h-3Z"]],
+    strokeCenter: [["M8 8h12v12H8Z",{"opacity":".16"}],["M8 20V8h12",{"fill":"none","stroke":"currentColor","stroke-width":"4","stroke-linejoin":"miter","stroke-linecap":"butt"}],["M8 20V8h12",{"fill":"none","stroke":"currentColor","stroke-width":"1","stroke-dasharray":"1.6 1.4","opacity":".85"}]],
+    strokeInside: [["M8 8h12v12H8Z",{"opacity":".16"}],["M10 20V10h10",{"fill":"none","stroke":"currentColor","stroke-width":"4","stroke-linejoin":"miter","stroke-linecap":"butt"}],["M8 20V8h12",{"fill":"none","stroke":"currentColor","stroke-width":"1","stroke-dasharray":"1.6 1.4","opacity":".85"}]],
+    strokeOutside: [["M8 8h12v12H8Z",{"opacity":".16"}],["M6 20V6h14",{"fill":"none","stroke":"currentColor","stroke-width":"4","stroke-linejoin":"miter","stroke-linecap":"butt"}],["M8 20V8h12",{"fill":"none","stroke":"currentColor","stroke-width":"1","stroke-dasharray":"1.6 1.4","opacity":".85"}]],
+    strokeAlign: [["M8 8h12v12H8Z",{"opacity":".16"}],["M8 20V8h12",{"fill":"none","stroke":"currentColor","stroke-width":"4","stroke-linejoin":"miter","stroke-linecap":"butt"}],["M8 20V8h12",{"fill":"none","stroke":"currentColor","stroke-width":"1","stroke-dasharray":"1.6 1.4","opacity":".85"}]],
+  });
   function icon(name) {
     const s = sv('svg', { viewBox: '0 0 20 20', 'aria-hidden': 'true' });
     (P[name] || []).forEach((part) => {
@@ -132,10 +160,32 @@ const RK = (() => {
   // transform, arrange, pathfinder (combine), group, outline, then paint.
   // Every command is a button of its own; on a short screen whole groups
   // fold into one flyout button each (transform first), see layout().
+  // Each section shows only in the contexts it serves (show: ctx → bool):
+  // 'none' (nothing selected), 'text' (text boxes only, or typing),
+  // 'shape' (one object) and 'multi' (two or more, or a group). Sections
+  // keep their order, so a group never moves within the rail; what doesn't
+  // apply leaves the rail and stays in the ⌘\ palette.
+  // 'editor' is Edit Shape's rail, which never sets a context: it shows the
+  // shape groups as before, all of their items.
+  const ON = (...ctxs) => (st) => st.ctx === 'editor' || ctxs.includes(st.ctx);
   const SECTIONS = [
+    { id: 'create', show: (st) => st.ctx === 'none', items: [
+      { act: 'textNew', tip: 'New text box (click for auto width, drag for a fixed size)' },
+      { act: 'pen', tip: 'Pen: draw a shape anywhere' },
+      { act: 'replaceColor', tip: 'Replace a color on this slide or every slide' }] },
+    // Text boxes, the Figma way: the three resizing modes up front, then the
+    // text pill (size and spacing), padding, color and outline.
+    { id: 'text', show: (st) => st.ctx === 'text', items: [
+      { act: 'textAutoWidth', tip: 'Auto width', key: L('textFitCycle') },
+      { act: 'textAutoHeight', tip: 'Auto height', key: L('textFitCycle') },
+      { act: 'textFixed', tip: 'Fixed size', key: L('textFitCycle') },
+      { act: 'textPill', tip: 'Size and spacing' },
+      { act: 'textNoPadding', tip: 'Remove padding', key: '' },
+      { act: 'textColor', tip: 'Text color', key: '' },
+      { act: 'outlineText', tip: 'Outline text' }] },
     // Arrange and Align are pop-out menus (Illustrator's Object menu and
     // Figma's align bar), side by side.
-    { id: 'place', items: [
+    { id: 'place', show: ON('multi'), items: [
       { act: 'arrange', tip: 'Arrange', fly: [
         { act: 'front', tip: 'Bring to front' }, { act: 'forward', tip: 'Bring forward' },
         { act: 'backward', tip: 'Send backward' }, { act: 'back', tip: 'Send to back' }] },
@@ -145,25 +195,16 @@ const RK = (() => {
         { act: 'alignTop', tip: 'Align top' }, { act: 'alignVMiddle', tip: 'Align middles vertically' }, { act: 'alignBottom', tip: 'Align bottom' },
         { sep: true },
         { act: 'distH', tip: 'Distribute horizontal spacing' }, { act: 'distV', tip: 'Distribute vertical spacing' }] }] },
-    { id: 'combine', fold: { act: 'combine', tip: 'Combine' }, items: [
+    { id: 'combine', show: ON('multi'), fold: { act: 'combine', tip: 'Combine' }, items: [
       { act: 'union', tip: 'Union' }, { act: 'subtract', tip: 'Subtract (top shapes cut the bottom one)' },
       { act: 'intersect', tip: 'Intersect' }, { act: 'exclude', tip: 'Exclude' }] },
-    { id: 'group', items: [{ act: 'group', tip: 'Group' }, { act: 'ungroup', tip: 'Ungroup' },
-      { act: 'mask', tip: 'Mask image with shape (the shape on top cuts out the picture under it)' }] },
-    { id: 'outline', fold: { act: 'outline', tip: 'Outline' }, items: [{ act: 'outlineStroke', tip: 'Outline stroke' }, { act: 'outlineText', tip: 'Outline text' }] },
-    // Text boxes, the Figma way: a new box with no padding that hugs its
-    // text, and Figma's three resizing modes plus Slides' shrink.
-    { id: 'text', items: [
-      { act: 'textBox', icon: 'textBox', tip: 'Text box', key: '', fly: [
-        { act: 'textNew', tip: 'New text box (no padding, hugs its text)' },
-        { sep: true },
-        { act: 'textAutoWidth', tip: 'Auto width', key: L('textFitCycle') },
-        { act: 'textAutoHeight', tip: 'Auto height', key: L('textFitCycle') },
-        { act: 'textFixed', tip: 'Fixed size', key: L('textFitCycle') },
-        { act: 'textShrink', tip: 'Shrink text to fit', key: '' },
-        { sep: true },
-        { act: 'textNoPadding', tip: 'Remove padding', key: '' }] }] },
-    { id: 'paint', items: [
+    // Group or Ungroup, whichever applies; Mask when a picture is involved.
+    { id: 'group', show: (st) => st.ctx === 'editor' || st.ctx === 'multi' || st.masked, items: [
+      { act: 'group', tip: 'Group', show: (st) => !st.isGroup && !st.masked },
+      { act: 'ungroup', tip: 'Ungroup', show: (st) => st.isGroup && !st.masked },
+      { act: 'mask', tip: 'Mask image with shape (the shape on top cuts out the picture under it)', show: (st) => st.maskable || st.masked }] },
+    { id: 'outline', show: ON('shape', 'multi'), fold: { act: 'outline', tip: 'Outline' }, items: [{ act: 'outlineStroke', tip: 'Outline stroke' }, { act: 'outlineText', tip: 'Outline text' }] },
+    { id: 'paint', show: ON('shape', 'multi'), items: [
       { act: 'fill', tip: 'Fill color', key: L('fillColor') }, { act: 'stroke', icon: 'strokeColor', tip: 'Stroke color', key: L('strokeColor') },
       { act: 'weight', field: true, icon: 'weight', unit: 'px', tip: 'Stroke weight (0 = none) · ⌥-drag to scrub', key: L('strokeThinner') + ' ' + L('strokeThicker') },
       { act: 'strokeAlign', icon: 'strokeCenter', tip: 'Stroke position', key: '', fly: [
@@ -276,7 +317,9 @@ const RK = (() => {
   // onAct(act, info) runs commands; opts.onField(act, value, how) gets
   // field edits (how.live while typing, how.commit on Enter or leaving).
   function mountRail(root, top, bottom, onAct, opts = {}) {
-    const state = { dims: new Set(), on: new Set(), swatch: new Map(), tips: new Map(), text: new Map(), icon: new Map(), field: new Map() };
+    const state = { dims: new Set(), on: new Set(), swatch: new Map(), tips: new Map(), text: new Map(), icon: new Map(), field: new Map(), ctx: { ctx: 'editor' } };
+    const shows = (x) => !x.show || x.show(state.ctx);
+    const showsItem = (x) => !x.show || state.ctx.ctx === 'editor' || x.show(state.ctx);
     let items = new Map();
     let folded = new Set();
     let lastAvail = null;
@@ -336,13 +379,15 @@ const RK = (() => {
       items = new Map();
       const kids = [];
       let prevFolded = false;
-      sections.forEach((sec, i) => {
+      sections.filter(shows).forEach((sec, i) => {
+        const its = sec.items.filter(showsItem);
+        if (!its.length) return;
         const isFold = folded.has(sec.id) && sec.fold;
-        if (i && !sec.mini && !(isFold && prevFolded)) kids.push(el('div', { class: 'sep' }));
+        if (kids.length && !sec.mini && !(isFold && prevFolded)) kids.push(el('div', { class: 'sep' }));
         if (isFold) {
-          kids.push(makeBtn(Object.assign({ fly: sec.items }, sec.fold)));
+          kids.push(makeBtn(Object.assign({ fly: its }, sec.fold)));
         } else {
-          sec.items.forEach((it) => kids.push(makeBtn(it)));
+          its.forEach((it) => kids.push(makeBtn(it)));
         }
         prevFolded = !!isFold;
       });
@@ -462,6 +507,16 @@ const RK = (() => {
         if (min) rail.classList.add('min');
         rail.style.left = (r.left + 12) + 'px';
         rail.style.top = (r.top + Math.max(12, Math.min(56, (r.bottom - r.top - h) / 2))) + 'px';
+      },
+      // What the selection is ({ ctx, isGroup, masked, maskable }); the rail
+      // shows the sections that serve it. True when the rail changed.
+      setContext(next) {
+        const k = JSON.stringify(next), was = JSON.stringify(state.ctx);
+        if (k === was) return false;
+        state.ctx = Object.assign({}, next);
+        lastAvail = null;
+        render();
+        return true;
       },
       setDim(act, on) {
         if (on) state.dims.add(act); else state.dims.delete(act);
@@ -1047,10 +1102,11 @@ const RK = (() => {
   // Every command with a label and group, for the palette.
   function commandList(extra = []) {
     const out = [];
-    const add = (it, group) => { if (it.act && !it.sep && !it.field) out.push({ act: it.act, label: it.tip.replace(/ \(.*\)$/, ''), group, key: it.key !== undefined ? it.key : L(it.act), icon: it.icon }); };
-    extra.forEach((c) => out.push(c));
-    SECTIONS.forEach((sec) => sec.items.forEach((it) => {
-      const group = { place: 'Arrange and align', combine: 'Combine', group: 'Group', outline: 'Outline', text: 'Text box', paint: 'Fill and stroke' }[sec.id];
+    const seen = new Set();
+    const add = (it, group) => { if (it.act && !it.sep && !it.field && !seen.has(it.act)) { seen.add(it.act); out.push({ act: it.act, label: it.tip.replace(/ \(.*\)$/, ''), group, key: it.key !== undefined ? it.key : L(it.act), icon: it.icon }); } };
+    extra.forEach((c) => { seen.add(c.act); out.push(c); });
+    SECTIONS.forEach((sec) => sec.items.concat(sec.id === 'text' ? [{ act: 'textShrink', tip: 'Shrink text to fit', key: '' }] : []).forEach((it) => {
+      const group = { create: 'Create', place: 'Arrange and align', combine: 'Combine', group: 'Group', outline: 'Outline', text: 'Text box', paint: 'Fill and stroke' }[sec.id];
       if (it.fly) it.fly.forEach((f) => add(f, it.act === 'arrange' ? 'Arrange' : it.act === 'align' ? 'Align and distribute' : group));
       else add(it, group);
     }));

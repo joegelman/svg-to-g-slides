@@ -2568,6 +2568,251 @@ console.log('[svg2slides] shape-tools.js loaded');
     textFitOp(edge === 'top' || edge === 'bottom' ? 'autoHeight' : 'autoWidth');
   }, true);
 
+  // ── Text pill (1.5): size, line height, letter spacing, padding, fit ───
+  // A small pill just above the selected text box, in the extension's pill
+  // style. No apply button: a value lands when you press Enter, leave the
+  // field or let go of a scrub (drag a field's icon sideways). Each value is
+  // written through Slides' own control (the font size box, Format › Line &
+  // paragraph spacing › Custom spacing, Format › Text › Letter spacing ›
+  // Custom spacing, the Format options padding fields), so every change is
+  // one ordinary undo step. Auto-width boxes are fitted again afterwards.
+  // Data: size = prop 6 on the style runs, letter spacing = 72 [0, pt],
+  // line spacing = 11 (percent) on each paragraph's end mark, padding = 53.
+  const PILL_FIELDS = [
+    { key: 'size', tip: 'Font size', unit: 'pt', step: 1, per: 0.25, min: 1, max: 400, icon: [['M2.5 4h8v1.75H7.4V16H5.6V5.75H2.5Z'], ['M11.5 9h6.5v1.5h-2.5V16H14v-5.5h-2.5Z']] },
+    { key: 'line', tip: 'Line height', unit: '×', step: 0.05, per: 0.01, min: 0.5, max: 4, icon: [['M3 3.5h14V5H3Zm0 11.5h14v1.5H3Z'], ['M10 6.5l2.6 2.6h-1.85v1.8h1.85L10 13.5l-2.6-2.6h1.85V9.1H7.4Z']] },
+    { key: 'spacing', tip: 'Letter spacing', unit: 'pt', step: 0.5, per: 0.1, min: -20, max: 100, icon: [['M2.5 4h1.5v12H2.5Zm13.5 0h1.5v12H16Z'], ['M10 4.5l3.4 9.5h-1.6l-.7-2.1H8.9L8.2 14H6.6Zm-.7 6h1.4L10 8.1Z']] },
+    { key: 'pad', tip: 'Padding (all sides)', unit: 'in', step: 0.01, per: 0.002, min: 0, max: 2, icon: [['M3 3h14v14H3Zm1.5 1.5v11h11v-11Z', { 'fill-rule': 'evenodd' }], ['M7.5 7.5h5v5h-5Z', { opacity: '.5' }]] },
+  ];
+  const PILL_FITS = [['textAutoWidth', 'autoWidth', 'Auto width'], ['textAutoHeight', 'autoHeight', 'Auto height'], ['textFixed', 'fixed', 'Fixed size']];
+  let textPill = null;
+  let pillPinned = false;
+  try { chrome.storage.local.get('textPillOpen', (v) => { pillPinned = !!(v && v.textPillOpen); }); } catch { /* storage unavailable */ }
+  const savePill = () => { try { chrome.storage.local.set({ textPillOpen: pillPinned }); } catch { /* storage unavailable */ } };
+
+  // The selected text boxes' values, or null where they differ.
+  function textStyleOf(sel, ids) {
+    const one = (vals) => (vals.length && vals.every((v) => v === vals[0]) ? vals[0] : null);
+    const runs = (sel || []).filter((x) => x[0] === 17 && ids.includes(x[1]) && Array.isArray(x[6]));
+    const sizes = runs.map((x) => SB.getProp(x[6], 6)).filter((v) => v !== undefined);
+    const lines = runs.map((x) => SB.getProp(x[6], 11)).filter((v) => v !== undefined).map((v) => Math.round(v) / 100);
+    const tracks = runs.filter((x) => SB.getProp(x[6], 6) !== undefined).map((x) => { const t = SB.getProp(x[6], 72); return Array.isArray(t) ? t[1] : 0; });
+    const pads = ids.map((id) => { const e = entryById(sel, id); return e ? padOf(e) : null; }).filter(Boolean);
+    const padIn = pads.map((p) => (p.every((v) => v === p[0]) ? Math.round(p[0] / SB.UNITS_PER_IN * 100) / 100 : NaN));
+    return {
+      size: one(sizes),
+      line: lines.length ? one(lines) : 1,
+      spacing: one(tracks),
+      pad: padIn.some((v) => Number.isNaN(v)) ? null : one(padIn),
+    };
+  }
+
+  function toggleTextPill() {
+    if (textPill) { pillPinned = false; savePill(); closeTextPill(); return; }
+    pillPinned = true; savePill();
+    openTextPill();
+  }
+  function closeTextPill() {
+    if (!textPill) return;
+    textPill.node.remove();
+    textPill = null;
+    rk.setOn('textPill', false);
+  }
+  function openTextPill() {
+    if (textPill) return;
+    const fields = new Map();
+    const node = el('div', { class: 'tpill', role: 'toolbar', 'aria-label': 'Text' });
+    const fitBtns = new Map();
+    PILL_FIELDS.forEach((f, i) => {
+      const inp = el('input', { type: 'number', step: 'any', inputmode: 'decimal', 'aria-label': f.tip });
+      const grip = el('span', { class: 'grip', 'data-tip': f.tip + ' · drag sideways to change' }, icon(f.icon));
+      const wrap = el('label', { class: 'pf' }, grip, inp, el('span', { class: 'u' }, f.unit));
+      fields.set(f.key, { f, inp, grip, start: '' });
+      inp.addEventListener('focus', () => { fields.get(f.key).start = inp.value; setTimeout(() => inp.select(), 0); });
+      inp.addEventListener('keydown', (e) => {
+        e.stopPropagation();
+        if (e.key === 'Enter') { e.preventDefault(); inp._done = true; inp.blur(); commitPill(f.key, inp.value); }
+        else if (e.key === 'Escape') { e.preventDefault(); inp._done = true; inp.value = fields.get(f.key).start; inp.blur(); SB.focusTextbox(); }
+      });
+      inp.addEventListener('keyup', (e) => e.stopPropagation());
+      inp.addEventListener('blur', () => {
+        const rec = fields.get(f.key);
+        if (!inp._done && inp.value !== rec.start && inp.value !== '') commitPill(f.key, inp.value);
+        inp._done = false;
+      });
+      // Scrub: drag the icon sideways. The number follows the pointer; the
+      // value is written once, on release.
+      grip.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        e.preventDefault(); e.stopPropagation();
+        const v0 = parseFloat(inp.value);
+        if (!isFinite(v0)) return;
+        try { grip.setPointerCapture(e.pointerId); } catch { /* fine */ }
+        const x0 = e.clientX;
+        let moved = false;
+        const move = (ev) => {
+          const raw = v0 + (ev.clientX - x0) * f.per * (ev.shiftKey ? 10 : 1);
+          const v = Math.min(f.max, Math.max(f.min, Math.round(raw / f.step) * f.step));
+          moved = moved || Math.abs(ev.clientX - x0) > 2;
+          inp.value = String(Number(v.toFixed(2)));
+        };
+        const up = () => {
+          grip.removeEventListener('pointermove', move);
+          grip.removeEventListener('pointerup', up);
+          grip.removeEventListener('pointercancel', up);
+          if (moved && parseFloat(inp.value) !== v0) commitPill(f.key, inp.value);
+        };
+        grip.addEventListener('pointermove', move);
+        grip.addEventListener('pointerup', up);
+        grip.addEventListener('pointercancel', up);
+      });
+      if (i) node.append(el('span', { class: 'gap' }));
+      node.append(wrap);
+    });
+    node.append(el('span', { class: 'fsep' }));
+    PILL_FITS.forEach(([act, mode, tip]) => {
+      const b = el('div', { class: 'btn', role: 'button', 'data-act': act, 'data-tip': tip, 'data-key': SB.SHORTCUT_LABEL.textFitCycle || undefined, 'aria-label': tip }, RK.icon(act));
+      b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); command(act); });
+      fitBtns.set(mode, b);
+      node.append(b);
+    });
+    node.addEventListener('mousedown', (e) => { if (e.target.tagName !== 'INPUT') e.preventDefault(); e.stopPropagation(); });
+    node.addEventListener('pointerdown', (e) => e.stopPropagation());
+    root.append(node);
+    rk.attachTips(node, 'above');
+    textPill = {
+      node, fields, fitBtns,
+      // Values and the lit fit mode from the current selection.
+      sync() {
+        if (!textPill) return;
+        const sel = SB.readSelection();
+        const ids = textIdsOf(sel);
+        if (!ids.length) { if (!editingText()) closeTextPill(); return; }
+        const v = textStyleOf(sel, ids);
+        fields.forEach((rec, key) => {
+          if (root.activeElement === rec.inp) return;
+          const val = v[key];
+          rec.inp.value = val === null || val === undefined ? '' : String(val);
+          rec.inp.placeholder = val === null ? '–' : '';
+        });
+        const modes = new Set(ids.map((id) => fitOf(entryById(sel, id), id)));
+        const fit = modes.size === 1 ? [...modes][0] : null;
+        fitBtns.forEach((b, mode) => b.classList.toggle('on', mode === fit));
+        textPill.position();
+      },
+      // Just above the box's frame, inside the visible canvas.
+      position() {
+        if (!textPill) return;
+        const fr = SB.selectionFrame();
+        const r = SB.visibleWorkspaceRect();
+        if (!fr) { node.style.display = 'none'; return; }
+        node.style.display = '';
+        const w = node.offsetWidth, h = node.offsetHeight;
+        let top = fr.top - h - 14;
+        if (top < r.top + 4) top = fr.bottom + 14;
+        node.style.left = Math.max(r.left + 4, Math.min(r.right - w - 4, fr.left)) + 'px';
+        node.style.top = Math.max(r.top + 4, Math.min(r.bottom - h - 4, top)) + 'px';
+      },
+    };
+    rk.setOn('textPill', true);
+    textPill.sync();
+    (function follow() { if (!textPill) return; textPill.position(); requestAnimationFrame(follow); })();
+  }
+
+  // Format › … › Custom spacing, unseen: opens Slides' dialog along the
+  // menu path and gives back its surface.
+  async function formatDialog(path) {
+    const shownEl = (n) => n && n.getBoundingClientRect().width > 0 && getComputedStyle(n).visibility !== 'hidden' && getComputedStyle(n).display !== 'none';
+    const until = async (f, ms) => { const t = performance.now(); let v; while (!(v = f()) && performance.now() - t < ms) await sleep(16); return v; };
+    const menus = () => [...document.querySelectorAll('.goog-menu')].filter(shownEl);
+    const itemIn = (m, label) => m && [...m.querySelectorAll('.goog-menuitem')].find((it) => shownEl(it) && (it.textContent || '').replace(/\s+/g, ' ').trim().startsWith(label));
+    const fm = document.getElementById('docs-format-menu');
+    if (!fm) return null;
+    SB.pressNode(fm);
+    let menu = await until(() => menus().find((m) => itemIn(m, path[0])), 800);
+    for (let i = 0; menu && i < path.length; i++) {
+      const it = itemIn(menu, path[i]);
+      if (!it || it.getAttribute('aria-disabled') === 'true') return null;
+      if (i === path.length - 1) { SB.pressNode(it); break; }
+      const o = { bubbles: true, cancelable: true, view: window };
+      it.dispatchEvent(new MouseEvent('mouseover', o));
+      it.dispatchEvent(new MouseEvent('mousemove', o));
+      menu = await until(() => menus().find((m) => m !== menu && itemIn(m, path[i + 1])), 800);
+    }
+    return until(() => [...document.querySelectorAll('.javascriptMaterialdesignGm3WizDialog-dialog__surface')].find(shownEl), 1000);
+  }
+  async function dialogSet(dlg, value, index = 0) {
+    const inp = dlg.querySelectorAll('input')[index];
+    if (!inp) return false;
+    inp.focus();
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(inp, String(value));
+    inp.dispatchEvent(new Event('input', { bubbles: true }));
+    inp.dispatchEvent(new Event('change', { bubbles: true }));
+    await sleep(30);
+    const ok = [...dlg.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Apply');
+    if (!ok || ok.disabled) return false;
+    ok.click();
+    const t = performance.now();
+    while (dlg.getBoundingClientRect().width > 0 && performance.now() - t < 800) await sleep(16);
+    return true;
+  }
+  const PILL_HIDE = '.goog-menu, .goog-menu *, [class*="javascriptMaterialdesignGm3WizDialog"], [class*="javascriptMaterialdesignGm3WizDialog"] *, .modal-dialog-bg { opacity: 0 !important; transition: none !important; }';
+
+  function commitPill(key, raw) {
+    const f = PILL_FIELDS.find((x) => x.key === key);
+    const v = parseFloat(raw);
+    if (!f || !isFinite(v)) { if (textPill) textPill.sync(); return undefined; }
+    const val = Math.min(f.max, Math.max(f.min, v));
+    return run('text style', async () => {
+      await outOfText();
+      const ids = textIdsOf(SB.readSelection());
+      if (!ids.length) throw userError('Select a text box first');
+      touched = true;
+      const hide = document.createElement('style');
+      hide.textContent = PILL_HIDE;
+      document.documentElement.appendChild(hide);
+      try {
+        await frozenWhile(null, async () => {
+          if (key === 'size') {
+            const inp = document.querySelector('#fontSizeSelect input');
+            if (!inp) throw userError('Couldn’t reach Slides’ font size here');
+            inp.focus();
+            Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(inp, String(val));
+            inp.dispatchEvent(new Event('input', { bubbles: true }));
+            const k = { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true };
+            ['keydown', 'keypress', 'keyup'].forEach((t) => inp.dispatchEvent(new KeyboardEvent(t, k)));
+          } else if (key === 'line' || key === 'spacing') {
+            const dlg = await formatDialog(key === 'line' ? ['Line & paragraph spacing', 'Custom spacing'] : ['Text', 'Letter spacing', 'Custom spacing']);
+            if (!dlg || !(await dialogSet(dlg, val))) throw userError('Couldn’t reach Slides’ ' + (key === 'line' ? 'line spacing' : 'letter spacing') + ' here');
+          } else if (key === 'pad') {
+            await withFormatSheet(async (S) => {
+              // Sheet fields use the account's unit: find it from the box's width.
+              const e = entryById(SB.readSelection() || [], ids[0]);
+              const size = await SB.sheetSection(S.sheet, 'Size & rotation');
+              const fw = SB.sheetField(S.sheet, size, 'Width');
+              const per = e && fw && parseFloat(fw.value) > 0 ? frameW(e) / parseFloat(fw.value) : SB.UNITS_PER_IN;
+              const out = String(Math.round((val * SB.UNITS_PER_IN / per) * 100) / 100);
+              const fitting = await SB.sheetSection(S.sheet, 'Text fitting');
+              [['Top'], ['Bottom'], ['Left', true], ['Right', true]].forEach(([label, last]) => {
+                const fld = SB.sheetField(S.sheet, fitting, label, last);
+                if (fld) SB.setSheetNumber(fld, out);
+              });
+            });
+          }
+        });
+      } finally { setTimeout(() => hide.remove(), 150); }
+      // Auto-width boxes hug their text again.
+      await nextFrame();
+      const aw = ids.filter((id) => autoW.has(id));
+      for (const id of aw) {
+        if (ids.length > 1) await selectIds([id]);
+        await nextFrame();
+        await fitWidth(id);
+      }
+      if (aw.length && ids.length > 1) await selectIds(ids);
+    });
+  }
+
   // ── Command palette ─────────────────────────────────────────────────────
   let pal = null;
   function openPalette() {
@@ -2582,7 +2827,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       { act: 'themeBuilder', label: 'Theme builder (layouts and master)', group: 'Shape tools', key: SB.SHORTCUT_LABEL.themeBuilder, icon: 'logo' },
       { act: 'restoreText', label: 'Restore outlined text', group: 'Outline', key: SB.SHORTCUT_LABEL.outlineText, icon: 'restoreText' },
       { act: 'textFitCycle', label: 'Text resizing: next mode (auto width, auto height, fixed)', group: 'Text box', key: SB.SHORTCUT_LABEL.textFitCycle, icon: 'textAutoWidth' },
-    ]).map((c) => Object.assign(c, { enabled: ['layers', 'toggleRail', 'themeBuilder', 'pen', 'fill', 'fillColor', 'textNew'].includes(c.act) || n > 0 }));
+    ]).map((c) => Object.assign(c, { enabled: ['layers', 'toggleRail', 'themeBuilder', 'pen', 'fill', 'fillColor', 'textNew', 'replaceColor'].includes(c.act) || n > 0 }));
     pal = RK.palette(root, cmds, (act) => { SB.focusTextbox(); command(act); }, {
       rect: SB.visibleWorkspaceRect(),
       onClose: () => { pal = null; SB.focusTextbox(); },
@@ -2590,7 +2835,7 @@ console.log('[svg2slides] shape-tools.js loaded');
   }
 
   // Shortcuts that work with nothing selected.
-  const ANYTIME = new Set(['palette', 'toggleRail', 'layers', 'themeBuilder', 'pen', 'fillColor', 'fill', 'textNew']);
+  const ANYTIME = new Set(['palette', 'toggleRail', 'layers', 'themeBuilder', 'pen', 'fillColor', 'fill', 'textNew', 'replaceColor']);
   // Shortcuts that also work while typing in a text box (they leave the
   // text first). ⌥⇧ letters would otherwise type a character there.
   const IN_TEXT = new Set(['textNew', 'textFitCycle']);
@@ -3376,6 +3621,16 @@ console.log('[svg2slides] shape-tools.js loaded');
   // paragraph's group, beside the words (each run of words is a <text>).
   // The words under a highlight wear the color. A word only partly
   // highlighted is shown whole or not at all (more than half decides).
+  // The selected text boxes' color, and a preview of a new one on all their text.
+  function textColourOf() {
+    const ids = textIdsOf(SB.readSelection());
+    const t = ids.length ? textElements(ids[0])[0] : null;
+    return t ? hex(getComputedStyle(t).fill) : null;
+  }
+  function previewBoxText(st) {
+    clearPreview();
+    textIdsOf(SB.readSelection()).forEach((id) => textElements(id).forEach((t) => previewAttr(t, 'style.fill', st.hex)));
+  }
   function previewText(st) {
     clearPreview();
     const page = SB.currentPageGroup();
@@ -3804,14 +4059,28 @@ console.log('[svg2slides] shape-tools.js loaded');
     }));
   }
 
-  async function openPaint(which) {
-    if (cpop) { const same = cpop.act === which; closePaint(); if (same) return; }
+  async function openPaint(which, btnAct) {
+    btnAct = btnAct || which;
+    if (cpop) { const same = cpop.act === btnAct; closePaint(); if (same) return; }
     if (busy || adjust) return;
-    const btn = rail.querySelector(`[data-act="${which}"]`);
+    const btn = rail.querySelector(`[data-act="${btnAct}"]`);
     const br = (btn && btn.getBoundingClientRect().width ? btn : rail).getBoundingClientRect();
     const base = { anchor: { left: br.left, right: br.right, top: br.top }, slide: slideColours(), recent: recentColours, act: which,
       tips: (n) => rk.attachTips(n, 'right'), onClose: () => { cpop = null; rk.setOn(which, false); SB.focusTextbox(); } };
-    const open = (o) => { cpop = Object.assign(RK.paintPanel(root, Object.assign({}, base, o)), { act: which }); rk.setOn(which, true); };
+    base.act = btnAct;
+    base.onClose = () => { cpop = null; rk.setOn(btnAct, false); SB.focusTextbox(); };
+    const open = (o) => { cpop = Object.assign(RK.paintPanel(root, Object.assign({}, base, o)), { act: btnAct }); rk.setOn(btnAct, true); };
+    // Text color for whole text boxes (the text rail's button): Slides' own
+    // text color dialog acts on every selected box's text.
+    if (which === 'textColor') {
+      await outOfText();
+      if (!textIdsOf(SB.readSelection()).length) { toast('Select a text box first'); return; }
+      open({ which: 'text', title: 'Text color', modes: [['solid', 'Solid']], noAlpha: true, state: { mode: 'solid', hex: textColourOf() || '#000000', alpha: 1 },
+        onMenu: () => { const tb = toolbarButton(COLOUR_BUTTON.text); if (tb) pressEl(tb); },
+        live: true, onChange: (st) => previewBoxText(st),
+        onDone: (keep, st) => { if (keep) commitWithPreview(() => applyPaintState('text', st)); else clearPreview(); } });
+      return;
+    }
     // Highlighted text: the color goes to the text, not its box.
     if (textRangeSelected()) {
       if (which === 'stroke') { showSlidesMenu('stroke'); return; }
@@ -3956,6 +4225,9 @@ console.log('[svg2slides] shape-tools.js loaded');
       case 'joinMiter': case 'joinRound': case 'joinBevel': case 'capButt': case 'capRound': case 'capSquare': return strokeStyleOp(act);
       case 'palette': return openPalette();
       case 'fill': case 'fillColor': return openPaint('fill');
+      case 'replaceColor': return openPaint('fill', 'replaceColor');
+      case 'textColor': return openPaint('textColor');
+      case 'textPill': return toggleTextPill();
       case 'stroke': case 'strokeColor': return openPaint('stroke');
       case 'strokeToggle': return strokeToggle();
       case 'strokeThinner': return asOne('stroke', () => strokeStep(-1));
@@ -4102,6 +4374,23 @@ console.log('[svg2slides] shape-tools.js loaded');
     .row.drag { opacity: .5; }
     .drop { position: absolute; left: 8px; right: 8px; height: 2px; background: ${ACCENT}; border-radius: 1px; pointer-events: none; display: none; }
     .empty { padding: 16px 14px; color: #5e5e5e; line-height: 18px; }
+    .tpill { position: fixed; z-index: 4; display: flex; align-items: center; gap: 2px; height: 40px; padding: 0 4px; background: ${GM.surface};
+             border-radius: 20px; box-shadow: ${GM.elev2}; user-select: none; color: ${GM.icon}; font: 500 12px/1 ${FONT}; }
+    .tpill .pf { display: flex; align-items: center; gap: 1px; height: 32px; padding: 0 6px 0 2px; border-radius: 16px; }
+    .tpill .pf:hover { background: ${GM.hover}; }
+    .tpill .grip { width: 24px; height: 28px; display: flex; align-items: center; justify-content: center; cursor: ew-resize; touch-action: none; flex: none; }
+    .tpill .grip svg { width: 16px; height: 16px; display: block; }
+    .tpill input { width: 34px; height: 24px; box-sizing: border-box; border: 0; border-radius: 4px; padding: 0 2px; margin: 0; background: transparent;
+             color: #1f1f1f; font: 500 12px/1 ${FONT}; text-align: right; -moz-appearance: textfield; }
+    .tpill input::-webkit-inner-spin-button, .tpill input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    .tpill input:focus { outline: 1.5px solid ${ACCENT}; background: #fff; }
+    .tpill input::placeholder { color: #8a8d8c; }
+    .tpill .u { font: 400 11px/1 ${FONT}; opacity: .75; margin-left: 2px; }
+    .tpill .fsep { width: 1px; height: 20px; background: ${GM.outline}; margin: 0 3px; }
+    .tpill .btn { width: 32px; height: 32px; border-radius: 16px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .tpill .btn:hover { background: ${GM.hover}; }
+    .tpill .btn.on { background: ${GM.selected}; color: #1f1f1f; }
+    .tpill .btn svg { width: 20px; height: 20px; display: block; }
     .foot { padding: 8px 14px 10px; color: #5e5e5e; font-size: 11px; line-height: 15px; border-top: 1px solid #e3e3e3; flex: none; }`;
 
   function build() {
@@ -4124,7 +4413,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     // is the whole toolbar when closed and the first button when open.
     rk = RK.mountRail(root, [
       [{ act: 'toggleRail', tip: 'Hide the toolbar', key: SB.SHORTCUT_LABEL.toggleRail, cls: 'keep logo', node: logoNode() }, { act: 'layers', tip: 'Layers panel', key: SB.SHORTCUT_LABEL.layers },
-        { act: 'edit', tip: 'Edit Shape (double-click a shape)' }, { act: 'pen', tip: 'Pen: draw a shape anywhere', key: SB.SHORTCUT_LABEL.pen }, { act: 'palette', tip: 'Commands', key: SB.SHORTCUT_LABEL.palette }],
+        { act: 'edit', tip: 'Edit Shape (double-click a shape)' }, { act: 'palette', tip: 'Commands', key: SB.SHORTCUT_LABEL.palette }],
     ], [], (act) => command(act), {
       label: 'Shape tools', onEnter: () => refreshSelection(),
       onField: (act, v, how) => {
@@ -4157,7 +4446,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     collapsed = v;
     rail.classList.toggle('min', v);
     rk.setTip('toggleRail', v ? 'SVG to Slides tools' : 'Hide the toolbar', v ? L_PAL : SB.SHORTCUT_LABEL.toggleRail);
-    if (v) { togglePanel(false); rk.closeFly(); }
+    if (v) { togglePanel(false); rk.closeFly(); closeTextPill(); }
     if (persist) { try { chrome.storage.local.set({ shapeToolsCollapsed: v }); } catch { /* storage unavailable */ } }
     place();
   }
@@ -4207,6 +4496,15 @@ console.log('[svg2slides] shape-tools.js loaded');
     const isGroup = !!single && single[0] === 2;
     const multi = ids.length >= 2 || (isGroup && (single[2] || []).length >= 2);
     const set = (act, on) => rk.setDim(act, !on);
+    // Which groups the rail shows: typing counts as a text box selected
+    // (Slides' copy reads nothing while the caret is in text).
+    const masked0 = maskedPicture(sel);
+    const tids0 = textIdsOf(sel);
+    const ctx = editingText() ? 'text' : !ids.length ? 'none' : (tids0.length === ids.length && !isGroup) ? 'text' : (ids.length === 1 && !isGroup) ? 'shape' : 'multi';
+    if (rk.setContext({ ctx, isGroup, masked: !!masked0, maskable: ids.length === 2 && ids.some((id) => pictureOf(sel, id)) })) place();
+    // The text pill comes back with a text box when you left it open.
+    if (ctx === 'text' && pillPinned && !textPill && !collapsed) openTextPill();
+    else if (ctx !== 'text' && textPill) closeTextPill();
     const shp = (sel || []).filter((x) => x[0] === 3);
     const inv = pageInv() || [1, 0, 0, 1, 0, 0];
     const paths = ids.flatMap((id) => objectPaths(id, inv) || []);
@@ -4239,13 +4537,14 @@ console.log('[svg2slides] shape-tools.js loaded');
     rk.setSwatch('fill', fp ? fp.fill : null);
     rk.setSwatch('stroke', sp ? sp.stroke : null);
     set('weight', ids.length > 0);
+    if (ctx === 'text') rk.setSwatch('textColor', textColourOf());
     const tids = textIdsOf(sel);
     ['textAutoWidth', 'textAutoHeight', 'textFixed', 'textShrink', 'textNoPadding'].forEach((a2) => set(a2, tids.length > 0));
     const modes = new Set(tids.map((id) => fitOf(entryById(sel, id), id)));
     const fit = modes.size === 1 ? [...modes][0] : null;
     Object.keys(FIT_ACT).forEach((a2) => rk.setOn(a2, fit === FIT_ACT[a2]));
-    rk.setIcon('textBox', fit ? FIT_ICON[fit] : 'textBox');
-    rk.setTip('textBox', fit ? 'Text box: ' + FIT_NAME[fit] : 'Text box', SB.SHORTCUT_LABEL.textNew);
+    ['textPill', 'textColor'].forEach((a2) => set(a2, tids.length > 0 || editingText()));
+    if (textPill && ctx === 'text') textPill.sync();
     const wts = [...new Set(paths.filter((q) => q.hasStroke).map((q) => Math.round(q.sw / 381 * 100) / 100))];
     rk.setField('weight', !ids.length ? '' : !wts.length ? 0 : wts.length === 1 ? wts[0] : null);
     if (panel.classList.contains('show')) markSelectedRows();
@@ -4686,8 +4985,10 @@ console.log('[svg2slides] shape-tools.js loaded');
       try { doc = ifr && ifr.contentDocument; } catch { doc = null; }
       if (!doc || doc.__svg2slidesShapeTools) return;
       doc.__svg2slidesShapeTools = true;
+      // Keys change the selection too (Tab, Escape, Delete, typing into a
+      // box), and the rail follows the selection.
       doc.addEventListener('keyup', (e) => {
-        if (!e.isTrusted || !panel.classList.contains('show')) return;
+        if (!e.isTrusted || (rail.classList.contains('min') && !panel.classList.contains('show'))) return;
         scheduleRefresh(250);
       }, true);
       doc.addEventListener('paste', onPasteSvg, true);
@@ -4756,5 +5057,6 @@ console.log('[svg2slides] shape-tools.js loaded');
     booleanOp, outlineStrokeOp, outlineTextOp, groupOp, adjustMask, maskedPicture, selectIds, regionOf, textOutlines, objectPaths, facesFor, command,
     hasText: (id, includeHidden) => hasRenderedText(id, includeHidden),
     takeNotes: () => { const t = [...notes].join(' · '); notes.clear(); return t; },
+    refresh: () => refreshSelection(), commitPill, textStyleOf, openTextPill, pill: () => textPill,
   };
 })();
