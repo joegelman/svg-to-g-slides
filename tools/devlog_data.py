@@ -6,6 +6,19 @@ DAYS: commits per day across every branch, for the cadence strip.
 """
 
 COMMITS = {
+    'bb56001': ('bb5600139c2b6d6263838721d757664a2e9f20db', 'Icon finder: floating palette (⌥2) with search, place, pick several, replace, deck-matched style', '2026-12-12 18:05'),
+    '84145a5': ('84145a5e348a32ebe2a1b65ae82c242e3d7642bd', 'Icon finder: placement avoids text, other objects and the palette; parallel synonym search; undo from the palette; Enter before results; curated spot picks; unit fix', '2026-12-12 18:21'),
+    'f982699': ('f9826991c2a4c4ff5e3456853e91dd536a9dd725', 'Icon finder: search box never re-rendered (kept focus); every set listed below the recommended set, and the whole set when empty, loading as you scroll', '2026-12-12 18:33'),
+    '0487aec': ('0487aec75b992a8c1d62559553fad7cbe12cde29', "Contextual rail: fixed core (toggle, Layers, Edit Shape, Commands) plus groups that follow the selection (nothing / text / one shape / several); text pill (size, line height, letter spacing, padding, fit) through Slides' own controls; redrawn icons (Commands, Text, Remove padding, Arrange order, Distribute, Ungroup, Outline stroke, stroke position, Replace colour, Text colour, Size and spacing)", '2026-12-12 15:28'),
+    '82b29da': ('82b29da916dcf66cf1d90a156eeda310e7519920', "Text pill: press menus with our own helper (SB.pressNode isn't exported), close Slides' size list, wait for the value before refitting, clear the rotation handle", '2026-12-12 15:39'),
+    '5fcd44a': ('5fcd44aac3892b739a11c1a7ed3158d29e47a9d7', 'Test: every SB.* call is an exported bridge name', '2026-12-12 15:41'),
+    '65f93ee': ('65f93eeaedc7725f0632490d9760ab1ba6ada3bd', 'Style tab for placeholders (role from kind + layout, reset, edit in theme), layer chips, stroke tools wait for a stroke', '2026-12-12 16:21'),
+    'd85dd0b': ('d85dd0b57da5347c1d6f73b598ffdca04115403e', 'Usability cycle 1: Format menu focus fix (line/letter spacing), typing-mode rail and pill, shrink kept on anchor, shrink in pill, style tab shows own overrides, reselect after theme builder, anchor icons, stale tooltip', '2026-12-12 17:04'),
+    'c8c481b': ('c8c481bbfa0d04f0369cc819b612e63d4cd0594e', 'Cycle 1: Format menu walk retries with longer first-open waits; pill picks the side that hides less', '2026-12-12 17:08'),
+    '803fb29': ('803fb29b355e8c229d01711cc9fa1c9cc4b904dd', 'Cycle 2: text box borders read from data, stroke tools only for shape strokes, refresh after Slides redraws, alignment cycle keeps typing, idle-gated placeholder read', '2026-12-12 17:19'),
+    '8344738': ('8344738c253ba9a6da89478a0473c75487df559d', 'Cycle 2: compact pill fields, live size preview while scrubbing', '2026-12-12 17:24'),
+    '71c6246': ('71c62463af7d4376c5a044345e75c2a3b820fd83', 'Cycle 3: Escape keeps the selection (palette, pop-outs, style menu); pill tips away from the box', '2026-12-12 17:29'),
+    '7984424': ('798442419c3a3374748747edada02d758614e490', "Text boxes like Figma: click for auto width, drag for fixed size, empty boxes removed, clicking off ends editing and lands; side-handle resize sets auto height, handle double-clicks fit; no one-frame scroll jump; small handle drags past Slides' dead zone and guides", '2026-12-12 11:00'),
     '3379334': ('3379334baec4cd89e7ea72224736d5a266c9c5d4', 'Text box tools: new no-padding text box, Figma-style auto width / auto height / fixed', '2026-12-11 12:31'),
     '2fa01a8': ('2fa01a80b1e9cd6ee541f0dbd9a9f650cdb324c0', 'Text box tools: one-press undo counts only real steps; lines found from word positions', '2026-12-11 12:58'),
     '466a91d': ('466a91d65a0fe9d85ec67233ac261ab57d8ffa42', "Auto width: work in the sheet's own unit (pixels in some accounts)", '2026-12-11 13:17'),
@@ -122,4 +135,5 @@ DAYS = {
     '2026-12-08': 13,
     '2026-12-10': 34,
     '2026-12-11': 41,
+    '2026-12-12': 21,
 }
