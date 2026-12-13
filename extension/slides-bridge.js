@@ -958,7 +958,7 @@ const SB = (() => {
   const KIND_NOTE = {
     wordart: 'Text becomes outlines',
     line: 'Arrowheads become separate shapes',
-    shaded: 'Shading becomes flat colours',
+    shaded: 'Shading becomes flat colors',
     preset: 'Shape handles go away',
   };
 
@@ -1069,7 +1069,7 @@ const SB = (() => {
 
   // ── Paint props (fill / stroke) ───────────────────────────────────────
   // 14 = filled (1/0), 15 = fill hex. Stroke: our shapes and converted
-  // ones use 18 = 1 with 19 = colour and 22 = weight (page units, 381 =
+  // ones use 18 = 1 with 19 = color and 22 = weight (page units, 381 =
   // 1 px), and 18 = 0 + 23 = 0 for none (verified live, Nov 2026). Slides'
   // own polylines carry 19/22 with no 18 at all.
   function removeProp(props, key) {
@@ -1164,7 +1164,7 @@ const SB = (() => {
 
   // A stable id for a path's geometry, independent of object ids (Slides
   // reassigns those on paste) and position (the transform isn't included).
-  // Used to recognise our own results later: outlined text, offset strokes.
+  // Used to recognize our own results later: outlined text, offset strokes.
   function pathFingerprint(entry) {
     const rec = pathRecord(entry);
     if (!rec) return null;

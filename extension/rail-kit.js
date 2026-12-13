@@ -3,8 +3,8 @@
 // One toolbar, two modes. The Shape tools rail (shape-tools.js) and the
 // Edit Shape rail (svg-editor.js) are built from these parts so they share
 // a spot, a size, a grid and the same buttons in the same places: a two-
-// column rail (like Illustrator's tool panel) in Slides' own GM3 colours,
-// with flyouts for the groups of commands and a colour popover.
+// column rail (like Illustrator's tool panel) in Slides' own GM3 colors,
+// with flyouts for the groups of commands and a color popover.
 //
 // Everything is built with DOM calls (Slides enforces Trusted Types).
 
@@ -36,7 +36,7 @@ const RK = (() => {
 
   // ── Icons: 20px grid. Undo/redo/plus/minus are Slides' own glyphs. ──────
   const RING = (d, w = '1.5') => [d, { fill: 'none', stroke: 'currentColor', 'stroke-width': w }];
-  const BAR = '__bar__'; // a colour bar under the glyph (fill / stroke buttons)
+  const BAR = '__bar__'; // a color bar under the glyph (fill / stroke buttons)
   const P = {
     select: [['M5.5 2.5v13.3l3.4-3.2 2.3 5 1.9-.9-2.3-4.9h4.6Z']],
     mask: [RING('M10 3.25a6.75 6.75 0 1 1 0 13.5 6.75 6.75 0 0 1 0-13.5Z'), ['M4.6 13.6 8 9.4l2.4 2.9 1.9-1.9 3.1 3.2a6 6 0 0 1-10.8 0Z'], ['M12.6 6a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6Z']],
@@ -121,7 +121,7 @@ const RK = (() => {
         { act: 'front', tip: 'Bring to front' }, { act: 'forward', tip: 'Bring forward' },
         { act: 'backward', tip: 'Send backward' }, { act: 'back', tip: 'Send to back' }] },
       { act: 'align', tip: 'Align and distribute', fly: [
-        { act: 'alignLeft', tip: 'Align left' }, { act: 'alignHCenter', tip: 'Align centres horizontally' }, { act: 'alignRight', tip: 'Align right' },
+        { act: 'alignLeft', tip: 'Align left' }, { act: 'alignHCenter', tip: 'Align centers horizontally' }, { act: 'alignRight', tip: 'Align right' },
         { sep: true },
         { act: 'alignTop', tip: 'Align top' }, { act: 'alignVMiddle', tip: 'Align middles vertically' }, { act: 'alignBottom', tip: 'Align bottom' },
         { sep: true },
@@ -133,10 +133,10 @@ const RK = (() => {
       { act: 'mask', tip: 'Mask image with shape (the shape on top cuts out the picture under it)' }] },
     { id: 'outline', fold: { act: 'outline', tip: 'Outline' }, items: [{ act: 'outlineStroke', tip: 'Outline stroke' }, { act: 'outlineText', tip: 'Outline text' }] },
     { id: 'paint', items: [
-      { act: 'fill', tip: 'Fill colour', key: L('fillColor') }, { act: 'stroke', icon: 'strokeColor', tip: 'Stroke colour', key: L('strokeColor') },
+      { act: 'fill', tip: 'Fill color', key: L('fillColor') }, { act: 'stroke', icon: 'strokeColor', tip: 'Stroke color', key: L('strokeColor') },
       { act: 'weight', field: true, icon: 'weight', unit: 'px', tip: 'Stroke weight (0 = none) · ⌥-drag to scrub', key: L('strokeThinner') + ' ' + L('strokeThicker') },
       { act: 'strokeAlign', icon: 'strokeCenter', tip: 'Stroke position', key: '', fly: [
-        { act: 'strokeCenter', tip: 'Centre stroke' }, { act: 'strokeInside', tip: 'Inside stroke' }, { act: 'strokeOutside', tip: 'Outside stroke' }] },
+        { act: 'strokeCenter', tip: 'Center stroke' }, { act: 'strokeInside', tip: 'Inside stroke' }, { act: 'strokeOutside', tip: 'Outside stroke' }] },
       { act: 'strokeToggle', tip: 'Stroke on / off' }] },
   ];
   const FOLD_ORDER = ['combine', 'outline'];
@@ -225,7 +225,7 @@ const RK = (() => {
     .pop .chip.cur { background: ${GM.selected}; border-color: ${GM.selected}; color: #1f1f1f; }
     .pop .wts { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 8px; }`;
 
-  // Slides' standard palette (same order as its colour menus).
+  // Slides' standard palette (same order as its color menus).
   const PALETTE = [
     '#000000', '#434343', '#666666', '#999999', '#b7b7b7', '#cccccc', '#d9d9d9', '#efefef', '#f3f3f3', '#ffffff',
     '#980000', '#ff0000', '#ff9900', '#ffff00', '#00ff00', '#00ffff', '#4a86e8', '#0000ff', '#9900ff', '#ff00ff',
@@ -565,7 +565,7 @@ const RK = (() => {
     return { close };
   }
 
-  // ── Colour popover ─────────────────────────────────────────────────────
+  // ── Color popover ─────────────────────────────────────────────────────
   // opts: { title, key, value (hex or null for none), noneLabel, doc (hex[]),
   //         weights (px[] ) , weight (px) }. onPick({ color } | { none } |
   //         { weight }). Returns { el, close }.
@@ -594,7 +594,7 @@ const RK = (() => {
     doc.forEach((c) => grid.append(sw(c)));
     for (let i = doc.length; i < 9; i++) grid.append(el('div'));
     PALETTE.forEach((c) => grid.append(sw(c)));
-    const hex = el('input', { type: 'text', value: opts.value || '', placeholder: '#RRGGBB', 'aria-label': 'Hex colour', maxlength: '7', spellcheck: 'false' });
+    const hex = el('input', { type: 'text', value: opts.value || '', placeholder: '#RRGGBB', 'aria-label': 'Hex color', maxlength: '7', spellcheck: 'false' });
     hex.addEventListener('keydown', (e) => {
       e.stopPropagation();
       if (e.key === 'Enter') {

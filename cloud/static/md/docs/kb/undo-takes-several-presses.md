@@ -4,7 +4,7 @@ Article ID: Q100109. Last reviewed: December 10, 2026.
 
 Applies to: SVG to Slides Chrome extension, version 1.3.0 and later.
 
-A combine, outline or mask is several steps inside Slides. The extension undoes them in one press only while the slide is as it left it. If you changed the slide afterwards, Slides' own undo takes over and goes one step per press. Keep pressing COMMAND+Z until the original returns.
+A combine, outline or mask is several steps inside Slides. The extension undoes them in one press only while the slide is as it left it. If you changed the slide afterward, Slides' own undo takes over and goes one step per press. Keep pressing COMMAND+Z until the original returns.
 
 ## Symptoms
 

@@ -187,7 +187,7 @@
     return '000000';
   }
 
-  // ── Gradients (only the first stop's colour reaches the payload) ──────
+  // ── Gradients (only the first stop's color reaches the payload) ──────
 
   function pct(raw, dflt = '0') {
     const s = raw ? raw.trim() : dflt;

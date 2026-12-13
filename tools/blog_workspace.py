@@ -1550,7 +1550,7 @@ post(
     kicker="Sales calls",
     title="After the Demo Call: Deck Links and Video Recaps in Google Meet",
     h1="What the prospect gets after the demo call",
-    dek="Meet can now hand the file you're presenting to everyone watching, fix their access mid-call, and make a short AI video recap afterwards. What you present, and where the recording goes, are now decisions you make before the call.",
+    dek="Meet can now hand the file you're presenting to everyone watching, fix their access mid-call, and make a short AI video recap afterward. What you present, and where the recording goes, are now decisions you make before the call.",
     desc="Google Meet now lets presenters share the link to the Docs, Sheets or Slides file on screen and update its access, and makes AI video recaps of recorded meetings. How to use both on sales calls without sending the wrong deck.",
     hero=("hero-meet-after", "Google Meet presentation with a file chip offering viewers the link to the deck on screen"),
     og="og-meet-after.png",
@@ -1562,7 +1562,7 @@ post(
     ],
     body="""
 <p>Think about the deck you presented on your last demo call. It was probably the working copy, with speaker notes, a hidden slide or two, open comment threads and the pricing slide you skipped. That was fine while the file only existed on your screen.</p>
-<p>It isn&rsquo;t fine any more. The riskiest file on a sales call used to be the follow-up you sent afterwards. Now it&rsquo;s the one you present, because Meet can hand it to everyone watching.</p>
+<p>It isn&rsquo;t fine any more. The riskiest file on a sales call used to be the follow-up you sent afterward. Now it&rsquo;s the one you present, because Meet can hand it to everyone watching.</p>
 
 <h2 id="links">Deck links from the toolbar</h2>
 <p>Google <a href="%U_MEET_LINKS%">added three controls</a> to the presentation toolbar for when you present a Docs, Sheets or Slides file in Meet:</p>

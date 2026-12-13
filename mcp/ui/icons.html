@@ -325,7 +325,7 @@ kbd{font:600 11px var(--font);background:var(--bg2);border-radius:4px;padding:0 
     if (data.mode !== 'search') { data.icons.forEach((_, i) => picked.add('i' + i)); data.svgs.forEach((_, i) => picked.add('s' + i)); }
     render();
   };
-  handlers['ui/notifications/tool-cancelled'] = () => { if (!data) $('#grid').innerHTML = '<p class="empty">Cancelled.</p>'; };
+  handlers['ui/notifications/tool-cancelled'] = () => { if (!data) $('#grid').innerHTML = '<p class="empty">Canceled.</p>'; };
   handlers['ui/notifications/host-context-changed'] = (ctx) => { applyContext(ctx); if (data) changed(true); };
 
   let lastW = 0, lastH = 0, queued = false;

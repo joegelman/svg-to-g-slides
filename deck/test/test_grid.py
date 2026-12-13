@@ -84,7 +84,7 @@ check(len(vert) == len(gx) == 24, f"{len(vert)} vertical guides: both edges of 1
 check(len(horz) == len(gy) and len(gy) > 8, f"{len(horz)} horizontal guides: rows and baseline")
 check(sorted(int(v) for v in vert) == sorted(round(x * 8) for x in gx), "positions in eighths of a point")
 check(view.count("<p:guide ") == len(vert) + len(horz), "viewProps mirrors them")
-check('pos="2160"' not in view or 270 in gy, "python-pptx's template centre guides are gone")
+check('pos="2160"' not in view or 270 in gy, "python-pptx's template center guides are gone")
 prs = Presentation(io.BytesIO(pptx))
 grids = [[sh for sh in s.shapes if sh.name.startswith("Grid · ")] for s in prs.slides]
 check(not any(grids[:4]), "guides aren't drawn on slides")

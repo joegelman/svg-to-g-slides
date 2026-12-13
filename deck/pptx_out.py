@@ -16,7 +16,7 @@ font only when all of these hold, else it stamps the font on the run and a theme
 - the font isn't set on the layout placeholder either (that pins it to the layout).
 So every text element is a placeholder: each slide gets a layout of its own (shared when the geometry matches)
 with a body placeholder per text element, idx from 20 up (10-12 are date, footer and slide number). Runs in the
-master's family carry size, colour and bold only. Fonts live once, on the master, as +mj-lt / +mn-lt.
+master's family carry size, color and bold only. Fonts live once, on the master, as +mj-lt / +mn-lt.
 Known limit: bullet glyphs keep their font (Slides stamps it on import, probe 4).
 Grid guides are written as Slides' own guides (p15:sldGuideLst in presentation.xml, mirrored in viewProps),
 which Slides imports and exports unchanged. They are deck-wide in Slides.
@@ -313,7 +313,7 @@ class Deck:
 
     def _write_guides(self):
         """Guides in presentation.xml (what Slides reads) and viewProps. Always drops python-pptx's template
-        guides (centre lines), which earlier decks carried by accident."""
+        guides (center lines), which earlier decks carried by accident."""
         xs, ys = self.guides or ([], [])
         pres = self.prs.part._element
         ext_lst = pres.find(qn("p:extLst"))

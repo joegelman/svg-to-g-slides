@@ -468,7 +468,7 @@ console.log('[svg2slides] shape-tools.js loaded');
   }
 
   // Outline every rendered text run of one object. Returns
-  // [{ fill, subs }] grouped by colour, in page units.
+  // [{ fill, subs }] grouped by color, in page units.
   async function textOutlines(id, inv, includeHidden) {
     const byFill = new Map();
     for (const t of textElements(id, includeHidden)) {
@@ -960,8 +960,8 @@ console.log('[svg2slides] shape-tools.js loaded');
     });
   }
 
-  // ── Stroke position (centre / inside / outside) ─────────────────────────
-  // Slides only draws centred strokes, so inside and outside are drawn by
+  // ── Stroke position (center / inside / outside) ─────────────────────────
+  // Slides only draws centered strokes, so inside and outside are drawn by
   // moving the outline: half the weight in for inside, out for outside. The
   // shape's own outline is remembered so the stroke can move back, change
   // weight, or open in Edit Shape as the original.
@@ -1111,7 +1111,7 @@ console.log('[svg2slides] shape-tools.js loaded');
         if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) deltas.set(b.id, { x: dx, y: dy });
       });
       if (!deltas.size) return;
-      // Slides' own Align (two or more) or Center on page (one, centre or
+      // Slides' own Align (two or more) or Center on page (one, center or
       // middle): one Slides step, nothing pasted, so images stay intact.
       // Its menus are made invisible while they're used.
       const native = boxes.length >= 2 ? ['Align', ALIGN_LABEL[act]]
@@ -1120,7 +1120,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       // One object to a slide edge: Slides has no command for that, so give
       // its Align something to align with for a moment (see alignToSlide).
       if (!native && boxes.length === 1 && await frozenWhile(deltas, () => alignToSlide(boxes[0].id, act))) return;
-      if (hasImage(boxes.map((b) => b.id))) throw userError('Couldn’t align that image to the slide’s edge. Select something to align it with, or use centre or middle.');
+      if (hasImage(boxes.map((b) => b.id))) throw userError('Couldn’t align that image to the slide’s edge. Select something to align it with, or use center or middle.');
       await replaceSelection(sel, moveUnits(sel, deltas), { srcOf: {}, moves: deltas });
     });
   }
@@ -1520,7 +1520,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     return probing;
   }
 
-  // A point that clicks nothing: the grey margin around the slide, else a
+  // A point that clicks nothing: the gray margin around the slide, else a
   // bare part of the slide's background.
   function emptyCanvasPoint() {
     const page = SB.currentPageGroup();
@@ -1864,7 +1864,7 @@ console.log('[svg2slides] shape-tools.js loaded');
 
   // ── Slides' own commands ───────────────────────────────────────────────
   // Rotate, resize, arrange: Slides' shortcuts, sent as synthetic keys
-  // (verified live, Nov 19 2026). Fill, stroke colour and weight: Slides'
+  // (verified live, Nov 19 2026). Fill, stroke color and weight: Slides'
   // own toolbar menus, opened and picked from with synthetic clicks.
   const NATIVE = {
     rotL15: ['ArrowLeft', 'ArrowLeft', 37, { altKey: true }], rotR15: ['ArrowRight', 'ArrowRight', 39, { altKey: true }],
@@ -1913,7 +1913,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     await sleep(200);
     return true;
   }
-  let lastStroke = null; // colour to bring back when stroke goes on again
+  let lastStroke = null; // color to bring back when stroke goes on again
   function selectionStroke() {
     const inv = pageInv() || [1, 0, 0, 1, 0, 0];
     let best = null;

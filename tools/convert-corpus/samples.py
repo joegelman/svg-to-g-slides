@@ -1,4 +1,4 @@
-"""Run the 20 /specs samples through extension/svg-convert.js and print shapes and fill colours per file."""
+"""Run the 20 /specs samples through extension/svg-convert.js and print shapes and fill colors per file."""
 import glob, json, os, re
 from playwright.sync_api import sync_playwright
 REPO=__import__('os').path.abspath(__import__('os').path.join(__import__('os').path.dirname(__file__),'..','..')); MIME='application/x-vnd.google-docs-drawings-object+wrapped'
