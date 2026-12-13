@@ -642,13 +642,14 @@ console.log('[svg2slides] icon-finder.js loaded');
     });
     return line ? { id: ed.id, top: line.top, bottom: line.bottom, left: l, right: r } : null;
   }
-  function spotFor(sizeEmu, idsSel, cols = 1, rows = 1, gapEmu = 0, line = null) {
+  function spotFor(sizeEmu, idsSel, cols = 1, rows = 1, gapEmu = 0, line = null, dims = null) {
     const pm = pageMap();
     if (!pm) return null;
     const toPage = (x, y) => SB.apply(pm.inv, x, y);
     const px = sizeEmu * pm.scale; // icon size on screen
     const gp = gapEmu * pm.scale;
-    const bw = cols * px + (cols - 1) * gp, bh = rows * px + (rows - 1) * gp;
+    // A block of icons, or one graphic at its own width and height.
+    const bw = dims ? dims.w * pm.scale : cols * px + (cols - 1) * gp, bh = dims ? dims.h * pm.scale : rows * px + (rows - 1) * gp;
     const sr = pm.slide;
     const margin = px * 0.6;
     const page = SB.currentPageGroup();
@@ -773,7 +774,7 @@ console.log('[svg2slides] icon-finder.js loaded');
     const w = t.match(/<svg[^>]*\swidth\s*=\s*["']([\d.]+)/i), h = t.match(/<svg[^>]*\sheight\s*=\s*["']([\d.]+)/i);
     return w && h && +h[1] > 0 ? +w[1] / +h[1] : 1;
   }
-  const OWN_LONG_PT = 180; // 2.5 in on the longer side: a logo, not a wallpaper
+  const OWN_LONG_PT = 144; // 2 in on the longer side: a logo, not a wallpaper
   async function placeOwn(texts) {
     const good = texts.filter(looksLikeSvg);
     if (!good.length) { S.note = 'That isn’t SVG code. Paste the whole file, from <svg to </svg>.'; render(); return; }
@@ -781,7 +782,7 @@ console.log('[svg2slides] icon-finder.js loaded');
       await H.run('place svg', async () => {
         const a = Math.max(0.05, Math.min(20, aspectOf(t)));
         const wPt = a >= 1 ? OWN_LONG_PT : OWN_LONG_PT * a, hPt = a >= 1 ? OWN_LONG_PT / a : OWN_LONG_PT;
-        const c = spotFor(Math.max(wPt, hPt) * EMU_PER_PT, H.topIdsOf(SB.readSelection()));
+        const c = spotFor(Math.min(wPt, hPt) * EMU_PER_PT, H.topIdsOf(SB.readSelection()), 1, 1, 0, null, { w: wPt * EMU_PER_PT, h: hPt * EMU_PER_PT });
         if (!c) throw H.userError('Open a slide first');
         const b = SVG2S_CONVERT.buildClipBundleAt([t], c.x / CONV_PER_PT, c.y / CONV_PER_PT, wPt, hPt);
         const parts = SB.unwrap(b[SB.MIME]) || [];

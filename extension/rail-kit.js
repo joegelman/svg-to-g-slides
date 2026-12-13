@@ -1141,7 +1141,7 @@ const RK = (() => {
     union: 'merge combine join weld unite boolean', subtract: 'cut minus punch knock out remove boolean',
     intersect: 'overlap common boolean', exclude: 'xor difference boolean',
     mask: 'crop clip picture photo image frame cut out',
-    outlineText: 'convert text to shapes vector font letters', outlineStroke: 'expand border convert border to shape',
+    outlineText: 'convert text to shapes vector font letters', outlineStroke: 'expand convert to shape',
     edit: 'points nodes anchors vector bezier reshape', pen: 'draw bezier path freeform polyline line',
     layers: 'objects order list stack z order', palette: 'commands',
     arrange: 'order front back z order bring send', align: 'line up center middle',
