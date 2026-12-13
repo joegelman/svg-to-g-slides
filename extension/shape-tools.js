@@ -4921,6 +4921,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     kGroup: icon([['M3 3h8v8H3Zm1.5 1.5v5h5v-5ZM9 9h8v8H9Zm1.5 1.5v5h5v-5Z', { 'fill-rule': 'evenodd' }]]),
     kImage: icon([['M3 4h14v12H3Zm1.5 1.5v7.4l3-3 2.5 2.5 2-2 3.5 3.5V5.5ZM13 7a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z', { 'fill-rule': 'evenodd' }]]),
     kLine: icon([['M4.5 16.5 3.5 15.5 15.5 3.5l1 1Z']]),
+    kIcon: icon([['M6.5 3 10 9H3Z', { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.4', 'stroke-linejoin': 'round' }], ['M11 11h6v6h-6Z', { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.4' }], ['M14 3.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6Z', { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.4' }]]),
   };
   const ic = (k) => I[k].cloneNode(true);
 
@@ -5354,6 +5355,8 @@ console.log('[svg2slides] shape-tools.js loaded');
   function describe(id) {
     const g = SB.elementFor(id);
     if (!g) return { kind: 'kShape', label: 'Shape' };
+    const icon = self.SVG2S_ICONS && self.SVG2S_ICONS.nameFor && self.SVG2S_ICONS.nameFor(id);
+    if (icon) return { kind: 'kIcon', label: icon };
     const nested = [...g.querySelectorAll('g[id^="editor-"]')].filter((c) => !/-paragraph|-bg$/.test(c.id) && c.parentNode.closest('g[id^="editor-"]') === g);
     if (nested.length) return { kind: 'kGroup', label: `Group of ${nested.length}` };
     if (g.querySelector('image')) return { kind: 'kImage', label: 'Image' };
@@ -5793,7 +5796,9 @@ console.log('[svg2slides] shape-tools.js loaded');
     // What icon-finder.js builds on.
     host: {
       root: () => root, rk: () => rk, run, userError, topIdsOf, selectIds, replaceSelection,
-      deckColours: () => deckColours(), busy: () => busy,
+      deckColours: () => deckColours(),
+    // The box being typed in and the caret's point, or null.
+    editing: () => { if (!editingText()) return null; const id = editedObjectId(); const c = id && caretPoint(id); return c ? { id, x: c.x, y: c.y } : null; }, busy: () => busy,
       // ⌘Z from inside a panel: our one-step undo when the last change was
       // ours, else Slides' own.
       undo: async (redo) => {

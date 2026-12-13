@@ -68,6 +68,18 @@ with sync_playwright() as p:
     check('placed icon remembered for the deck', any(k.startswith('lucide:') for k in meta), meta)
     note=pg.evaluate(f"()=>{sr}.querySelector('.ifp .ft').textContent")
     check('footer says what happened', 'Placed' in note, note)
+    # the icon just placed stays selected: clicks in the palette keep placing, not replacing
+    pg.evaluate(f"()=>{sr}.querySelector('.ifp .sb input').dispatchEvent(new MouseEvent('mouseup',{{bubbles:true,composed:true}}))"); pg.wait_for_timeout(400)
+    pg.evaluate("()=>document.body.dispatchEvent(new KeyboardEvent('keyup',{bubbles:true}))"); pg.wait_for_timeout(400)
+    rp0=pg.evaluate(f"()=>!!{sr}.querySelector('.ifp .rp')")
+    check('own placement does not switch to Replace', not rp0)
+    # a new word never shows the old word's tiles
+    pg.evaluate(f"()=>{{const i={sr}.querySelector('.ifp .sb input');i.value='zzzq';i.dispatchEvent(new Event('input'))}}"); pg.wait_for_timeout(230)
+    stale=pg.evaluate(f"()=>[...{sr}.querySelectorAll('.ifp .tile')].map(t=>t.title)")
+    check('new word clears old results at once', not any('trending' in t or 'sprout' in t for t in stale), stale[:4])
+    pg.evaluate(f"()=>{{const i={sr}.querySelector('.ifp .sb input');i.value='growth';i.dispatchEvent(new Event('input'))}}"); pg.wait_for_timeout(900)
+    nm=pg.evaluate("(id)=>SVG2S_ICONS.nameFor(id)", pg.evaluate("()=>Object.keys(SVG2S_ICONS._store().meta)[0]"))
+    check('Layers gets the icon name', bool(nm), nm)
     # pick several and place as a row
     pg.evaluate(f"()=>{{const ts=[...{sr}.querySelectorAll('.ifp .tile')].filter(t=>!t.classList.contains('spot')).slice(0,3);ts.forEach(t=>t.dispatchEvent(new MouseEvent('click',{{bubbles:true,shiftKey:true}})))}}"); pg.wait_for_timeout(300)
     ft=pg.evaluate(f"()=>{sr}.querySelector('.ifp .ft').textContent")

@@ -91,6 +91,17 @@ console.log('[svg2slides] icon-finder.js loaded');
     launch: ['rocket', 'send'], start: ['rocket', 'play', 'flag'], process: ['workflow', 'git', 'arrow right', 'steps'], strategy: ['chess', 'target', 'map'],
     problem: ['alert', 'warning', 'puzzle'], solution: ['puzzle', 'lightbulb', 'check'], question: ['help', 'question'], risk: ['alert', 'warning', 'shield'],
     education: ['graduation', 'book', 'school'], learning: ['book', 'graduation'], health: ['heart', 'activity', 'stethoscope'],
+    support: ['headset', 'life buoy', 'hand helping', 'help'], help: ['life buoy', 'headset', 'question'], service: ['headset', 'concierge', 'hand helping'],
+    onboarding: ['door open', 'user plus', 'rocket', 'map'], welcome: ['hand', 'door open', 'smile'], signup: ['user plus', 'log in'],
+    pricing: ['tag', 'dollar', 'receipt', 'badge percent'], discount: ['badge percent', 'tag'], payment: ['credit card', 'wallet'], budget: ['wallet', 'piggy bank', 'calculator'],
+    quality: ['badge check', 'award', 'star'], review: ['star', 'message'], rating: ['star'], loyalty: ['heart', 'award', 'repeat'], retention: ['repeat', 'heart', 'magnet'],
+    community: ['users', 'globe', 'heart'], culture: ['heart', 'users', 'smile'], hiring: ['user plus', 'briefcase'], career: ['briefcase', 'trending up'],
+    product: ['box', 'package'], shipping: ['truck', 'package'], delivery: ['truck', 'package'], market: ['store', 'chart', 'globe'], marketing: ['megaphone', 'target'],
+    analytics: ['chart', 'pie chart', 'activity'], report: ['file text', 'chart'], research: ['search', 'microscope', 'flask'], science: ['flask', 'atom', 'microscope'],
+    cloud: ['cloud', 'server'], network: ['network', 'share', 'wifi'], integration: ['plug', 'puzzle', 'link'], automation: ['workflow', 'bot', 'zap'], settings: ['settings', 'sliders'],
+    mobile: ['smartphone', 'tablet'], email: ['mail', 'inbox'], calendar: ['calendar'], meeting: ['users', 'calendar', 'video'], presentation: ['presentation', 'projector'],
+    environment: ['leaf', 'globe', 'recycle'], sustainability: ['leaf', 'recycle', 'sprout'], energy: ['zap', 'battery', 'sun'], home: ['house', 'home'],
+    legal: ['scale', 'gavel', 'file text'], compliance: ['shield check', 'clipboard check', 'scale'], warning: ['alert triangle', 'warning'], done: ['check', 'circle check'],
   };
 
   // ── Data ────────────────────────────────────────────────────────────────
@@ -232,6 +243,9 @@ console.log('[svg2slides] icon-finder.js loaded');
     q: '', style: Object.assign({}, DEFAULT_STYLE), styleOpen: false, all: false,
     results: [], spots: [], others: {}, loading: false, picks: [], arrange: 'row', note: '', credit: null,
     replace: null, replaceAll: false, lastPlaced: null, seq: 0,
+    // What the finder itself just placed (and so selected): picking again
+    // places another, rather than swapping it out.
+    ours: new Set(),
     // Everything below the recommended set, a page at a time.
     ev: { key: '', items: [], page: 0, total: 0, loading: false, done: true },
   };
@@ -308,7 +322,7 @@ console.log('[svg2slides] icon-finder.js loaded');
     .ifp .tile.picked { border: 1.5px solid ${ACCENT}; background: #e8f0fe; }
     .ifp .tile.cur { border: 1.5px solid #c4c7c5; }
     .ifp .tile .c { position: absolute; right: 2px; bottom: 2px; min-width: 15px; height: 15px; padding: 0 3px; box-sizing: border-box; border-radius: 8px; background: #e8eaed; color: #444746; font-size: 10px; line-height: 15px; }
-    .ifp .tile .cc { position: absolute; left: 2px; top: 2px; padding: 0 3px; border-radius: 4px; background: #fef7e0; color: #7a4f01; font-size: 8px; line-height: 12px; font-weight: 500; }
+    .ifp .tile .cc { position: absolute; left: 2px; bottom: 2px; padding: 0 2px; border-radius: 3px; background: #fef7e0; color: #7a4f01; font-size: 7px; line-height: 10px; font-weight: 600; letter-spacing: .02em; }
     .ifp .tile .pk { position: absolute; right: -5px; top: -5px; width: 18px; height: 18px; border-radius: 9px; background: ${ACCENT}; color: #fff; display: flex; align-items: center; justify-content: center; }
     .ifp .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .ifp .more { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: #5e5e5e; }
@@ -348,6 +362,8 @@ console.log('[svg2slides] icon-finder.js loaded');
         H.undo(e.code === 'KeyY' || e.shiftKey).then(() => { S.note = ''; S.lastPlaced = null; setTimeout(() => { syncReplace(); render(); }, 300); });
         return;
       }
+      // ⌥2 (the open key) closes from here too, instead of typing ™.
+      if (e.altKey && !e.metaKey && !e.ctrlKey && e.code === 'Digit2') { e.preventDefault(); close(); return; }
       if (e.key === 'Escape') { e.preventDefault(); if (input.value) { input.value = ''; S.q = ''; schedule(0); } else close(); }
       else if (e.key === 'Enter') {
         e.preventDefault();
@@ -367,7 +383,7 @@ console.log('[svg2slides] icon-finder.js loaded');
       e.stopPropagation();
       const tiles = [...node.querySelectorAll('.tile')];
       const i = tiles.indexOf(e.target);
-      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Escape' || (e.altKey && e.code === 'Digit2')) { e.preventDefault(); close(); return; }
       if (i < 0) return;
       const mv = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 6, ArrowUp: -6 }[e.key];
       if (mv) { e.preventDefault(); const j = i + mv; if (j < 0) input.focus(); else if (tiles[j]) tiles[j].focus(); }
@@ -450,18 +466,20 @@ console.log('[svg2slides] icon-finder.js loaded');
       render();
       return;
     }
+    // Old results never show under a new word: clicks and Enter would act
+    // on what's no longer asked for.
+    if (S.shownQ !== S.q) { S.results = []; S.spots = []; S.others = {}; S.ev = { key: '', items: [], page: 0, total: 0, loading: false, done: true }; }
     S.loading = true; render();
     const st = S.style;
     const setParam = S.all ? '' : st.set;
     const main = (term) => api('/api/icons/search?' + qs({ q: term, set: setParam, kind: S.all ? 'icon' : '', limit: S.all ? 60 : 120, facets: 0 }));
     // A slide word ("growth") also searches what icons call it, all at once.
     const syn = (SYN[q] || SYN[q.replace(/s$/, '')] || []).slice(0, 3);
-    const [a, sp, fc, ...alts] = await Promise.all([
-      main(q),
-      api('/api/icons/search?' + qs({ q, set: SPOT_SET, limit: 12, facets: 0 })),
-      S.all ? null : api('/api/icons/search?' + qs({ q, set: HOUSE.map((h) => h.p).join(','), limit: 1, facets: 1 })),
-      ...syn.map((term) => main(term)),
-    ]);
+    // The deck's set draws as soon as it's in; spots (the slow query) and
+    // the other sets' counts fill in when they come.
+    const spP = api('/api/icons/search?' + qs({ q, set: SPOT_SET, limit: 12, facets: 0 }));
+    const fcP = S.all ? Promise.resolve(null) : api('/api/icons/search?' + qs({ q, set: HOUSE.map((h) => h.p).join(','), limit: 1, facets: 1 }));
+    const [a, ...alts] = await Promise.all([main(q), ...syn.map((term) => main(term))]);
     if (!ui || gen !== ui.gen) return;
     const clean = (r) => { const m = (r && r.items) || []; return S.all ? m : tidy(m, st.set, st.variant); };
     let items = clean(a);
@@ -473,14 +491,19 @@ console.log('[svg2slides] icon-finder.js loaded');
       lists.forEach((l) => { const x = l[i]; if (x && !have.has(keyOf(x))) { have.add(keyOf(x)); items.push(x); } });
     }
     S.results = items.slice(0, 96);
-    S.spots = (sp && sp.items) || []; S.spotsFor = q;
-    S.others = (fc && fc.facets && fc.facets.set) || {};
     S.loading = false;
     S.failed = !a;
     S.shownQ = S.q;
+    S.spotsWaiting = true;
     resetEvery();
     render();
     if (S.enterPending) { S.enterPending = false; const t = ui.node.querySelector('.bd .tile'); if (t) t.click(); }
+    const [sp, fc] = await Promise.all([spP, fcP]);
+    if (!ui || gen !== ui.gen) return;
+    S.spots = (sp && sp.items) || []; S.spotsFor = q;
+    S.others = (fc && fc.facets && fc.facets.set) || {};
+    S.spotsWaiting = false;
+    render();
   }
 
   // ── Replace mode: one placed icon selected ──────────────────────────────
@@ -513,7 +536,8 @@ console.log('[svg2slides] icon-finder.js loaded');
     if (q) got = got.filter((x) => x.set !== st.set && x.set !== SPOT_SET);
     else got = tidy(got, st.set, st.variant);
     const have = new Set(ev.items.map(keyOf).concat(S.results.map(keyOf)));
-    const fresh = got.filter((x) => !have.has(keyOf(x)) && (have.add(keyOf(x)), true));
+    // Free to use first; ones that need a credit line after.
+    const fresh = got.filter((x) => !have.has(keyOf(x)) && (have.add(keyOf(x)), true)).sort((a, b) => (a.credit ? 1 : 0) - (b.credit ? 1 : 0));
     ev.items.push(...fresh);
     ev.page++;
     if (!(r.items || []).length || ev.page * lim >= ev.total || ev.items.length >= EV_MAX) ev.done = true;
@@ -537,7 +561,7 @@ console.log('[svg2slides] icon-finder.js loaded');
   }
   function everySection() {
     const ev = S.ev;
-    if (!ev.key || (!ev.items.length && ev.done)) return null;
+    if (!ev.key || !ev.items.length) return null;
     const h1 = SET[S.style.set];
     const title = S.effQ ? 'Every set' : `All ${h1 ? h1.name : ''} icons`;
     return el('div', { class: 'sec' },
@@ -549,9 +573,12 @@ console.log('[svg2slides] icon-finder.js loaded');
     const m = S.replace && store.meta[S.replace];
     return m ? m.k.split(':')[1].replace(/-(outline|rounded|regular|filled|fill|line|solid|\d+)/g, '').replace(/-/g, ' ') : '';
   }
-  function syncReplace() {
+  // Replace starts when you select a placed icon yourself, on the slide.
+  function syncReplace(onCanvas) {
     const ids = H.topIdsOf(SB.readSelection());
-    const id = ids.length === 1 && store.meta[ids[0]] && store.meta[ids[0]].p === presId ? ids[0] : null;
+    if (onCanvas) S.ours.clear();
+    const mine = ids.length && ids.every((x) => S.ours.has(x));
+    const id = !mine && ids.length === 1 && store.meta[ids[0]] && store.meta[ids[0]].p === presId ? ids[0] : null;
     if (id !== S.replace) {
       S.replace = id; S.replaceAll = false; S.note = '';
       if (ui) { render(); schedule(0); }
@@ -568,7 +595,21 @@ console.log('[svg2slides] icon-finder.js loaded');
   //   else → the middle of the slide, or the free spot nearest to it.
   // Several at once: the same, for the whole block (cols × rows, gap apart);
   // the point returned is the block's middle.
-  function spotFor(sizeEmu, idsSel, cols = 1, rows = 1, gapEmu = 0) {
+  // Typing in a box → level with that line, just right of the box's
+  // longest line (icons for each bullet then line up), else to its left.
+  function editedLine() {
+    const ed = H.editing && H.editing();
+    if (!ed) return null;
+    let line = null, l = Infinity, r = -Infinity;
+    document.querySelectorAll(`[id^="editor-${CSS.escape(ed.id)}-paragraph-"]`).forEach((p) => {
+      const q = p.getBoundingClientRect();
+      if (!(q.width > 0 && q.height > 0)) return;
+      l = Math.min(l, q.left); r = Math.max(r, q.right);
+      if (ed.y >= q.top - 2 && ed.y <= q.bottom + 2) line = q;
+    });
+    return line ? { id: ed.id, top: line.top, bottom: line.bottom, left: l, right: r } : null;
+  }
+  function spotFor(sizeEmu, idsSel, cols = 1, rows = 1, gapEmu = 0, line = null) {
     const pm = pageMap();
     if (!pm) return null;
     const toPage = (x, y) => SB.apply(pm.inv, x, y);
@@ -612,6 +653,10 @@ console.log('[svg2slides] icon-finder.js loaded');
     };
     const free = (cx, cy) => overlap(cx, cy) === 0;
     const tries = [];
+    if (line) {
+      const gap = px * 0.5, my = (line.top + line.bottom) / 2;
+      tries.push([line.right + gap + bw / 2, my, 'line'], [line.left - gap - bw / 2, my, 'lineLeft']);
+    }
     if (idsSel.length === 1 && !store.meta[idsSel[0]]) {
       const r = clientRectOf(idsSel[0]);
       if (r) {
@@ -665,13 +710,15 @@ console.log('[svg2slides] icon-finder.js loaded');
       const st = S.style;
       const ids0 = H.topIdsOf(SB.readSelection());
       const sizeEmu = sizeEmuFor(it, st);
-      const c = spotFor(sizeEmu, ids0);
+      const line = editedLine();
+      const c = spotFor(sizeEmu, line ? [line.id] : ids0, 1, 1, 0, line);
       if (!c) throw H.userError('Open a slide first');
       const ids = await pasteAndRead(build([{ it, cx: c.x, cy: c.y, sizeEmu }], st), 1);
       if (!ids.length) throw H.userError('The icon didn’t land. Try again, or paste it from svgslid.es/icons');
       remember(ids, [it], st);
       S.lastPlaced = ids[0];
-      const WHERE = { above: ' Above the box you had selected.', left: ' Left of the box you had selected.', free: ' In the nearest open space.' };
+      S.ours = new Set(ids);
+      const WHERE = { line: ' Beside the line you were typing in.', lineLeft: ' Beside the line you were typing in.', above: ' Above the box you had selected.', left: ' Left of the box you had selected.', free: ' In the nearest open space.' };
       S.note = `Placed ${it.name.replace(/-/g, ' ')}.` + (WHERE[c.where] || ' Pick another to keep going.');
       noteCredit(it);
     }).then(after);
@@ -699,6 +746,7 @@ console.log('[svg2slides] icon-finder.js loaded');
       const byPos = ids.map((id) => ({ id, r: clientRectOf(id) })).filter((x) => x.r).sort((a, b) => (Math.abs(a.r.top - b.r.top) > 4 ? a.r.top - b.r.top : a.r.left - b.r.left)).map((x) => x.id);
       remember(byPos.length === n ? byPos : ids, list, st);
       S.lastPlaced = null;
+      S.ours = new Set(ids);
       S.picks = [];
       S.note = `Placed ${n} as a ${S.arrange}, evenly spaced. Each is its own group.`;
       list.forEach(noteCredit);
@@ -761,7 +809,7 @@ console.log('[svg2slides] icon-finder.js loaded');
     const b = el('button', { class: 'tile' + (spot ? ' spot' : '') + (picked ? ' picked' : '') + (cur ? ' cur' : ''), 'aria-label': label, title: label },
       el('img', { src: urlFor(it, st), alt: '' }),
       opts.count ? el('span', { class: 'c' }, String(opts.count)) : null,
-      it.credit ? el('span', { class: 'cc' }, 'CC BY') : null,
+      it.credit ? el('span', { class: 'cc' }, 'CC') : null,
       picked ? el('span', { class: 'pk' }, sv(GL.check, 12, 3)) : null);
     b._act = (shift) => {
       if (S.replace) { replaceWith(it); return; }
@@ -862,7 +910,7 @@ console.log('[svg2slides] icon-finder.js loaded');
       }
       const ev = everySection();
       if (ev) bd.append(ev);
-      if (!s1 && !s2 && !ev && !S.loading) bd.append(el('div', { class: 'msg' }, S.failed ? 'Couldn’t reach svgslid.es. Check the connection and try again.' : `Nothing for “${q}” here. Try a simpler word.`));
+      if (!s1 && !s2 && !ev && !S.loading && !S.spotsWaiting && !S.ev.loading) bd.append(el('div', { class: 'msg' }, S.failed ? 'Couldn’t reach svgslid.es. Check the connection and try again.' : `Nothing for “${q}” here. Try a simpler word.`));
     }
     kids.push(bd);
 
@@ -923,12 +971,21 @@ console.log('[svg2slides] icon-finder.js loaded');
 
   // Selection changes: a placed icon selected means "replace".
   let selT = 0;
-  const onSel = () => { if (!ui || H.busy()) return; clearTimeout(selT); selT = setTimeout(syncReplace, 120); };
+  const onSel = (e) => {
+    if (!ui || H.busy()) return;
+    const path = e.composedPath ? e.composedPath() : [];
+    if (path.includes(ui.node)) return; // the palette's own clicks and keys
+    const host = ui.node.getRootNode().host;
+    const onCanvas = e.type === 'mouseup' && !path.includes(host);
+    clearTimeout(selT); selT = setTimeout(() => syncReplace(onCanvas), 120);
+  };
   document.addEventListener('mouseup', onSel, true);
   document.addEventListener('keyup', onSel, true);
 
   self.SVG2S_ICONS = {
     open, close, toggle, isOpen: () => !!ui,
+    // For Layers: a placed icon's name ("rune sword"), else null.
+    nameFor: (id) => { const m = store.meta[id]; return m && m.p === presId ? m.k.split(':')[1].replace(/-/g, ' ') : null; },
     // For tests.
     _setFetcher: (fn) => { fetcher = fn; cache.clear(); },
     _state: () => S, _store: () => store, _tidy: tidy,
