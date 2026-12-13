@@ -919,7 +919,7 @@ console.log('[svg2slides] icon-finder.js loaded');
   }
   const btn = (cls, text, fn, attrs = {}) => { const b = el('button', Object.assign({ class: cls }, attrs), text); b.addEventListener('click', fn); return b; };
   function colorChoices() {
-    const deck = (H.deckColours ? H.deckColours() : []).map((c) => c.toLowerCase());
+    const deck = (H.deckColors ? H.deckColors() : []).map((c) => c.toLowerCase());
     const base = ['#202124', '#5f6368'];
     const cur = S.style.color.toLowerCase();
     // A fixed order, so picking one doesn't shuffle the row under the pointer.

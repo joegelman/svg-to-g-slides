@@ -188,9 +188,9 @@
   }
 
   // ── Gradients ─────────────────────────────────────────────────────────
-  // The parity path keeps only the first stop's colour, as the Python does.
+  // The parity path keeps only the first stop's color, as the Python does.
   // The precise path carries the gradient across as a Slides gradient fill
-  // (props 60 kind, 61 stops, 62 angle, 73 radial centre; decoded and
+  // (props 60 kind, 61 stops, 62 angle, 73 radial center; decoded and
   // checked by pasting into a live deck, Nov 2026):
   //   linear  the line runs through the middle of the shape's frame at the
   //           angle (radians, clockwise from left→right) and is
@@ -282,7 +282,7 @@
     return Number.isFinite(x0) ? [x0, y0, x1 - x0, y1 - y0] : null;
   }
   // Where a gradient sits for one element: three points for a linear one
-  // (start, end, and a point on the start's colour line), centre and a
+  // (start, end, and a point on the start's color line), center and a
   // point on the rim for a radial one, all after the element's transform.
   function placeGradient(g, grads, d, xfm) {
     try {
@@ -316,7 +316,7 @@
     const ch = (sh) => Math.round(((pa >> sh) & 255) + (((pb >> sh) & 255) - ((pa >> sh) & 255)) * t);
     return ((ch(16) << 16) | (ch(8) << 8) | ch(0)).toString(16).padStart(6, '0').toUpperCase();
   };
-  function colourAt(stops, t) {
+  function colorAt(stops, t) {
     if (t <= stops[0][0] / 100000) return stops[0][1].toUpperCase();
     for (let i = 1; i < stops.length; i++) {
       const a = stops[i - 1][0] / 100000, b = stops[i][0] / 100000;
@@ -327,24 +327,24 @@
   // SVG stop time t is t0 at the start of the line Slides draws and t1 at
   // its end. Slides' stops: the two ends, plus every SVG stop in between.
   function retime(stops, t0, t1) {
-    const out = [['#' + colourAt(stops, t0), 0]];
+    const out = [['#' + colorAt(stops, t0), 0]];
     const span = t1 - t0;
     if (Math.abs(span) > 1e-9) {
       const mid = stops.map(([pos, hex]) => [(pos / 100000 - t0) / span, hex]).filter(([u]) => u > 0.0005 && u < 0.9995);
       mid.sort((a, b) => a[0] - b[0]);
       for (const [u, hex] of mid.slice(0, 30)) out.push(['#' + hex.toUpperCase(), Math.round(u * 10000) / 10000]);
     }
-    out.push(['#' + colourAt(stops, t1), 1]);
+    out.push(['#' + colorAt(stops, t1), 1]);
     return out;
   }
   // toLocal maps a placed point into the shape's own frame (w × h).
-  // Returns the fill props to add, or null to fall back to a flat colour.
+  // Returns the fill props to add, or null to fall back to a flat color.
   function gradientProps(g, toLocal, w, h) {
     if (!g || !g.pts || !(w > 0) || !(h > 0)) return null;
     const q = g.pts.map(([x, y]) => toLocal(x, y));
     if (q.some(([x, y]) => !Number.isFinite(x) || !Number.isFinite(y))) return null;
     if (g.kind === 1) {
-      // Colour lines run along q0→q2; the gradient advances across them.
+      // Color lines run along q0→q2; the gradient advances across them.
       const ux = q[2][0] - q[0][0], uy = q[2][1] - q[0][1];
       let nx = -uy, ny = ux;
       const len = Math.hypot(nx, ny);
@@ -363,9 +363,9 @@
     if (!(r > 1e-9)) return null;
     const u = q[0][0] / w, v = q[0][1] / h;
     const diag = Math.hypot(w, h);
-    const centred = u > 0.25 && u < 0.75 && v > 0.25 && v < 0.75;
-    const corner = centred ? 0 : (v < 0.5 ? (u < 0.5 ? 1 : 2) : (u < 0.5 ? 3 : 4));
-    return [60, 2, 61, retime(g.stops, 0, (centred ? diag / 2 : diag) / r), 62, 1.5708, 73, corner];
+    const centered = u > 0.25 && u < 0.75 && v > 0.25 && v < 0.75;
+    const corner = centered ? 0 : (v < 0.5 ? (u < 0.5 ? 1 : 2) : (u < 0.5 ? 3 : 4));
+    return [60, 2, 61, retime(g.stops, 0, (centered ? diag / 2 : diag) / r), 62, 1.5708, 73, corner];
   }
 
   // ── Style ─────────────────────────────────────────────────────────────

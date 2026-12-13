@@ -1950,7 +1950,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     if (!resizeTo(e, neededWidth(L, e), align, L)) return fitWidthBySheet(id);
     // Slides lays the text out again by the next frame. A wrap left over
     // (a word broken mid-way while the box was narrow) gets a little more.
-    // Slides also snaps the edge to other objects' edges and centres (Snap to
+    // Slides also snaps the edge to other objects' edges and centers (Snap to
     // guides, on by default): a drag that lands within a few px of one ends
     // on it, short of the text, and a 1px nudge snaps back. When a drag
     // leaves the width as it was, the next step is bigger, past the guide.
@@ -4109,14 +4109,14 @@ console.log('[svg2slides] shape-tools.js loaded');
   // prop 4 of a run's style record [17, id, null, from, to, [], props].
   let cpop = null;
   const RECENT_KEY = 'paintRecent';
-  let recentColours = [];
-  try { chrome.storage.local.get(RECENT_KEY, (v) => { recentColours = (v && v[RECENT_KEY]) || []; }); } catch { /* storage unavailable */ }
+  let recentColors = [];
+  try { chrome.storage.local.get(RECENT_KEY, (v) => { recentColors = (v && v[RECENT_KEY]) || []; }); } catch { /* storage unavailable */ }
   const normHex = RK.normHex, mixHex = RK.mixHex;
   function noteRecent(list) {
     const used = list.map((h) => normHex(h)).filter(Boolean).map((c) => c.hex);
     if (!used.length) return;
-    recentColours = [...new Set([...used, ...recentColours])].slice(0, 9);
-    try { chrome.storage.local.set({ [RECENT_KEY]: recentColours }); } catch { /* storage unavailable */ }
+    recentColors = [...new Set([...used, ...recentColors])].slice(0, 9);
+    try { chrome.storage.local.set({ [RECENT_KEY]: recentColors }); } catch { /* storage unavailable */ }
   }
   // The stops as Slides wants them: in order, first at 0, last at 1.
   function slidesStops(stops) {
@@ -4170,7 +4170,7 @@ console.log('[svg2slides] shape-tools.js loaded');
   }
   // The colors a slide draws with, most used first, read object by
   // object (so a picture's hidden base color and selection marks stay out).
-  function coloursUnder(roots, cap) {
+  function colorsUnder(roots, cap) {
     const seen = new Map();
     const add = (h) => { if (h) seen.set(h, (seen.get(h) || 0) + 1); };
     roots.forEach(([root, kind]) => {
@@ -4178,20 +4178,20 @@ console.log('[svg2slides] shape-tools.js loaded');
       root.querySelectorAll(objSel).forEach((g) => {
         if (/-bg$|-paragraph-\d+$/.test(g.id)) return;
         if ([...g.querySelectorAll(objSel)].some((c) => !/-bg$|-paragraph-\d+$/.test(c.id))) return;
-        const c = coloursOfObject(g, objSel);
+        const c = colorsOfObject(g, objSel);
         add(c.fill); add(c.stroke); c.texts.forEach(add); c.stops.forEach(add);
       });
     });
     return [...seen.entries()].sort((a, b) => b[1] - a[1]).map((x) => x[0]).slice(0, cap);
   }
-  function slideColours() {
+  function slideColors() {
     const page = SB.currentPageGroup();
-    return page ? coloursUnder([[page, 'page']], 27) : [];
+    return page ? colorsUnder([[page, 'page']], 27) : [];
   }
   // Every slide's colors without opening any: the filmstrip draws them all.
-  function deckColours() {
+  function deckColors() {
     const page = SB.currentPageGroup();
-    return coloursUnder([...(page ? [[page, 'page']] : []), ...[...document.querySelectorAll('.punch-filmstrip-thumbnail')].map((t) => [t, 'film'])], 45);
+    return colorsUnder([...(page ? [[page, 'page']] : []), ...[...document.querySelectorAll('.punch-filmstrip-thumbnail')].map((t) => [t, 'film'])], 45);
   }
   // ── Live preview ────────────────────────────────────────────────────────
   // While the panel is open the slide shows the color in hand: the drawn
@@ -4279,7 +4279,7 @@ console.log('[svg2slides] shape-tools.js loaded');
   // The words under a highlight wear the color. A word only partly
   // highlighted is shown whole or not at all (more than half decides).
   // The selected text boxes' color, and a preview of a new one on all their text.
-  function textColourOf() {
+  function textColorOf() {
     const ids = textIdsOf(SB.readSelection());
     const t = ids.length ? textElements(ids[0])[0] : null;
     return t ? hex(getComputedStyle(t).fill) : null;
@@ -4351,9 +4351,9 @@ console.log('[svg2slides] shape-tools.js loaded');
   // of text). The fill dialog's hex field takes #rrggbbaa; the border and
   // text ones take #rrggbb only (no opacity there). Returns true once the
   // dialog has closed on OK. Checked live for all three, Nov 22 2026.
-  const COLOUR_BUTTON = { fill: 'fillColorMenuButton', stroke: 'lineColorMenuButton', text: 'textColorButton' };
-  async function nativeColour(which, st) {
-    const b = toolbarButton(COLOUR_BUTTON[which]);
+  const COLOR_BUTTON = { fill: 'fillColorMenuButton', stroke: 'lineColorMenuButton', text: 'textColorButton' };
+  async function nativeColor(which, st) {
+    const b = toolbarButton(COLOR_BUTTON[which]);
     if (!b) { dbg('color dialog:', which, 'toolbar button not showing'); return false; }
     const hide = document.createElement('style');
     hide.textContent = '.goog-menu, .goog-menu *, .docs-material-gm-dialog, .docs-material-gm-dialog *, .modal-dialog-bg, .docs-material-gm-dialog-bg { opacity: 0 !important; transition: none !important; }';
@@ -4459,7 +4459,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       touched = true;
       if (which === 'text') {
         SB.focusTextbox();
-        if (!(await nativeColour('text', st))) throw userError('Couldn’t reach Slides’ text color here. Use the Slides menu.');
+        if (!(await nativeColor('text', st))) throw userError('Couldn’t reach Slides’ text color here. Use the Slides menu.');
         noteRecent([st.hex]);
         return;
       }
@@ -4480,7 +4480,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       };
       // Slides' border dialog has no opacity, so a see-through stroke goes the paint-format way below.
       if (st.mode === 'solid' && (which === 'fill' || st.alpha >= 0.995)) {
-        if (!(await onEach(() => nativeColour(which, st)))) throw userError('Couldn’t reach Slides’ color dialog here (is its toolbar button hidden under ⋮?). Use the Slides menu.');
+        if (!(await onEach(() => nativeColor(which, st)))) throw userError('Couldn’t reach Slides’ color dialog here (is its toolbar button hidden under ⋮?). Use the Slides menu.');
         noteRecent([st.hex]);
         return;
       }
@@ -4529,7 +4529,7 @@ console.log('[svg2slides] shape-tools.js loaded');
   const sameHex = (a, b) => typeof a === 'string' && typeof b === 'string' && a.toUpperCase() === b.toUpperCase();
   const hexOf = (raw) => { const c = raw && !/^url\(/.test(raw) ? normHex(hex(raw) || '') : null; return c ? c.hex : null; };
   // One object's colors. `objSel` matches object groups under `root`.
-  function coloursOfObject(g, objSel) {
+  function colorsOfObject(g, objSel) {
     const mine = (n) => { let p = n.parentNode.closest(objSel); while (p && /-paragraph-\d+$/.test(p.id)) p = p.parentNode.closest(objSel); return p === g; };
     const out = { fill: null, stroke: null, texts: [], stops: [] };
     // A picture (plain or masked) has a base color under it that never shows: not a use.
@@ -4556,7 +4556,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       res.known = true;
       if ([...g.querySelectorAll(objSel)].some((c) => !/-bg$|-paragraph-\d+$/.test(c.id))) return; // a group: its children carry the paint
       const id = g.id.replace(strip, '');
-      const c = coloursOfObject(g, objSel);
+      const c = colorsOfObject(g, objSel);
       if (sameHex(c.fill, from)) res.fills.push(id);
       if (sameHex(c.stroke, from)) res.strokes.push(id);
       if (c.stops.some((x) => sameHex(x, from))) res.grads.push(id);
@@ -4619,7 +4619,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       for (const group of [tops, ...inner.map((id) => [id])]) {
         if (!group.length) continue;
         const picked = await quickSelect(group);
-        const done = picked && await nativeColour(which, st);
+        const done = picked && await nativeColor(which, st);
         dbg('  ', which, group.length, 'selected', picked, 'changed', !!done, Math.round(performance.now() - t0) + 'ms');
         if (done) n += group.length;
       }
@@ -4677,7 +4677,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     c.scrollTop = top;
     return cover;
   }
-  function replaceColour(st) {
+  function replaceColor(st) {
     return run('replace color', () => frozenWhile(null, async () => {
       touched = true;
       let n = 0, slides = 1;
@@ -4722,7 +4722,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     if (busy || adjust) return;
     const btn = rail.querySelector(`[data-act="${btnAct}"]`);
     const br = (btn && btn.getBoundingClientRect().width ? btn : rail).getBoundingClientRect();
-    const base = { anchor: { left: br.left, right: br.right, top: br.top }, slide: slideColours(), recent: recentColours, act: which,
+    const base = { anchor: { left: br.left, right: br.right, top: br.top }, slide: slideColors(), recent: recentColors, act: which,
       tips: (n) => rk.attachTips(n, 'right'), onClose: () => { cpop = null; rk.setOn(which, false); SB.focusTextbox(); } };
     base.act = btnAct;
     base.onClose = () => { cpop = null; rk.setOn(btnAct, false); SB.focusTextbox(); };
@@ -4732,8 +4732,8 @@ console.log('[svg2slides] shape-tools.js loaded');
     if (which === 'textColor') {
       await outOfText();
       if (!textIdsOf(SB.readSelection()).length) { toast('Select a text box first'); return; }
-      open({ which: 'text', title: 'Text color', modes: [['solid', 'Solid']], noAlpha: true, state: { mode: 'solid', hex: textColourOf() || '#000000', alpha: 1 },
-        onMenu: () => { const tb = toolbarButton(COLOUR_BUTTON.text); if (tb) pressEl(tb); },
+      open({ which: 'text', title: 'Text color', modes: [['solid', 'Solid']], noAlpha: true, state: { mode: 'solid', hex: textColorOf() || '#000000', alpha: 1 },
+        onMenu: () => { const tb = toolbarButton(COLOR_BUTTON.text); if (tb) pressEl(tb); },
         live: true, onChange: (st) => previewBoxText(st),
         onDone: (keep, st) => { if (keep) commitWithPreview(() => applyPaintState('text', st)); else clearPreview(); } });
       return;
@@ -4743,7 +4743,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       if (which === 'stroke') { showSlidesMenu('stroke'); return; }
       open({ which: 'text', title: 'Text color', modes: [['solid', 'Solid']], noAlpha: true, state: { mode: 'solid', hex: '#000000', alpha: 1 },
         live: true, onChange: (st) => previewText(st),
-        onMenu: () => { const b = toolbarButton(COLOUR_BUTTON.text); if (b) pressEl(b); },
+        onMenu: () => { const b = toolbarButton(COLOR_BUTTON.text); if (b) pressEl(b); },
         onDone: (keep, st) => { if (keep) commitWithPreview(() => applyPaintState('text', st)); else clearPreview(); } });
       return;
     }
@@ -4754,8 +4754,8 @@ console.log('[svg2slides] shape-tools.js loaded');
       // Nothing selected: change a color wherever the slide uses it.
       open({ which: 'replace', title: 'Replace a color', modes: [['solid', 'Solid']], state: { mode: 'solid', hex: '#4285F4', alpha: 1 },
         live: true, onChange: (st) => previewReplace(st),
-        replace: { deck: document.querySelectorAll('.punch-filmstrip-thumbnail').length > 1, deckColours },
-        onDone: (keep, st) => { if (keep && st.from) commitWithPreview(() => replaceColour(st)); else clearPreview(); } });
+        replace: { deck: document.querySelectorAll('.punch-filmstrip-thumbnail').length > 1, deckColors },
+        onDone: (keep, st) => { if (keep && st.from) commitWithPreview(() => replaceColor(st)); else clearPreview(); } });
       return;
     }
     if (!shapes.length) { showSlidesMenu(which); return; }
@@ -5300,7 +5300,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     rk.setSwatch('fill', fp ? fp.fill : null);
     rk.setSwatch('stroke', sp ? sp.stroke : null);
     set('weight', ids.length > 0);
-    if (ctx === 'text') rk.setSwatch('textColor', textColourOf());
+    if (ctx === 'text') rk.setSwatch('textColor', textColorOf());
     const tids = now.typing ? ids : textIdsOf(sel);
     ['textAutoWidth', 'textAutoHeight', 'textFixed', 'textShrink', 'textNoPadding'].forEach((a2) => set(a2, tids.length > 0));
     const modes = new Set(tids.map((id) => fitOf(entryById(sel, id), id)));
@@ -5838,7 +5838,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     // What icon-finder.js builds on.
     host: {
       root: () => root, rk: () => rk, run, userError, topIdsOf, selectIds, replaceSelection,
-      deckColours: () => deckColours(),
+      deckColors: () => deckColors(),
     // The box being typed in and the caret's point, or null.
     editing: () => { if (!editingText()) return null; const id = editedObjectId(); const c = id && caretPoint(id); return c ? { id, x: c.x, y: c.y } : null; }, busy: () => busy,
       // ⌘Z from inside a panel: our one-step undo when the last change was

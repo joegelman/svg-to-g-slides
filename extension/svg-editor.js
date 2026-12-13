@@ -1047,7 +1047,10 @@ console.log('[svg2slides] svg-editor.js loaded');
     flashHint(text, ms) {
       const r = this.wsRect;
       this.hint.textContent = text;
-      this.hint.style.left = (r.left + 64) + 'px';
+      // Centered on the workspace: at its left edge the rail covered the
+      // first words (seen live).
+      this.hint.style.left = (r.left + r.width / 2) + 'px';
+      this.hint.style.transform = 'translateX(-50%)';
       this.hint.style.top = (r.bottom - 44) + 'px';
       this.hint.classList.add('show');
       clearTimeout(this._hintT);

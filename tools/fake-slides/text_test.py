@@ -1,5 +1,5 @@
 """Text box tools against fake.html + fake-text.js (text boxes and Slides'
-Format options sheet, modelled on what was found live on Dec 11, 2026).
+Format options sheet, modeled on what was found live on Dec 11, 2026).
 
     CHROME=/path/to/chrome python3 tools/fake-slides/text_test.py [screenshot-dir]
 

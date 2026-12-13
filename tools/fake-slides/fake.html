@@ -59,11 +59,11 @@ addEventListener('load',()=>{const d=document.querySelector('iframe').contentDoc
     else if(mod&&e.altKey&&e.key.toLowerCase()==='v'){ if(FAKE.format&&FAKE.sel.length)FAKE.snap(); if(FAKE.format)targets().forEach(o=>{FMT.forEach(k=>delP(o[4],k)); for(const k in FAKE.format)o[4].push(+k,JSON.parse(JSON.stringify(FAKE.format[k])));}); FAKE.fmtPastes=(FAKE.fmtPastes||0)+1; FAKE.render(); }
     else if(mod&&e.key.toLowerCase()==='a'){ FAKE.sel=FAKE.objs.filter(o=>o[0]===3).map(o=>o[1]); FAKE.render(); } });
   FAKE.ready=true;});
-// Slides' colour menus and custom colour dialog, as far as the tools drive them:
+// Slides' color menus and custom color dialog, as far as the tools drive them:
 // toolbar button → menu (the fill one has Solid / Gradient tabs and opens on
 // whichever was used last) → "+" → dialog with a hex field → OK. The fill
 // field takes #rrggbbaa; border and text take #rrggbb.
-FAKE.tab='Gradient'; FAKE.native=[]; FAKE.textRange=false; FAKE.textColour=null;
+FAKE.tab='Gradient'; FAKE.native=[]; FAKE.textRange=false; FAKE.textColor=null;
 const setP=(props,k,v)=>{for(let i=0;i+1<props.length;i+=2)if(props[i]===k){props[i+1]=v;return;}props.push(k,v);};
 const delP=(props,k)=>{for(let i=0;i+1<props.length;i+=2)if(props[i]===k){props.splice(i,2);return;}};
 const closeMenus=()=>{document.querySelectorAll('.goog-menu,.docs-material-gm-dialog').forEach(n=>n.remove()); ['fillColorMenuButton','lineColorMenuButton','textColorButton'].forEach(id=>document.getElementById(id).setAttribute('aria-expanded','false'));};
@@ -86,7 +86,7 @@ FAKE.hist=[]; FAKE.snap=()=>FAKE.hist.push(JSON.stringify(FAKE.objs));
       const ok=document.createElement('div'); ok.className='docs-material-button'; ok.textContent='OK'; const ca=document.createElement('div'); ca.className='docs-material-button'; ca.textContent='Cancel';
       ok.addEventListener('mousedown',()=>{ const v=inp.value.trim(); const good=which==='fill'?/^#[0-9a-f]{8}$/i.test(v):/^#[0-9a-f]{6}$/i.test(v); FAKE.native.push(which+':'+v+(good?'':' (rejected)'));
         if(good){ FAKE.snap(); const hex=v.slice(0,7).toUpperCase(), al=which==='fill'?Math.round(parseInt(v.slice(7),16)/255*100)/100:1;
-          if(which==='text'){FAKE.textColour=hex; targets().forEach(o=>FAKE.runs&&FAKE.runs[o[1]]&&FAKE.runs[o[1]].forEach(r=>setP(r[6],4,hex)));}
+          if(which==='text'){FAKE.textColor=hex; targets().forEach(o=>FAKE.runs&&FAKE.runs[o[1]]&&FAKE.runs[o[1]].forEach(r=>setP(r[6],4,hex)));}
           else targets().forEach(o=>{ if(which==='fill'){setP(o[4],14,1);setP(o[4],15,hex);delP(o[4],16);if(al<0.995)setP(o[4],16,al);[60,61,62,73].forEach(k=>delP(o[4],k));} else {setP(o[4],18,1);setP(o[4],19,hex);} }); }
         closeMenus(); FAKE.render(); });
       ca.addEventListener('mousedown',closeMenus); d.append(inp,ca,ok); m.style.display='none'; document.body.append(d); });

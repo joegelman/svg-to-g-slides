@@ -38,14 +38,14 @@ with sync_playwright() as p:
     check('✓ keeps the width', abs(float(w.input_value())-300)<0.6, w.input_value())
     w.click(); w.fill('120'); pg.keyboard.press('Escape'); pg.wait_for_timeout(300)
     check('Esc in the pill cancels just the pill change', abs(float(w.input_value())-300)<0.6 and pill.count()==1, w.input_value())
-    # a colour change while the pill is up belongs to the pill's session
+    # a color change while the pill is up belongs to the pill's session
     w.click(); w.fill('280'); pg.wait_for_timeout(150); ok.click(); pg.wait_for_timeout(200)
     check('✓ leaves Edit Shape open and starts a fresh baseline', pill.count()==1 and pill.evaluate("n=>n.classList.contains('show')") and no.is_disabled())
     pg.evaluate("()=>{const h=[...document.documentElement.children].find(n=>n.shadowRoot&&n.shadowRoot.querySelector('.rpill')); const b=h.shadowRoot.querySelector('.rail [data-act=fill]'); const r=b.getBoundingClientRect(); window.__fb=[r.left+r.width/2,r.top+r.height/2,r.width]}"); fb=pg.evaluate('()=>window.__fb'); pg.mouse.click(fb[0],fb[1]); pg.wait_for_timeout(400)
-    cp=pg.locator('.cpop'); check('the colour panel opens in Edit Shape on the gradient', cp.count()==1 and cp.get_attribute('data-mode')=='linear', cp.get_attribute('data-mode') if cp.count() else None)
+    cp=pg.locator('.cpop'); check('the color panel opens in Edit Shape on the gradient', cp.count()==1 and cp.get_attribute('data-mode')=='linear', cp.get_attribute('data-mode') if cp.count() else None)
     cp.locator('[data-mode="solid"]').click(); cp.locator('.hex').fill('e91e63'); pg.wait_for_timeout(200)
-    check('the shape shows the colour as it is picked', (fillOf() or '').upper()=='#E91E63', fillOf())
-    if len(sys.argv)>1: pg.screenshot(path=sys.argv[1].replace('.png','-colour.png'))
+    check('the shape shows the color as it is picked', (fillOf() or '').upper()=='#E91E63', fillOf())
+    if len(sys.argv)>1: pg.screenshot(path=sys.argv[1].replace('.png','-color.png'))
     cp.locator('.pb.ok').click(); pg.wait_for_timeout(300)
     check('after ✓ in the panel the pill can still take it back', not no.is_disabled() and (fillOf() or '').upper()=='#E91E63')
     no.click(); pg.wait_for_timeout(300)
