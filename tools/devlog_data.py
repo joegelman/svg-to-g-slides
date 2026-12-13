@@ -6,6 +6,17 @@ DAYS: commits per day across every branch, for the cadence strip.
 """
 
 COMMITS = {
+    '6d4dfaa': ('6d4dfaac68b7c276634e1d5d286d4a8902a7682d', 'Strategy changes: Insert-first toolbar head (Insert, New text box, Pen, Edit Shape, Layers, Find a tool); one text button that shows the resizing mode and opens the size pill; Fill and Stroke can change a solid color for the selection, this slide or all slides; stroke position, corners and ends in one flyout; renames: Find a tool (magnifier), Turn stroke into shape, Turn text into shapes, Turn shapes back into text; mask tip mentions Stroke off', '2026-12-13 02:05'),
+    'd1eb7f1': ('d1eb7f1528918ee93694712aa814d87898d063f4', "Whole-product review cycle 1: one door for bringing graphics in (paste SVG code or drop/choose files in the icon palette, placed clear of everything), Commands palette finds Slides' words (border, crop, colour, font, insert) by word start, Insert group with Icons and Insert SVG files, finder placements count as inserts, first-run says 'graphic'", '2026-12-12 23:50'),
+    '027fd66': ('027fd66fef1feeaad5700b596a1ac6334e267261', "Cycle 1 follow-up: your own SVG is placed at its real width and height (2 in on the long side), Outline stroke no longer leads a search for 'border'", '2026-12-12 23:53'),
+    'e85d55f': ('e85d55f11e3d41c6c8881b0070ab9225c65d0e50', "Cycle 2: paragraph alignment through Slides' own keys (any interface language), clear message where a menu needs English, Apply style to a placed icon from the finder, ⌘Z pressed while a change runs is queued (it was lost, or undid an earlier step)", '2026-12-13 00:03'),
+    'c509829': ('c5098298f7c827b632d184d165f9aad29880409f', "Cycle 3: one-step undo no longer misses after other work (the selection highlight was part of the slide's fingerprint, so an undo of a combine could fall through to one Slides step and lose the originals)", '2026-12-13 00:20'),
+    'cb0c5cf': ('cb0c5cf1c1d7809931ea7c39845b01e153b6c627', 'Undo: new text box and its first typing are one step; pill values and native align count their step; a click that only puts the caret in text keeps ⌘Z on our last change; text tool makes a new box on the empty part of a box', '2026-12-13 00:37'),
+    '844168a': ('844168a0f50c92ee614181cdcdcc0a1509b9a3cc', 'Pen draws over pictures and text; rail top fixed across selections; toolbar and Layers state restored independently; shape ops off with pictures; aria-disabled and live aria-labels on rail buttons; Layers names empty placeholders, closed outlines and masked images; editor hint stays on screen; first-run card waits for a pause', '2026-12-13 00:49'),
+    '451684f': ('451684f78df82a680e2c644b8af4d1347fdefeef', 'Undo walk leaves the caret box out of every comparison (stops at the right step); palette names each text resizing mode; caret undo harness test', '2026-12-13 00:57'),
+    '31151e6': ('31151e696cbee76f14dda69535c1ef063e5dcea5', 'Icon finder QA cycle 1: no stale results (deck set draws first, spots fill in), replace only from your own selection, icon beside the line being typed, ⌥2 closes from the search box, Layers names icons, free icons before CC BY, more slide words', '2026-12-12 22:28'),
+    '46ba7c8': ('46ba7c8eab67b7473d02946ef8d29f625aba73ce', "Icon finder QA cycle 2: older results dim and go inert while a word loads, own hits draw first (~0.5 s), text rows block their frame's width, more room around objects, stable colour swatches, reset includes size, one of each emoji, replace label on one line", '2026-12-12 22:33'),
+    'd593ab3': ('d593ab31869f679537935d38ea6d9a9d46573bc1', "Icon finder QA cycle 3: says when the deck's set has no icon for a word and while related ones load, more slide words (weather, travel, food…)", '2026-12-12 22:38'),
     'bb56001': ('bb5600139c2b6d6263838721d757664a2e9f20db', 'Icon finder: floating palette (⌥2) with search, place, pick several, replace, deck-matched style', '2026-12-12 18:05'),
     '84145a5': ('84145a5e348a32ebe2a1b65ae82c242e3d7642bd', 'Icon finder: placement avoids text, other objects and the palette; parallel synonym search; undo from the palette; Enter before results; curated spot picks; unit fix', '2026-12-12 18:21'),
     'f982699': ('f9826991c2a4c4ff5e3456853e91dd536a9dd725', 'Icon finder: search box never re-rendered (kept focus); every set listed below the recommended set, and the whole set when empty, loading as you scroll', '2026-12-12 18:33'),
@@ -135,5 +146,6 @@ DAYS = {
     '2026-12-08': 13,
     '2026-12-10': 34,
     '2026-12-11': 41,
-    '2026-12-12': 21,
+    '2026-12-12': 28,
+    '2026-12-13': 10,
 }

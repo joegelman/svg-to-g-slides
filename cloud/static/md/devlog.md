@@ -2,6 +2,176 @@
 
 Notes from building SVG to Slides, as it happened. Newest first.
 
+## The front door
+
+Sun, Dec 13, 2026 02:05
+
+The review came with a list of bigger changes. I said make them all. Except the shortcuts.
+
+First, the head of the toolbar. It's the same in every context now: the logo, Insert, New text box, Pen, Edit Shape, Layers, Find a tool.
+
+Insert is the front door. What people arrive with (an icon, a logo, their own SVG) sits right next to the logo. Then the two ways to make something new. Then editing.
+
+extension/shape-tools.js · 6d4dfaa:
+
+```
+// Insert is the front door: what people arrive with (an icon, a logo,
+// their own SVG) sits beside the logo, then the two ways to make
+// something new, then editing, Layers and the tool search.
+rk = RK.mountRail(root, [
+  [{ act: 'toggleRail', tip: 'Hide the toolbar', key: SB.SHORTCUT_LABEL.toggleRail, cls: 'keep logo', node: logoNode() },
+    { act: 'icons', tip: 'Insert: icons, logos or your own SVG', key: SB.SHORTCUT_LABEL.icons },
+    { act: 'textNew', tip: 'New text box (click for auto width, drag for a fixed size)', key: SB.SHORTCUT_LABEL.textNew },
+    { act: 'pen', tip: 'Pen: draw a shape anywhere', key: SB.SHORTCUT_LABEL.pen },
+    { act: 'edit', tip: 'Edit Shape (double-click a shape)' }, { act: 'layers', tip: 'Layers panel', key: SB.SHORTCUT_LABEL.layers },
+    { act: 'palette', tip: 'Find a tool', key: SB.SHORTCUT_LABEL.palette }],
+```
+
+Text boxes carried the three resizing modes and padding twice. Once on the rail, once in the pill.
+
+Now it's one button. It wears the box's resizing mode as its icon and opens the pill, which holds all of it.
+
+Color gets one door too. Select shapes that share a solid color, open Fill or Stroke, and pick where it changes: Selection, This slide or All slides.
+
+Past the selection it's solid only, and the button reads Replace. Same engine as Replace a color, started from what you've got selected.
+
+Stroke position, corners and ends share one flyout. Rarely needed, so one button.
+
+And some renames:
+
+- Commands is now Find a tool, with a magnifier.
+- Outline stroke is Turn stroke into shape.
+- Outline text is Turn text into shapes.
+- Restore outlined text is Turn shapes back into text.
+
+The old words still find them. The docs for the renames wait for the release.
+
+Commits: [6d4dfaa](https://github.com/joegelman/svg-to-g-slides/commit/6d4dfaac68b7c276634e1d5d286d4a8902a7682d)
+
+## Light blue, no fill
+
+Sun, Dec 13, 2026 00:20
+
+Just before midnight, the whole product got the same treatment. Six rounds this time.
+
+Round one gave graphics one door. Paste SVG code into the icon palette's search box, or drop .svg files on it. It lands clear of everything else, 2 inches on the long side.
+
+A logo, not a wallpaper.
+
+And the Commands palette learned Slides' words. “Border” finds the stroke tools. “Crop” finds Mask. It matches word starts, so “line” finds Line height, not every Outline command.
+
+Round two: ⌘Z pressed while a change was still running got lost. Or it undid the step before.
+
+Two reasons. While a change runs, Slides' menus hold the keyboard in the page. So ⌘Z skipped my handler in the text iframe, and Slides undid whatever came before.
+
+And Slides writes the last step into its history a beat after the change ends. An undo 0.3 s after Thicker stroke just vanished.
+
+Now it's queued, and sent 350 ms after the change ends.
+
+Paragraph alignment goes through Slides' own keys now, ⌘⇧L, E, R and J. Those work in any interface language. The menus I walk only know English, and now they say so.
+
+Round three is the good one.
+
+My one-step undo works by fingerprint. Hash the slide: every path, text and image. To undo, press Slides' undo until the slide matches again.
+
+After the pen, an undo found no match. It fell through to a single Slides step. Do that after a combine and the originals are gone.
+
+So, what gives?
+
+The selection. Slides draws a selected or hovered object's highlight as a path of its own. Light blue, no fill. Right in among the real shapes.
+
+Select something and the same slide hashes as two.
+
+extension/slides-bridge.js · c509829:
+
+```
+   g.querySelectorAll('path, text, image').forEach((n) => {
++    // Slides draws a selected (or hovered) object's highlight as a path
++    // of its own, light blue with no fill: not part of the slide, or the
++    // same slide reads as two (seen live: an undo after the pen found
++    // no match and fell through to a single Slides step).
++    if (n.tagName === 'path' && !n.getAttribute('fill') && /^#8ab4f8$/i.test(n.getAttribute('stroke') || '')) return;
+```
+
+Rounds four to six were mostly undo, too.
+
+A new text box, its typing and its fit are one step now. ⌘Z takes the whole box away. ⌘⇧Z brings it back, fitted.
+
+The size field and the spacing dialogs each make a Slides step. Uncounted, one ⌘Z undid only the fit, and 4 pt spacing wrapped in the old width.
+
+And one more fingerprint gotcha. Click into an empty placeholder and Slides hides its prompt. Nothing else changed, but the slide stopped matching. So the walk pressed every counted step, and undid earlier work along with it.
+
+Now the box with the caret sits out of every comparison.
+
+Also from the six rounds:
+
+- The pen draws over pictures and text. That's how you draw a mask over a photo, so it can't say no there.
+- The text tool edits only when you click the words. The empty part of a box gets a new box, like Figma.
+- The rail's top stays put. Its first buttons don't move when the selection changes.
+- With a picture selected, Union, Subtract, Intersect and Exclude step back. Mask is the one that applies.
+- Layers says “Masked image,” and “Empty” for an empty placeholder. A closed pen shape is a Shape, not a Line.
+
+Commits: [d1eb7f1](https://github.com/joegelman/svg-to-g-slides/commit/d1eb7f1528918ee93694712aa814d87898d063f4), [027fd66](https://github.com/joegelman/svg-to-g-slides/commit/027fd66fef1feeaad5700b596a1ac6334e267261), [e85d55f](https://github.com/joegelman/svg-to-g-slides/commit/e85d55f11e3d41c6c8881b0070ab9225c65d0e50), [c509829](https://github.com/joegelman/svg-to-g-slides/commit/c5098298f7c827b632d184d165f9aad29880409f), [cb0c5cf](https://github.com/joegelman/svg-to-g-slides/commit/cb0c5cf1c1d7809931ea7c39845b01e153b6c627), [844168a](https://github.com/joegelman/svg-to-g-slides/commit/844168a0f50c92ee614181cdcdcc0a1509b9a3cc), [451684f](https://github.com/joegelman/svg-to-g-slides/commit/451684f78df82a680e2c644b8af4d1347fdefeef)
+
+## Swords, plural
+
+Sat, Dec 12, 2026 22:28
+
+Same loop as this afternoon, now on the icon finder. Three rounds of usability tests on my installed build.
+
+One difference. Last time, Claude couldn't load a new build. This time each fix went straight into the build's folder and reloaded through a dev hook. So every fix got checked live.
+
+Round one opened with a bad one.
+
+Place an icon and it stays selected. Fine. But any click in the palette, even in the search box, turned on Replace. So the next pick swapped out the icon you just placed.
+
+A rune sword became “swords.”
+
+Now the finder remembers what it just placed. Replace starts only when you select a placed icon yourself, on the slide.
+
+The other bad one: results for the last word stayed up while a slow search ran. Type “star” and the sword tiles sat there. Enter picked from them.
+
+That took two rounds. First, the deck's own set draws the moment its query returns. Spot illustrations, the slow query, fill in after. Then old results dim and stop taking clicks as soon as you type, until the new ones land.
+
+Faster, too. A word's own hits had been waiting on its related-word searches. Now they draw first. About half a second for most words.
+
+“Calendar” still took 3.5. A cold query on the server.
+
+Then a Slides quirk.
+
+An icon placed in a title's frame, beside the text, couldn't be selected by clicking its middle. The click went to the title.
+
+Turns out Slides hits line art on its strokes only. Click between the strokes and you're clicking whatever's underneath.
+
+So text now claims its frame's whole width, across the rows it fills. No more icons in a title's band.
+
+extension/icon-finder.js · 46ba7c8:
+
+```
+-    return hasText && !framed ? textExtent(id) : box;
++    if (!hasText || framed) return box;
++    // Text blocks its frame's whole width across the rows it fills: an
++    // icon sitting in a title's frame is hard to click (Slides hits line
++    // art on its strokes only), and the text may grow sideways.
++    const ext = textExtent(id);
++    return ext ? { left: box.left, right: box.right, top: ext.top, bottom: ext.bottom } : null;
+```
+
+Typing in a bullet? The icon goes level with that line, just right of the box's longest line. One per bullet, and they line up.
+
+The small stuff:
+
+- ⌥2 in the search box typed “star2.” Or ™, on a Mac. Now it closes the palette.
+- Layers called icons “Shape” and “Group of 2.” Now they go by name.
+- “Phone” showed six skin tones of the same hand. One of each now.
+- Picking a color moved it to the front of the swatch row, so the row shifted under the pointer. The order's fixed now.
+
+Round three was about saying so. Search “zebra” and it tells you Lucide has none. Other sets below.
+
+Still open: over empty canvas, an outline icon only selects on its strokes. An invisible hit area would fix that. But recoloring would paint it.
+
+Commits: [31151e6](https://github.com/joegelman/svg-to-g-slides/commit/31151e696cbee76f14dda69535c1ef063e5dcea5), [46ba7c8](https://github.com/joegelman/svg-to-g-slides/commit/46ba7c8eab67b7473d02946ef8d29f625aba73ce), [d593ab3](https://github.com/joegelman/svg-to-g-slides/commit/d593ab31869f679537935d38ea6d9a9d46573bc1)
+
 ## Clip art, with finesse
 
 Sat, Dec 12, 2026 18:05
