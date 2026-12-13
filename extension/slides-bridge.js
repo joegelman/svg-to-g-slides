@@ -223,6 +223,11 @@ const SB = (() => {
         return gr.tagName + ['x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r'].map(r3).join(',') + [...gr.querySelectorAll('stop')].map((st) => (st.getAttribute('offset') || '') + (st.getAttribute('stop-color') || '') + (st.getAttribute('stop-opacity') || '')).join(';');
       };
       g.querySelectorAll('path, text, image').forEach((n) => {
+        // Slides draws a selected (or hovered) object's highlight as a path
+        // of its own, light blue with no fill: not part of the slide, or the
+        // same slide reads as two (seen live: an undo after the pen found
+        // no match and fell through to a single Slides step).
+        if (n.tagName === 'path' && !n.getAttribute('fill') && /^#8ab4f8$/i.test(n.getAttribute('stroke') || '')) return;
         t += '|' + n.tagName + (n.getAttribute('d') || '').replace(/(\d+\.\d)\d+/g, '$1') + paintOf(n.getAttribute('fill')) + paintOf(n.getAttribute('stroke')) +
           (n.getAttribute('stroke-width') || '') + (n.getAttribute('fill-opacity') || '') + (n.getAttribute('stroke-opacity') || '') + (n.getAttribute('opacity') || '') +
           (n.getAttribute('transform') || '').replace(/(\d+\.\d)\d+/g, '$1') +
