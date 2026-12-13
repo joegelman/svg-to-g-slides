@@ -245,7 +245,7 @@
   };
   function field(sec, label, onSet) {
     const l = document.createElement('span'); l.id = 'fl' + (++lid); l.textContent = label;
-    const i = document.createElement('input'); i.type = 'number'; i.setAttribute('aria-labeledby', l.id);
+    const i = document.createElement('input'); i.type = 'number'; i.setAttribute('aria-labelledby', l.id);
     // The account's unit: inches unless FAKE.fieldPerIn says otherwise (96 = pixels).
     i.addEventListener('change', () => { const v = parseFloat(i.value); if (!isNaN(v)) apply((o) => onSet(o, Math.round(v * 100) / 100 / (FAKE.fieldPerIn || 1))); });
     sec.append(l, i);
@@ -278,7 +278,7 @@
     F.w = field(size, 'Width', (o, v) => { const a = v * U / BOX; if (FAKE.lock) o[3][3] *= a / o[3][0]; o[3][0] = a; });
     F.h = field(size, 'Height', (o, v) => { o[3][3] = v * U / BOX; });
     const ll = document.createElement('span'); ll.id = 'fl' + (++lid); ll.textContent = 'Lock aspect ratio';
-    F.lock = document.createElement('input'); F.lock.type = 'checkbox'; F.lock.setAttribute('aria-labeledby', ll.id);
+    F.lock = document.createElement('input'); F.lock.type = 'checkbox'; F.lock.setAttribute('aria-labelledby', ll.id);
     F.lock.addEventListener('click', () => { FAKE.lock = F.lock.checked; });
     size.append(ll, F.lock);
     const pos = section(s, 'Position');

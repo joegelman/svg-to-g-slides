@@ -1246,7 +1246,7 @@ const SB = (() => {
   // stays the same object (id, animation, link). Every control answers
   // synthetic events: the resize radios (name sketchy-auto-fit-radio-button,
   // values DO_NOT_AUTO_FIT / TEXT_TO_SHAPE / SHAPE_TO_TEXT), number fields
-  // labeled through aria-labeledby (Width, Height, X, Y, Top, Bottom,
+  // labeled through aria-labelledby (Width, Height, X, Y, Top, Bottom,
   // Left, Right; inches, two decimals) and the Lock aspect ratio checkbox.
   // It opens from Format › Format options and closes on "Close side sheet";
   // each section (Size & rotation, Position, Text fitting) is a header with
@@ -1322,7 +1322,7 @@ const SB = (() => {
     const after = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
     const hits = [...sheet.querySelectorAll('input')].filter((i) => {
       if (!after(header, i) || (next && !after(i, next))) return false;
-      const l = document.getElementById(i.getAttribute('aria-labeledby') || '');
+      const l = document.getElementById(i.getAttribute('aria-labelledby') || '');
       return !!l && l.textContent.trim() === label;
     });
     return (last ? hits[hits.length - 1] : hits[0]) || null;
