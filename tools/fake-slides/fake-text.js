@@ -1,5 +1,5 @@
 // Text boxes and Slides' Format options sheet, added to fake.html for
-// text_test.py. Modelled on what was found live (Dec 11, 2026, see
+// text_test.py. Modeled on what was found live (Dec 11, 2026, see
 // slides-bridge.js): a text box is [3, id, 108, matrix, props] on a
 // 120000-unit frame; 165 is the resize mode (0 none, 1 shrink, 2 grow) and
 // Slides refits the height when that's set or on a paste, not when the width

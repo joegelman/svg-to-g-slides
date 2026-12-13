@@ -122,10 +122,10 @@ with sync_playwright() as p:
         pg.evaluate("()=>{FAKE.sel=[];FAKE.render()}"); pg.wait_for_timeout(300)
     close = lambda: (sh('.cpop .pb.no').click(), pg.wait_for_timeout(300))
 
-    # 1. colour picker: a new colour for the card, previewed on the slide
+    # 1. color picker: a new color for the card, previewed on the slide
     click_obj('card'); cmd('fill')
     sh('.cpop .hex').fill('1565C0'); sh('.cpop input[aria-label="Opacity, percent"]').fill('90'); pg.wait_for_timeout(200)
-    shot('14-colour'); close()
+    shot('14-color'); close()
 
     # 2. gradient builder
     click_obj('card'); cmd('fill')
@@ -136,7 +136,7 @@ with sync_playwright() as p:
     pg.wait_for_timeout(250)
     shot('14-gradient'); close()
 
-    # 3. replace a colour: teal becomes coral wherever it is used
+    # 3. replace a color: teal becomes coral wherever it is used
     blank(); cmd('fill')
     sh('.cpop .sw[data-hex="%s"]' % TEAL).first.click(); pg.wait_for_timeout(120); sh('.cpop .hex').fill('5E35B1'); pg.wait_for_timeout(250)
     shot('14-replace'); close()

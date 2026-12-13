@@ -65,7 +65,7 @@
     }
     const card = el('div', { class: 'c', role: 'dialog', 'aria-label': 'How did you find SVG to Slides?' },
       close,
-      el('div', { class: 't' }, 'Your first SVG is in.'),
+      el('div', { class: 't' }, 'Your first graphic is in.'),
       el('p', {}, 'One quick question: how did you find SVG to Slides?'),
       chips,
       el('div', { class: 'note' }, 'Tapping an answer opens svgslid.es in a new tab to record it. Nothing else is sent.'));
@@ -78,13 +78,26 @@
     document.documentElement.appendChild(host);
   }
 
+  // Asked in a pause, never mid-flow: not while the icon finder or the
+  // editor is open (placing icons counts as inserting, so the card used to
+  // land over the finder after the first one), and only once the person
+  // has stopped clicking and typing for a moment.
+  let lastInput = performance.now();
+  const note = () => { lastInput = performance.now(); };
+  ['pointerdown', 'keydown', 'wheel'].forEach((t) => document.addEventListener(t, note, true));
+  const busyUi = () => (self.SVG2S_ICONS && self.SVG2S_ICONS.isOpen()) || (self.SVG2S_EDIT && self.SVG2S_EDIT.isOpen());
+  function showWhenQuiet(tries = 0) {
+    if (document.getElementById('svg2slides-rate') || document.getElementById('svg2slides-whats-new')) return;
+    if (tries < 600 && (busyUi() || performance.now() - lastInput < 2500)) { setTimeout(() => showWhenQuiet(tries + 1), 500); return; }
+    if (!busyUi()) show();
+  }
+
   // content.js fires this after Slides confirms an insert.
   document.addEventListener('svg2slides:success', () => {
     chrome.storage.local.get(KEY, (got) => {
       if (!got[KEY]) return;
       chrome.storage.local.remove(KEY); // ask once, whatever happens next
-      if (document.getElementById('svg2slides-rate') || document.getElementById('svg2slides-whats-new')) return;
-      setTimeout(show, 1500); // let the inserted shapes settle first
+      setTimeout(showWhenQuiet, 1500); // let the inserted shapes settle first
     });
   });
 })();

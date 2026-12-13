@@ -902,6 +902,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     } finally {
       clearTimeout(barT);
       progress(null);
+      dbg('macro end', name, 'steps', SB.macroSteps());
       SB.endMacro();
       busy = false;
       rail && rail.classList.remove('busy');
@@ -916,7 +917,7 @@ console.log('[svg2slides] shape-tools.js loaded');
   // The loading bar: a label and a track at the top of the slide area.
   // frac null = no known length (the bar slides); 0..1 = how far along.
   const PROGRESS_LABEL = { fill: 'Changing the fill…', 'stroke color': 'Changing the stroke…', 'text color': 'Changing the text color…', 'replace color': 'Replacing the color…',
-    group: 'Grouping…', mask: 'Masking…', maskAdjust: 'Saving the picture…', 'outline text': 'Outlining text…', 'outline stroke': 'Outlining stroke…' };
+    group: 'Grouping…', mask: 'Masking…', maskAdjust: 'Saving the picture…', 'outline text': 'Turning text into shapes…', 'outline stroke': 'Turning the stroke into a shape…' };
   let pbar = null;
   const pbarShown = () => !!(pbar && pbar.classList.contains('show'));
   function progress(label, frac) {
@@ -1403,7 +1404,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       const inv = pageInv();
       const paths = objectPaths(maskId, inv);
       if (!paths || !paths.length) {
-        throw userError(hasRenderedText(maskId) ? 'Outline the text first (⌥⌘T), then mask with it' : 'The mask has to be a shape (the other object is an image too)');
+        throw userError(hasRenderedText(maskId) ? 'Turn the text into shapes first (⌥⌘T), then mask with it' : 'The mask has to be a shape (the other object is an image too)');
       }
       const use = paths.some((p) => p.hasFill) ? paths.filter((p) => p.hasFill) : paths;
       const subs = use.flatMap((p) => p.subs).filter((sp) => sp.nodes.length >= 2);
@@ -1950,7 +1951,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     if (!resizeTo(e, neededWidth(L, e), align, L)) return fitWidthBySheet(id);
     // Slides lays the text out again by the next frame. A wrap left over
     // (a word broken mid-way while the box was narrow) gets a little more.
-    // Slides also snaps the edge to other objects' edges and centres (Snap to
+    // Slides also snaps the edge to other objects' edges and centers (Snap to
     // guides, on by default): a drag that lands within a few px of one ends
     // on it, short of the text, and a 1px nudge snaps back. When a drag
     // leaves the width as it was, the next step is bigger, past the guide.
@@ -2117,7 +2118,17 @@ console.log('[svg2slides] shape-tools.js loaded');
     while (n && n !== page && n !== document.body) {
       if (n.id && n.id.startsWith('editor-') && !/-paragraph-|-bg$/.test(n.id) && n.parentNode === page) {
         const id = n.id.slice('editor-'.length);
-        return hasRenderedText(id, true) ? id : null;
+        if (!hasRenderedText(id, true)) return null;
+        // On the text itself, as in Figma: the empty part of a box (and an
+        // empty placeholder, whose prompt Slides draws as text) gets a new
+        // box instead (seen live: a click low in an empty body placeholder
+        // typed into it).
+        const pad = 6;
+        const onText = [...n.querySelectorAll('[id*="-paragraph-"]')].some((p) => {
+          const r = p.getBoundingClientRect();
+          return r.width > 0 && x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad;
+        });
+        return onText ? id : null;
       }
       n = n.parentNode;
     }
@@ -2130,8 +2141,13 @@ console.log('[svg2slides] shape-tools.js loaded');
   // Auto width boxes are pasted 10 in wide so nothing wraps while you type;
   // a box left empty is deleted when you leave it, as in Figma.
   const fresh = new Set();
+  // The slide before each new box went in: leaving the box the first time
+  // makes the box, its text and its fit one change, so one ⌘Z takes the
+  // whole box away, as in Figma, never back to the wide box we typed into.
+  const bornFrom = new Map();
   function placeTextBox(at, rect) {
     return run('new text box', async () => {
+      const before = SB.slideSig();
       const ctm = SB.pageCTM();
       const inv = ctm && SB.matInv(ctm);
       if (!inv) throw userError('Open a slide first');
@@ -2157,6 +2173,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       const made = sel && topIdsOf(sel)[0];
       if (!made) { liveStop(); throw userError('Slides didn’t take the new text box'); }
       fresh.add(made);
+      if (before) bornFrom.set(made, before);
       if (!fixed) {
         liveStart(made, false);
         autoW.add(made);
@@ -2361,13 +2378,14 @@ console.log('[svg2slides] shape-tools.js loaded');
     });
   }
   // Fitting when editing ends.
-  function refitAfterEdit(id, tries = 0) {
+  function refitAfterEdit(id, tries = 0, born = null) {
     if (busy) {
-      if (tries < 40) return new Promise((done) => setTimeout(() => done(refitAfterEdit(id, tries + 1)), 50));
+      if (tries < 40) return new Promise((done) => setTimeout(() => done(refitAfterEdit(id, tries + 1, born)), 50));
       if (!live.typing) liveStop();
       return;
     }
     return run('text fit', async () => {
+      if (born) SB.macroFrom(born, () => !SB.elementFor(id));
       try { await refitNow(id); } finally { if (!live.typing) liveStop(); }
     });
   }
@@ -2488,16 +2506,19 @@ console.log('[svg2slides] shape-tools.js loaded');
       catcherStop();
       // A new box left empty goes, as in Figma. Once typed into, it's an
       // ordinary box.
-      if (fresh.delete(id) && isEmptyBox(id)) {
+      const born = fresh.delete(id) ? bornFrom.get(id) : null;
+      bornFrom.delete(id);
+      if (born && isEmptyBox(id)) {
         Promise.resolve(removeEmpty(id)).then(replayClick);
         return;
       }
+      if (born && !(live.id === id || autoW.has(id))) SB.addMacroFrom('new text', born, () => !SB.elementFor(id));
       const was = live.id === id;
       if ((was || autoW.has(id)) && SB.elementFor(id)) {
         // The box is still wide: Slides' frame stays hidden and the outline
         // stays on the text until the fit lands.
         if (was) liveStart(id, false);
-        Promise.resolve(refitAfterEdit(id)).then(replayClick);
+        Promise.resolve(refitAfterEdit(id, 0, born)).then(replayClick);
       } else { liveStop(); replayClick(); }
     }
   }
@@ -2579,7 +2600,7 @@ console.log('[svg2slides] shape-tools.js loaded');
   // written through Slides' own control (the font size box, Format › Line &
   // paragraph spacing › Custom spacing, Format › Text › Letter spacing ›
   // Custom spacing, the Format options padding fields), so every change is
-  // one ordinary undo step. Auto-width boxes are fitted again afterwards.
+  // one ordinary undo step. Auto-width boxes are fitted again afterward.
   // Data: size = prop 6 on the style runs, letter spacing = 72 [0, pt],
   // line spacing = 11 (percent) on each paragraph's end mark, padding = 53.
   const PILL_FIELDS = [
@@ -2964,7 +2985,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       document.documentElement.appendChild(hide);
       try {
         await frozenWhile(null, async () => {
-          if (!(await formatMenu(['Text', 'Capitalization', item[1]]))) throw userError('Couldn’t reach Slides’ capitalization here');
+          if (!(await formatMenu(['Text', 'Capitalization', item[1]]))) throw menuError('Capitalization');
         });
       } finally { await closeSlidesMenus(); setTimeout(() => hide.remove(), 150); }
       SB.focusTextbox();
@@ -2998,8 +3019,26 @@ console.log('[svg2slides] shape-tools.js loaded');
     toast((axis === 'h' ? 'Align ' : 'Anchor ') + next[1].toLowerCase(), 1200);
     return undefined;
   }
+  // Slides' own paragraph keys (⌘⇧L/E/R/J), which work in every interface
+  // language; the Format menu is found by its English words (seen live:
+  // Slides takes these keys from us, for the caret's paragraph while typing
+  // and for the whole box when it's selected).
+  const NATIVE_ALIGN = { left: 'L', center: 'E', right: 'R', justify: 'J' };
+  function nativeAlign(key) {
+    const L = NATIVE_ALIGN[key], tb = SB.textbox();
+    if (!L || !tb) return false;
+    const o = Object.assign({ key: L, code: 'Key' + L, keyCode: L.charCodeAt(0), which: L.charCodeAt(0), shiftKey: true, bubbles: true, cancelable: true }, SB.IS_MAC ? { metaKey: true } : { ctrlKey: true });
+    tb.dispatchEvent(new KeyboardEvent('keydown', o));
+    tb.dispatchEvent(new KeyboardEvent('keyup', o));
+    return true;
+  }
+  // Menus are walked by their English names: say so plainly elsewhere.
+  const notEnglish = () => !/^en\b/i.test(document.documentElement.lang || 'en');
+  const menuError = (what) => userError(notEnglish()
+    ? `${what} works only with Slides in English for now. Use Slides’ Format menu instead`
+    : `Couldn’t reach Slides’ ${what.toLowerCase()} here`);
   // Format › Align & indent › Left … Bottom. A vertical anchor turns Slides'
-  // resize-to-fit off, so each box's fit mode is put back afterwards.
+  // resize-to-fit off, so each box's fit mode is put back afterward.
   function commitAlign(axis, key, inText = false) {
     const item = (axis === 'h' ? H_ALIGN : V_ALIGN).find((x) => x[0] === key);
     if (!item) return undefined;
@@ -3010,7 +3049,8 @@ console.log('[svg2slides] shape-tools.js loaded');
         hide.textContent = PILL_HIDE;
         document.documentElement.appendChild(hide);
         try {
-          if (!(await formatMenu(['Align & indent', item[1]]))) throw userError('Couldn’t reach Slides’ alignment here');
+          if (axis === 'h') { SB.focusTextbox(); nativeAlign(key); }
+          else if (!(await formatMenu(['Align & indent', item[1]]))) throw menuError('Anchor');
         } finally { await closeSlidesMenus(); setTimeout(() => hide.remove(), 150); }
         SB.focusTextbox();
       });
@@ -3027,7 +3067,19 @@ console.log('[svg2slides] shape-tools.js loaded');
       document.documentElement.appendChild(hide);
       try {
         await frozenWhile(null, async () => {
-          if (!(await formatMenu(['Align & indent', item[1]]))) throw userError('Couldn’t reach Slides’ alignment here');
+          // Paragraph alignment: Slides' own key first, checked; the menu if
+          // the key didn't take.
+          if (axis === 'h') {
+            const was = textStyleOf(sel0, ids).hAlign;
+            SB.focusTextbox(); nativeAlign(key);
+            for (let t = performance.now(); performance.now() - t < 600;) {
+              // Slides' key is one undo step when it changed something (and
+              // the fit after it another): counted, so one ⌘Z undoes both.
+              if (textStyleOf(SB.readSelection(), ids).hAlign === key) { if (was !== key) SB.tick(); return; }
+              await sleep(40);
+            }
+          }
+          if (!(await formatMenu(['Align & indent', item[1]]))) throw menuError(axis === 'h' ? 'Alignment' : 'Anchor');
         });
       } finally { await closeSlidesMenus(); setTimeout(() => hide.remove(), 150); }
       SB.focusTextbox();
@@ -3069,6 +3121,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       await outOfText();
       const ids = textIdsOf(SB.readSelection());
       if (!ids.length) throw userError('Select a text box first');
+      const was = key === 'pad' ? null : textStyleOf(SB.readSelection(), ids)[key];
       touched = true;
       const hide = document.createElement('style');
       hide.textContent = PILL_HIDE;
@@ -3092,7 +3145,7 @@ console.log('[svg2slides] shape-tools.js loaded');
             await closeSlidesMenus();
           } else if (key === 'line' || key === 'spacing') {
             const dlg = await formatDialog(key === 'line' ? ['Line & paragraph spacing', 'Custom spacing'] : ['Text', 'Letter spacing', 'Custom spacing']);
-            if (!dlg || !(await dialogSet(dlg, val))) throw userError('Couldn’t reach Slides’ ' + (key === 'line' ? 'line spacing' : 'letter spacing') + ' here');
+            if (!dlg || !(await dialogSet(dlg, val))) throw menuError(key === 'line' ? 'Line spacing' : 'Letter spacing');
           } else if (key === 'pad') {
             await withFormatSheet(async (S) => {
               // Sheet fields use the account's unit: find it from the box's width.
@@ -3114,6 +3167,11 @@ console.log('[svg2slides] shape-tools.js loaded');
       // Slides applies the value a moment later; the refit waits for it.
       const landed = () => { const v = textStyleOf(SB.readSelection(), ids); return key === 'pad' || v[key] === null || Math.abs(v[key] - val) < 0.011; };
       for (let t = performance.now(); !landed() && performance.now() - t < 900;) await sleep(40);
+      // The size field and the spacing dialogs are one undo step each when
+      // the value changed (padding counts its own, field by field): counted,
+      // so one ⌘Z undoes the value and the fit after it together (seen live:
+      // it undid only the fit, and 4 pt spacing wrapped in the old width).
+      if (key !== 'pad' && landed() && (was === null || was === undefined || Math.abs(was - val) >= 0.011)) SB.tick();
       // Auto-width boxes hug their text again.
       await nextFrame();
       const aw = ids.filter((id) => autoW.has(id));
@@ -3371,7 +3429,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       document.documentElement.appendChild(hide);
       try {
         await frozenWhile(null, async () => {
-          if (!(await formatMenu(['Clear formatting']))) throw userError('Couldn’t reach Slides’ Clear formatting here');
+          if (!(await formatMenu(['Clear formatting']))) throw menuError('Clear formatting');
         });
       } finally { await closeSlidesMenus(); setTimeout(() => hide.remove(), 150); }
       SB.focusTextbox();
@@ -3409,14 +3467,23 @@ console.log('[svg2slides] shape-tools.js loaded');
     const sel = SB.readSelection();
     const n = topIdsOf(sel).length;
     const cmds = RK.commandList([
-      { act: 'edit', label: 'Edit Shape', group: 'Shape tools', key: 'Double-click', icon: 'edit' },
-      { act: 'pen', label: 'Pen: draw new shapes (or edit the selected ones)', group: 'Shape tools', key: SB.SHORTCUT_LABEL.pen, icon: 'pen' },
-      { act: 'layers', label: panel && panel.classList.contains('show') ? 'Hide layers' : 'Show layers', group: 'Shape tools', key: SB.SHORTCUT_LABEL.layers, icon: 'layers' },
-      { act: 'toggleRail', label: rail && rail.classList.contains('min') ? 'Show the toolbar' : 'Hide the toolbar', group: 'Shape tools', key: SB.SHORTCUT_LABEL.toggleRail, icon: 'logo' },
-      { act: 'themeBuilder', label: 'Theme builder (layouts and master)', group: 'Shape tools', key: SB.SHORTCUT_LABEL.themeBuilder, icon: 'logo' },
-      { act: 'restoreText', label: 'Restore outlined text', group: 'Outline', key: SB.SHORTCUT_LABEL.outlineText, icon: 'restoreText' },
-      { act: 'textFitCycle', label: 'Text resizing: next mode (auto width, auto height, fixed)', group: 'Text box', key: SB.SHORTCUT_LABEL.textFitCycle, icon: 'textAutoWidth' },
-    ]).map((c) => Object.assign(c, { enabled: ['layers', 'toggleRail', 'themeBuilder', 'pen', 'fill', 'fillColor', 'textNew', 'replaceColor'].includes(c.act) || n > 0 }));
+      { act: 'icons', label: 'Icons: search 550,000 and place', group: 'Insert', key: SB.SHORTCUT_LABEL.icons, icon: 'icons' },
+      { act: 'insertFile', label: 'Insert SVG files…', group: 'Insert', key: '', icon: 'icons' },
+      { act: 'textNew', label: 'New text box', group: 'Insert', key: SB.SHORTCUT_LABEL.textNew, icon: 'textNew' },
+      { act: 'edit', label: 'Edit Shape', group: 'Draw and edit', key: 'Double-click', icon: 'edit' },
+      { act: 'pen', label: 'Pen: draw new shapes (or edit the selected ones)', group: 'Draw and edit', key: SB.SHORTCUT_LABEL.pen, icon: 'pen' },
+      { act: 'layers', label: panel && panel.classList.contains('show') ? 'Hide layers' : 'Show layers', group: 'Panels', key: SB.SHORTCUT_LABEL.layers, icon: 'layers' },
+      { act: 'toggleRail', label: rail && rail.classList.contains('min') ? 'Show the toolbar' : 'Hide the toolbar', group: 'Panels', key: SB.SHORTCUT_LABEL.toggleRail, icon: 'logo' },
+      { act: 'themeBuilder', label: 'Theme builder (layouts and master)', group: 'Panels', key: SB.SHORTCUT_LABEL.themeBuilder, icon: 'logo' },
+      { act: 'restoreText', label: 'Turn shapes back into text', group: 'Turn into shapes', key: SB.SHORTCUT_LABEL.outlineText, icon: 'restoreText' },
+      // Each mode by its own name: typing "auto width" found only the
+      // cycle, and Enter turned an auto width box into auto height (seen
+      // live).
+      { act: 'textAutoWidth', label: 'Auto width (box hugs the text)', group: 'Text box', icon: 'textAutoWidth' },
+      { act: 'textAutoHeight', label: 'Auto height (fixed width, grows down)', group: 'Text box', icon: 'textAutoHeight' },
+      { act: 'textFixed', label: 'Fixed size', group: 'Text box', icon: 'textFixed' },
+      { act: 'textFitCycle', label: 'Text resizing: next mode', group: 'Text box', key: SB.SHORTCUT_LABEL.textFitCycle, icon: 'textAutoWidth' },
+    ]).map((c) => Object.assign(c, { enabled: ['icons', 'insertFile', 'layers', 'toggleRail', 'themeBuilder', 'pen', 'fill', 'fillColor', 'textNew', 'replaceColor'].includes(c.act) || n > 0 }));
     // Escape that closes the palette can reach Slides too and drop the
     // selection (seen live): closed without running anything, the
     // selection comes back.
@@ -3436,7 +3503,7 @@ console.log('[svg2slides] shape-tools.js loaded');
   }
 
   // Shortcuts that work with nothing selected.
-  const ANYTIME = new Set(['palette', 'toggleRail', 'layers', 'icons', 'themeBuilder', 'pen', 'fillColor', 'fill', 'textNew', 'replaceColor']);
+  const ANYTIME = new Set(['palette', 'toggleRail', 'layers', 'icons', 'insertFile', 'themeBuilder', 'pen', 'fillColor', 'fill', 'textNew', 'replaceColor']);
   // Shortcuts that also work while typing in a text box (they leave the
   // text first). ⌥⇧ letters would otherwise type a character there.
   const IN_TEXT = new Set(['textNew', 'textFitCycle', 'textAlignCycle', 'textAnchorCycle']);
@@ -3451,29 +3518,55 @@ console.log('[svg2slides] shape-tools.js loaded');
     if (e.code === 'KeyY' && !e.shiftKey) return 'redo'; // Slides' own redo is ⌘Y on Mac too
     return null;
   }
+  // A click that only put the caret in text (an empty placeholder takes it
+  // on a single click) mustn't change what ⌘Z does: until something is typed
+  // there, our last change is still the one ⌘Z undoes (seen live: a click
+  // off into the body placeholder, then ⌘Z, undid only half of a spacing
+  // change).
+  let lastPress = 0, lastTyped = 0;
+  const TYPING_FREE = new Set(['Shift', 'Meta', 'Control', 'Alt', 'CapsLock', 'Escape', 'Tab', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown']);
+  function noteTyping(e) {
+    if (!e.isTrusted) return;
+    if (e.type === 'paste' || e.type === 'cut' || e.type === 'drop') { lastTyped = performance.now(); return; }
+    if (TYPING_FREE.has(e.key) || undoKind(e)) return;
+    if ((e.metaKey || e.ctrlKey) && !/^(v|x|Backspace|Delete)$/i.test(e.key)) return;
+    lastTyped = performance.now();
+  }
+  function notePress(e) { if (e.isTrusted) lastPress = performance.now(); }
   function undoRedoKey(e) {
     const k = undoKind(e);
     if (!k) return false;
-    if (editingText()) return false;
+    let except = null;
+    if (editingText()) {
+      except = lastTyped < lastPress ? editedObjectId() : null;
+      if (!except) return false;
+    }
+    const can = () => (k === 'undo' ? SB.canUndoMacro(except) : SB.canRedoMacro(except));
+    dbg('undo key', k, 'busy', busy, 'except', except, 'can', can(), SB.undoDebug && SB.undoDebug());
+    if (except && !busy && !SB.isReplaying() && !SB.isRecording() && !can()) return false;
     const stop = () => { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); };
     // Still finishing one of ours: wait for it, then decide.
     if (SB.isReplaying() || busy || SB.isRecording()) {
       stop();
       (async () => {
-        for (let i = 0; i < 100 && (SB.isReplaying() || busy || SB.isRecording()); i++) await sleep(30);
-        if (k === 'undo' ? SB.canUndoMacro() : SB.canRedoMacro()) {
+        for (let i = 0; i < 200 && (SB.isReplaying() || busy || SB.isRecording()); i++) await sleep(30);
+        // Slides writes the last step into its own history a beat after
+        // our change ends; an undo sent sooner is lost (seen live, 0.3 s
+        // after Thicker stroke).
+        await sleep(350);
+        if (can()) {
           busy = true;
-          try { await frozenWhile(null, () => (k === 'undo' ? SB.undoMacro() : SB.redoMacro())); } finally { busy = false; scheduleRefresh(150); }
+          try { await frozenWhile(null, () => (k === 'undo' ? SB.undoMacro(except) : SB.redoMacro(except))); } finally { busy = false; scheduleRefresh(150); }
         } else {
           SB.nativeUndo(k === 'redo');
         }
       })();
       return true;
     }
-    if (!(k === 'undo' ? SB.canUndoMacro() : SB.canRedoMacro())) return false;
+    if (!can()) return false;
     stop();
     busy = true;
-    frozenWhile(null, () => (k === 'undo' ? SB.undoMacro() : SB.redoMacro())).finally(() => { busy = false; scheduleRefresh(150); });
+    frozenWhile(null, () => (k === 'undo' ? SB.undoMacro(except) : SB.redoMacro(except))).finally(() => { busy = false; scheduleRefresh(150); });
     return true;
   }
   // Slides' toolbar Undo / Redo buttons get the same treatment.
@@ -3910,8 +4003,11 @@ console.log('[svg2slides] shape-tools.js loaded');
     if (!E || busy || E.isOpen()) return;
     const sel = SB.readSelection();
     const shapes = (sel || []).filter((x) => x[0] === 3);
-    // Nothing selected: draw new shapes with the pen.
-    if (!shapes.length) { E.openEditor([], { blank: true, tool: 'pen' }); return; }
+    // Nothing selected: draw new shapes with the pen. The pen also draws
+    // fresh over anything it can't add to (a picture, text): it is how a
+    // mask is drawn over a photo, so it must not say no there (seen live: a
+    // picture selected, the pen refused with Edit Shape's message).
+    if (!shapes.length || (tool === 'pen' && !shapes.every(SB.isEditableShape))) { E.openEditor([], { blank: true, tool: 'pen' }); return; }
     if (shapes.every(SB.isEditableShape)) { E.openEditor(sel, { tool }); return; }
     if (shapes.every((x) => SB.isEditableShape(x) || SB.convertibleKind(sel, x))) { E.convertAndOpen(sel, { tool }); return; }
     toast("Images, video and charts can't be edited as shapes");
@@ -4075,14 +4171,14 @@ console.log('[svg2slides] shape-tools.js loaded');
   // prop 4 of a run's style record [17, id, null, from, to, [], props].
   let cpop = null;
   const RECENT_KEY = 'paintRecent';
-  let recentColours = [];
-  try { chrome.storage.local.get(RECENT_KEY, (v) => { recentColours = (v && v[RECENT_KEY]) || []; }); } catch { /* storage unavailable */ }
+  let recentColors = [];
+  try { chrome.storage.local.get(RECENT_KEY, (v) => { recentColors = (v && v[RECENT_KEY]) || []; }); } catch { /* storage unavailable */ }
   const normHex = RK.normHex, mixHex = RK.mixHex;
   function noteRecent(list) {
     const used = list.map((h) => normHex(h)).filter(Boolean).map((c) => c.hex);
     if (!used.length) return;
-    recentColours = [...new Set([...used, ...recentColours])].slice(0, 9);
-    try { chrome.storage.local.set({ [RECENT_KEY]: recentColours }); } catch { /* storage unavailable */ }
+    recentColors = [...new Set([...used, ...recentColors])].slice(0, 9);
+    try { chrome.storage.local.set({ [RECENT_KEY]: recentColors }); } catch { /* storage unavailable */ }
   }
   // The stops as Slides wants them: in order, first at 0, last at 1.
   function slidesStops(stops) {
@@ -4136,7 +4232,7 @@ console.log('[svg2slides] shape-tools.js loaded');
   }
   // The colors a slide draws with, most used first, read object by
   // object (so a picture's hidden base color and selection marks stay out).
-  function coloursUnder(roots, cap) {
+  function colorsUnder(roots, cap) {
     const seen = new Map();
     const add = (h) => { if (h) seen.set(h, (seen.get(h) || 0) + 1); };
     roots.forEach(([root, kind]) => {
@@ -4144,20 +4240,20 @@ console.log('[svg2slides] shape-tools.js loaded');
       root.querySelectorAll(objSel).forEach((g) => {
         if (/-bg$|-paragraph-\d+$/.test(g.id)) return;
         if ([...g.querySelectorAll(objSel)].some((c) => !/-bg$|-paragraph-\d+$/.test(c.id))) return;
-        const c = coloursOfObject(g, objSel);
+        const c = colorsOfObject(g, objSel);
         add(c.fill); add(c.stroke); c.texts.forEach(add); c.stops.forEach(add);
       });
     });
     return [...seen.entries()].sort((a, b) => b[1] - a[1]).map((x) => x[0]).slice(0, cap);
   }
-  function slideColours() {
+  function slideColors() {
     const page = SB.currentPageGroup();
-    return page ? coloursUnder([[page, 'page']], 27) : [];
+    return page ? colorsUnder([[page, 'page']], 27) : [];
   }
   // Every slide's colors without opening any: the filmstrip draws them all.
-  function deckColours() {
+  function deckColors() {
     const page = SB.currentPageGroup();
-    return coloursUnder([...(page ? [[page, 'page']] : []), ...[...document.querySelectorAll('.punch-filmstrip-thumbnail')].map((t) => [t, 'film'])], 45);
+    return colorsUnder([...(page ? [[page, 'page']] : []), ...[...document.querySelectorAll('.punch-filmstrip-thumbnail')].map((t) => [t, 'film'])], 45);
   }
   // ── Live preview ────────────────────────────────────────────────────────
   // While the panel is open the slide shows the color in hand: the drawn
@@ -4245,7 +4341,7 @@ console.log('[svg2slides] shape-tools.js loaded');
   // The words under a highlight wear the color. A word only partly
   // highlighted is shown whole or not at all (more than half decides).
   // The selected text boxes' color, and a preview of a new one on all their text.
-  function textColourOf() {
+  function textColorOf() {
     const ids = textIdsOf(SB.readSelection());
     const t = ids.length ? textElements(ids[0])[0] : null;
     return t ? hex(getComputedStyle(t).fill) : null;
@@ -4317,9 +4413,9 @@ console.log('[svg2slides] shape-tools.js loaded');
   // of text). The fill dialog's hex field takes #rrggbbaa; the border and
   // text ones take #rrggbb only (no opacity there). Returns true once the
   // dialog has closed on OK. Checked live for all three, Nov 22 2026.
-  const COLOUR_BUTTON = { fill: 'fillColorMenuButton', stroke: 'lineColorMenuButton', text: 'textColorButton' };
-  async function nativeColour(which, st) {
-    const b = toolbarButton(COLOUR_BUTTON[which]);
+  const COLOR_BUTTON = { fill: 'fillColorMenuButton', stroke: 'lineColorMenuButton', text: 'textColorButton' };
+  async function nativeColor(which, st) {
+    const b = toolbarButton(COLOR_BUTTON[which]);
     if (!b) { dbg('color dialog:', which, 'toolbar button not showing'); return false; }
     const hide = document.createElement('style');
     hide.textContent = '.goog-menu, .goog-menu *, .docs-material-gm-dialog, .docs-material-gm-dialog *, .modal-dialog-bg, .docs-material-gm-dialog-bg { opacity: 0 !important; transition: none !important; }';
@@ -4425,7 +4521,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       touched = true;
       if (which === 'text') {
         SB.focusTextbox();
-        if (!(await nativeColour('text', st))) throw userError('Couldn’t reach Slides’ text color here. Use the Slides menu.');
+        if (!(await nativeColor('text', st))) throw userError('Couldn’t reach Slides’ text color here. Use the Slides menu.');
         noteRecent([st.hex]);
         return;
       }
@@ -4446,7 +4542,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       };
       // Slides' border dialog has no opacity, so a see-through stroke goes the paint-format way below.
       if (st.mode === 'solid' && (which === 'fill' || st.alpha >= 0.995)) {
-        if (!(await onEach(() => nativeColour(which, st)))) throw userError('Couldn’t reach Slides’ color dialog here (is its toolbar button hidden under ⋮?). Use the Slides menu.');
+        if (!(await onEach(() => nativeColor(which, st)))) throw userError('Couldn’t reach Slides’ color dialog here (is its toolbar button hidden under ⋮?). Use the Slides menu.');
         noteRecent([st.hex]);
         return;
       }
@@ -4495,7 +4591,7 @@ console.log('[svg2slides] shape-tools.js loaded');
   const sameHex = (a, b) => typeof a === 'string' && typeof b === 'string' && a.toUpperCase() === b.toUpperCase();
   const hexOf = (raw) => { const c = raw && !/^url\(/.test(raw) ? normHex(hex(raw) || '') : null; return c ? c.hex : null; };
   // One object's colors. `objSel` matches object groups under `root`.
-  function coloursOfObject(g, objSel) {
+  function colorsOfObject(g, objSel) {
     const mine = (n) => { let p = n.parentNode.closest(objSel); while (p && /-paragraph-\d+$/.test(p.id)) p = p.parentNode.closest(objSel); return p === g; };
     const out = { fill: null, stroke: null, texts: [], stops: [] };
     // A picture (plain or masked) has a base color under it that never shows: not a use.
@@ -4522,7 +4618,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       res.known = true;
       if ([...g.querySelectorAll(objSel)].some((c) => !/-bg$|-paragraph-\d+$/.test(c.id))) return; // a group: its children carry the paint
       const id = g.id.replace(strip, '');
-      const c = coloursOfObject(g, objSel);
+      const c = colorsOfObject(g, objSel);
       if (sameHex(c.fill, from)) res.fills.push(id);
       if (sameHex(c.stroke, from)) res.strokes.push(id);
       if (c.stops.some((x) => sameHex(x, from))) res.grads.push(id);
@@ -4585,7 +4681,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       for (const group of [tops, ...inner.map((id) => [id])]) {
         if (!group.length) continue;
         const picked = await quickSelect(group);
-        const done = picked && await nativeColour(which, st);
+        const done = picked && await nativeColor(which, st);
         dbg('  ', which, group.length, 'selected', picked, 'changed', !!done, Math.round(performance.now() - t0) + 'ms');
         if (done) n += group.length;
       }
@@ -4643,7 +4739,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     c.scrollTop = top;
     return cover;
   }
-  function replaceColour(st) {
+  function replaceColor(st) {
     return run('replace color', () => frozenWhile(null, async () => {
       touched = true;
       let n = 0, slides = 1;
@@ -4688,7 +4784,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     if (busy || adjust) return;
     const btn = rail.querySelector(`[data-act="${btnAct}"]`);
     const br = (btn && btn.getBoundingClientRect().width ? btn : rail).getBoundingClientRect();
-    const base = { anchor: { left: br.left, right: br.right, top: br.top }, slide: slideColours(), recent: recentColours, act: which,
+    const base = { anchor: { left: br.left, right: br.right, top: br.top }, slide: slideColors(), recent: recentColors, act: which,
       tips: (n) => rk.attachTips(n, 'right'), onClose: () => { cpop = null; rk.setOn(which, false); SB.focusTextbox(); } };
     base.act = btnAct;
     base.onClose = () => { cpop = null; rk.setOn(btnAct, false); SB.focusTextbox(); };
@@ -4698,8 +4794,8 @@ console.log('[svg2slides] shape-tools.js loaded');
     if (which === 'textColor') {
       await outOfText();
       if (!textIdsOf(SB.readSelection()).length) { toast('Select a text box first'); return; }
-      open({ which: 'text', title: 'Text color', modes: [['solid', 'Solid']], noAlpha: true, state: { mode: 'solid', hex: textColourOf() || '#000000', alpha: 1 },
-        onMenu: () => { const tb = toolbarButton(COLOUR_BUTTON.text); if (tb) pressEl(tb); },
+      open({ which: 'text', title: 'Text color', modes: [['solid', 'Solid']], noAlpha: true, state: { mode: 'solid', hex: textColorOf() || '#000000', alpha: 1 },
+        onMenu: () => { const tb = toolbarButton(COLOR_BUTTON.text); if (tb) pressEl(tb); },
         live: true, onChange: (st) => previewBoxText(st),
         onDone: (keep, st) => { if (keep) commitWithPreview(() => applyPaintState('text', st)); else clearPreview(); } });
       return;
@@ -4709,7 +4805,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       if (which === 'stroke') { showSlidesMenu('stroke'); return; }
       open({ which: 'text', title: 'Text color', modes: [['solid', 'Solid']], noAlpha: true, state: { mode: 'solid', hex: '#000000', alpha: 1 },
         live: true, onChange: (st) => previewText(st),
-        onMenu: () => { const b = toolbarButton(COLOUR_BUTTON.text); if (b) pressEl(b); },
+        onMenu: () => { const b = toolbarButton(COLOR_BUTTON.text); if (b) pressEl(b); },
         onDone: (keep, st) => { if (keep) commitWithPreview(() => applyPaintState('text', st)); else clearPreview(); } });
       return;
     }
@@ -4720,16 +4816,26 @@ console.log('[svg2slides] shape-tools.js loaded');
       // Nothing selected: change a color wherever the slide uses it.
       open({ which: 'replace', title: 'Replace a color', modes: [['solid', 'Solid']], state: { mode: 'solid', hex: '#4285F4', alpha: 1 },
         live: true, onChange: (st) => previewReplace(st),
-        replace: { deck: document.querySelectorAll('.punch-filmstrip-thumbnail').length > 1, deckColours },
-        onDone: (keep, st) => { if (keep && st.from) commitWithPreview(() => replaceColour(st)); else clearPreview(); } });
+        replace: { deck: document.querySelectorAll('.punch-filmstrip-thumbnail').length > 1, deckColors },
+        onDone: (keep, st) => { if (keep && st.from) commitWithPreview(() => replaceColor(st)); else clearPreview(); } });
       return;
     }
     if (!shapes.length) { showSlidesMenu(which); return; }
     const modes = which === 'fill' ? [['solid', 'Solid'], ['linear', 'Linear'], ['radial', 'Radial'], ['none', 'None']] : [['solid', 'Solid'], ['none', 'None']];
     const liveIds = shapes.map((e) => e[1]);
+    // When the selection shares one solid color, the same panel can change
+    // that color across the slide or the deck (one color door: Replace a
+    // color, started from what's selected).
+    const paints = shapes.map((e) => readPaint(e, which));
+    const one = paints.every((p) => p.mode === 'solid' && p.hex === paints[0].hex) ? paints[0].hex : null;
     open({ which, title: which === 'fill' ? 'Fill' : 'Stroke', modes, state: readPaint(shapes[0], which),
-      live: true, onChange: (st) => previewPaint(which, st, liveIds),
-      onMenu: () => showSlidesMenu(which), onDone: (keep, st) => { if (keep) commitWithPreview(() => applyPaintState(which, st)); else clearPreview(); } });
+      scope: one ? { from: one, deck: document.querySelectorAll('.punch-filmstrip-thumbnail').length > 1 } : null,
+      live: true, onChange: (st) => (st.scope && st.scope !== 'sel' ? previewReplace(st) : previewPaint(which, st, liveIds)),
+      onMenu: () => showSlidesMenu(which), onDone: (keep, st) => {
+        if (!keep) { clearPreview(); return; }
+        if (st.scope && st.scope !== 'sel') commitWithPreview(() => replaceColor(Object.assign({}, st, { from: one, deck: st.scope === 'deck' })));
+        else commitWithPreview(() => applyPaintState(which, st));
+      } });
   }
 
   let lastStroke = null; // color to bring back when stroke goes on again
@@ -4835,6 +4941,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       case 'edit': return editShape('direct');
       case 'pen': return editShape('pen');
       case 'icons': if (self.SVG2S_ICONS) self.SVG2S_ICONS.toggle(); return undefined;
+      case 'insertFile': if (self.SVG2S_ICONS) self.SVG2S_ICONS.chooseFiles(); return undefined;
       case 'layers':
         // From the closed toolbar: open it, then the panel.
         if (collapsed) { setCollapsed(false); return togglePanel(true); }
@@ -4921,6 +5028,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     kGroup: icon([['M3 3h8v8H3Zm1.5 1.5v5h5v-5ZM9 9h8v8H9Zm1.5 1.5v5h5v-5Z', { 'fill-rule': 'evenodd' }]]),
     kImage: icon([['M3 4h14v12H3Zm1.5 1.5v7.4l3-3 2.5 2.5 2-2 3.5 3.5V5.5ZM13 7a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z', { 'fill-rule': 'evenodd' }]]),
     kLine: icon([['M4.5 16.5 3.5 15.5 15.5 3.5l1 1Z']]),
+    kIcon: icon([['M6.5 3 10 9H3Z', { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.4', 'stroke-linejoin': 'round' }], ['M11 11h6v6h-6Z', { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.4' }], ['M14 3.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6Z', { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.4' }]]),
   };
   const ic = (k) => I[k].cloneNode(true);
 
@@ -5085,11 +5193,16 @@ console.log('[svg2slides] shape-tools.js loaded');
     root.append(style);
     // The svgslid.es button opens and closes the toolbar from one spot: it
     // is the whole toolbar when closed and the first button when open.
+    // Insert is the front door: what people arrive with (an icon, a logo,
+    // their own SVG) sits beside the logo, then the two ways to make
+    // something new, then editing, Layers and the tool search.
     rk = RK.mountRail(root, [
-      [{ act: 'toggleRail', tip: 'Hide the toolbar', key: SB.SHORTCUT_LABEL.toggleRail, cls: 'keep logo', node: logoNode() }, { act: 'layers', tip: 'Layers panel', key: SB.SHORTCUT_LABEL.layers },
-        { act: 'edit', tip: 'Edit Shape (double-click a shape)' }, { act: 'pen', tip: 'Pen: draw a shape anywhere', key: SB.SHORTCUT_LABEL.pen },
-        { act: 'icons', tip: 'Icons: search and place', key: SB.SHORTCUT_LABEL.icons },
-        { act: 'palette', tip: 'Commands', key: SB.SHORTCUT_LABEL.palette }],
+      [{ act: 'toggleRail', tip: 'Hide the toolbar', key: SB.SHORTCUT_LABEL.toggleRail, cls: 'keep logo', node: logoNode() },
+        { act: 'icons', tip: 'Insert: icons, logos or your own SVG', key: SB.SHORTCUT_LABEL.icons },
+        { act: 'textNew', tip: 'New text box (click for auto width, drag for a fixed size)', key: SB.SHORTCUT_LABEL.textNew },
+        { act: 'pen', tip: 'Pen: draw a shape anywhere', key: SB.SHORTCUT_LABEL.pen },
+        { act: 'edit', tip: 'Edit Shape (double-click a shape)' }, { act: 'layers', tip: 'Layers panel', key: SB.SHORTCUT_LABEL.layers },
+        { act: 'palette', tip: 'Find a tool', key: SB.SHORTCUT_LABEL.palette }],
     ], [], (act) => command(act), {
       label: 'Shape tools', onEnter: () => refreshSelection(),
       onField: (act, v, how) => {
@@ -5242,13 +5355,18 @@ console.log('[svg2slides] shape-tools.js loaded');
     set('mask', !!masked || (ids.length === 2 && ids.some((id) => pictureOf(sel, id))));
     rk.setIcon('mask', masked ? 'maskAdjust' : 'mask');
     rk.setTip('mask', masked ? 'Adjust the picture under its mask (or double-click it)' : 'Mask image with shape (the shape stays on top, unfilled, grouped with the masked picture)', SB.SHORTCUT_LABEL.mask);
-    Object.keys(OP_LABEL).forEach((op) => set(op, multi));
+    // Pictures can't be combined (Slides has no picture outline to cut), so
+    // with one in the selection, or a masked picture, the shape ops step
+    // back and Mask is the one that applies (seen live: all four live beside
+    // Mask, each ending in an error).
+    const pictured = !!masked || ids.some((id) => pictureOf(sel, id));
+    Object.keys(OP_LABEL).forEach((op) => set(op, multi && !pictured));
     set('combine', multi || ids.length >= 2 || isGroup);
     set('outlineStroke', paths.some((p) => p.hasStroke));
     const outlined = outlinedTextIn(sel);
     set('outlineText', !!outlined || ids.some((id) => hasRenderedText(id)));
     rk.setIcon('outlineText', outlined ? 'restoreText' : 'outlineText');
-    rk.setTip('outlineText', outlined ? 'Restore text' + (outlined.rec.label ? ': “' + outlined.rec.label + '”' : '') : 'Outline text', SB.SHORTCUT_LABEL.outlineText);
+    rk.setTip('outlineText', outlined ? 'Turn back into text' + (outlined.rec.label ? ': “' + outlined.rec.label + '”' : '') : 'Turn text into shapes', SB.SHORTCUT_LABEL.outlineText);
     const firstShape = (sel || []).find((x) => x[0] === 3);
     rk.setIcon('strokeAlign', { center: 'strokeCenter', inside: 'strokeInside', outside: 'strokeOutside' }[firstShape ? alignOf(firstShape) : 'center']);
     rk.setIcon('strokeStyle', styleIcon(firstShape && Array.isArray(firstShape[4]) ? SB.JOIN_NAME[SB.getProp(firstShape[4], SB.JOIN_KEY)] : 'miter'));
@@ -5264,13 +5382,16 @@ console.log('[svg2slides] shape-tools.js loaded');
     rk.setSwatch('fill', fp ? fp.fill : null);
     rk.setSwatch('stroke', sp ? sp.stroke : null);
     set('weight', ids.length > 0);
-    if (ctx === 'text') rk.setSwatch('textColor', textColourOf());
+    if (ctx === 'text') rk.setSwatch('textColor', textColorOf());
     const tids = now.typing ? ids : textIdsOf(sel);
     ['textAutoWidth', 'textAutoHeight', 'textFixed', 'textShrink', 'textNoPadding'].forEach((a2) => set(a2, tids.length > 0));
     const modes = new Set(tids.map((id) => fitOf(entryById(sel, id), id)));
     modes.delete(null);
         const fit = modes.size === 1 ? [...modes][0] : null;
     Object.keys(FIT_ACT).forEach((a2) => rk.setOn(a2, fit === FIT_ACT[a2]));
+    // The one text button wears the box's resizing mode and names it.
+    rk.setIcon('textPill', fit ? FIT_ICON[fit] : 'textPill');
+    rk.setTip('textPill', 'Text size, spacing and resizing' + (fit ? ' · ' + FIT_NAME[fit] : ''), '');
     ['textPill', 'textColor'].forEach((a2) => set(a2, tids.length > 0 || editingText()));
     if (textPill && ctx === 'text') textPill.sync();
     const wts = [...new Set(paths.filter((q) => q.hasStroke).map((q) => Math.round(q.sw / 381 * 100) / 100).concat(boxStroke))];
@@ -5286,8 +5407,10 @@ console.log('[svg2slides] shape-tools.js loaded');
   try {
     chrome.storage.local.get(['layerNames', 'shapeToolsCollapsed', 'layersOpen'], (v) => {
       names = (v && v.layerNames && v.layerNames[presId]) || {};
-      if (v && v.layersOpen) { if (panel) togglePanel(true); else layersAtStart = true; }
-      else if (v && v.shapeToolsCollapsed === false) { collapsed = false; if (rail) setCollapsed(false, false); }
+      // Both are put back: read as either/or, a reload with Layers open
+      // brought the toolbar back closed and Layers with it (seen live).
+      if (v && v.shapeToolsCollapsed === false) { collapsed = false; if (rail) setCollapsed(false, false); }
+      if (v && v.layersOpen) { if (panel && !collapsed) togglePanel(true); else layersAtStart = true; }
       if (panel && panel.classList.contains('show')) renderList();
     });
   } catch { /* storage unavailable */ }
@@ -5351,19 +5474,36 @@ console.log('[svg2slides] shape-tools.js loaded');
     } catch { /* storage unavailable */ }
   }
 
+  // An empty placeholder draws its prompt ("Click to add text", in the
+  // account's language) on the canvas only: its thumbnail in the filmstrip
+  // has no text. Named by its prompt, Layers said "Click to add t…" beside
+  // the Body tag.
+  function promptOnly(id) {
+    const fs = document.querySelector(`[id^="filmstrip-"][id$="-${id}"]`);
+    return !!fs && !fs.querySelector('text');
+  }
   function describe(id) {
     const g = SB.elementFor(id);
     if (!g) return { kind: 'kShape', label: 'Shape' };
+    const icon = self.SVG2S_ICONS && self.SVG2S_ICONS.nameFor && self.SVG2S_ICONS.nameFor(id);
+    if (icon) return { kind: 'kIcon', label: icon };
     const nested = [...g.querySelectorAll('g[id^="editor-"]')].filter((c) => !/-paragraph|-bg$/.test(c.id) && c.parentNode.closest('g[id^="editor-"]') === g);
+    // Mask makes a group of the picture and its shape: name it for what it is.
+    if (nested.length === 2 && nested.filter((c) => c.querySelector('image')).length === 1) return { kind: 'kGroup', label: 'Masked image' };
     if (nested.length) return { kind: 'kGroup', label: `Group of ${nested.length}` };
     if (g.querySelector('image')) return { kind: 'kImage', label: 'Image' };
     const txt = textElements(id).map((t) => t.textContent).join(' ').replace(/\s+/g, ' ').trim();
+    if (txt && promptOnly(id)) return { kind: 'kText', label: 'Empty' };
     if (txt) return { kind: 'kText', label: txt.length > 40 ? txt.slice(0, 40) + '…' : txt };
     const paths = [...g.querySelectorAll('path')].filter((p) => {
       const cs = getComputedStyle(p);
       return hex(cs.fill) && parseFloat(cs.fillOpacity) !== 0;
     });
-    if (!paths.length && g.querySelector('path')) return { kind: 'kLine', label: 'Line' };
+    // An unfilled outline is a line only when it's open: a closed one (a
+    // shape drawn with the pen has no fill) is a shape (seen live: a pen
+    // diamond listed as Line).
+    const open = [...g.querySelectorAll('path')].every((p) => !/[Zz]\s*$/.test((p.getAttribute('d') || '').trim()));
+    if (!paths.length && g.querySelector('path') && open) return { kind: 'kLine', label: 'Line' };
     return { kind: 'kShape', label: 'Shape' };
   }
 
@@ -5724,6 +5864,8 @@ console.log('[svg2slides] shape-tools.js loaded');
         scheduleRefresh(250);
       }, true);
       doc.addEventListener('paste', onPasteSvg, true);
+      ['keydown', 'paste', 'cut', 'drop'].forEach((t) => doc.addEventListener(t, noteTyping, true));
+      doc.addEventListener('pointerdown', notePress, true);
       // Shape tools shortcuts. Only while shapes (not text) are selected,
       // so typing ⌥⇧ characters in a text box still works.
       doc.addEventListener('keydown', (e) => {
@@ -5740,7 +5882,15 @@ console.log('[svg2slides] shape-tools.js loaded');
     };
     hookIframe();
     setInterval(hookIframe, 1500);
+    // While one of our changes runs, Slides' menus hold the keyboard in the
+    // page itself, so ⌘Z lands here, not in the text iframe: queue it too,
+    // or Slides undoes whatever came before (seen live).
+    window.addEventListener('keydown', (e) => {
+      if (!e.isTrusted || !(busy || SB.isRecording() || SB.isReplaying())) return;
+      if (undoKind(e)) undoRedoKey(e);
+    }, true);
     document.addEventListener('paste', onPasteSvg, true);
+    document.addEventListener('pointerdown', notePress, true);
     ['mousedown', 'mouseup', 'click'].forEach((t) => document.addEventListener(t, onUndoButton, true));
     ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'].forEach((t) => document.addEventListener(t, onDeepClick, true));
     hoverBox = el('div', { class: 'hov' }, el('span', { class: 'lb' }));
@@ -5793,7 +5943,9 @@ console.log('[svg2slides] shape-tools.js loaded');
     // What icon-finder.js builds on.
     host: {
       root: () => root, rk: () => rk, run, userError, topIdsOf, selectIds, replaceSelection,
-      deckColours: () => deckColours(), busy: () => busy,
+      deckColors: () => deckColors(),
+    // The box being typed in and the caret's point, or null.
+    editing: () => { if (!editingText()) return null; const id = editedObjectId(); const c = id && caretPoint(id); return c ? { id, x: c.x, y: c.y } : null; }, busy: () => busy,
       // ⌘Z from inside a panel: our one-step undo when the last change was
       // ours, else Slides' own.
       undo: async (redo) => {

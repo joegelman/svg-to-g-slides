@@ -133,7 +133,8 @@ const RK = (() => {
     anchorMiddle: [['M3.75 3.75h12.5v12.5H3.75Z', { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.5', opacity: '.5' }], ['M6.5 8.5h7v3h-7Z']],
     anchorBottom: [['M3.75 3.75h12.5v12.5H3.75Z', { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.5', opacity: '.5' }], ['M6.5 11h7v3h-7Z']],
     textColor: [['M8.9 2.5h2.2l4.4 11.5h-2l-1.05-3H7.55l-1.05 3h-2Zm-.75 6.9h3.7L10 4.4Z'], BAR],
-    palette: [["M3 4.5h14v11H3Z",{"fill":"none","stroke":"currentColor","stroke-width":"1.5","stroke-linejoin":"round"}],["M6.25 8l2.25 2-2.25 2",{"fill":"none","stroke":"currentColor","stroke-width":"1.5","stroke-linejoin":"round","stroke-linecap":"round"}],["M10 12.25h3.75v1.5H10Z"]],
+    // Find a tool: a magnifier (it searches every tool by name).
+    palette: [["M8.75 3.5a5.25 5.25 0 1 1 0 10.5a5.25 5.25 0 0 1 0-10.5Z",{"fill":"none","stroke":"currentColor","stroke-width":"1.6"}],["M12.6 12.6l4 4",{"fill":"none","stroke":"currentColor","stroke-width":"1.8","stroke-linecap":"round"}]],
     textNew: [["M3 4h9v2.5h-1.5v-1H8.25v9.25H9.5v1.5h-4v-1.5h1.25V5.5H4.5v1H3Z",{"transform":"translate(0 4) scale(.8)"}],["M16.25 0.5h1.5v2.25H20v1.5h-2.25v2.25h-1.5V4.25H14v-1.5h2.25Z"]],
     replaceColor: [["M2.5 2.5h6.5v6.5H2.5Z"],["M11 11h6.5v6.5H11Z",{"opacity":".45"}],["M11.5 4.5h2.5a2 2 0 0 1 2 2v1.5",{"fill":"none","stroke":"currentColor","stroke-width":"1.4","stroke-linejoin":"round","stroke-linecap":"round"}],["M13.9 7.4 16 9.9l2.1-2.5Z"],["M8.5 15.5H6a2 2 0 0 1-2-2V12",{"fill":"none","stroke":"currentColor","stroke-width":"1.4","stroke-linejoin":"round","stroke-linecap":"round"}],["M1.9 12.6 4 10.1l2.1 2.5Z"]],
     textBox: [["M4.25 4.25h11.5v11.5H4.25Z",{"fill":"none","stroke":"currentColor","stroke-width":"1.2","stroke-linejoin":"round"}],["M2.75 2.75h3v3h-3Zm11.5 0h3v3h-3Zm-11.5 11.5h3v3h-3Z"],["M7 7h5v1.5h-1.75v4.5h-1.5V8.5H7Z"]],
@@ -181,19 +182,18 @@ const RK = (() => {
   // wait for one (color, weight and on/off add one). Edit Shape keeps them.
   const STROKED = (st) => st.ctx === 'editor' || !st.ctx || st.stroked !== false;
   const SECTIONS = [
-    { id: 'create', show: (st) => st.ctx === 'none', items: [
-      { act: 'textNew', tip: 'New text box (click for auto width, drag for a fixed size)' },
-      { act: 'replaceColor', tip: 'Replace a color on this slide or every slide' }] },
-    // Text boxes, the Figma way: the three resizing modes up front, then the
-    // text pill (size and spacing), padding, color and outline.
+    // Nothing selected: the color door changes a color wherever it's used
+    // (with something selected, Fill and Stroke offer the same reach).
+    { id: 'color', show: (st) => st.ctx === 'none', items: [
+      { act: 'replaceColor', tip: 'Change a color on this slide or every slide' }] },
+    // Text boxes: one door for size, spacing and resizing (the button shows
+    // the box's resizing mode and opens the pill that holds them all), then
+    // color and turning into shapes. The rail and the pill used to both
+    // carry the three resizing modes and padding.
     { id: 'text', show: (st) => st.ctx === 'text', items: [
-      { act: 'textAutoWidth', tip: 'Auto width', key: L('textFitCycle') },
-      { act: 'textAutoHeight', tip: 'Auto height', key: L('textFitCycle') },
-      { act: 'textFixed', tip: 'Fixed size', key: L('textFitCycle') },
-      { act: 'textPill', tip: 'Size and spacing' },
-      { act: 'textNoPadding', tip: 'Remove padding', key: '' },
+      { act: 'textPill', tip: 'Text size, spacing and resizing' },
       { act: 'textColor', tip: 'Text color', key: '' },
-      { act: 'outlineText', tip: 'Outline text' }] },
+      { act: 'outlineText', tip: 'Turn text into shapes' }] },
     // Arrange and Align are pop-out menus (Illustrator's Object menu and
     // Figma's align bar), side by side.
     // Arrange and Align apply to anything selected (one object aligns to the
@@ -215,15 +215,16 @@ const RK = (() => {
     { id: 'group', show: (st) => st.ctx === 'editor' || st.ctx === 'multi' || st.masked, items: [
       { act: 'group', tip: 'Group', show: (st) => !st.isGroup && !st.masked },
       { act: 'ungroup', tip: 'Ungroup', show: (st) => st.isGroup && !st.masked },
-      { act: 'mask', tip: 'Mask image with shape (the shape on top cuts out the picture under it)', show: (st) => st.maskable || st.masked }] },
-    { id: 'outline', show: ON('shape', 'multi'), fold: { act: 'outline', tip: 'Outline' }, items: [{ act: 'outlineStroke', tip: 'Outline stroke' }, { act: 'outlineText', tip: 'Outline text' }] },
+      { act: 'mask', tip: 'Mask image with shape (the shape on top cuts out the picture under it; Stroke off hides its outline)', show: (st) => st.maskable || st.masked }] },
+    { id: 'outline', show: ON('shape', 'multi'), fold: { act: 'outline', tip: 'Turn into shapes' }, items: [{ act: 'outlineStroke', tip: 'Turn stroke into shape' }, { act: 'outlineText', tip: 'Turn text into shapes' }] },
     // Text boxes take a fill and a border too.
     { id: 'paint', show: ON('text', 'shape', 'multi'), items: [
       { act: 'fill', tip: 'Fill color', key: L('fillColor') }, { act: 'stroke', icon: 'strokeColor', tip: 'Stroke color', key: L('strokeColor') },
       { act: 'weight', field: true, icon: 'weight', unit: 'px', tip: 'Stroke weight (0 = none) · ⌥-drag to scrub', key: L('strokeThinner') + ' ' + L('strokeThicker') },
-      { act: 'strokeAlign', icon: 'strokeCenter', tip: 'Stroke position', key: '', show: STROKED, fly: [
-        { act: 'strokeCenter', tip: 'Center stroke' }, { act: 'strokeInside', tip: 'Inside stroke' }, { act: 'strokeOutside', tip: 'Outside stroke' }] },
-      { act: 'strokeStyle', icon: 'joinMiter', tip: 'Stroke corners and ends', key: '', show: STROKED, fly: [
+      // Position, corners and ends: one flyout, rarely needed, so one button.
+      { act: 'strokeAlign', icon: 'strokeCenter', tip: 'Stroke position, corners and ends', key: '', show: STROKED, fly: [
+        { act: 'strokeCenter', tip: 'Center stroke' }, { act: 'strokeInside', tip: 'Inside stroke' }, { act: 'strokeOutside', tip: 'Outside stroke' },
+        { sep: true },
         { act: 'joinMiter', tip: 'Sharp corners' }, { act: 'joinRound', tip: 'Round corners' }, { act: 'joinBevel', tip: 'Beveled corners' },
         { sep: true },
         { act: 'capButt', tip: 'Flat ends' }, { act: 'capRound', tip: 'Round ends' }, { act: 'capSquare', tip: 'Square ends' }] },
@@ -366,7 +367,7 @@ const RK = (() => {
         scrub(f, inp, { step: it.step || 0.1, min: 0, onEnd: (v) => { if (opts.onField) opts.onField(it.act, String(v), { commit: true }); } });
         if (state.field.has(it.act)) applyField(f, state.field.get(it.act));
         if (!inFly) items.set(it.act, { it, b: f });
-        if (state.dims.has(it.act)) f.classList.add('dim');
+        if (state.dims.has(it.act)) { f.classList.add('dim'); f.setAttribute('aria-disabled', 'true'); }
         return f;
       }
       const key = it.key !== undefined ? it.key : L(it.act);
@@ -376,7 +377,7 @@ const RK = (() => {
         'data-key': (state.tips.has(it.act) ? state.tips.get(it.act)[1] : key) || undefined, 'aria-label': it.tip,
       }, state.text.has(it.act) ? state.text.get(it.act) : it.text !== undefined ? it.text : it.node ? it.node.cloneNode(true) : icon(state.icon.get(it.act) || it.icon || it.act));
       if (!inFly) items.set(it.act, { it, b });
-      if (state.dims.has(it.act)) b.classList.add('dim');
+      if (state.dims.has(it.act)) { b.classList.add('dim'); b.setAttribute('aria-disabled', 'true'); }
       if (state.on.has(it.act)) b.classList.add('on', 'stay');
       if (state.swatch.has(it.act)) { const c = state.swatch.get(it.act); b.style.setProperty('--sw', c || '#ffffff'); b.classList.toggle('none', !c); }
       return b;
@@ -526,11 +527,12 @@ const RK = (() => {
         const h = rail.offsetHeight; // open height, either way
         if (min) rail.classList.add('min');
         rail.style.left = (r.left + 12) + 'px';
-        // The top stays put while the rail fits, so a rail that grows or
-        // shrinks with the selection doesn't jump under the pointer.
-        const want = r.top + Math.max(12, Math.min(56, (r.bottom - r.top - h) / 2));
-        const keep = topKept !== null && topKept >= r.top + 12 && topKept + h <= r.bottom - 12;
-        topKept = keep ? topKept : want;
+        // One top for every selection: the rail grows and shrinks downward
+        // and its first buttons never move. Centered by height, a short rail
+        // sat 56px down and a tall one re-centered, so Layers, Pen and
+        // Commands each landed somewhere else after a click (seen live).
+        void h;
+        topKept = r.top + 12;
         rail.style.top = topKept + 'px';
       },
       // What the selection is ({ ctx, isGroup, masked, maskable }); the rail
@@ -545,7 +547,8 @@ const RK = (() => {
       },
       setDim(act, on) {
         if (on) state.dims.add(act); else state.dims.delete(act);
-        each(act, (b) => b.classList.toggle('dim', !!on));
+        // Dimmed is unavailable, for screen readers too.
+        each(act, (b) => { b.classList.toggle('dim', !!on); if (on) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled'); });
         if (act === 'weight') { const rec = items.get(act); if (rec && rec.b._input) rec.b._input.disabled = !!on; }
       },
       setOn(act, on) {
@@ -558,7 +561,7 @@ const RK = (() => {
       },
       setField(act, v) { state.field.set(act, v); const rec = items.get(act); if (rec) applyField(rec.b, v); },
       setText(act, text) { state.text.set(act, text); each(act, (b) => { b.textContent = text; }); },
-      setTip(act, text, key) { state.tips.set(act, [text, key]); each(act, (b) => { b.dataset.tip = text; if (key) b.dataset.key = key; else delete b.dataset.key; }); },
+      setTip(act, text, key) { state.tips.set(act, [text, key]); each(act, (b) => { b.dataset.tip = text; b.setAttribute('aria-label', text); if (key) b.dataset.key = key; else delete b.dataset.key; }); },
       setIcon(act, name) { state.icon.set(act, name); each(act, (b) => b.replaceChildren(icon(name))); },
     };
   }
@@ -610,8 +613,8 @@ const RK = (() => {
   // commands: [{ act, label, group, key, enabled }]. Type to filter, arrows
   // to move, Enter to run, Escape to close.
   function palette(root, commands, onRun, opts = {}) {
-    const box = el('div', { class: 'pal', role: 'dialog', 'aria-label': 'Commands' });
-    const input = el('input', { type: 'text', placeholder: 'Type a command', 'aria-label': 'Search commands', spellcheck: 'false' });
+    const box = el('div', { class: 'pal', role: 'dialog', 'aria-label': 'Find a tool' });
+    const input = el('input', { type: 'text', placeholder: 'Find a tool', 'aria-label': 'Find a tool', spellcheck: 'false' });
     const list = el('div', { class: 'pl', role: 'listbox' });
     const foot = el('div', { class: 'pf' }, '↑↓ to move · ↵ to run · esc to close');
     box.append(el('div', { class: 'ph' }, icon('palette'), input, el('span', { class: 'k' }, L('palette'))), list, foot);
@@ -620,7 +623,7 @@ const RK = (() => {
     const norm = (t) => t.toLowerCase();
     function draw() {
       const q = norm(input.value.trim()).split(/\s+/).filter(Boolean);
-      shown = commands.filter((c) => q.every((w) => norm(c.label + ' ' + (c.group || '')).includes(w)));
+      shown = commands.filter((c) => matches(c, q));
       at = Math.max(0, Math.min(at, shown.length - 1));
       let lastGroup = null;
       const rows = [];
@@ -763,7 +766,7 @@ const RK = (() => {
     return /^[0-9a-f]{6}$/i.test(h) ? { hex: '#' + h.toUpperCase() } : null;
   };
   const mixHex = (a, b, t) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, '0')).join('').toUpperCase();
-  function stopColourAt(stops, pos) {
+  function stopColorAt(stops, pos) {
     const st = stops.slice().sort((a, b) => a.pos - b.pos);
     if (pos <= st[0].pos) return st[0].hex;
     for (let i = 1; i < st.length; i++) if (pos <= st[i].pos) return st[i].pos - st[i - 1].pos < 1e-6 ? st[i].hex : mixHex(st[i - 1].hex, st[i].hex, (pos - st[i - 1].pos) / (st[i].pos - st[i - 1].pos));
@@ -788,6 +791,9 @@ const RK = (() => {
     .cpop .tabs { display: flex; background: ${GM.surface}; border-radius: 8px; padding: 2px; }
     .cpop .tabs button { border: 0; background: none; padding: 3px 8px; border-radius: 6px; cursor: pointer; color: ${GM.icon}; font-size: 12px; font-weight: 500; }
     .cpop .tabs button[aria-selected="true"] { background: #fff; color: #1f1f1f; box-shadow: 0 1px 2px rgba(60,64,67,.3); }
+    .cpop .scope { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -4px 0 10px; color: ${GM.icon}; font-size: 12px; }
+    .cpop .scope .tabs button { white-space: nowrap; padding: 3px 7px; }
+    .cpop .scope .tabs button[aria-checked="true"] { background: #fff; color: #1f1f1f; box-shadow: 0 1px 2px rgba(60,64,67,.3); }
     .cpop .rep { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; min-height: 28px; color: ${GM.icon}; }
     .cpop .rep .chip { width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(0,0,0,.18); flex: none; background: repeating-conic-gradient(#e3e3e3 0% 25%, #fff 0% 50%) 0 0 / 8px 8px; overflow: hidden; }
     .cpop .rep .chip i { display: block; width: 100%; height: 100%; }
@@ -846,7 +852,7 @@ const RK = (() => {
     .cpop[data-mode="none"] .sv, .cpop[data-mode="none"] .mix, .cpop[data-mode="none"] .prow.c, .cpop[data-wait="1"] .sv, .cpop[data-wait="1"] .mix, .cpop[data-wait="1"] .prow.c { opacity: .35; pointer-events: none; }
   `;
   function paintPanel(root, opts) {
-    const st = Object.assign({ mode: 'solid', hex: '#4285F4', alpha: 1, stops: null, angle: 90, center: 0, sel: 0, from: null, deck: false }, JSON.parse(JSON.stringify(opts.state || {})));
+    const st = Object.assign({ mode: 'solid', hex: '#4285F4', alpha: 1, stops: null, angle: 90, center: 0, sel: 0, from: null, deck: false, scope: 'sel' }, JSON.parse(JSON.stringify(opts.state || {})));
     if (!st.stops) st.stops = [{ hex: st.hex, pos: 0 }, { hex: mixHex(st.hex, '#000000', 0.45), pos: 1 }];
     const start = JSON.stringify(st);
     const startMode = st.mode;
@@ -892,17 +898,27 @@ const RK = (() => {
     if (!(opts.replace && opts.replace.deck)) deckLab.style.display = 'none';
     const rep = el('div', { class: 'rep' }, el('span', { class: 'chip' }, fromChip), el('span', {}, '→'), el('span', { class: 'chip' }, toChip), repText, deckLab);
     if (!opts.replace) rep.style.display = 'none';
+    // One color door: a solid fill or stroke can change for the selection
+    // only, or wherever its color is used on this slide or every slide (the
+    // same change Replace a color makes, started from what's selected).
+    const sFrom = opts.scope && opts.scope.from;
+    const scopes = sFrom ? [['sel', 'Selection', 'Only what is selected'], ['slide', 'This slide', `Every use of ${sFrom} on this slide: fills, strokes and text`]]
+      .concat(opts.scope.deck ? [['deck', 'All slides', `Every use of ${sFrom} on every slide`]] : []) : [];
+    const scopeTabs = el('div', { class: 'tabs', role: 'radiogroup', 'aria-label': 'Where to change it' },
+      ...scopes.map(([k, label, tipText]) => el('button', { type: 'button', role: 'radio', 'data-scope': k, 'data-tip': tipText }, label)));
+    const scopeRow = el('div', { class: 'scope' }, el('span', {}, 'Change'), scopeTabs);
+    if (!scopes.length) scopeRow.style.display = 'none';
     if (opts.noAlpha) { al.style.display = 'none'; st.alpha = 1; }
     const alphaLab = el('label', { class: 'f', 'data-tip': 'Opacity · ⌥-drag to scrub' }, alphaIn, el('span', {}, '%'));
     if (opts.noAlpha) alphaLab.style.display = 'none';
-    const rowColour = el('div', { class: 'prow c' }, el('span', { class: 'hexl' }, 'Hex'), hexIn, alphaLab);
+    const rowColor = el('div', { class: 'prow c' }, el('span', { class: 'hexl' }, 'Hex'), hexIn, alphaLab);
     const rowStop = el('div', { class: 'prow g' }, el('label', { class: 'f', 'data-tip': 'Position of the selected stop · ⌥-drag to scrub' }, el('span', {}, 'Stop'), posIn, el('span', {}, '%')), delStop, rev);
     const rowLin = el('div', { class: 'prow g lin' }, dial, el('label', { class: 'f', 'data-tip': 'Angle: 0° runs left to right, 90° top to bottom · ⌥-drag to scrub' }, angIn, el('span', {}, '°')),
       ...[0, 45, 90, 180].map((a) => el('button', { type: 'button', class: 'tx', 'data-ang': a }, a + '°')));
     const rowRad = el('div', { class: 'prow g rad' }, el('span', { class: 'cap', style: 'margin:0' }, 'Starts from'), center);
     const node = el('div', { class: 'cpop', role: 'dialog', 'aria-label': opts.title, tabindex: '-1' },
       el('div', { class: 'hd' }, el('span', {}, opts.title), tabs),
-      rep, bar, rowStop, rowLin, rowRad, sv2, el('div', { class: 'mix' }, drop, el('div', { class: 'bars' }, hue, al)), rowColour,
+      scopeRow, rep, bar, rowStop, rowLin, rowRad, sv2, el('div', { class: 'mix' }, drop, el('div', { class: 'bars' }, hue, al)), rowColor,
       el('div', { class: 'sep' }), capSlide, swSlide, capRecent, swRecent,
       el('div', { class: 'ft' }, more, el('span', { class: 'sp' }), bNo, bOk));
     const cssStops = () => st.stops.slice().sort((a, b) => a.pos - b.pos).map((x) => `${x.hex} ${Math.round(x.pos * 1000) / 10}%`).join(', ');
@@ -922,6 +938,13 @@ const RK = (() => {
     const sync = (quiet) => {
       node.dataset.mode = st.mode;
       node.dataset.wait = opts.replace && !st.from ? '1' : '0';
+      node.dataset.scope = st.scope;
+      scopeTabs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.scope === st.scope)));
+      // Beyond the selection it's one color for another: solid only.
+      tabs.style.visibility = st.scope !== 'sel' ? 'hidden' : '';
+      bOk.setAttribute('aria-label', st.scope === 'sel' ? 'Apply' : 'Replace');
+      bOk.dataset.tip = st.scope === 'sel' ? (opts.replace ? 'Replace' : 'Apply') : 'Replace';
+      if (sFrom) bOk.disabled = st.scope !== 'sel' && st.hex === sFrom && st.alpha >= 0.995;
       tabs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.mode === st.mode)));
       const c = cur();
       sv2.style.background = `linear-gradient(to top, #000, rgba(0,0,0,0)), linear-gradient(to right, #fff, rgba(255,255,255,0)), hsl(${hsv.h}, 100%, 50%)`;
@@ -955,7 +978,7 @@ const RK = (() => {
       if (!quiet && opts.live && opts.onChange) opts.onChange(JSON.parse(JSON.stringify(st)));
     };
     const swatch = (h) => { const b = el('button', { type: 'button', class: 'sw', 'data-hex': h, 'aria-label': h, 'data-tip': h }); b.style.background = h; return b; };
-    const setColour = (h, a) => {
+    const setColor = (h, a) => {
       cur().hex = h;
       hsv = Object.assign(hexToHsv(h), hsv.s === 0 || hexToHsv(h).s === 0 ? { h: hexToHsv(h).s === 0 ? hsv.h : hexToHsv(h).h } : {});
       if (a !== undefined) st.alpha = a;
@@ -988,7 +1011,7 @@ const RK = (() => {
       if (st.mode !== 'none') hsv = hexToHsv(cur().hex);
       sync();
     });
-    hexIn.addEventListener('input', () => { const c = normHex(hexIn.value); if (c) setColour(c.hex, c.alpha); });
+    hexIn.addEventListener('input', () => { const c = normHex(hexIn.value); if (c) setColor(c.hex, c.alpha); });
     hexIn.addEventListener('blur', () => sync(true));
     hexIn.addEventListener('focus', () => setTimeout(() => hexIn.select(), 0));
     alphaIn.addEventListener('input', () => { const v = parseFloat(alphaIn.value); if (Number.isFinite(v)) { st.alpha = Math.min(1, Math.max(0, v / 100)); sync(); } });
@@ -999,6 +1022,16 @@ const RK = (() => {
     scrub(angIn.parentNode, angIn, { step: 1 });
     rowLin.addEventListener('click', (e) => { const b = e.target.closest('[data-ang]'); if (b) { st.angle = +b.dataset.ang; sync(); } });
     center.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { st.center = +b.dataset.c; sync(); } });
+    scopeTabs.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      st.scope = b.dataset.scope;
+      if (st.scope === 'sel') { st.from = null; st.deck = false; } else {
+        st.from = sFrom; st.deck = st.scope === 'deck';
+        if (st.mode !== 'solid') { st.mode = 'solid'; hsv = hexToHsv(st.hex); }
+      }
+      sync();
+    });
     rev.addEventListener('click', () => { st.stops.forEach((x) => { x.pos = Math.round((1 - x.pos) * 1e4) / 1e4; }); sync(); });
     const removeStop = () => { if (st.stops.length <= 2) return; st.stops.splice(st.sel, 1); st.sel = Math.min(st.sel, st.stops.length - 1); hsv = hexToHsv(cur().hex); sync(); };
     delStop.addEventListener('click', removeStop);
@@ -1023,7 +1056,7 @@ const RK = (() => {
       const posOf = (ev) => Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
       const h = e.target.closest('.st');
       if (h) st.sel = +h.dataset.i;
-      else { const pos = Math.round(posOf(e) * 100) / 100; st.stops.push({ hex: stopColourAt(st.stops, pos), pos }); st.sel = st.stops.length - 1; }
+      else { const pos = Math.round(posOf(e) * 100) / 100; st.stops.push({ hex: stopColorAt(st.stops, pos), pos }); st.sel = st.stops.length - 1; }
       hsv = hexToHsv(cur().hex);
       sync();
       const held = st.stops[st.sel];
@@ -1040,8 +1073,8 @@ const RK = (() => {
       window.addEventListener('pointermove', mv, true);
       window.addEventListener('pointerup', end, true);
     });
-    swSlide.addEventListener('click', (e) => { const b = e.target.closest('.sw'); if (b) { if (opts.replace) setFrom(b.dataset.hex); else setColour(b.dataset.hex); } });
-    swRecent.addEventListener('click', (e) => { const b = e.target.closest('.sw'); if (b && !(opts.replace && !st.from)) setColour(b.dataset.hex); });
+    swSlide.addEventListener('click', (e) => { const b = e.target.closest('.sw'); if (b) { if (opts.replace) setFrom(b.dataset.hex); else setColor(b.dataset.hex); } });
+    swRecent.addEventListener('click', (e) => { const b = e.target.closest('.sw'); if (b && !(opts.replace && !st.from)) setColor(b.dataset.hex); });
     drop.addEventListener('click', async () => {
       try {
         const r = await new window.EyeDropper().open();
@@ -1052,13 +1085,13 @@ const RK = (() => {
           const dist = (a, b) => [1, 3, 5].reduce((t, i) => t + (parseInt(a.slice(i, i + 2), 16) - parseInt(b.slice(i, i + 2), 16)) ** 2, 0);
           const near = (opts.slide || []).map((h) => [dist(h, c.hex), h]).sort((a, b) => a[0] - b[0])[0];
           setFrom(near && near[0] < 1200 ? near[1] : c.hex);
-        } else setColour(c.hex);
+        } else setColor(c.hex);
       } catch { /* closed without a pick */ }
     });
     // All slides: the list becomes every color in the presentation.
     deckBox.addEventListener('change', () => {
       st.deck = deckBox.checked;
-      const list = st.deck && opts.replace.deckColours ? opts.replace.deckColours() : (opts.slide || []);
+      const list = st.deck && opts.replace.deckColors ? opts.replace.deckColors() : (opts.slide || []);
       fillSlide(list);
       capSlide.textContent = st.deck ? 'In this presentation: pick the color to change' : 'On this slide: pick the color to change';
       if (st.from && !list.map((h) => (normHex(h) || {}).hex).includes(st.from)) st.from = null;
@@ -1125,12 +1158,44 @@ const RK = (() => {
   }
 
   // Every command with a label and group, for the palette.
+  // Words people type for a command that its label doesn't use: Slides'
+  // own vocabulary ("border", "crop") and plain verbs.
+  const KW = {
+    icons: 'insert add icon clipart emoji symbol logo svg graphic picture search',
+    insertFile: 'insert add upload import svg file logo graphic open',
+    textNew: 'add insert text box type write',
+    textPill: 'font size text size line height line spacing letter spacing kerning tracking padding margin inset',
+    textColor: 'font color text color',
+    fill: 'color background opacity transparency transparent gradient paint',
+    stroke: 'border color outline color line color', strokeColor: 'border color outline color line color',
+    weight: 'border width border thickness line weight', strokeToggle: 'border on off no border line',
+    strokeThinner: 'border thinner', strokeThicker: 'border thicker',
+    replaceColor: 'color swap recolor recolor brand theme',
+    union: 'merge combine join weld unite boolean', subtract: 'cut minus punch knock out remove boolean',
+    intersect: 'overlap common boolean', exclude: 'xor difference boolean',
+    mask: 'crop clip picture photo image frame cut out',
+    outlineText: 'outline convert text to shapes vector font letters', outlineStroke: 'outline expand convert to shape',
+    outline: 'outline convert', restoreText: 'outline restore undo text back editable',
+    edit: 'points nodes anchors vector bezier reshape', pen: 'draw bezier path freeform polyline line',
+    layers: 'objects order list stack z order', palette: 'commands search find tool',
+    arrange: 'order front back z order bring send', align: 'line up center middle',
+    group: 'combine objects', ungroup: 'split', themeBuilder: 'master layout template edit theme',
+    rotL15: 'turn spin', rotR15: 'turn spin', scaleUp: 'bigger enlarge grow resize', scaleDown: 'smaller shrink resize',
+  };
+  // A query word matches the start of a word: "line" finds Line height,
+  // not every Outline command.
+  const words = (t) => t.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  function matches(c, q) {
+    const ws = words(c.label + ' ' + (c.group || '') + ' ' + (c.kw || KW[c.act] || ''));
+    return q.every((w) => ws.some((x) => x.startsWith(w)));
+  }
   function commandList(extra = []) {
     const out = [];
     const seen = new Set();
     const add = (it, group) => { if (it.act && !it.sep && !it.field && !seen.has(it.act)) { seen.add(it.act); out.push({ act: it.act, label: it.tip.replace(/ \(.*\)$/, ''), group, key: it.key !== undefined ? it.key : L(it.act), icon: it.icon }); } };
     extra.forEach((c) => { seen.add(c.act); out.push(c); });
     const TEXT_EXTRA = [{ act: 'textShrink', tip: 'Shrink text to fit', key: '' },
+      { act: 'textNoPadding', tip: 'Remove padding', key: '' },
       { act: 'textAlignCycle', tip: 'Paragraph alignment: next (left, center, right, justified)', icon: 'alignTextLeft' },
       { act: 'textAlignLeft', tip: 'Align text left', icon: 'alignTextLeft' }, { act: 'textAlignCenter', tip: 'Align text center', icon: 'alignTextCenter' },
       { act: 'textAlignRight', tip: 'Align text right', icon: 'alignTextRight' }, { act: 'textAlignJustify', tip: 'Justify text', icon: 'alignTextJustify' },
@@ -1140,7 +1205,7 @@ const RK = (() => {
       { act: 'textCaseUpper', tip: 'Change case: UPPERCASE', icon: 'textPill', key: '' }, { act: 'textCaseLower', tip: 'Change case: lowercase', icon: 'textPill', key: '' },
       { act: 'textCaseTitle', tip: 'Change case: Title Case', icon: 'textPill', key: '' }];
     SECTIONS.forEach((sec) => sec.items.concat(sec.id === 'text' ? TEXT_EXTRA : []).forEach((it) => {
-      const group = { create: 'Create', place: 'Arrange and align', combine: 'Combine', group: 'Group', outline: 'Outline', text: 'Text box', paint: 'Fill and stroke' }[sec.id];
+      const group = { color: 'Color', place: 'Arrange and align', combine: 'Combine', group: 'Group', outline: 'Turn into shapes', text: 'Text box', paint: 'Fill and stroke' }[sec.id];
       if (it.fly) it.fly.forEach((f) => add(f, it.act === 'arrange' ? 'Arrange' : it.act === 'align' ? 'Align and distribute' : group));
       else add(it, group);
     }));
@@ -1153,5 +1218,5 @@ const RK = (() => {
     return out.map((c, i) => [c, i]).sort((a, b) => rank.get(a[0].group) - rank.get(b[0].group) || a[1] - b[1]).map(([c]) => c);
   }
 
-  return { ACCENT, FONT, GM, CSS: CSS + PAINT_CSS, el, sv, icon, mountRail, colorPopover, paintPanel, normHex, mixHex, stopColourAt, SECTIONS, PALETTE, label: L, scrub, palette, commandList };
+  return { ACCENT, FONT, GM, CSS: CSS + PAINT_CSS, el, sv, icon, mountRail, colorPopover, paintPanel, normHex, mixHex, stopColorAt, SECTIONS, PALETTE, label: L, scrub, palette, commandList };
 })();

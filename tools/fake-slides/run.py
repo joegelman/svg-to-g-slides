@@ -1,5 +1,5 @@
 """Drive the shape tools against tools/fake-slides/fake.html (a stand-in for the Slides page).
-Checks the colour picker, gradient builder and the adjust-picture-under-mask mode end to end:
+Checks the color picker, gradient builder and the adjust-picture-under-mask mode end to end:
 what shows, and what would be pasted back into the deck.
 
     CHROME=/path/to/chrome python3 tools/fake-slides/run.py [screenshot-dir]
@@ -37,7 +37,7 @@ with sync_playwright() as p:
     rail_acts=lambda: pg.evaluate("()=>[...document.querySelector('#svg2slides-shape-tools').shadowRoot.querySelectorAll('.rail > [data-act]')].map(n=>n.dataset.act)")
     pg.evaluate("()=>{FAKE.sel=['a'];FAKE.render();SVG2S_SHAPES.refresh()}"); pg.wait_for_timeout(200)
     acts=rail_acts()
-    check('one shape: core, align, outline, paint; no combine or group', acts[:6]==['toggleRail','layers','edit','pen','icons','palette'] and all(x in acts for x in ['arrange','align','fill','outlineStroke']) and 'union' not in acts and 'combine' not in acts and 'group' not in acts and 'textPill' not in acts, acts)
+    check('one shape: core, align, outline, paint; no combine or group', acts[:7]==['toggleRail','icons','textNew','pen','edit','layers','palette'] and all(x in acts for x in ['arrange','align','fill','outlineStroke']) and 'union' not in acts and 'combine' not in acts and 'group' not in acts and 'textPill' not in acts, acts)
     # stroke position and corners wait for a stroke
     setp="(a)=>{const e=FAKE.objs.find(o=>o[1]===a.id);const p=e[4];for(let i=0;i<p.length;i+=2){if(p[i]===a.k){p[i+1]=a.v;FAKE.render();SVG2S_SHAPES.refresh();return}}p.push(a.k,a.v);FAKE.render();SVG2S_SHAPES.refresh()}"
     pg.evaluate(setp,{'id':'a','k':18,'v':0}); pg.wait_for_timeout(250)
@@ -45,7 +45,11 @@ with sync_playwright() as p:
     check('no stroke: no stroke position or corners, stroke color and weight stay', 'strokeAlign' not in acts and 'strokeStyle' not in acts and 'stroke' in acts and 'weight' in acts, acts)
     pg.evaluate(setp,{'id':'a','k':19,'v':'#202124'}); pg.evaluate(setp,{'id':'a','k':18,'v':1}); pg.wait_for_timeout(250)
     acts=rail_acts()
-    check('stroked: stroke position and corners show', 'strokeAlign' in acts and 'strokeStyle' in acts, acts)
+    check('stroked: one stroke options button (position, corners, ends)', 'strokeAlign' in acts and 'strokeStyle' not in acts, acts)
+    sh('.rail [data-act=strokeAlign]').click(); pg.wait_for_timeout(250)
+    fly=pg.evaluate("()=>[...document.querySelector('#svg2slides-shape-tools').shadowRoot.querySelectorAll('.fly [data-act]')].map(n=>n.dataset.act)")
+    check('its flyout holds position, corners and ends', all(a in fly for a in ['strokeCenter','strokeInside','strokeOutside','joinMiter','joinRound','joinBevel','capButt','capRound','capSquare']), fly)
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(150)
     # a placeholder gets its blue style tab, and its row in Layers the same name
     pg.evaluate(setp,{'id':'a','k':54,'v':15}); pg.evaluate(setp,{'id':'a','k':55,'v':0}); pg.wait_for_timeout(300)
     lab=pg.evaluate("()=>{const n=document.querySelector('#svg2slides-shape-tools').shadowRoot.querySelector('.slabel');return n&&{t:n.textContent,d:getComputedStyle(n).display}}")
@@ -71,7 +75,7 @@ with sync_playwright() as p:
     pg.evaluate("()=>{FAKE.sel=[];FAKE.render();SVG2S_SHAPES.refresh()}"); pg.wait_for_timeout(200)
     check('nothing selected: no paint or text groups', 'fill' not in rail_acts() and 'textPill' not in rail_acts(), rail_acts())
     pg.evaluate("()=>{SVG2S_SHAPES.command('collapse')}"); pg.wait_for_timeout(200)
-    # ── fill: solid with opacity goes through Slides' own colour dialog; the object is never deleted
+    # ── fill: solid with opacity goes through Slides' own color dialog; the object is never deleted
     pg.mouse.click(230+40+80,60+30+90); pg.wait_for_timeout(300)
     cmd('fill')
     check('picker opens', sh('.cpop').count()==1)
@@ -79,7 +83,7 @@ with sync_playwright() as p:
     check('has the spectrum, hue and opacity controls', sh('.cpop .sv').count()==1 and sh('.cpop .sl.hue').count()==1 and sh('.cpop .sl.al').count()==1)
     shot('picker-solid')
     sv=sh('.cpop .sv').bounding_box(); pg.mouse.click(sv['x']+sv['width']*0.9, sv['y']+sv['height']*0.1); pg.wait_for_timeout(80)
-    check('spectrum click changes the colour', sh('.cpop .hex').input_value().upper()!='4285F4', sh('.cpop .hex').input_value())
+    check('spectrum click changes the color', sh('.cpop .hex').input_value().upper()!='4285F4', sh('.cpop .hex').input_value())
     hu=sh('.cpop .sl.hue').bounding_box(); pg.mouse.click(hu['x']+hu['width']*0.33, hu['y']+hu['height']/2); pg.wait_for_timeout(80)
     h1=sh('.cpop .hex').input_value().upper(); check('hue slider moves to green', int(h1[2:4],16)>int(h1[0:2],16) and int(h1[2:4],16)>int(h1[4:6],16), h1)
     alb=sh('.cpop .sl.al').bounding_box(); pg.mouse.click(alb['x']+alb['width']*0.5, alb['y']+alb['height']/2); pg.wait_for_timeout(80)
@@ -130,34 +134,34 @@ with sync_playwright() as p:
     sh('.cpop').press('Enter'); pg.wait_for_timeout(2600)
     d=props(obj('a')) if obj('a') else {}
     check('radial gradient from a corner', d.get(60)==2 and d.get(73)==4 and len(d.get(61,[]))==2, d)
-    # ── stroke: none through Transparent, then a colour through the border dialog (#rrggbb)
+    # ── stroke: none through Transparent, then a color through the border dialog (#rrggbb)
     cmd('stroke')
     check('stroke picker has no gradient tabs', sh('.cpop [data-mode="linear"]').count()==0)
     sh('.cpop [data-mode="none"]').click(); sh('.cpop .pb.ok').click(); pg.wait_for_timeout(1500)
     d=props(obj('a')); check('stroke off', d.get(18)==0, (d, pg.evaluate('()=>FAKE.native')))
     cmd('stroke')
     sh('.cpop .hex').fill('#f00'); sh('.cpop .pb.ok').click(); pg.wait_for_timeout(1800)
-    d=props(obj('a')); check('stroke colour set with a six-digit hex, gradient fill untouched', d.get(18)==1 and d.get(19)=='#FF0000' and d.get(60)==2 and pg.evaluate('()=>FAKE.native.slice(-1)[0]')=='stroke:#ff0000', (d, pg.evaluate('()=>FAKE.native')))
-    # ── highlighted text: the colour goes to the text
+    d=props(obj('a')); check('stroke color set with a six-digit hex, gradient fill untouched', d.get(18)==1 and d.get(19)=='#FF0000' and d.get(60)==2 and pg.evaluate('()=>FAKE.native.slice(-1)[0]')=='stroke:#ff0000', (d, pg.evaluate('()=>FAKE.native')))
+    # ── highlighted text: the color goes to the text
     pg.evaluate('()=>{FAKE.textRange=true}')
     cmd('fill')
-    check('with text highlighted the panel is for text colour', sh('.cpop').get_attribute('aria-label')=='Text color' and not sh('.cpop .sl.al').is_visible(), sh('.cpop').get_attribute('aria-label') if sh('.cpop').count() else None)
+    check('with text highlighted the panel is for text color', sh('.cpop').get_attribute('aria-label')=='Text color' and not sh('.cpop .sl.al').is_visible(), sh('.cpop').get_attribute('aria-label') if sh('.cpop').count() else None)
     sh('.cpop .hex').fill('00897b'); sh('.cpop .pb.ok').click(); pg.wait_for_timeout(1500)
-    check('text colour set through the text colour dialog', pg.evaluate('()=>FAKE.textColour')=='#00897B', pg.evaluate('()=>FAKE.native'))
+    check('text color set through the text color dialog', pg.evaluate('()=>FAKE.textColor')=='#00897B', pg.evaluate('()=>FAKE.native'))
     check('the box fill was not touched', props(obj('a')).get(60)==2)
     pg.evaluate('()=>{FAKE.textRange=false}')
-    # ── nothing selected: replace a colour everywhere on the slide
+    # ── nothing selected: replace a color everywhere on the slide
     pg.evaluate("()=>{FAKE.objs.push([3,'c',1,[1,0,0,1,130000,90000],[8,80000,9,50000,12,[[1,1,[0,2,1,6,5,0],[0,0,80000,0,80000,50000,0,50000],[],0]],14,1,15,'#34A853',18,1,19,'#EA4335',22,1500]]);FAKE.sel=[];FAKE.render()}")
     pg.wait_for_timeout(300)
     pg.evaluate("()=>SVG2S_SHAPES.refresh && SVG2S_SHAPES.refresh()"); pg.wait_for_timeout(200)
     check('nothing selected: the rail offers Replace a color', pg.evaluate("()=>{const b=document.querySelector('#svg2slides-shape-tools').shadowRoot.querySelector('.rail [data-act=replaceColor]');return !!b&&!b.classList.contains('dim')}"))
     cmd('replaceColor')
-    check('with nothing selected the panel offers to replace a colour', sh('.cpop').get_attribute('aria-label')=='Replace a color' and sh('.cpop .pb.ok').is_disabled(), sh('.cpop').get_attribute('aria-label') if sh('.cpop').count() else None)
+    check('with nothing selected the panel offers to replace a color', sh('.cpop').get_attribute('aria-label')=='Replace a color' and sh('.cpop .pb.ok').is_disabled(), sh('.cpop').get_attribute('aria-label') if sh('.cpop').count() else None)
     shot('picker-replace-wait')
-    check('the slide colours are listed', sh('.cpop .sw[data-hex="#EA4335"]').count()>=1, sh('.cpop .sw').evaluate_all('ns=>ns.map(n=>n.dataset.hex)'))
-    check('this slide only: a colour from another slide is not listed', sh('.cpop .sw[data-hex="#9C27B0"]').count()==0)
+    check('the slide colors are listed', sh('.cpop .sw[data-hex="#EA4335"]').count()>=1, sh('.cpop .sw').evaluate_all('ns=>ns.map(n=>n.dataset.hex)'))
+    check('this slide only: a color from another slide is not listed', sh('.cpop .sw[data-hex="#9C27B0"]').count()==0)
     sh('.cpop .rep input[type=checkbox]').check(); pg.wait_for_timeout(150)
-    check('All slides lists every colour in the deck', sh('.cpop .sw[data-hex="#9C27B0"]').count()==1 and sh('.cpop .sw[data-hex="#EA4335"]').count()==1, sh('.cpop .sw').evaluate_all('ns=>ns.map(n=>n.dataset.hex)'))
+    check('All slides lists every color in the deck', sh('.cpop .sw[data-hex="#9C27B0"]').count()==1 and sh('.cpop .sw[data-hex="#EA4335"]').count()==1, sh('.cpop .sw').evaluate_all('ns=>ns.map(n=>n.dataset.hex)'))
     shot('picker-replace-deck')
     sh('.cpop .rep input[type=checkbox]').uncheck(); pg.wait_for_timeout(150)
     sh('.cpop .sw[data-hex="#EA4335"]').first.click(); pg.wait_for_timeout(100); sh('.cpop .hex').fill('00acc1'); pg.wait_for_timeout(100)
@@ -165,6 +169,22 @@ with sync_playwright() as p:
     n=npaste(); sh('.cpop .pb.ok').click(); pg.wait_for_timeout(3500)
     db=props(obj('b')) if obj('b') else {}; dc=props(obj('c')) if obj('c') else {}
     check('every use changed: a fill and a stroke, same objects', db.get(15)=='#00ACC1' and dc.get(19)=='#00ACC1' and dc.get(15)=='#34A853' and npaste()==n, (db,dc,pg.evaluate('()=>FAKE.native')))
+    # ── one color door: Fill on a selection can change its color across the slide
+    pg.evaluate("()=>{FAKE.sel=['b'];FAKE.render();SVG2S_SHAPES.refresh()}"); pg.wait_for_timeout(250)
+    cmd('fill')
+    check('a solid fill offers where to change it', sh('.cpop .scope').is_visible() and sh('.cpop .scope [data-scope]').count()>=2, sh('.cpop').inner_text() if sh('.cpop').count() else None)
+    check('it starts on the selection', sh('.cpop .scope [data-scope="sel"]').get_attribute('aria-checked')=='true')
+    sh('.cpop .scope [data-scope="slide"]').click(); pg.wait_for_timeout(100)
+    check('beyond the selection the panel is solid only, and says Replace', not sh('.cpop .hd .tabs').first.is_visible() and sh('.cpop .pb.ok').get_attribute('aria-label')=='Replace' and sh('.cpop .pb.ok').is_disabled())
+    sh('.cpop .hex').fill('f4511e'); pg.wait_for_timeout(100)
+    n=npaste(); sh('.cpop .pb.ok').click(); pg.wait_for_timeout(3500)
+    db=props(obj('b')) if obj('b') else {}; dc=props(obj('c')) if obj('c') else {}
+    check('This slide: the fill and the other object\'s stroke both changed, nothing pasted', db.get(15)=='#F4511E' and dc.get(19)=='#F4511E' and npaste()==n, (db,dc))
+    pg.evaluate("()=>{FAKE.sel=['b'];FAKE.render();SVG2S_SHAPES.refresh()}"); pg.wait_for_timeout(250)
+    cmd('fill'); sh('.cpop .hex').fill('7cb342'); pg.wait_for_timeout(100); sh('.cpop .pb.ok').click(); pg.wait_for_timeout(2500)
+    db=props(obj('b')) if obj('b') else {}; dc=props(obj('c')) if obj('c') else {}
+    check('Selection (the default): only the selection changes', db.get(15)=='#7CB342' and dc.get(19)=='#F4511E', (db,dc))
+    pg.evaluate("()=>{FAKE.sel=[];FAKE.render()}"); pg.wait_for_timeout(200)
     # ── mask adjust
     pg.mouse.click(230+40+240000*0.0026246719+60,60+30+20000*0.0026246719+40); pg.wait_for_timeout(300)
     check('masked picture selected', pg.evaluate('()=>FAKE.sel.join()')=='pic', pg.evaluate('()=>FAKE.sel.join()'))
@@ -186,7 +206,7 @@ with sync_playwright() as p:
     pg.evaluate("()=>SVG2S_SHAPES.command('mask')"); pg.wait_for_timeout(500)
     sh('.apill .tx').click(); pg.wait_for_timeout(100); shot('mask-adjust-fit'); pg.keyboard.press('Enter'); pg.wait_for_timeout(2500)
     d=props(pasted()[0])
-    check('Fit covers the mask, centred, same proportions', abs(d.get(79,0)-1.0)<0.01 and abs(d.get(80,0)-1.2)<0.01 and abs(d.get(84,9))<0.01 and abs(d.get(85,9)+0.1)<0.01, d)
+    check('Fit covers the mask, centered, same proportions', abs(d.get(79,0)-1.0)<0.01 and abs(d.get(80,0)-1.2)<0.01 and abs(d.get(84,9))<0.01 and abs(d.get(85,9)+0.1)<0.01, d)
     real=[e for e in errs if 'favicon' not in e and 'Failed to load resource' not in e]
     check('no page errors', not real, real[:4])
     b.close()

@@ -1045,11 +1045,28 @@ console.log('[svg2slides] svg-editor.js loaded');
     }
 
     flashHint(text, ms) {
-      const r = this.wsRect;
+      // The pen opened on nothing selected can ask before the editor has
+      // measured the workspace: half the hint went off the window's left
+      // edge (seen live). Slides' own visible area stands in then.
+      let r = this.wsRect;
+      if (!r || !(r.width > 40)) {
+        const v = SB.visibleWorkspaceRect();
+        r = { left: v.left, width: v.right - v.left, bottom: v.bottom };
+      }
       this.hint.textContent = text;
-      this.hint.style.left = (r.left + 64) + 'px';
+      // Centered on the workspace: at its left edge the rail covered the
+      // first words (seen live).
+      this.hint.style.left = (r.left + r.width / 2) + 'px';
+      this.hint.style.transform = 'translateX(-50%)';
       this.hint.style.top = (r.bottom - 44) + 'px';
       this.hint.classList.add('show');
+      // Never past either edge of the window.
+      const b = this.hint.getBoundingClientRect();
+      if (b.width && (b.left < 8 || b.right > innerWidth - 8)) {
+        const left = Math.min(Math.max(8, b.left), Math.max(8, innerWidth - 8 - b.width));
+        this.hint.style.transform = 'none';
+        this.hint.style.left = left + 'px';
+      }
       clearTimeout(this._hintT);
       this._hintT = setTimeout(() => this.hint.classList.remove('show'), ms);
     }
