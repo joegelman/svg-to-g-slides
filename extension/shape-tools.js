@@ -3409,14 +3409,16 @@ console.log('[svg2slides] shape-tools.js loaded');
     const sel = SB.readSelection();
     const n = topIdsOf(sel).length;
     const cmds = RK.commandList([
-      { act: 'edit', label: 'Edit Shape', group: 'Shape tools', key: 'Double-click', icon: 'edit' },
-      { act: 'pen', label: 'Pen: draw new shapes (or edit the selected ones)', group: 'Shape tools', key: SB.SHORTCUT_LABEL.pen, icon: 'pen' },
-      { act: 'layers', label: panel && panel.classList.contains('show') ? 'Hide layers' : 'Show layers', group: 'Shape tools', key: SB.SHORTCUT_LABEL.layers, icon: 'layers' },
-      { act: 'toggleRail', label: rail && rail.classList.contains('min') ? 'Show the toolbar' : 'Hide the toolbar', group: 'Shape tools', key: SB.SHORTCUT_LABEL.toggleRail, icon: 'logo' },
-      { act: 'themeBuilder', label: 'Theme builder (layouts and master)', group: 'Shape tools', key: SB.SHORTCUT_LABEL.themeBuilder, icon: 'logo' },
+      { act: 'icons', label: 'Icons: search 550,000 and place', group: 'Insert', key: SB.SHORTCUT_LABEL.icons, icon: 'icons' },
+      { act: 'insertFile', label: 'Insert SVG files…', group: 'Insert', key: '', icon: 'icons' },
+      { act: 'edit', label: 'Edit Shape', group: 'Draw and edit', key: 'Double-click', icon: 'edit' },
+      { act: 'pen', label: 'Pen: draw new shapes (or edit the selected ones)', group: 'Draw and edit', key: SB.SHORTCUT_LABEL.pen, icon: 'pen' },
+      { act: 'layers', label: panel && panel.classList.contains('show') ? 'Hide layers' : 'Show layers', group: 'Panels', key: SB.SHORTCUT_LABEL.layers, icon: 'layers' },
+      { act: 'toggleRail', label: rail && rail.classList.contains('min') ? 'Show the toolbar' : 'Hide the toolbar', group: 'Panels', key: SB.SHORTCUT_LABEL.toggleRail, icon: 'logo' },
+      { act: 'themeBuilder', label: 'Theme builder (layouts and master)', group: 'Panels', key: SB.SHORTCUT_LABEL.themeBuilder, icon: 'logo' },
       { act: 'restoreText', label: 'Restore outlined text', group: 'Outline', key: SB.SHORTCUT_LABEL.outlineText, icon: 'restoreText' },
       { act: 'textFitCycle', label: 'Text resizing: next mode (auto width, auto height, fixed)', group: 'Text box', key: SB.SHORTCUT_LABEL.textFitCycle, icon: 'textAutoWidth' },
-    ]).map((c) => Object.assign(c, { enabled: ['layers', 'toggleRail', 'themeBuilder', 'pen', 'fill', 'fillColor', 'textNew', 'replaceColor'].includes(c.act) || n > 0 }));
+    ]).map((c) => Object.assign(c, { enabled: ['icons', 'insertFile', 'layers', 'toggleRail', 'themeBuilder', 'pen', 'fill', 'fillColor', 'textNew', 'replaceColor'].includes(c.act) || n > 0 }));
     // Escape that closes the palette can reach Slides too and drop the
     // selection (seen live): closed without running anything, the
     // selection comes back.
@@ -3436,7 +3438,7 @@ console.log('[svg2slides] shape-tools.js loaded');
   }
 
   // Shortcuts that work with nothing selected.
-  const ANYTIME = new Set(['palette', 'toggleRail', 'layers', 'icons', 'themeBuilder', 'pen', 'fillColor', 'fill', 'textNew', 'replaceColor']);
+  const ANYTIME = new Set(['palette', 'toggleRail', 'layers', 'icons', 'insertFile', 'themeBuilder', 'pen', 'fillColor', 'fill', 'textNew', 'replaceColor']);
   // Shortcuts that also work while typing in a text box (they leave the
   // text first). ⌥⇧ letters would otherwise type a character there.
   const IN_TEXT = new Set(['textNew', 'textFitCycle', 'textAlignCycle', 'textAnchorCycle']);
@@ -4835,6 +4837,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       case 'edit': return editShape('direct');
       case 'pen': return editShape('pen');
       case 'icons': if (self.SVG2S_ICONS) self.SVG2S_ICONS.toggle(); return undefined;
+      case 'insertFile': if (self.SVG2S_ICONS) self.SVG2S_ICONS.chooseFiles(); return undefined;
       case 'layers':
         // From the closed toolbar: open it, then the panel.
         if (collapsed) { setCollapsed(false); return togglePanel(true); }

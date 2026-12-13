@@ -97,7 +97,7 @@ with sync_playwright() as p:
     secs=pg.evaluate(f"()=>[...{sr}.querySelectorAll('.ifp .sec .st .t')].map(t=>t.textContent)")
     check('browse shows In this deck, Recent, Browse, Spots', secs[:3]==['In this deck','Recent','Browse'] and 'Spot illustrations' in secs, secs)
     allset=pg.evaluate(f"()=>[...{sr}.querySelectorAll('.ifp .evg .tile')].length")
-    check('empty search ends with the whole recommended set', secs[-1:]==['All Lucide icons'] and allset>0, (secs,allset))
+    check('empty search: your own SVG, then the whole recommended set last', secs[-2:]==['Your own SVG','All Lucide icons'] and allset>0, (secs,allset))
     # replace: select a placed icon
     pid=pg.evaluate("()=>Object.keys(SVG2S_ICONS._store().meta)[0]")
     pg.evaluate("(id)=>{FAKE.sel=[id];FAKE.render();document.dispatchEvent(new MouseEvent('mouseup',{bubbles:true}))}", pid); pg.wait_for_timeout(600)
@@ -108,6 +108,13 @@ with sync_playwright() as p:
     after=pg.evaluate("()=>FAKE.pastes.length")
     gone=pg.evaluate("(id)=>!FAKE.objs.some(o=>o[1]===id)", pid)
     check('replace swaps it (old one gone, one paste)', after==before+1 and gone, (before,after,gone))
+    # your own SVG: code pasted into the search box goes on the slide
+    pg.evaluate("()=>{FAKE.sel=[];FAKE.render()}"); pg.wait_for_timeout(200)
+    n0=pg.evaluate("()=>FAKE.pastes.length")
+    pg.evaluate(f"()=>{{const i={sr}.querySelector('.ifp .sb input');const dt=new DataTransfer();dt.setData('text/plain','<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 100\"><rect width=\"200\" height=\"100\" fill=\"#e11\"/></svg>');i.dispatchEvent(new ClipboardEvent('paste',{{clipboardData:dt,bubbles:true,cancelable:true}}))}}"); pg.wait_for_timeout(1800)
+    n1=pg.evaluate("()=>FAKE.pastes.length")
+    v=pg.evaluate(f"()=>{sr}.querySelector('.ifp .sb input').value")
+    check('pasting SVG code in the search box places it (not a search)', n1==n0+1 and v=='', (n0,n1,v))
     # Escape closes
     pg.evaluate(f"()=>{sr}.querySelector('.ifp .sb input').dispatchEvent(new KeyboardEvent('keydown',{{key:'Escape',bubbles:true}}))")
     pg.evaluate(f"()=>{sr}.querySelector('.ifp .sb input') && {sr}.querySelector('.ifp .sb input').dispatchEvent(new KeyboardEvent('keydown',{{key:'Escape',bubbles:true}}))"); pg.wait_for_timeout(200)

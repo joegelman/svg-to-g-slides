@@ -620,7 +620,7 @@ const RK = (() => {
     const norm = (t) => t.toLowerCase();
     function draw() {
       const q = norm(input.value.trim()).split(/\s+/).filter(Boolean);
-      shown = commands.filter((c) => q.every((w) => norm(c.label + ' ' + (c.group || '')).includes(w)));
+      shown = commands.filter((c) => matches(c, q));
       at = Math.max(0, Math.min(at, shown.length - 1));
       let lastGroup = null;
       const rows = [];
@@ -1125,6 +1125,36 @@ const RK = (() => {
   }
 
   // Every command with a label and group, for the palette.
+  // Words people type for a command that its label doesn't use: Slides'
+  // own vocabulary ("border", "crop"), British spelling, plain verbs.
+  const KW = {
+    icons: 'insert add icon clipart emoji symbol logo svg graphic picture search',
+    insertFile: 'insert add upload import svg file logo graphic open',
+    textNew: 'add insert text box type write',
+    textPill: 'font size text size line height line spacing letter spacing kerning tracking padding margin inset',
+    textColor: 'font colour text colour',
+    fill: 'colour background opacity transparency transparent gradient paint',
+    stroke: 'border colour outline colour line colour', strokeColor: 'border colour outline colour line colour',
+    weight: 'border width border thickness line weight', strokeToggle: 'border on off no border line',
+    strokeThinner: 'border thinner', strokeThicker: 'border thicker',
+    replaceColor: 'colour swap recolor recolour brand theme',
+    union: 'merge combine join weld unite boolean', subtract: 'cut minus punch knock out remove boolean',
+    intersect: 'overlap common boolean', exclude: 'xor difference boolean',
+    mask: 'crop clip picture photo image frame cut out',
+    outlineText: 'convert text to shapes vector font letters', outlineStroke: 'expand border convert border to shape',
+    edit: 'points nodes anchors vector bezier reshape', pen: 'draw bezier path freeform polyline line',
+    layers: 'objects order list stack z order', palette: 'commands',
+    arrange: 'order front back z order bring send', align: 'line up center middle',
+    group: 'combine objects', ungroup: 'split', themeBuilder: 'master layout template edit theme',
+    rotL15: 'turn spin', rotR15: 'turn spin', scaleUp: 'bigger enlarge grow resize', scaleDown: 'smaller shrink resize',
+  };
+  // A query word matches the start of a word: "line" finds Line height,
+  // not every Outline command.
+  const words = (t) => t.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  function matches(c, q) {
+    const ws = words(c.label + ' ' + (c.group || '') + ' ' + (c.kw || KW[c.act] || ''));
+    return q.every((w) => ws.some((x) => x.startsWith(w)));
+  }
   function commandList(extra = []) {
     const out = [];
     const seen = new Set();

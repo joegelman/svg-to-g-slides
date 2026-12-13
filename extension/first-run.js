@@ -65,7 +65,7 @@
     }
     const card = el('div', { class: 'c', role: 'dialog', 'aria-label': 'How did you find SVG to Slides?' },
       close,
-      el('div', { class: 't' }, 'Your first SVG is in.'),
+      el('div', { class: 't' }, 'Your first graphic is in.'),
       el('p', {}, 'One quick question: how did you find SVG to Slides?'),
       chips,
       el('div', { class: 'note' }, 'Tapping an answer opens svgslid.es in a new tab to record it. Nothing else is sent.'));

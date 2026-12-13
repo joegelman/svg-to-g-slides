@@ -312,6 +312,8 @@ console.log('[svg2slides] icon-finder.js loaded');
     .ifp .pb { height: 30px; padding: 0 14px; border: 0; border-radius: 15px; background: ${ACCENT}; color: #fff; font-size: 12px; font-weight: 500; cursor: pointer; }
     .ifp .gb { height: 30px; padding: 0 12px; border: 1px solid #c4c7c5; border-radius: 15px; background: #fff; color: #444746; font-size: 12px; font-weight: 500; cursor: pointer; }
     .ifp .slot { display: contents; }
+    .ifp.drop { outline: 2px dashed ${ACCENT}; outline-offset: -6px; }
+    .ifp .lk { border: 0; background: none; padding: 0; font: inherit; color: ${ACCENT}; cursor: pointer; text-decoration: underline; }
     .ifp .bd.stale .sec, .ifp .bd.stale .more { opacity: .4; pointer-events: none; transition: opacity .12s .1s; }
     .ifp [hidden] { display: none !important; }
     .ifp .bd { flex: 1; min-height: 0; overflow-y: auto; padding: 2px 16px 12px; display: flex; flex-direction: column; gap: 14px; }
@@ -343,7 +345,7 @@ console.log('[svg2slides] icon-finder.js loaded');
     if (!root) return;
     const st = el('style'); st.textContent = CSS_TEXT;
     const node = el('div', { class: 'ifp', role: 'dialog', 'aria-label': 'Icons' });
-    const input = el('input', { type: 'text', placeholder: 'Search 549,380 icons', 'aria-label': 'Search icons', spellcheck: 'false', autocomplete: 'off' });
+    const input = el('input', { type: 'text', placeholder: 'Search icons, or paste SVG code', 'aria-label': 'Search icons', spellcheck: 'false', autocomplete: 'off' });
     ui = { node, st, input, timer: 0, gen: 0 };
     // The search box is built once and never leaves the page: a focused box
     // that's detached, even for a moment, hands the keyboard back to Slides.
@@ -382,6 +384,19 @@ console.log('[svg2slides] icon-finder.js loaded');
       else if (e.key === 'ArrowDown') { e.preventDefault(); const t = node.querySelector('.tile'); if (t) t.focus(); }
     });
     input.addEventListener('keyup', (e) => e.stopPropagation());
+    // SVG code pasted here goes on the slide; words search as usual.
+    input.addEventListener('paste', (e) => {
+      const t = e.clipboardData && e.clipboardData.getData('text/plain');
+      if (!looksLikeSvg(t)) return;
+      e.preventDefault(); e.stopPropagation();
+      placeOwn([t]);
+    });
+    node.addEventListener('dragover', (e) => { e.preventDefault(); e.stopPropagation(); node.classList.add('drop'); });
+    node.addEventListener('dragleave', (e) => { if (!node.contains(e.relatedTarget)) node.classList.remove('drop'); });
+    node.addEventListener('drop', (e) => {
+      e.preventDefault(); e.stopPropagation(); node.classList.remove('drop');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) readFiles(e.dataTransfer.files);
+    });
     // Clicks in here stay here: Slides keeps its selection.
     node.addEventListener('mousedown', (e) => { if (e.target !== input) e.preventDefault(); e.stopPropagation(); });
     node.addEventListener('pointerdown', (e) => e.stopPropagation());
@@ -744,8 +759,54 @@ console.log('[svg2slides] icon-finder.js loaded');
       const WHERE = { line: ' Beside the line you were typing in.', lineLeft: ' Beside the line you were typing in.', above: ' Above the box you had selected.', left: ' Left of the box you had selected.', free: ' In the nearest open space.' };
       S.note = `Placed ${it.name.replace(/-/g, ' ')}.` + (WHERE[c.where] || ' Pick another to keep going.');
       noteCredit(it);
+      inserted();
     }).then(after);
   }
+  // A real insert, for the first-run question and the rating ask.
+  const inserted = () => { try { document.dispatchEvent(new CustomEvent('svg2slides:success')); } catch { /* fine */ } };
+
+  // ── Your own SVGs: pasted code, a dropped or chosen file ───────────────
+  const looksLikeSvg = (t) => { const x = (t || '').trim(); return x.length < 5e6 && /^(<\?xml[\s\S]*?\?>\s*)?(<!--[\s\S]*?-->\s*)*(<!DOCTYPE[^>]*>\s*)?<svg[\s>]/i.test(x) && /<\/svg>\s*$/i.test(x); };
+  function aspectOf(t) {
+    const vb = t.match(/viewBox\s*=\s*["']\s*[-\d.e]+[\s,]+[-\d.e]+[\s,]+([\d.e]+)[\s,]+([\d.e]+)/i);
+    if (vb && +vb[1] > 0 && +vb[2] > 0) return +vb[1] / +vb[2];
+    const w = t.match(/<svg[^>]*\swidth\s*=\s*["']([\d.]+)/i), h = t.match(/<svg[^>]*\sheight\s*=\s*["']([\d.]+)/i);
+    return w && h && +h[1] > 0 ? +w[1] / +h[1] : 1;
+  }
+  const OWN_LONG_PT = 180; // 2.5 in on the longer side: a logo, not a wallpaper
+  async function placeOwn(texts) {
+    const good = texts.filter(looksLikeSvg);
+    if (!good.length) { S.note = 'That isn’t SVG code. Paste the whole file, from <svg to </svg>.'; render(); return; }
+    for (const t of good) {
+      await H.run('place svg', async () => {
+        const a = Math.max(0.05, Math.min(20, aspectOf(t)));
+        const wPt = a >= 1 ? OWN_LONG_PT : OWN_LONG_PT * a, hPt = a >= 1 ? OWN_LONG_PT / a : OWN_LONG_PT;
+        const c = spotFor(Math.max(wPt, hPt) * EMU_PER_PT, H.topIdsOf(SB.readSelection()));
+        if (!c) throw H.userError('Open a slide first');
+        const b = SVG2S_CONVERT.buildClipBundleAt([t], c.x / CONV_PER_PT, c.y / CONV_PER_PT, wPt, hPt);
+        const parts = SB.unwrap(b[SB.MIME]) || [];
+        const ids = await pasteAndRead(parts, 1);
+        if (!ids.length) throw H.userError('The SVG didn’t land. Try dropping the file on the slide');
+        S.lastPlaced = ids[0];
+        S.ours = new Set(ids);
+        S.note = good.length > 1 ? `Placed ${good.length} SVGs as native shapes.` : 'Placed your SVG as native shapes. Every part can be recolored.';
+        inserted();
+      });
+    }
+    after();
+  }
+  function readFiles(files) {
+    const svgs = [...files].filter((f) => /\.svg$/i.test(f.name) || f.type === 'image/svg+xml').slice(0, 25);
+    if (!svgs.length) { S.note = 'Only .svg files go in here.'; render(); return; }
+    Promise.all(svgs.map((f) => f.text())).then(placeOwn);
+  }
+  function chooseFiles() {
+    const inp = el('input', { type: 'file', accept: '.svg,image/svg+xml', multiple: true, style: 'display:none' });
+    inp.addEventListener('change', () => { if (inp.files && inp.files.length) readFiles(inp.files); inp.remove(); });
+    (ui ? ui.node : document.body).append(inp);
+    inp.click();
+  }
+
   function placeMany(list) {
     return H.run('place icons', async () => {
       const st = S.style;
@@ -773,6 +834,7 @@ console.log('[svg2slides] icon-finder.js loaded');
       S.picks = [];
       S.note = `Placed ${n} as a ${S.arrange}, evenly spaced. Each is its own group.`;
       list.forEach(noteCredit);
+      inserted();
     }).then(after);
   }
   // Swaps selected placed icons for `it`, each keeping its place and size.
@@ -892,7 +954,7 @@ console.log('[svg2slides] icon-finder.js loaded');
     }
     ui.clear.hidden = !S.q;
     const top = kids.splice(0);
-    ui.input.placeholder = S.replace ? 'Search for a replacement' : S.all ? 'Search all 257 sets' : `Search ${h1 ? h1.name : ''} and more`;
+    ui.input.placeholder = S.replace ? 'Search for a replacement' : S.all ? 'Search all 257 sets' : 'Search icons, or paste SVG code';
 
     // The deck's look, and the controls behind it.
     const styleText = `${S.all ? 'All sets' : h1.name} · ${st.variant === 'solid' ? 'solid' : h1 && h1.stroke ? st.w + ' weight' : 'outline'} · ${SIZE_NAME[st.size]}`;
@@ -923,9 +985,13 @@ console.log('[svg2slides] icon-finder.js loaded');
         el('div', { class: 'chips' }, ...CHIPS.map(([name, term]) => btn('ch', name, () => { ui.input.value = term; S.q = term; schedule(0); })))));
       const sp = section('Spot illustrations', 'full color, for an empty corner', S.spots.slice(0, 12), {});
       if (sp) bd.append(sp);
+      // Your own graphics come in through the same door.
+      bd.append(el('div', { class: 'sec own' }, el('div', { class: 'st' }, el('span', { class: 't' }, 'Your own SVG')),
+        el('div', { class: 'msg' }, 'Paste SVG code into the search box, or drop .svg files here. ', btn('lk', 'Choose files…', chooseFiles))));
       const ev = everySection();
       if (ev) bd.append(ev);
       if (!used.length && !recent.length) bd.prepend(el('div', { class: 'msg' }, 'Type what the slide is about: growth, team, security, launch. Click places, ⇧-click picks several.'));
+
     } else if (S.loading && !S.results.length) {
       bd.append(el('div', { class: 'msg' }, 'Searching…'));
     } else {
@@ -1018,6 +1084,7 @@ console.log('[svg2slides] icon-finder.js loaded');
 
   self.SVG2S_ICONS = {
     open, close, toggle, isOpen: () => !!ui,
+    chooseFiles: () => { if (!ui) open(); chooseFiles(); },
     // For Layers: a placed icon's name ("rune sword"), else null.
     nameFor: (id) => { const m = store.meta[id]; return m && m.p === presId ? m.k.split(':')[1].replace(/-/g, ' ') : null; },
     // For tests.
