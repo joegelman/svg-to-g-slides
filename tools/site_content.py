@@ -498,15 +498,15 @@ PAGES += [
         "title": "Convert Text to Shapes (Outline Text) in Google Slides | SVG to Slides",
         "desc": "Turn text into editable letter shapes in Google Slides, and strokes into filled shapes. Reshape letters, combine them or use them as a mask. Restore the text later. Free Chrome extension.",
         "h1": "How to convert text to shapes in Google Slides&trade;",
-        "lede": "Slides has no command that turns text into shapes. Outline text does: each letter becomes a shape whose points you can edit, combine or use as a mask.",
-        "answer": "Install SVG to Slides, select the text box, and press Option+Command+T or click <b>Outline text</b> on the toolbar. The text becomes filled shapes in the form of its letters. Press the same keys on the outlines to put the text back.",
+        "lede": "Slides has no command that turns text into shapes. SVG to Slides does: each letter becomes a shape whose points you can edit, combine or use as a mask.",
+        "answer": "Install SVG to Slides, select the text box, and press Option+Command+T or click <b>Turn text into shapes</b> on the toolbar (called Outline text before version 1.4.3). The text becomes filled shapes in the form of its letters. Press the same keys on the outlines to put the text back.",
         "img_alt": "Text in Google Slides turned into letter shapes with editable points",
         "lottie": "svgslides_13_stroke.json",
         "alt": ("/vector-editor", "See every editing tool"),
         "close": "Draw in Google Slides&trade;.",
         "howto": [
             ("Select the text.", "Select the text box, or the shape that holds the text."),
-            ("Outline it.", "Press Option+Command+T, or click <b>Outline text</b>. A shape that held the text stays as it was, without the text."),
+            ("Turn it into shapes.", "Press Option+Command+T, or click <b>Turn text into shapes</b>. A shape that held the text stays as it was, without the text."),
             ("Edit the letters.", "Reshape them in Edit Shape, combine them, or use them to mask a picture."),
         ],
         "sections": [
@@ -520,7 +520,7 @@ PAGES += [
             ], "ul", '<a href="/docs/outline-stroke-text">Outlining strokes and text reference</a>'),
         ],
         "faq": [
-            ("Can Google Slides convert text to outlines?", "Not on its own. SVG to Slides adds Outline text, which turns text into editable letter shapes."),
+            ("Can Google Slides convert text to outlines?", "Not on its own. SVG to Slides adds Turn text into shapes, which turns text into editable letter shapes."),
             ("Can I get the text back?", "Yes, on the computer that outlined it: select the outlines and press Option+Command+T again."),
             ("Can I put a picture inside text?", "Yes. Outline the text, then mask the picture with the letter shapes. <a href=\"/guides/mask-image-custom-shape-google-slides\">How to mask an image</a>."),
             ("Is it free?", "Yes. " + FREE_LINE),

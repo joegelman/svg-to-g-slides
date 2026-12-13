@@ -31,6 +31,6 @@ This is a known limit of the extension and the add-on.
 
 - [SVG feature support](https://svgslid.es/docs/svg-compatibility.md#not-converted)
 - [Web Uploader](https://svgslid.es/docs/web-uploader.md)
-- [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md)
+- [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md)
 
 Source: https://svgslid.es/docs/kb/text-missing-after-insert (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.

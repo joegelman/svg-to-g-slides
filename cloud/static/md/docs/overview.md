@@ -30,8 +30,8 @@ From version 1.2.0 the extension edits shapes as well as importing them. Version
 | Combine | Union, subtract, intersect, exclude. | [Combining shapes](https://svgslid.es/docs/combine-shapes.md) |
 | Align and distribute | Instant, images included. | [Aligning and distributing](https://svgslid.es/docs/align-distribute.md) |
 | Layers | List, rename, hide and restack objects. | [The Layers panel](https://svgslid.es/docs/layers.md) |
-| Outline | Turn strokes and text into shapes. | [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md) |
-| Command palette | Every command and its shortcut. | [The command palette](https://svgslid.es/docs/command-palette.md) |
+| Outline | Turn strokes and text into shapes. | [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md) |
+| Find a tool | Every tool and its shortcut, searched by name. | [Find a tool](https://svgslid.es/docs/command-palette.md) |
 
 ## Price and account
 
@@ -49,4 +49,4 @@ Some SVG features have no Slides equivalent or are not handled yet. Masks, patte
 - [Specs: product facts](https://svgslid.es/specs#facts)
 - [Guide: Does Google Slides support SVG?](https://svgslid.es/guides/does-google-slides-support-svg)
 
-Source: https://svgslid.es/docs/overview (SVG to Slides Documentation, Getting Started). Last reviewed December 10, 2026.
+Source: https://svgslid.es/docs/overview (SVG to Slides Documentation, Getting Started). Last reviewed December 13, 2026.

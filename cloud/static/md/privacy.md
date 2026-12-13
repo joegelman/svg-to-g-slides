@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Effective: December 7, 2026  ·  Contact: shares@svgslid.es (mailto:shares@svgslid.es)
+Effective: December 13, 2026  ·  Contact: shares@svgslid.es (mailto:shares@svgslid.es)
 
 ## What svgslid.es does
 
@@ -10,7 +10,7 @@ svgslid.es converts SVG files into Google Slides format. It is available as a we
 
 Since version 1.3 the Chrome extension converts every file inside your browser. Nothing is uploaded. Chrome access is limited to Google Slides™ pages, where the tools run, plus storage, to remember your settings.
 
-From version 1.4.1, two more things happen on your computer only. The extension counts successful inserts in storage so that, after it has been useful for a few days, it can ask for a Chrome Web Store rating (at most twice, and never again once you rate it or close the card); the count never leaves your computer. The rating card also has a “Copy a link” button that copies the extension’s store address to your clipboard; nothing is sent. And when you remove the extension, Chrome opens svgslid.es/uninstalled (https://svgslid.es/uninstalled), a page with one optional question. Links from the extension to svgslid.es and the Chrome Web Store carry the extension’s version number or a fixed label for which card they came from, and nothing about you. From version 1.4.2, a new install also shows one card after its first insert asking how you found the extension; each answer is a link to svgslid.es/hello, and nothing is sent unless you tap one. The card appears once. Answers on that page, and on svgslid.es/hello (https://svgslid.es/hello), are recorded in the site’s analytics described under Website analytics (https://svgslid.es/privacy#website-analytics).
+From version 1.4.1, two more things happen on your computer only. The extension counts successful inserts in storage so that, after it has been useful for a few days, it can ask for a Chrome Web Store rating (at most twice, and never again once you rate it or close the card); the count never leaves your computer. The rating card also has a “Copy a link” button that copies the extension’s store address to your clipboard; nothing is sent. And when you remove the extension, Chrome opens svgslid.es/uninstalled (https://svgslid.es/uninstalled), a page with one optional question. Links from the extension to svgslid.es and the Chrome Web Store carry the extension’s version number or a fixed label for which card they came from, and nothing about you. From version 1.4.2, a new install also shows one card after its first insert asking how you found the extension; each answer is a link to svgslid.es/hello, and nothing is sent unless you tap one. The card appears once. Answers on that page, and on svgslid.es/hello (https://svgslid.es/hello), are recorded in the site’s analytics described under Website analytics (https://svgslid.es/privacy#website-analytics). From version 1.4.3, the **icon finder** searches the icon library on svgslid.es: the words you type and the icon set and style you pick are sent to svgslid.es/api/icons, with no cookies and nothing from your presentation, and the icons come back as SVG data that the extension converts inside your browser. Like any web request, Cloud Run’s standard request log records the address requested (which includes those words), your IP address and the time. We don’t keep the searches anywhere else, link them to you, or use them for advertising.
 
 The sections below give the detail for the web app, the add-on and the extension in turn.
 
@@ -49,6 +49,8 @@ Converted shapes are inserted by writing data to your device's own clipboard, wh
 - The objects on the open slide that you use its tools on: their outline geometry, fill, stroke, text and stacking order, read from the page in your browser so that Edit Shape, the Layers panel, and commands such as mask, combine, align and outline can work on them. This never leaves your browser.
 
 - Fonts, only when you use **Outline text**: the font file for that text’s font family, downloaded from Google Fonts. If the family is not on Google Fonts, Chrome asks once whether the fonts installed on your computer may be read, and the font is read locally if you allow it.
+
+- Icon searches, only when you use the icon finder (version 1.4.3 and later): the words you type and the set and style you pick, sent to svgslid.es without cookies. The icons come back as SVG data and are converted in your browser. See private by design (https://svgslid.es/privacy#private-by-design).
 
 - No Google account data of any kind, and **no Google OAuth scope is requested**. The extension cannot access your Drive, your presentations via the Slides API, or any other Google data.
 
@@ -122,7 +124,7 @@ Converted shapes are inserted by writing data to your device's own clipboard, wh
 
 - The Chrome extension requests no Google account access or OAuth permission of any kind.
 
-- The Chrome extension (version 1.3.0) does not send your files, your slides or your text to any server.
+- The Chrome extension (version 1.3.0) does not send your files, your slides or your text to any server. The icon finder (version 1.4.3) sends only the search you type.
 
 ## Website analytics & advertising
 

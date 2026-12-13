@@ -32,7 +32,7 @@ The limits stated across this library, gathered in one place. Each one links to 
 
 ## Kept on one computer
 
-Layer names, snapping settings, recent colors, the memory that restores outlined text, and the memory of stroke position are kept on the computer you used. They do not travel with the presentation. Hiding an object in Layers affects only your view and ends when the page is reloaded. See [Permissions and data](https://svgslid.es/docs/permissions-privacy.md#storage).
+Layer names, snapping settings, recent colors, the memory that turns shapes back into text, and the memory of stroke position are kept on the computer you used. They do not travel with the presentation. Hiding an object in Layers affects only your view and ends when the page is reloaded. See [Permissions and data](https://svgslid.es/docs/permissions-privacy.md#storage).
 
 ## Undo
 
@@ -53,4 +53,4 @@ One-press undo applies right after one of the extension's changes. If you change
 - [Version 1.4.0](https://svgslid.es/docs/release-notes/1-4-0.md#limits)
 - [Version 1.3.0](https://svgslid.es/docs/release-notes/1-3-0.md#limits)
 
-Source: https://svgslid.es/docs/limits (SVG to Slides Documentation, Reference). Last reviewed December 10, 2026.
+Source: https://svgslid.es/docs/limits (SVG to Slides Documentation, Reference). Last reviewed December 13, 2026.

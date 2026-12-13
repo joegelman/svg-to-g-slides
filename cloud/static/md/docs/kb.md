@@ -16,7 +16,7 @@ Each article covers one symptom: what you see, why it happens, and what to do. A
 - Q100110: [PRB: Layer names are missing on another computer](https://svgslid.es/docs/kb/layer-names-missing.md)
 - Q100111: [INFO: An object in Layers is grayed and marked M](https://svgslid.es/docs/kb/object-grayed-with-m.md)
 - Q100112: [PRB: Mask image with shape shows a message and does not mask](https://svgslid.es/docs/kb/cannot-mask-image.md)
-- Q100113: [PRB: Outline text reports that it could not get the font](https://svgslid.es/docs/kb/outline-text-font.md)
+- Q100113: [PRB: Turn text into shapes reports that it could not get the font](https://svgslid.es/docs/kb/outline-text-font.md)
 - Q100114: [PRB: A Web Uploader link stops working after 7 days](https://svgslid.es/docs/kb/web-uploader-link-expired.md)
 - Q100115: [FIX: Inserted shapes landed away from the pointer in versions 1.0.0 and 1.0.1](https://svgslid.es/docs/kb/shapes-land-away-from-pointer.md)
 - Q100116: [PRB: The toolbar does not appear](https://svgslid.es/docs/kb/toolbar-does-not-appear.md)
