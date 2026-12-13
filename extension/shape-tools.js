@@ -2579,7 +2579,7 @@ console.log('[svg2slides] shape-tools.js loaded');
   // written through Slides' own control (the font size box, Format › Line &
   // paragraph spacing › Custom spacing, Format › Text › Letter spacing ›
   // Custom spacing, the Format options padding fields), so every change is
-  // one ordinary undo step. Auto-width boxes are fitted again afterwards.
+  // one ordinary undo step. Auto-width boxes are fitted again afterward.
   // Data: size = prop 6 on the style runs, letter spacing = 72 [0, pt],
   // line spacing = 11 (percent) on each paragraph's end mark, padding = 53.
   const PILL_FIELDS = [
@@ -3017,7 +3017,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     ? `${what} works only with Slides in English for now. Use Slides’ Format menu instead`
     : `Couldn’t reach Slides’ ${what.toLowerCase()} here`);
   // Format › Align & indent › Left … Bottom. A vertical anchor turns Slides'
-  // resize-to-fit off, so each box's fit mode is put back afterwards.
+  // resize-to-fit off, so each box's fit mode is put back afterward.
   function commitAlign(axis, key, inText = false) {
     const item = (axis === 'h' ? H_ALIGN : V_ALIGN).find((x) => x[0] === key);
     if (!item) return undefined;
