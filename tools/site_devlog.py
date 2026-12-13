@@ -568,12 +568,110 @@ S_DRAG = r"""
 """
 
 
+S_SCROLL = r"""
+// Slides' own scrolls are undone in the scroll event, which runs before the
+// frame is painted; undone in the next rAF instead, one frame went out at
+// the scrolled position and the slide jumped. Your own scrolling is left be.
+document.addEventListener('scroll', (e) => {
+  if (live.pin && e.target && e.target.id === 'workspace-container' && performance.now() - wheelAt > 200) holdView();
+}, true);
+"""
+
+S_PLACEHOLDERS = r"""
+// Placeholders in the last read: id → { kind, index }. Kind follows the
+// Slides API's PlaceholderType order (1 body, 4 centered title, 12 slide
+// number, 13 subtitle, 15 title…; checked live for 1, 12 and 15).
+function placeholdersInLastRead() {
+  const out = new Map();
+  lastUnresolved.forEach((e) => {
+    if (e[0] !== 3 || !Array.isArray(e[4])) return;
+    const kind = getProp(e[4], 54);
+    if (kind !== undefined) out.set(e[1], { kind, index: getProp(e[4], 55) || 0 });
+  });
+  return out;
+}
+"""
+
+S_ICON_FOCUS = r"""
+// The search box is built once and never leaves the page: a focused box
+// that's detached, even for a moment, hands the keyboard back to Slides.
+ui.clear = el('button', { class: 'ib', 'aria-label': 'Clear search', hidden: true }, sv(GL.x, 15));
+ui.clear.addEventListener('click', () => { input.value = ''; S.q = ''; schedule(0); input.focus(); });
+ui.sb = el('label', { class: 'sb' }, sv(GL.search, 18), input, ui.clear);
+ui.top = el('div', { class: 'slot' });
+ui.rest = el('div', { class: 'slot' });
+node.append(ui.top, ui.sb, ui.rest);
+"""
+
 def code_label(path, h):
     return f'{path} &middot; <a href="{GH(h)}">{h}</a>'
 
 
 # ------------------------------------------------------------- entries
 ENTRIES = [
+    dict(id="2026-12-12-1805", date="2026-12-12", time="18:05", title="Clip art, with finesse", blocks=[
+        P("Now for the big one. An icon finder, right inside Slides."),
+        P("Think clip art in early PowerPoint. Just with a lot more elegance and style."),
+        P("It's a floating palette. ⌥2 opens it, the same key as Figma's Assets. It stays open while you place one icon after another."),
+        P("Eight house sets up front: Lucide, Phosphor, Tabler, Material Symbols, Heroicons, Iconoir, Remix and Fluent. Spot illustrations in full color, from Fluent Emoji Flat. Below that, matches from every set. All 257."),
+        P("Remember [&ldquo;scale&rdquo;](#2026-12-10-1922) returning weighing scales? Here, concept words like &ldquo;growth&rdquo; and &ldquo;team&rdquo; go through a synonym table, searched in parallel."),
+        P("Searches go to the live svgslid.es API through the extension's service worker. Query text only. No cookies."),
+        P("It reads the deck, too. Every icon it places gets tagged. The deck's style is whatever most of those icons still in the deck use: set, weight, color. New icons match it."),
+        P("And it picks the spot. Above the selected text box, like an icon over a heading. No room? To its left. Just placed one? The next spot to its right. Otherwise, the open space nearest the middle. Text boxes count by their text, not their frame."),
+        P("Select a placed icon and pick another to swap it. This one, or all of them on the slide."),
+        P("Then the bug. After every letter I typed, the search box lost focus."),
+        P("Each render rebuilt the whole palette. For a moment, the focused box wasn't on the page. Slides took the keyboard right back."),
+        P("Now the box is built once and never moves. Only what's above and below it gets replaced."),
+        CODE(code_label("extension/icon-finder.js", "f982699"), S_ICON_FOCUS),
+        P("Still to do: first results on a cold word take about 3 to 4 seconds. And it's a new network call, so the store's privacy disclosure needs a line before this ships."),
+        COMMITS_("bb56001", "84145a5", "f982699"),
+    ]),
+    dict(id="2026-12-12-1528", date="2026-12-12", time="15:28", title="Repeat 3x", blocks=[
+        P("Afternoon: the rail, from the design canvas."),
+        P("It changes with the selection now. A fixed core stays put: the toggle, Layers, Edit Shape, Pen, Commands. The rest follows what you've got selected. Nothing, text, one shape, several."),
+        P("The rule: show what applies. Hide only what can't."),
+        P("Select a text box and a pill sits above it. Size, line height, letter spacing, padding, alignment, anchor, case, fit."),
+        P("Every value goes through Slides' own controls, with the menus hidden. So each change is one undo step."),
+        P("Two gotchas. Setting the anchor turns Slides' resize-to-fit off, so the pill puts it back. And Capitalization doesn't style the text. It rewrites the letters. ⌘Z is the only way back."),
+        P("Test 7 had a gotcha of its own. Every pill change except size said &ldquo;Something went wrong.&rdquo;"),
+        P("The pill called `SB.pressNode`. The real bridge doesn't export it. The injected test copy did, and the mock never runs that path."),
+        P("Now a test checks that every `SB.*` call is a name the bridge actually exports."),
+        P("Then the style tab."),
+        P("Slides' named styles are placeholders. Title, body, subtitle. The only place a box says it's one is the `unresolved` list in the copy payload: prop `54` is the kind, `55` the index."),
+        CODE(code_label("extension/slides-bridge.js", "65f93ee"), S_PLACEHOLDERS),
+        P("Add the layout name, read from Slides' layout menu out of sight, and you get a role. Title on Title and body is &ldquo;Slide title.&rdquo; Title on Big number is &ldquo;Big number.&rdquo;"),
+        P("A small blue tab on the box shows it. Its menu resets the box to its style, or opens the style in the theme builder."),
+        P("Then I set up a loop for Claude: run a battery of usability tests on the installed build, write up findings, build the fixes. Repeat 3x."),
+        P("Round one's fixes landed at 17:04. Round three's at 17:29."),
+        P("20 findings in three rounds. One was a regression from round one's own fixes. Naturally."),
+        P("The best: line height and letter spacing failed on first use after a page load, then worked. Likely culprit? Slides builds the Format submenu the first time it opens, and that ran past the 800 ms wait. Now the walk retries at 900 ms, then 1,600."),
+        UL("The anchor fix only covered grow. A title's shrink-on-overflow still got switched off. Now each box gets back whatever fit it had.",
+           "The weight field said 0 for a text box border (`18` = 1, `22` = 762). It's read from the data now.",
+           "Escape that closed the Commands palette also cleared Slides' selection. Now the selection comes back.",
+           "Scrubbing the size showed nothing until you let go. Now the text scales live, and the preview comes off before Slides redraws."),
+        P("One catch. Claude can't load a new build: `chrome://extensions` is off limits to it. So all three rounds ran live on test 12. Later fixes were checked in the mock, plus live probes of the Slides behavior each one leans on."),
+        P("Test 15 is waiting for me to load it."),
+        COMMITS_("0487aec", "82b29da", "5fcd44a", "65f93ee", "d85dd0b", "c8c481b", "803fb29", "8344738", "71c6246"),
+    ]),
+    dict(id="2026-12-12", date="2026-12-12", time="11:00", title="Pasting nothing", blocks=[
+        P("The text boxes were fast now. Something about them still felt a bit unintuitive."),
+        P("So, back to Figma. I think they nail this."),
+        P("In Figma, a click makes a box that grows as you type. A drag makes a box of exactly that size. A click on existing text edits it. The text tool does all three now."),
+        P("First snag: a new box should start empty. Slides won't take an empty paste. Nothing gets selected. And a line break pastes as two lines."),
+        P("So the new box gets one zero-width space. Enter selects it. Backspace deletes it. Empty box, caret in place, still in Slides' 18 pt text style."),
+        P("Leave it empty and it's deleted. Like Figma."),
+        P("Next, clicking off. While you type, the box is 10 inches wide underneath. Click anywhere inside that hidden frame and Slides keeps the click in the box."),
+        P("So four invisible divs surround the text while you type. Click one and editing ends, the box gets fitted, and the click is replayed at the same spot. It lands on whatever's under it."),
+        P("The handles got jobs too. Drag a side handle on an auto-width box and it becomes auto height. Double-click a side handle to fit the width. Top or bottom, auto height."),
+        P("Slides does nothing on a handle double-click. So now it does something."),
+        P("Two smaller finds."),
+        P("Slides scrolls the view to show a wide frame. I'd been scrolling back on the next animation frame. One frame still went out scrolled, and the slide jumped. Undo it in the `scroll` event instead. That runs before paint."),
+        CODE(code_label("extension/shape-tools.js", "7984424"), S_SCROLL),
+        P("And Slides ignores a drag under about 3 px. Snap to guides pulls an edge onto nearby objects, too. So a box fitted 1.4 px short of its text wrapped &ldquo;Click off / test&rdquo; onto two lines, and every 1 or 2 px nudge did nothing."),
+        P("Now drags under 8 px go 12 px out and come back. If a nudge leaves the width alone, the next step is 4 px, then 8. Past the guide."),
+        P("Typing, then clicking off: fitted in 59 to 91 ms. No scroll."),
+        COMMITS_("7984424"),
+    ]),
     dict(id="2026-12-11-1231", date="2026-12-11", time="12:31", title="Grab the handle", blocks=[
         P("I wanted Figma's text boxes in Slides. No padding. Auto width, auto height or fixed, one click apart."),
         P("Slides already does auto height. That's Resize shape to fit text: prop `165` set to 2."),

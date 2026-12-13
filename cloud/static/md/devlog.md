@@ -2,6 +2,164 @@
 
 Notes from building SVG to Slides, as it happened. Newest first.
 
+## Clip art, with finesse
+
+Sat, Dec 12, 2026 18:05
+
+Now for the big one. An icon finder, right inside Slides.
+
+Think clip art in early PowerPoint. Just with a lot more elegance and style.
+
+It's a floating palette. ⌥2 opens it, the same key as Figma's Assets. It stays open while you place one icon after another.
+
+Eight house sets up front: Lucide, Phosphor, Tabler, Material Symbols, Heroicons, Iconoir, Remix and Fluent. Spot illustrations in full color, from Fluent Emoji Flat. Below that, matches from every set. All 257.
+
+Remember “scale” returning weighing scales? Here, concept words like “growth” and “team” go through a synonym table, searched in parallel.
+
+Searches go to the live svgslid.es API through the extension's service worker. Query text only. No cookies.
+
+It reads the deck, too. Every icon it places gets tagged. The deck's style is whatever most of those icons still in the deck use: set, weight, color. New icons match it.
+
+And it picks the spot. Above the selected text box, like an icon over a heading. No room? To its left. Just placed one? The next spot to its right. Otherwise, the open space nearest the middle. Text boxes count by their text, not their frame.
+
+Select a placed icon and pick another to swap it. This one, or all of them on the slide.
+
+Then the bug. After every letter I typed, the search box lost focus.
+
+Each render rebuilt the whole palette. For a moment, the focused box wasn't on the page. Slides took the keyboard right back.
+
+Now the box is built once and never moves. Only what's above and below it gets replaced.
+
+extension/icon-finder.js · f982699:
+
+```
+// The search box is built once and never leaves the page: a focused box
+// that's detached, even for a moment, hands the keyboard back to Slides.
+ui.clear = el('button', { class: 'ib', 'aria-label': 'Clear search', hidden: true }, sv(GL.x, 15));
+ui.clear.addEventListener('click', () => { input.value = ''; S.q = ''; schedule(0); input.focus(); });
+ui.sb = el('label', { class: 'sb' }, sv(GL.search, 18), input, ui.clear);
+ui.top = el('div', { class: 'slot' });
+ui.rest = el('div', { class: 'slot' });
+node.append(ui.top, ui.sb, ui.rest);
+```
+
+Still to do: first results on a cold word take about 3 to 4 seconds. And it's a new network call, so the store's privacy disclosure needs a line before this ships.
+
+Commits: [bb56001](https://github.com/joegelman/svg-to-g-slides/commit/bb5600139c2b6d6263838721d757664a2e9f20db), [84145a5](https://github.com/joegelman/svg-to-g-slides/commit/84145a5e348a32ebe2a1b65ae82c242e3d7642bd), [f982699](https://github.com/joegelman/svg-to-g-slides/commit/f9826991c2a4c4ff5e3456853e91dd536a9dd725)
+
+## Repeat 3x
+
+Sat, Dec 12, 2026 15:28
+
+Afternoon: the rail, from the design canvas.
+
+It changes with the selection now. A fixed core stays put: the toggle, Layers, Edit Shape, Pen, Commands. The rest follows what you've got selected. Nothing, text, one shape, several.
+
+The rule: show what applies. Hide only what can't.
+
+Select a text box and a pill sits above it. Size, line height, letter spacing, padding, alignment, anchor, case, fit.
+
+Every value goes through Slides' own controls, with the menus hidden. So each change is one undo step.
+
+Two gotchas. Setting the anchor turns Slides' resize-to-fit off, so the pill puts it back. And Capitalization doesn't style the text. It rewrites the letters. ⌘Z is the only way back.
+
+Test 7 had a gotcha of its own. Every pill change except size said “Something went wrong.”
+
+The pill called `SB.pressNode`. The real bridge doesn't export it. The injected test copy did, and the mock never runs that path.
+
+Now a test checks that every `SB.*` call is a name the bridge actually exports.
+
+Then the style tab.
+
+Slides' named styles are placeholders. Title, body, subtitle. The only place a box says it's one is the `unresolved` list in the copy payload: prop `54` is the kind, `55` the index.
+
+extension/slides-bridge.js · 65f93ee:
+
+```
+// Placeholders in the last read: id → { kind, index }. Kind follows the
+// Slides API's PlaceholderType order (1 body, 4 centered title, 12 slide
+// number, 13 subtitle, 15 title…; checked live for 1, 12 and 15).
+function placeholdersInLastRead() {
+  const out = new Map();
+  lastUnresolved.forEach((e) => {
+    if (e[0] !== 3 || !Array.isArray(e[4])) return;
+    const kind = getProp(e[4], 54);
+    if (kind !== undefined) out.set(e[1], { kind, index: getProp(e[4], 55) || 0 });
+  });
+  return out;
+}
+```
+
+Add the layout name, read from Slides' layout menu out of sight, and you get a role. Title on Title and body is “Slide title.” Title on Big number is “Big number.”
+
+A small blue tab on the box shows it. Its menu resets the box to its style, or opens the style in the theme builder.
+
+Then I set up a loop for Claude: run a battery of usability tests on the installed build, write up findings, build the fixes. Repeat 3x.
+
+Round one's fixes landed at 17:04. Round three's at 17:29.
+
+20 findings in three rounds. One was a regression from round one's own fixes. Naturally.
+
+The best: line height and letter spacing failed on first use after a page load, then worked. Likely culprit? Slides builds the Format submenu the first time it opens, and that ran past the 800 ms wait. Now the walk retries at 900 ms, then 1,600.
+
+- The anchor fix only covered grow. A title's shrink-on-overflow still got switched off. Now each box gets back whatever fit it had.
+- The weight field said 0 for a text box border (`18` = 1, `22` = 762). It's read from the data now.
+- Escape that closed the Commands palette also cleared Slides' selection. Now the selection comes back.
+- Scrubbing the size showed nothing until you let go. Now the text scales live, and the preview comes off before Slides redraws.
+
+One catch. Claude can't load a new build: `chrome://extensions` is off limits to it. So all three rounds ran live on test 12. Later fixes were checked in the mock, plus live probes of the Slides behavior each one leans on.
+
+Test 15 is waiting for me to load it.
+
+Commits: [0487aec](https://github.com/joegelman/svg-to-g-slides/commit/0487aec75b992a8c1d62559553fad7cbe12cde29), [82b29da](https://github.com/joegelman/svg-to-g-slides/commit/82b29da916dcf66cf1d90a156eeda310e7519920), [5fcd44a](https://github.com/joegelman/svg-to-g-slides/commit/5fcd44aac3892b739a11c1a7ed3158d29e47a9d7), [65f93ee](https://github.com/joegelman/svg-to-g-slides/commit/65f93eeaedc7725f0632490d9760ab1ba6ada3bd), [d85dd0b](https://github.com/joegelman/svg-to-g-slides/commit/d85dd0b57da5347c1d6f73b598ffdca04115403e), [c8c481b](https://github.com/joegelman/svg-to-g-slides/commit/c8c481bbfa0d04f0369cc819b612e63d4cd0594e), [803fb29](https://github.com/joegelman/svg-to-g-slides/commit/803fb29b355e8c229d01711cc9fa1c9cc4b904dd), [8344738](https://github.com/joegelman/svg-to-g-slides/commit/8344738c253ba9a6da89478a0473c75487df559d), [71c6246](https://github.com/joegelman/svg-to-g-slides/commit/71c62463af7d4376c5a044345e75c2a3b820fd83)
+
+## Pasting nothing
+
+Sat, Dec 12, 2026 11:00
+
+The text boxes were fast now. Something about them still felt a bit unintuitive.
+
+So, back to Figma. I think they nail this.
+
+In Figma, a click makes a box that grows as you type. A drag makes a box of exactly that size. A click on existing text edits it. The text tool does all three now.
+
+First snag: a new box should start empty. Slides won't take an empty paste. Nothing gets selected. And a line break pastes as two lines.
+
+So the new box gets one zero-width space. Enter selects it. Backspace deletes it. Empty box, caret in place, still in Slides' 18 pt text style.
+
+Leave it empty and it's deleted. Like Figma.
+
+Next, clicking off. While you type, the box is 10 inches wide underneath. Click anywhere inside that hidden frame and Slides keeps the click in the box.
+
+So four invisible divs surround the text while you type. Click one and editing ends, the box gets fitted, and the click is replayed at the same spot. It lands on whatever's under it.
+
+The handles got jobs too. Drag a side handle on an auto-width box and it becomes auto height. Double-click a side handle to fit the width. Top or bottom, auto height.
+
+Slides does nothing on a handle double-click. So now it does something.
+
+Two smaller finds.
+
+Slides scrolls the view to show a wide frame. I'd been scrolling back on the next animation frame. One frame still went out scrolled, and the slide jumped. Undo it in the `scroll` event instead. That runs before paint.
+
+extension/shape-tools.js · 7984424:
+
+```
+// Slides' own scrolls are undone in the scroll event, which runs before the
+// frame is painted; undone in the next rAF instead, one frame went out at
+// the scrolled position and the slide jumped. Your own scrolling is left be.
+document.addEventListener('scroll', (e) => {
+  if (live.pin && e.target && e.target.id === 'workspace-container' && performance.now() - wheelAt > 200) holdView();
+}, true);
+```
+
+And Slides ignores a drag under about 3 px. Snap to guides pulls an edge onto nearby objects, too. So a box fitted 1.4 px short of its text wrapped “Click off / test” onto two lines, and every 1 or 2 px nudge did nothing.
+
+Now drags under 8 px go 12 px out and come back. If a nudge leaves the width alone, the next step is 4 px, then 8. Past the guide.
+
+Typing, then clicking off: fitted in 59 to 91 ms. No scroll.
+
+Commits: [7984424](https://github.com/joegelman/svg-to-g-slides/commit/798442419c3a3374748747edada02d758614e490)
+
 ## Grab the handle
 
 Fri, Dec 11, 2026 12:31
