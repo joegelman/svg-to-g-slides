@@ -36,9 +36,9 @@ The storage permission keeps these items in Chrome on the computer you use. None
 | The original outline of shapes whose stroke was moved inside or outside | [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#position) |
 | Whether the update note has been shown | [Installing and updating](https://svgslid.es/docs/install.md#updates) |
 
-## Network requests in version 1.3.0
+## Network requests
 
-SVG files are not uploaded. The extension makes one kind of network request: **Turn text into shapes** downloads the font it needs from Google Fonts. The request names the font family, weight and style and carries nothing from the presentation. See [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#fonts).
+SVG files are not uploaded. In version 1.4.3 and later the icon finder searches svgslid.es: the words you type and the set and style you pick are sent without cookies, and the icons come back as SVG data that is converted in your browser. Otherwise the extension makes one kind of network request: **Turn text into shapes** downloads the font it needs from Google Fonts. The request names the font family, weight and style and carries nothing from the presentation. See [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#fonts).
 
 ## Web Uploader
 

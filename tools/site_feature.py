@@ -221,7 +221,7 @@ def _it_rows():
                                   "Drive or reach presentations through Google&rsquo;s API."),
         ("Chrome permissions", f"Version {PR.VERSION}: {PR.PERMISSIONS}"),
         ("Files", "Converted inside the browser. Nothing is uploaded."),
-        ("Network", "One kind of request. Turn text into shapes downloads its font from Google Fonts. The request names the font "
+        ("Network", "Turn text into shapes downloads its font from Google Fonts, and the icon finder (1.4.3) sends your search words to svgslid.es without cookies. The request names the font "
                     "family, weight and style, is sent without cookies, and carries no text, files or slide content."),
         ("Stored on the computer", "Whether the toolbar and Layers are open, snapping settings, layer names, recent colors, "
                                    "the original text of text turned into shapes, the original outline of shapes whose stroke was moved, "

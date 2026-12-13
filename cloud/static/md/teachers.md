@@ -34,7 +34,7 @@ With nothing selected, open Replace a color, pick the color to change and the ne
 - Google account access: None. The extension asks for no Google sign-in and no Google permission. It cannot read Drive or reach presentations through Google's API.
 - Chrome permissions: Version 1.4.2: access to Google Slides pages, where its tools run, and storage, to remember your settings. No access to other sites.
 - Files: Converted inside the browser. Nothing is uploaded.
-- Network: One kind of request. Turn text into shapes downloads its font from Google Fonts. The request names the font family, weight and style, is sent without cookies, and carries no text, files or slide content.
+- Network: Turn text into shapes downloads its font from Google Fonts, and the icon finder (1.4.3) sends your search words to svgslid.es without cookies. The request names the font family, weight and style, is sent without cookies, and carries no text, files or slide content.
 - Stored on the computer: Whether the toolbar and Layers are open, snapping settings, layer names, recent colors, the original text of text turned into shapes, the original outline of shapes whose stroke was moved, and whether the update note was shown. Not synced. Removed with the extension.
 - Tracking: None in the extension. No account.
 - Chrome Web Store ID: bdhhnakellmdnbgbdokiojipaebdeioi, for an allowlist or force-install in the Google Admin console.
