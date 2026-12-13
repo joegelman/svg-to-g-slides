@@ -2964,7 +2964,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       document.documentElement.appendChild(hide);
       try {
         await frozenWhile(null, async () => {
-          if (!(await formatMenu(['Text', 'Capitalization', item[1]]))) throw userError('Couldn’t reach Slides’ capitalization here');
+          if (!(await formatMenu(['Text', 'Capitalization', item[1]]))) throw menuError('Capitalization');
         });
       } finally { await closeSlidesMenus(); setTimeout(() => hide.remove(), 150); }
       SB.focusTextbox();
@@ -2998,6 +2998,24 @@ console.log('[svg2slides] shape-tools.js loaded');
     toast((axis === 'h' ? 'Align ' : 'Anchor ') + next[1].toLowerCase(), 1200);
     return undefined;
   }
+  // Slides' own paragraph keys (⌘⇧L/E/R/J), which work in every interface
+  // language; the Format menu is found by its English words (seen live:
+  // Slides takes these keys from us, for the caret's paragraph while typing
+  // and for the whole box when it's selected).
+  const NATIVE_ALIGN = { left: 'L', center: 'E', right: 'R', justify: 'J' };
+  function nativeAlign(key) {
+    const L = NATIVE_ALIGN[key], tb = SB.textbox();
+    if (!L || !tb) return false;
+    const o = Object.assign({ key: L, code: 'Key' + L, keyCode: L.charCodeAt(0), which: L.charCodeAt(0), shiftKey: true, bubbles: true, cancelable: true }, SB.IS_MAC ? { metaKey: true } : { ctrlKey: true });
+    tb.dispatchEvent(new KeyboardEvent('keydown', o));
+    tb.dispatchEvent(new KeyboardEvent('keyup', o));
+    return true;
+  }
+  // Menus are walked by their English names: say so plainly elsewhere.
+  const notEnglish = () => !/^en\b/i.test(document.documentElement.lang || 'en');
+  const menuError = (what) => userError(notEnglish()
+    ? `${what} works only with Slides in English for now. Use Slides’ Format menu instead`
+    : `Couldn’t reach Slides’ ${what.toLowerCase()} here`);
   // Format › Align & indent › Left … Bottom. A vertical anchor turns Slides'
   // resize-to-fit off, so each box's fit mode is put back afterwards.
   function commitAlign(axis, key, inText = false) {
@@ -3010,7 +3028,8 @@ console.log('[svg2slides] shape-tools.js loaded');
         hide.textContent = PILL_HIDE;
         document.documentElement.appendChild(hide);
         try {
-          if (!(await formatMenu(['Align & indent', item[1]]))) throw userError('Couldn’t reach Slides’ alignment here');
+          if (axis === 'h') { SB.focusTextbox(); nativeAlign(key); }
+          else if (!(await formatMenu(['Align & indent', item[1]]))) throw menuError('Anchor');
         } finally { await closeSlidesMenus(); setTimeout(() => hide.remove(), 150); }
         SB.focusTextbox();
       });
@@ -3027,7 +3046,16 @@ console.log('[svg2slides] shape-tools.js loaded');
       document.documentElement.appendChild(hide);
       try {
         await frozenWhile(null, async () => {
-          if (!(await formatMenu(['Align & indent', item[1]]))) throw userError('Couldn’t reach Slides’ alignment here');
+          // Paragraph alignment: Slides' own key first, checked; the menu if
+          // the key didn't take.
+          if (axis === 'h') {
+            SB.focusTextbox(); nativeAlign(key);
+            for (let t = performance.now(); performance.now() - t < 600;) {
+              if (textStyleOf(SB.readSelection(), ids).hAlign === key) return;
+              await sleep(40);
+            }
+          }
+          if (!(await formatMenu(['Align & indent', item[1]]))) throw menuError(axis === 'h' ? 'Alignment' : 'Anchor');
         });
       } finally { await closeSlidesMenus(); setTimeout(() => hide.remove(), 150); }
       SB.focusTextbox();
@@ -3092,7 +3120,7 @@ console.log('[svg2slides] shape-tools.js loaded');
             await closeSlidesMenus();
           } else if (key === 'line' || key === 'spacing') {
             const dlg = await formatDialog(key === 'line' ? ['Line & paragraph spacing', 'Custom spacing'] : ['Text', 'Letter spacing', 'Custom spacing']);
-            if (!dlg || !(await dialogSet(dlg, val))) throw userError('Couldn’t reach Slides’ ' + (key === 'line' ? 'line spacing' : 'letter spacing') + ' here');
+            if (!dlg || !(await dialogSet(dlg, val))) throw menuError(key === 'line' ? 'Line spacing' : 'Letter spacing');
           } else if (key === 'pad') {
             await withFormatSheet(async (S) => {
               // Sheet fields use the account's unit: find it from the box's width.
@@ -3371,7 +3399,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       document.documentElement.appendChild(hide);
       try {
         await frozenWhile(null, async () => {
-          if (!(await formatMenu(['Clear formatting']))) throw userError('Couldn’t reach Slides’ Clear formatting here');
+          if (!(await formatMenu(['Clear formatting']))) throw menuError('Clear formatting');
         });
       } finally { await closeSlidesMenus(); setTimeout(() => hide.remove(), 150); }
       SB.focusTextbox();
@@ -3462,7 +3490,11 @@ console.log('[svg2slides] shape-tools.js loaded');
     if (SB.isReplaying() || busy || SB.isRecording()) {
       stop();
       (async () => {
-        for (let i = 0; i < 100 && (SB.isReplaying() || busy || SB.isRecording()); i++) await sleep(30);
+        for (let i = 0; i < 200 && (SB.isReplaying() || busy || SB.isRecording()); i++) await sleep(30);
+        // Slides writes the last step into its own history a beat after
+        // our change ends; an undo sent sooner is lost (seen live, 0.3 s
+        // after Thicker stroke).
+        await sleep(350);
         if (k === 'undo' ? SB.canUndoMacro() : SB.canRedoMacro()) {
           busy = true;
           try { await frozenWhile(null, () => (k === 'undo' ? SB.undoMacro() : SB.redoMacro())); } finally { busy = false; scheduleRefresh(150); }
@@ -5746,6 +5778,13 @@ console.log('[svg2slides] shape-tools.js loaded');
     };
     hookIframe();
     setInterval(hookIframe, 1500);
+    // While one of our changes runs, Slides' menus hold the keyboard in the
+    // page itself, so ⌘Z lands here, not in the text iframe: queue it too,
+    // or Slides undoes whatever came before (seen live).
+    window.addEventListener('keydown', (e) => {
+      if (!e.isTrusted || !(busy || SB.isRecording() || SB.isReplaying())) return;
+      if (undoKind(e)) undoRedoKey(e);
+    }, true);
     document.addEventListener('paste', onPasteSvg, true);
     ['mousedown', 'mouseup', 'click'].forEach((t) => document.addEventListener(t, onUndoButton, true));
     ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'].forEach((t) => document.addEventListener(t, onDeepClick, true));

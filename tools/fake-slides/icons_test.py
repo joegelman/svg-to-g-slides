@@ -103,6 +103,12 @@ with sync_playwright() as p:
     pg.evaluate("(id)=>{FAKE.sel=[id];FAKE.render();document.dispatchEvent(new MouseEvent('mouseup',{bubbles:true}))}", pid); pg.wait_for_timeout(600)
     rp=pg.evaluate(f"()=>{{const n={sr}.querySelector('.ifp .rp');return n&&n.textContent}}")
     check('selecting a placed icon offers Replace', rp and rp.startswith('Replace'), rp)
+    # restyle it in place from the style panel
+    pg.evaluate(f"()=>{{const b={sr}.querySelector('.ifp .mt');if(!{sr}.querySelector('.ifp .stp'))b.click()}}"); pg.wait_for_timeout(200)
+    pg.evaluate(f"()=>{{const c=[...{sr}.querySelectorAll('.ifp .stp .srow .ch')].find(x=>x.textContent==='2');c&&c.click()}}"); pg.wait_for_timeout(300)
+    ap=pg.evaluate(f"()=>{{const b=[...{sr}.querySelectorAll('.ifp .stp .acts button')].find(x=>/Apply to this icon/.test(x.textContent));return !!b}}")
+    check('a selected icon offers Apply to this icon after a weight change', ap)
+    pg.evaluate(f"()=>{{const c=[...{sr}.querySelectorAll('.ifp .stp .srow .ch')].find(x=>x.textContent==='1.5');c&&c.click();const b={sr}.querySelector('.ifp .mt');b.click()}}"); pg.wait_for_timeout(300)
     before=pg.evaluate("()=>FAKE.pastes.length")
     pg.evaluate(f"()=>{{const t={sr}.querySelector('.ifp .tile');t.click()}}"); pg.wait_for_timeout(1800)
     after=pg.evaluate("()=>FAKE.pastes.length")

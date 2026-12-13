@@ -839,7 +839,7 @@ console.log('[svg2slides] icon-finder.js loaded');
     }).then(after);
   }
   // Swaps selected placed icons for `it`, each keeping its place and size.
-  function replaceWith(it) {
+  function replaceWith(it, opts = {}) {
     const target = S.replace;
     if (!target) return undefined;
     const old = store.meta[target];
@@ -858,7 +858,8 @@ console.log('[svg2slides] icon-finder.js loaded');
         const pm = pageMap();
         if (!sel || !r || !pm) continue;
         const c = SB.apply(pm.inv, r.left + r.width / 2, r.top + r.height / 2);
-        const sizeEmu = Math.max(r.width, r.height) / pm.scale;
+        // A swap keeps the old size; a restyle takes the chosen size.
+        const sizeEmu = opts.restyle ? sizeEmuFor(it, st) : Math.max(r.width, r.height) / pm.scale;
         const before = new Set(H.topIdsOf(sel));
         await H.replaceSelection(sel, build([{ it, cx: c.x, cy: c.y, sizeEmu }], st));
         const now = H.topIdsOf(SB.readSelection()).filter((x) => !before.has(x));
@@ -1062,6 +1063,17 @@ console.log('[svg2slides] icon-finder.js loaded');
       h1 && h1.stroke && st.variant !== 'solid' ? row('Weight', ...[1, 1.5, 2].map((w) => chip(String(w), st.w === w, () => setStyle({ w })))) : null,
       row('Color', ...colorChoices().map((c) => { const b = btn('sw' + (c === st.color.toLowerCase() ? ' on' : ''), '', () => setStyle({ color: c }), { 'aria-label': c, title: c }); b.style.background = c; return b; })),
       row('Size', ...['S', 'M', 'L'].map((z) => chip(z, st.size === z, () => setStyle({ size: z })))));
+    // A placed icon selected: its look changes where it was chosen, here,
+    // redrawn at the new weight, color or size (a border on top would only
+    // thicken its outline).
+    const m = S.replace && store.meta[S.replace];
+    if (m && m.st) {
+      const it = store.defs[m.k];
+      const same = m.st.set === st.set && m.st.variant === st.variant;
+      const differs = m.st.w !== st.w || m.st.color.toLowerCase() !== st.color.toLowerCase() || (m.st.size || 'M') !== st.size;
+      if (it && same && differs) p.append(el('div', { class: 'acts' }, btn('pb', S.replaceAll ? 'Apply to all of them here' : 'Apply to this icon', () => replaceWith(it, { restyle: true }))));
+      else if (it && !same) p.append(el('div', { class: 'note' }, 'Another set: pick the icon in it to swap this one.'));
+    }
     if (ds && !matches) {
       const h2 = SET[ds.set];
       p.append(el('div', { class: 'note' }, `This deck’s icons are ${h2 ? h2.name : ds.set}${ds.variant === 'solid' ? ' solid' : h2 && h2.stroke ? ' at ' + ds.w : ''}. New ones will look different.`),
