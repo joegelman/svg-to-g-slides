@@ -20,7 +20,7 @@ AADD = "SVG to Slides Workspace Add-on for Google Slides"
 # whose: "ext" = handled by the extension; "slides" = Slides' own shortcut, listed for convenience.
 COMMANDS = [
     ("toggle-toolbar", "anytime", "Show or hide the toolbar", "Option+\\", "Opens or closes the toolbar.", "Nothing", "toolbar", "ext"),
-    ("palette", "anytime", "Command palette", "Command+\\", "Lists every command with its shortcut.", "Nothing", "command-palette", "ext"),
+    ("palette", "anytime", "Find a tool", "Command+\\", "Searches every tool by name, with its shortcut.", "Nothing", "command-palette", "ext"),
     ("layers", "anytime", "Show or hide Layers", "Option+1", "Opens or closes the Layers panel.", "Nothing", "layers", "ext"),
     ("pen", "anytime", "Pen", "Option+Shift+P", "Draws new shapes, or opens the editor on the selection with the pen active.", "Nothing", "pen", "ext"),
     ("theme-builder", "anytime", "Theme builder, and back", "Option+Shift+M", "Opens Slides' theme builder on the slide's layout, or returns to the slide.", "Nothing", "theme-objects", "ext"),
@@ -47,9 +47,9 @@ COMMANDS = [
     ("ungroup", "group", "Ungroup", "Shift+Command+Option+G", "Ungroups the selected group.", "A group", "toolbar", "slides"),
     ("mask", "group", "Mask image with shape", "Option+Shift+K", "The shape on top cuts out the picture under it. On a masked picture or its group, opens the picture for moving and resizing under the mask.", "One image and one shape or group, or a masked picture", "mask-image", "ext"),
 
-    ("outline-stroke", "outline", "Outline stroke", "Option+Command+O", "Turns a stroke into a filled shape.", "A shape or line with a stroke", "outline-stroke-text", "ext"),
-    ("outline-text", "outline", "Outline text", "Option+Command+T", "Turns text into shapes.", "An object with text", "outline-stroke-text", "ext"),
-    ("restore-text", "outline", "Restore outlined text", "Option+Command+T", "Puts outlined text back as live text.", "Text outlined on this computer", "outline-stroke-text#restore", "ext"),
+    ("outline-stroke", "outline", "Turn stroke into shape", "Option+Command+O", "Turns a stroke into a filled shape. Called Outline stroke before 1.4.3.", "A shape or line with a stroke", "outline-stroke-text", "ext"),
+    ("outline-text", "outline", "Turn text into shapes", "Option+Command+T", "Turns text into shapes. Called Outline text before 1.4.3.", "An object with text", "outline-stroke-text", "ext"),
+    ("restore-text", "outline", "Turn shapes back into text", "Option+Command+T", "Puts the original text back as live text.", "Text turned into shapes on this computer", "outline-stroke-text#restore", "ext"),
 
     ("fill", "paint", "Fill color", "Option+Shift+F", "Opens the color panel on the fill. With text highlighted, sets the text color. With nothing selected, opens Replace a color.", "A shape, highlighted text, or nothing", "fill-stroke", "ext"),
     ("stroke", "paint", "Stroke color", "Option+Shift+L", "Opens the color panel on the stroke.", "A shape or line", "fill-stroke", "ext"),
@@ -82,7 +82,7 @@ GROUPS = [
     ("group", "Group and mask", ""),
     ("outline", "Outline", ""),
     ("paint", "Fill and stroke", ""),
-    ("arrange", "Arrange, rotate and resize", "These are Google Slides' own shortcuts. The toolbar and the command palette list them, and Slides carries them out."),
+    ("arrange", "Arrange, rotate and resize", "These are Google Slides' own shortcuts. The toolbar and Find a tool list them, and Slides carries them out."),
 ]
 # (action, Mac keys or a phrase)
 EDITOR_KEYS = [
@@ -325,7 +325,7 @@ Align and distribute use the keys Figma uses. Rotate, resize, arrange, group and
         title="Command reference",
         desc="Reference for every SVG to Slides command in Google Slides: what it does, what must be selected, its shortcut, and the topic that explains it.",
         applies=[A13],
-        summary="Every command the toolbar and the command palette offer, by group, with what each one needs selected.",
+        summary="Every command the toolbar and Find a tool offer, by group, with what each one needs selected.",
         keys=["commands, list of", "command reference"],
         howto=False,
         body="""
@@ -401,13 +401,13 @@ The storage permission keeps these items in Chrome on the computer you use. None
 | Snapping settings | [[snapping]] |
 | Layer names | [[layers#stored]] |
 | Recent colors | [[fill-stroke#panel]] |
-| The original text of outlined text | [[outline-stroke-text#restore]] |
+| The original text of text turned into shapes | [[outline-stroke-text#restore]] |
 | The original outline of shapes whose stroke was moved inside or outside | [[outline-stroke-text#position]] |
 | Whether the update note has been shown | [[install#updates]] |
 
 ## Network requests in version 1.3.0 {#network}
 
-SVG files are not uploaded. The extension makes one kind of network request: **Outline text** downloads the font it needs from Google Fonts. The request names the font family, weight and style and carries nothing from the presentation. See [[outline-stroke-text#fonts]].
+SVG files are not uploaded. The extension makes one kind of network request: **Turn text into shapes** downloads the font it needs from Google Fonts. The request names the font family, weight and style and carries nothing from the presentation. See [[outline-stroke-text#fonts]].
 
 ## Web Uploader {#web-uploader}
 
@@ -462,7 +462,7 @@ SVG files are not uploaded. The extension makes one kind of network request: **O
 
 ## Kept on one computer {#local}
 
-Layer names, snapping settings, recent colors, the memory that restores outlined text, and the memory of stroke position are kept on the computer you used. They do not travel with the presentation. Hiding an object in Layers affects only your view and ends when the page is reloaded. See [[permissions-privacy#storage]].
+Layer names, snapping settings, recent colors, the memory that turns shapes back into text, and the memory of stroke position are kept on the computer you used. They do not travel with the presentation. Hiding an object in Layers affects only your view and ends when the page is reloaded. See [[permissions-privacy#storage]].
 
 ## Undo {#undo}
 
@@ -496,8 +496,8 @@ The frame with handles around the selection in Edit Shape. Dragging it scales, s
 ### Combine {#combine}
 To make one shape from several with Union, Subtract, Intersect or Exclude. See [[combine-shapes]].
 
-### Command palette {#command-palette}
-A searchable list of every command, opened with <<Command+\\>>. See [[command-palette]].
+### Find a tool {#command-palette}
+A search over every tool by name, opened with <<Command+\\>> or the magnifier on the toolbar. Called the command palette before 1.4.3. See [[command-palette]].
 
 ### Corner point {#corner-point}
 A point where the outline turns sharply. Drawn as a square in Edit Shape. Compare *smooth point*.

@@ -1,10 +1,10 @@
-# PRB: Outline text reports that it could not get the font
+# PRB: Turn text into shapes reports that it could not get the font
 
-Article ID: Q100113. Last reviewed: December 10, 2026.
+Article ID: Q100113. Last reviewed: December 13, 2026.
 
 Applies to: SVG to Slides Chrome extension, version 1.3.0 and later.
 
-Outline text reads letter shapes from the font. It downloads Google fonts from Google Fonts and asks Chrome for access to fonts installed on your computer. If neither works, allow font access when Chrome asks, or set the text in a Google font and outline it again.
+Turn text into shapes reads letter shapes from the font. It downloads Google fonts from Google Fonts and asks Chrome for access to fonts installed on your computer. If neither works, allow font access when Chrome asks, or set the text in a Google font and outline it again.
 
 ## Symptoms
 
@@ -27,7 +27,7 @@ For some system fonts that cannot be downloaded, the extension outlines the text
 
 ## See also
 
-- [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#fonts)
+- [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#fonts)
 - [Permissions and data](https://svgslid.es/docs/permissions-privacy.md#network)
 
-Source: https://svgslid.es/docs/kb/outline-text-font (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.
+Source: https://svgslid.es/docs/kb/outline-text-font (SVG to Slides Documentation, Knowledge Base). Last reviewed December 13, 2026.

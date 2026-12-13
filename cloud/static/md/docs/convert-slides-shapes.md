@@ -38,7 +38,7 @@ Text inside a shape stays editable after conversion.
 
 - [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md)
 - [Rounding corners](https://svgslid.es/docs/round-corners.md)
-- [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md)
+- [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md)
 - [Edit points and polylines](https://svgslid.es/docs/edit-points-and-polylines.md)
 
 Source: https://svgslid.es/docs/convert-slides-shapes (SVG to Slides Documentation, User's Guide). Last reviewed December 10, 2026.

@@ -8,14 +8,16 @@ One press of Command+Z undoes a whole change made by the extension, even when th
 
 - Union, Subtract, Intersect and Exclude.
 - Mask image with shape.
-- Outline stroke, Outline text and Restore outlined text.
+- Turn stroke into shape, Turn text into shapes, and Turn shapes back into text.
 - Stroke position, a typed stroke weight, Thinner stroke and Thicker stroke.
 - A color, opacity or gradient set in the color panel, and text color.
-- Replace a color, on one slide or across all slides.
+- Replace a color, and a color changed for **This slide** or **All slides** from the color panel.
 - Moving the picture under its mask.
 - Restacking in the Layers panel.
 - Aligning one object to a slide edge.
 - A whole Edit Shape or pen session, from opening the editor to **Done**.
+
+In version 1.4.3 and later, a click that only puts the cursor in a text box, such as a click on an empty placeholder, does not change what Command+Z undoes. Until you type there, it still undoes the extension's last change in one press.
 
 Align and distribute with several objects are a single Slides step to begin with.
 
@@ -44,4 +46,4 @@ Inside the editor, Command+Z undoes one edit at a time: one moved point, one pen
 - [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md#done)
 - [PRB: COMMAND+Z undoes only part of a combine or outline](https://svgslid.es/docs/kb/undo-takes-several-presses.md)
 
-Source: https://svgslid.es/docs/undo-redo (SVG to Slides Documentation, User's Guide). Last reviewed December 10, 2026.
+Source: https://svgslid.es/docs/undo-redo (SVG to Slides Documentation, User's Guide). Last reviewed December 13, 2026.

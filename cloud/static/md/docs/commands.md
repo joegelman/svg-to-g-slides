@@ -2,14 +2,14 @@
 
 Applies to: SVG to Slides Chrome extension, version 1.3.0 and later.
 
-Every command the toolbar and the command palette offer, by group, with what each one needs selected.
+Every command the toolbar and Find a tool offer, by group, with what each one needs selected.
 
 ## Tools and panels
 
 | Command | What it does | Needs selected | Shortcut (Mac) |
 |---|---|---|---|
 | Show or hide the toolbar | Opens or closes the toolbar. | Nothing | Option+\ |
-| Command palette | Lists every command with its shortcut. | Nothing | Command+\ |
+| Find a tool | Searches every tool by name, with its shortcut. | Nothing | Command+\ |
 | Show or hide Layers | Opens or closes the Layers panel. | Nothing | Option+1 |
 | Pen | Draws new shapes, or opens the editor on the selection with the pen active. | Nothing | Option+Shift+P |
 | Theme builder, and back | Opens Slides' theme builder on the slide's layout, or returns to the slide. | Nothing | Option+Shift+M |
@@ -52,9 +52,9 @@ Every command the toolbar and the command palette offer, by group, with what eac
 
 | Command | What it does | Needs selected | Shortcut (Mac) |
 |---|---|---|---|
-| Outline stroke | Turns a stroke into a filled shape. | A shape or line with a stroke | Option+Command+O |
-| Outline text | Turns text into shapes. | An object with text | Option+Command+T |
-| Restore outlined text | Puts outlined text back as live text. | Text outlined on this computer | Option+Command+T |
+| Turn stroke into shape | Turns a stroke into a filled shape. Called Outline stroke before 1.4.3. | A shape or line with a stroke | Option+Command+O |
+| Turn text into shapes | Turns text into shapes. Called Outline text before 1.4.3. | An object with text | Option+Command+T |
+| Turn shapes back into text | Puts the original text back as live text. | Text turned into shapes on this computer | Option+Command+T |
 
 ## Fill and stroke
 
@@ -96,8 +96,8 @@ When a command cannot run, the extension shows a short message under the toolbar
 ## See also
 
 - [Keyboard shortcuts](https://svgslid.es/docs/keyboard-shortcuts.md)
-- [The command palette](https://svgslid.es/docs/command-palette.md)
+- [Find a tool](https://svgslid.es/docs/command-palette.md)
 - [The toolbar](https://svgslid.es/docs/toolbar.md)
 - [Limits and known issues](https://svgslid.es/docs/limits.md)
 
-Source: https://svgslid.es/docs/commands (SVG to Slides Documentation, Reference). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/commands (SVG to Slides Documentation, Reference). Last reviewed December 13, 2026.

@@ -58,4 +58,4 @@ Paths, basic shapes, arcs, transforms and cut-outs convert. Strokes, including o
 - [PRB: An SVG placed in Google Slides becomes a flat image](https://svgslid.es/docs/kb/svg-becomes-a-flat-image.md)
 - [Guide: How to insert an SVG into Google Slides](https://svgslid.es/guides/insert-svg-into-google-slides)
 
-Source: https://svgslid.es/docs/insert-svg (SVG to Slides Documentation, User's Guide). Last reviewed December 10, 2026.
+Source: https://svgslid.es/docs/insert-svg (SVG to Slides Documentation, User's Guide). Last reviewed December 13, 2026.

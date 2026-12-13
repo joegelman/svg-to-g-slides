@@ -20,9 +20,18 @@ async def main(which):
         if allf or 'open' in which:
             b,pg=await page(pw, {'shapeToolsCollapsed':False})
             await select(pg, [LOGO_ID])
+            # Callouts follow the buttons (numbers match the toolbar-open
+            # legend in docs_guide.py); a missing button is skipped.
+            r=await pg.evaluate(RAIL_JS)
             L,R=258,390
-            co=[[1,L,226,289,226],[3,L,260,289,260],[5,L,294,289,294],[6,L,337,289,337],[8,L,397,289,397],[9,L,475,289,475],[10,L,534,289,534],[11,L,577,289,577],[12,L,609,289,609],[13,L,641,289,641],
-                [2,R,226,359,226],[4,R,260,359,260],[7,R,337,359,337]]
+            legend=[(1,'toggleRail'),(2,'icons'),(3,'textNew'),(4,'pen'),(5,'edit'),(6,'layers'),(7,'palette'),(8,'arrange'),(9,'align'),
+                    (10,'union'),(11,'group'),(12,'outlineStroke'),(13,'fill'),(14,'weight'),(15,'strokeAlign')]
+            xs=sorted({round(v[0]) for v in r.values()}); left=xs[0] if xs else 0
+            co=[]
+            for n,act in legend:
+                if act not in r: continue
+                x,y,w,h=r[act]; cy=y+h/2
+                co.append([n,L,cy,x,cy] if round(x)==left else [n,R,cy,x+w,cy])
             await pg.evaluate(f"__callouts({json.dumps(co)})")
             await shot(pg,'toolbar-open', dict(x=225,y=150,width=700,height=540)); await b.close()
         if allf or 'tip' in which:

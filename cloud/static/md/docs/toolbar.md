@@ -17,27 +17,29 @@ The toolbar starts closed. Once you open or close it, the extension remembers th
 ![The open toolbar: a two-column strip of icon buttons at the left of the slide, with numbered markers](https://svgslid.es/static/docs/img/toolbar-open.jpg)
 Figure 2. The toolbar when open, with the logo selected. Buttons that do not apply to the selection are dimmed.
 1. svgslid.es button. Closes the toolbar.
-2. **Layers**. Opens the [Layers panel](https://svgslid.es/docs/layers.md).
-3. **Edit Shape**. Opens the [point editor](https://svgslid.es/docs/edit-shape.md) on the selection.
+2. **Insert**. Opens the icon finder: icons, logos or your own SVG.
+3. **New text box**.
 4. **Pen**. [Draws a new shape](https://svgslid.es/docs/pen.md).
-5. **Commands**. Opens the [command palette](https://svgslid.es/docs/command-palette.md).
-6. **Arrange**. Bring forward, send backward, front, back.
-7. **Align and distribute**. See [Aligning and distributing](https://svgslid.es/docs/align-distribute.md).
-8. **Combine**. Union, subtract, intersect, exclude. See [Combining shapes](https://svgslid.es/docs/combine-shapes.md).
-9. **Group**, **Ungroup** and **Mask image with shape**. See [Masking an image](https://svgslid.es/docs/mask-image.md).
-10. **Outline stroke** and **Outline text**. See [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md).
-11. **Fill color** and **Stroke color**.
-12. Stroke weight in pixels. Type a value. 0 means no stroke.
-13. **Stroke position** and **Stroke on / off**. See [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md).
+5. **Edit Shape**. Opens the [point editor](https://svgslid.es/docs/edit-shape.md) on the selection.
+6. **Layers**. Opens the [Layers panel](https://svgslid.es/docs/layers.md).
+7. **Find a tool**. Searches every tool by name. See [Find a tool](https://svgslid.es/docs/command-palette.md).
+8. **Arrange**. Bring forward, send backward, front, back.
+9. **Align and distribute**. See [Aligning and distributing](https://svgslid.es/docs/align-distribute.md).
+10. **Combine**. Union, subtract, intersect, exclude. See [Combining shapes](https://svgslid.es/docs/combine-shapes.md).
+11. **Group**, **Ungroup** and **Mask image with shape**. See [Masking an image](https://svgslid.es/docs/mask-image.md).
+12. **Turn stroke into shape** and **Turn text into shapes**. See [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md).
+13. **Fill color** and **Stroke color**.
+14. Stroke weight in pixels. Type a value. 0 means no stroke.
+15. **Stroke position, corners and ends** and **Stroke on / off**. See [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md).
 
 | Section | Buttons | Shortcuts |
 |---|---|---|
-| Top | svgslid.es button, Layers, Edit Shape, Pen, Commands | Option+\, Option+1, double-click, Option+Shift+P, Command+\ |
+| Top | svgslid.es button, Insert, New text box, Pen, Edit Shape, Layers, Find a tool | Option+\, Option+2, Option+Shift+T, Option+Shift+P, double-click, Option+1, Command+\ |
 | Place | Arrange, Align and distribute | See [Keyboard shortcuts](https://svgslid.es/docs/keyboard-shortcuts.md#arrange) |
 | Combine | Union, Subtract, Intersect, Exclude | Option+Shift+U, Option+Shift+S, Option+Shift+I, Option+Shift+E |
 | Group | Group, Ungroup, Mask image with shape | Command+Option+G, Shift+Command+Option+G, Option+Shift+K |
-| Outline | Outline stroke, Outline text | Option+Command+O, Option+Command+T |
-| Paint | Fill color, Stroke color, weight, Stroke position, Stroke corners and ends (version 1.4.2), Stroke on / off | Option+Shift+F, Option+Shift+L, Option+Shift+[ and Option+Shift+], Option+Shift+/ |
+| Turn into shapes | Turn stroke into shape, Turn text into shapes | Option+Command+O, Option+Command+T |
+| Paint | Fill color, Stroke color, weight, Stroke position, corners and ends, Stroke on / off | Option+Shift+F, Option+Shift+L, Option+Shift+[ and Option+Shift+], Option+Shift+/ |
 
 ## Tooltips
 
@@ -48,14 +50,14 @@ Figure 3. A tooltip. Every control has one.
 
 ## Pop-out menus
 
-Buttons with a small mark in the corner open a row of commands beside the toolbar. Arrange, Align and distribute, Stroke position, and Stroke corners and ends work this way.
+Buttons with a small mark in the corner open a row of commands beside the toolbar. Arrange, Align and distribute, and Stroke position, corners and ends work this way.
 
 ![The Align and distribute button open, showing eight align and distribute buttons in a row, with a tooltip on Align centers horizontally](https://svgslid.es/static/docs/img/align-flyout.jpg)
 Figure 4. The Align and distribute pop-out, with three objects selected.
 
 ## Moving the toolbar and panels
 
-In version 1.4.2 and later, every window the extension shows can be dragged out of the way: the toolbar, the Layers panel, the color panel, the pop-out menus, the command palette, the bars that appear while you edit, and the cards.
+In version 1.4.2 and later, every window the extension shows can be dragged out of the way: the toolbar, the Layers panel, the color panel, the pop-out menus, Find a tool, the bars that appear while you edit, and the cards.
 
 | To | Do this |
 |---|---|
@@ -69,7 +71,7 @@ The extension remembers where you put the toolbar and the Layers panel, on this 
 
 ## Dimmed buttons
 
-A button is dimmed when its command does not apply to what is selected. Outline text, for example, is dimmed unless the selection has text. Clicking a dimmed command shows a short message that says what to select.
+A button is dimmed when its command does not apply to what is selected. Turn text into shapes, for example, is dimmed unless the selection has text. Clicking a dimmed command shows a short message that says what to select.
 
 ## Short screens
 
@@ -87,8 +89,8 @@ The toolbar is hidden while Edit Shape is open, because the editor has its own t
 
 - [Keyboard shortcuts](https://svgslid.es/docs/keyboard-shortcuts.md)
 - [Command reference](https://svgslid.es/docs/commands.md)
-- [The command palette](https://svgslid.es/docs/command-palette.md)
+- [Find a tool](https://svgslid.es/docs/command-palette.md)
 - [The Layers panel](https://svgslid.es/docs/layers.md)
 - [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md)
 
-Source: https://svgslid.es/docs/toolbar (SVG to Slides Documentation, User's Guide). Last reviewed December 10, 2026.
+Source: https://svgslid.es/docs/toolbar (SVG to Slides Documentation, User's Guide). Last reviewed December 13, 2026.

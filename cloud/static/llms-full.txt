@@ -433,7 +433,7 @@ All pen keys · Snapping
 
 ## What you get
 - Each path becomes a new shape. The first shape you draw has a 2 pixel dark stroke and no fill. Each later shape starts with the paint of the last one drawn.
-- Set a fill or stroke from the editor’s toolbar before you click Done, or afterward on the slide.
+- Set a fill or stroke from the editor’s toolbar before you click Done, or afterwards on the slide.
 - With shapes selected when you open the pen, the editor opens on those shapes, and the pen can edit them and draw new ones beside them.
 
 ## Questions
@@ -631,7 +631,7 @@ Yes. Free forever. Every feature, no daily cap, no account, no Pro tier.
 
 # How to convert text to shapes in Google Slides™
 
-Install SVG to Slides, select the text box, and press Option+Command+T or click Outline text on the toolbar. The text becomes filled shapes in the form of its letters. Press the same keys on the outlines to put the text back.
+Install SVG to Slides, select the text box, and press Option+Command+T or click Turn text into shapes on the toolbar (called Outline text before version 1.4.3). The text becomes filled shapes in the form of its letters. Press the same keys on the outlines to put the text back.
 
 _Free forever. Every feature, no daily cap, no account, no Pro tier._
 
@@ -640,7 +640,7 @@ _Free forever. Every feature, no daily cap, no account, no Pro tier._
 
 ## How to do it
 1. **Select the text.** Select the text box, or the shape that holds the text.
-2. **Outline it.** Press Option+Command+T, or click Outline text. A shape that held the text stays as it was, without the text.
+2. **Turn it into shapes.** Press Option+Command+T, or click Turn text into shapes. A shape that held the text stays as it was, without the text.
 3. **Edit the letters.** Reshape them in Edit Shape, combine them, or use them to mask a picture.
 
 ## Outline stroke
@@ -655,7 +655,7 @@ Outlining strokes and text reference
 ## Questions
 
 ### Can Google Slides convert text to outlines?
-Not on its own. SVG to Slides adds Outline text, which turns text into editable letter shapes.
+Not on its own. SVG to Slides adds Turn text into shapes, which turns text into editable letter shapes.
 
 ### Can I get the text back?
 Yes, on the computer that outlined it: select the outlines and press Option+Command+T again.
@@ -3824,10 +3824,10 @@ Put a shape over a picture, select both, and mask. Any shape or group of shapes 
 - Adjust the picture: Double-click the group
 - Reference: https://svgslid.es/docs/mask-image.md
 
-## Outline strokes and text
-Outline stroke turns lines and borders into filled shapes. Outline text turns text into shapes whose points you can edit, or use as a mask. On the computer that outlined it, the same command puts the text back.
+## Turn strokes and text into shapes
+Turn stroke into shape makes lines and borders into filled shapes. Turn text into shapes makes text into shapes whose points you can edit, or use as a mask. On the computer that outlined it, the same command puts the text back.
 
-- Outline text: Option+Command+T
+- Turn text into shapes: Option+Command+T
 - Reference: https://svgslid.es/docs/outline-stroke-text.md
 
 ## Color, gradients and Replace a color
@@ -3844,10 +3844,10 @@ List every object on the slide, front first. Click a row to select it, drag rows
 - Layers: Option+1
 - Reference: https://svgslid.es/docs/layers.md
 
-## Command palette
+## Find a tool
 A searchable list of every command with its shortcut. Type a few letters, move with the arrow keys and press Enter.
 
-- Command palette: Command+\
+- Find a tool: Command+\
 - Open the toolbar: Option+\
 - Reference: https://svgslid.es/docs/command-palette.md
 
@@ -3893,8 +3893,8 @@ With nothing selected, open Replace a color, pick the color to change and the ne
 - Google account access: None. The extension asks for no Google sign-in and no Google permission. It cannot read Drive or reach presentations through Google's API.
 - Chrome permissions: Version 1.4.2: access to Google Slides pages, where its tools run, and storage, to remember your settings. No access to other sites.
 - Files: Converted inside the browser. Nothing is uploaded.
-- Network: One kind of request. Outline text downloads its font from Google Fonts. The request names the font family, weight and style, is sent without cookies, and carries no text, files or slide content.
-- Stored on the computer: Whether the toolbar and Layers are open, snapping settings, layer names, recent colors, the original text of outlined text, the original outline of shapes whose stroke was moved, and whether the update note was shown. Not synced. Removed with the extension.
+- Network: One kind of request. Turn text into shapes downloads its font from Google Fonts. The request names the font family, weight and style, is sent without cookies, and carries no text, files or slide content.
+- Stored on the computer: Whether the toolbar and Layers are open, snapping settings, layer names, recent colors, the original text of text turned into shapes, the original outline of shapes whose stroke was moved, and whether the update note was shown. Not synced. Removed with the extension.
 - Tracking: None in the extension. No account.
 - Chrome Web Store ID: bdhhnakellmdnbgbdokiojipaebdeioi, for an allowlist or force-install in the Google Admin console.
 
@@ -4408,8 +4408,8 @@ From version 1.2.0 the extension edits shapes as well as importing them. Version
 | Combine | Union, subtract, intersect, exclude. | [Combining shapes](https://svgslid.es/docs/combine-shapes.md) |
 | Align and distribute | Instant, images included. | [Aligning and distributing](https://svgslid.es/docs/align-distribute.md) |
 | Layers | List, rename, hide and restack objects. | [The Layers panel](https://svgslid.es/docs/layers.md) |
-| Outline | Turn strokes and text into shapes. | [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md) |
-| Command palette | Every command and its shortcut. | [The command palette](https://svgslid.es/docs/command-palette.md) |
+| Outline | Turn strokes and text into shapes. | [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md) |
+| Find a tool | Every tool and its shortcut, searched by name. | [Find a tool](https://svgslid.es/docs/command-palette.md) |
 
 ## Price and account
 
@@ -4427,7 +4427,7 @@ Some SVG features have no Slides equivalent or are not handled yet. Masks, patte
 - [Specs: product facts](https://svgslid.es/specs#facts)
 - [Guide: Does Google Slides support SVG?](https://svgslid.es/guides/does-google-slides-support-svg)
 
-Source: https://svgslid.es/docs/overview (SVG to Slides Documentation, Getting Started). Last reviewed December 10, 2026.
+Source: https://svgslid.es/docs/overview (SVG to Slides Documentation, Getting Started). Last reviewed December 13, 2026.
 
 
 ---
@@ -4668,7 +4668,7 @@ Paths, basic shapes, arcs, transforms and cut-outs convert. Strokes, including o
 - [PRB: An SVG placed in Google Slides becomes a flat image](https://svgslid.es/docs/kb/svg-becomes-a-flat-image.md)
 - [Guide: How to insert an SVG into Google Slides](https://svgslid.es/guides/insert-svg-into-google-slides)
 
-Source: https://svgslid.es/docs/insert-svg (SVG to Slides Documentation, User's Guide). Last reviewed December 10, 2026.
+Source: https://svgslid.es/docs/insert-svg (SVG to Slides Documentation, User's Guide). Last reviewed December 13, 2026.
 
 
 ---
@@ -4692,27 +4692,29 @@ The toolbar starts closed. Once you open or close it, the extension remembers th
 ![The open toolbar: a two-column strip of icon buttons at the left of the slide, with numbered markers](https://svgslid.es/static/docs/img/toolbar-open.jpg)
 Figure 2. The toolbar when open, with the logo selected. Buttons that do not apply to the selection are dimmed.
 1. svgslid.es button. Closes the toolbar.
-2. **Layers**. Opens the [Layers panel](https://svgslid.es/docs/layers.md).
-3. **Edit Shape**. Opens the [point editor](https://svgslid.es/docs/edit-shape.md) on the selection.
+2. **Insert**. Opens the icon finder: icons, logos or your own SVG.
+3. **New text box**.
 4. **Pen**. [Draws a new shape](https://svgslid.es/docs/pen.md).
-5. **Commands**. Opens the [command palette](https://svgslid.es/docs/command-palette.md).
-6. **Arrange**. Bring forward, send backward, front, back.
-7. **Align and distribute**. See [Aligning and distributing](https://svgslid.es/docs/align-distribute.md).
-8. **Combine**. Union, subtract, intersect, exclude. See [Combining shapes](https://svgslid.es/docs/combine-shapes.md).
-9. **Group**, **Ungroup** and **Mask image with shape**. See [Masking an image](https://svgslid.es/docs/mask-image.md).
-10. **Outline stroke** and **Outline text**. See [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md).
-11. **Fill color** and **Stroke color**.
-12. Stroke weight in pixels. Type a value. 0 means no stroke.
-13. **Stroke position** and **Stroke on / off**. See [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md).
+5. **Edit Shape**. Opens the [point editor](https://svgslid.es/docs/edit-shape.md) on the selection.
+6. **Layers**. Opens the [Layers panel](https://svgslid.es/docs/layers.md).
+7. **Find a tool**. Searches every tool by name. See [Find a tool](https://svgslid.es/docs/command-palette.md).
+8. **Arrange**. Bring forward, send backward, front, back.
+9. **Align and distribute**. See [Aligning and distributing](https://svgslid.es/docs/align-distribute.md).
+10. **Combine**. Union, subtract, intersect, exclude. See [Combining shapes](https://svgslid.es/docs/combine-shapes.md).
+11. **Group**, **Ungroup** and **Mask image with shape**. See [Masking an image](https://svgslid.es/docs/mask-image.md).
+12. **Turn stroke into shape** and **Turn text into shapes**. See [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md).
+13. **Fill color** and **Stroke color**.
+14. Stroke weight in pixels. Type a value. 0 means no stroke.
+15. **Stroke position, corners and ends** and **Stroke on / off**. See [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md).
 
 | Section | Buttons | Shortcuts |
 |---|---|---|
-| Top | svgslid.es button, Layers, Edit Shape, Pen, Commands | Option+\, Option+1, double-click, Option+Shift+P, Command+\ |
+| Top | svgslid.es button, Insert, New text box, Pen, Edit Shape, Layers, Find a tool | Option+\, Option+2, Option+Shift+T, Option+Shift+P, double-click, Option+1, Command+\ |
 | Place | Arrange, Align and distribute | See [Keyboard shortcuts](https://svgslid.es/docs/keyboard-shortcuts.md#arrange) |
 | Combine | Union, Subtract, Intersect, Exclude | Option+Shift+U, Option+Shift+S, Option+Shift+I, Option+Shift+E |
 | Group | Group, Ungroup, Mask image with shape | Command+Option+G, Shift+Command+Option+G, Option+Shift+K |
-| Outline | Outline stroke, Outline text | Option+Command+O, Option+Command+T |
-| Paint | Fill color, Stroke color, weight, Stroke position, Stroke corners and ends (version 1.4.2), Stroke on / off | Option+Shift+F, Option+Shift+L, Option+Shift+[ and Option+Shift+], Option+Shift+/ |
+| Turn into shapes | Turn stroke into shape, Turn text into shapes | Option+Command+O, Option+Command+T |
+| Paint | Fill color, Stroke color, weight, Stroke position, corners and ends, Stroke on / off | Option+Shift+F, Option+Shift+L, Option+Shift+[ and Option+Shift+], Option+Shift+/ |
 
 ## Tooltips
 
@@ -4723,14 +4725,14 @@ Figure 3. A tooltip. Every control has one.
 
 ## Pop-out menus
 
-Buttons with a small mark in the corner open a row of commands beside the toolbar. Arrange, Align and distribute, Stroke position, and Stroke corners and ends work this way.
+Buttons with a small mark in the corner open a row of commands beside the toolbar. Arrange, Align and distribute, and Stroke position, corners and ends work this way.
 
 ![The Align and distribute button open, showing eight align and distribute buttons in a row, with a tooltip on Align centers horizontally](https://svgslid.es/static/docs/img/align-flyout.jpg)
 Figure 4. The Align and distribute pop-out, with three objects selected.
 
 ## Moving the toolbar and panels
 
-In version 1.4.2 and later, every window the extension shows can be dragged out of the way: the toolbar, the Layers panel, the color panel, the pop-out menus, the command palette, the bars that appear while you edit, and the cards.
+In version 1.4.2 and later, every window the extension shows can be dragged out of the way: the toolbar, the Layers panel, the color panel, the pop-out menus, Find a tool, the bars that appear while you edit, and the cards.
 
 | To | Do this |
 |---|---|
@@ -4744,7 +4746,7 @@ The extension remembers where you put the toolbar and the Layers panel, on this 
 
 ## Dimmed buttons
 
-A button is dimmed when its command does not apply to what is selected. Outline text, for example, is dimmed unless the selection has text. Clicking a dimmed command shows a short message that says what to select.
+A button is dimmed when its command does not apply to what is selected. Turn text into shapes, for example, is dimmed unless the selection has text. Clicking a dimmed command shows a short message that says what to select.
 
 ## Short screens
 
@@ -4762,11 +4764,11 @@ The toolbar is hidden while Edit Shape is open, because the editor has its own t
 
 - [Keyboard shortcuts](https://svgslid.es/docs/keyboard-shortcuts.md)
 - [Command reference](https://svgslid.es/docs/commands.md)
-- [The command palette](https://svgslid.es/docs/command-palette.md)
+- [Find a tool](https://svgslid.es/docs/command-palette.md)
 - [The Layers panel](https://svgslid.es/docs/layers.md)
 - [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md)
 
-Source: https://svgslid.es/docs/toolbar (SVG to Slides Documentation, User's Guide). Last reviewed December 10, 2026.
+Source: https://svgslid.es/docs/toolbar (SVG to Slides Documentation, User's Guide). Last reviewed December 13, 2026.
 
 
 ---
@@ -4965,7 +4967,7 @@ The pen draws point by point. There is no freehand mode.
 - [Combining shapes](https://svgslid.es/docs/combine-shapes.md)
 - [Keyboard shortcuts](https://svgslid.es/docs/keyboard-shortcuts.md#editor)
 
-Source: https://svgslid.es/docs/pen (SVG to Slides Documentation, User's Guide). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/pen (SVG to Slides Documentation, User's Guide). Last reviewed December 13, 2026.
 
 
 ---
@@ -5083,7 +5085,7 @@ The outline shape on top is a separate object. It does not follow the edit. Resh
 | Condition | Result |
 |---|---|
 | The mask is a group of shapes | Works. The group counts as one mask. |
-| The mask is text | Outline the text first with Option+Command+T. See [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md). |
+| The mask is text | Outline the text first with Option+Command+T. See [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md). |
 | The image is rotated | Not supported yet. Straighten the image first. |
 | The shape is very thin | The extension reports that the shape is too thin to mask with. |
 | More or fewer than two objects are selected | Select one image and one shape, or one image and one group. |
@@ -5093,13 +5095,13 @@ See [PRB: Mask image with shape shows a message and does not mask](https://svgsl
 ## See also
 
 - [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md)
-- [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md)
+- [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md)
 - [Combining shapes](https://svgslid.es/docs/combine-shapes.md)
 - [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md)
 - [Undo and redo](https://svgslid.es/docs/undo-redo.md)
 - [PRB: Mask image with shape shows a message and does not mask](https://svgslid.es/docs/kb/cannot-mask-image.md)
 
-Source: https://svgslid.es/docs/mask-image (SVG to Slides Documentation, User's Guide). Last reviewed December 10, 2026.
+Source: https://svgslid.es/docs/mask-image (SVG to Slides Documentation, User's Guide). Last reviewed December 13, 2026.
 
 
 ---
@@ -5143,7 +5145,7 @@ The same four buttons are on the editor's toolbar. There they act on the shapes 
 ## See also
 
 - [Masking an image](https://svgslid.es/docs/mask-image.md)
-- [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md)
+- [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md)
 - [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md)
 - [Undo and redo](https://svgslid.es/docs/undo-redo.md)
 - [Limits and known issues](https://svgslid.es/docs/limits.md)
@@ -5307,39 +5309,39 @@ Source: https://svgslid.es/docs/theme-objects (SVG to Slides Documentation, User
 
 ---
 
-# Outlining strokes and text
+# Turning strokes and text into shapes
 
-Applies to: SVG to Slides Chrome extension, version 1.3.0 and later.
+Applies to: SVG to Slides Chrome extension, version 1.3.0 and later; The names Turn stroke into shape and Turn text into shapes: version 1.4.3. Earlier versions call them Outline stroke and Outline text..
 
-**Outline stroke** turns lines and borders into filled shapes. **Outline text** turns text into shapes whose points you can edit. On the computer that outlined it, the same command puts the text back.
+**Turn stroke into shape** makes lines and borders into filled shapes. **Turn text into shapes** makes text into shapes whose points you can edit. On the computer that did it, the same command turns the shapes back into text.
 
-## Outline stroke
+## Turn stroke into shape
 
 **To turn a stroke into a shape**
 
 1. Select a shape or line that has a stroke.
-2. Press Option+Command+O, or click **Outline stroke** on the toolbar.
+2. Press Option+Command+O, or click **Turn stroke into shape** on the toolbar.
 
 The stroke becomes a filled shape in the stroke's color, as wide as the stroke was. A shape that had both a fill and a stroke becomes two shapes: the fill, and the outline that was its stroke. Use it when a border has to be reshaped, combined or used as a mask like any other shape.
 
-## Outline text
+## Turn text into shapes
 
 **To turn text into shapes**
 
 1. Select the text box or the shape that holds the text.
-2. Press Option+Command+T, or click **Outline text** on the toolbar.
+2. Press Option+Command+T, or click **Turn text into shapes** on the toolbar.
 
 The text becomes filled shapes in the form of its letters. A shape that held the text stays as it was, without the text. The letter shapes can then be reshaped in [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md), combined, or used as a mask.
 
-## Restoring text
+## Turning shapes back into text
 
-Select the outlined text and press Option+Command+T again, or choose **Restore outlined text** from the [The command palette](https://svgslid.es/docs/command-palette.md). The original text returns as live text, at the place and size the outlines have now.
+Select the letter shapes and press Option+Command+T again, or choose **Turn shapes back into text** in [Find a tool](https://svgslid.es/docs/command-palette.md). The original text returns as live text, at the place and size the outlines have now.
 
-> **Important:** Text can be restored only on the computer that outlined it. The extension keeps the original text on that computer. The presentation does not hold it.
+> **Important:** Shapes can be turned back into text only on the computer that made them. The extension keeps the original text on that computer. The presentation does not hold it.
 
 ## Fonts
 
-To outline text the extension needs the font's letter shapes.
+To turn text into shapes the extension needs the font's letter shapes.
 
 | Font | Where the letter shapes come from |
 |---|---|
@@ -5347,29 +5349,29 @@ To outline text the extension needs the font's letter shapes.
 | A font installed on your computer | Chrome asks for permission to read your fonts. Allow it to continue. |
 | A system font that cannot be downloaded | The extension uses a font with the same letter widths and shows a note naming it. |
 
-If no source works, the extension reports that it could not get the font. See [PRB: Outline text reports that it could not get the font](https://svgslid.es/docs/kb/outline-text-font.md).
+If no source works, the extension reports that it could not get the font. See [PRB: Turn text into shapes reports that it could not get the font](https://svgslid.es/docs/kb/outline-text-font.md).
 
 ## Stroke position
 
-**Stroke position** on the toolbar sets whether a closed shape's stroke sits inside the outline, centered on it, or outside it. Slides always centers a stroke, so the extension moves the outline by half the stroke weight to get the other two.
+**Stroke position, corners and ends** on the toolbar opens a row of buttons. The first three set whether a closed shape's stroke sits inside the outline, centered on it, or outside it. Slides always centers a stroke, so the extension moves the outline by half the stroke weight to get the other two.
 
 The extension remembers the original outline on this computer, so **Center stroke** returns to it.
 
 ## Limits
 
-- Gradients, pattern fills, transparency and shadows are not carried into outlined shapes.
-- Images, video and charts cannot be outlined.
-- Outlined-text memory and stroke-position memory are kept on the computer you used.
+- Gradients, pattern fills, transparency and shadows are not carried into the new shapes.
+- Images, video and charts cannot be turned into shapes.
+- The memory of the original text and of the stroke position is kept on the computer you used.
 
 ## See also
 
 - [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md)
 - [Combining shapes](https://svgslid.es/docs/combine-shapes.md)
 - [Masking an image](https://svgslid.es/docs/mask-image.md)
-- [PRB: Outline text reports that it could not get the font](https://svgslid.es/docs/kb/outline-text-font.md)
+- [PRB: Turn text into shapes reports that it could not get the font](https://svgslid.es/docs/kb/outline-text-font.md)
 - [Permissions and data](https://svgslid.es/docs/permissions-privacy.md#network)
 
-Source: https://svgslid.es/docs/outline-stroke-text (SVG to Slides Documentation, User's Guide). Last reviewed December 10, 2026.
+Source: https://svgslid.es/docs/outline-stroke-text (SVG to Slides Documentation, User's Guide). Last reviewed December 13, 2026.
 
 
 ---
@@ -5447,6 +5449,18 @@ Figure 3. Replace a color. The old and the new color are at the top of the panel
 
 > **Note:** The colors of other slides are read from the filmstrip. In a long presentation, slides far down the filmstrip may not be listed until you scroll to them.
 
+## Changing a color for the selection, the slide or the deck
+
+In version 1.4.3 and later, when everything selected has one solid fill (or one solid stroke), **Fill color** and **Stroke color** show **Change** at the top of the panel, with three choices:
+
+| Choice | What changes |
+|---|---|
+| **Selection** | Only what is selected. This is where the panel starts. |
+| **This slide** | Every use of that color on the slide: fills, strokes, gradient stops and text, as in [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#replace). |
+| **All slides** | Every use of that color in the presentation. Shown when the presentation has more than one slide. |
+
+**This slide** and **All slides** take a solid color only, and the tick reads **Replace**. The change is undone with one press of Command+Z.
+
 ## Live preview
 
 While the panel is open, the slide shows the color, opacity, gradient or text color in hand, and the stroke weight as you type or drag it. Nothing is changed in the presentation until you click the tick. The cross puts the slide back.
@@ -5470,12 +5484,11 @@ Each of these is one undo step. See [Undo and redo](https://svgslid.es/docs/undo
 | Thinner stroke | Option+Shift+[ | Steps down through Slides' weights: 24, 16, 12, 8, 4, 3, 2, 1 pixels. |
 | Thicker stroke | Option+Shift+] | Steps up through the same weights. |
 | **Stroke on / off** | Option+Shift+/ | Removes the stroke or puts it back. |
-| **Stroke position** |  | Inside, center or outside. See [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#position). |
-| **Stroke corners and ends** |  | Sharp, round or beveled corners, and flat, round or square ends. See [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#corners). |
+| **Stroke position, corners and ends** |  | One button. Inside, center or outside, see [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#position); sharp, round or beveled corners and flat, round or square ends, see [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#corners). |
 
 ## Corners and line ends
 
-Slides draws every stroke with slightly rounded corners, which shows when you zoom in, and has no setting to change it. In version 1.4.2 and later, **Stroke corners and ends** on the toolbar sets them:
+Slides draws every stroke with slightly rounded corners, which shows when you zoom in, and has no setting to change it. In version 1.4.2 and later, **Stroke position, corners and ends** on the toolbar sets them (before 1.4.3, a separate **Stroke corners and ends** button):
 
 | Command | What it does |
 |---|---|
@@ -5510,35 +5523,37 @@ The toolbar has no rotate or resize buttons. Outside Edit Shape, use Slides' own
 ## See also
 
 - [The toolbar](https://svgslid.es/docs/toolbar.md)
-- [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md)
+- [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md)
 - [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md#exact-values)
 - [Keyboard shortcuts](https://svgslid.es/docs/keyboard-shortcuts.md#paint)
 
-Source: https://svgslid.es/docs/fill-stroke (SVG to Slides Documentation, User's Guide). Last reviewed December 10, 2026.
+Source: https://svgslid.es/docs/fill-stroke (SVG to Slides Documentation, User's Guide). Last reviewed December 13, 2026.
 
 
 ---
 
-# The command palette
+# Find a tool
 
-Applies to: SVG to Slides Chrome extension, version 1.3.0 and later.
+Applies to: SVG to Slides Chrome extension, version 1.3.0 and later; The name Find a tool: version 1.4.3. Earlier versions call it the command palette, opened with the Commands button..
 
-Press Command+\ to open a searchable list of every command with its shortcut. Type a few letters, move with the arrow keys and press Enter to run the command.
+Press Command+\ to search every tool by name, with its shortcut. Type a few letters, move with the arrow keys and press Enter to run it.
 
-**To run a command by name**
+**To run a tool by name**
 
-1. Press Command+\, or click **Commands** on the toolbar.
+1. Press Command+\, or click **Find a tool** (the magnifier) on the toolbar.
 2. Type part of the command's name. The list narrows as you type.
 3. Press Up Arrow or Down Arrow to move, and Enter to run the command.
 
-Press Esc, or Command+\ again, to close the palette without running anything.
+Press Esc, or Command+\ again, to close it without running anything.
 
-![The command palette open over a slide: a search field reading Type a command and a list grouped under Shape tools, Outline, Arrange, and Align and distribute, each command with its shortcut at the right](https://svgslid.es/static/docs/img/command-palette.jpg)
-Figure 1. The command palette. Shortcuts are listed at the right of each command.
+Words you might use for a tool find it too: "border" finds the stroke tools, "crop" finds Mask image with shape, "outline" finds Turn text into shapes.
 
-## What the palette lists
+![Find a tool open over a slide: a search field reading Find a tool and a list grouped under Insert, Draw and edit, Panels, Turn into shapes, Arrange, and Align and distribute, each tool with its shortcut at the right](https://svgslid.es/static/docs/img/command-palette.jpg)
+Figure 1. Find a tool. Shortcuts are listed at the right of each tool.
 
-Commands are grouped: Shape tools, Outline, Arrange, Align and distribute, Combine, Group, Fill and stroke, Transform and stroke. The full list with descriptions is in [Command reference](https://svgslid.es/docs/commands.md).
+## What it lists
+
+Tools are grouped: Insert, Draw and edit, Panels, Turn into shapes, Text box, Arrange, Align and distribute, Combine, Group, Color, Fill and stroke, Transform and stroke. The full list with descriptions is in [Command reference](https://svgslid.es/docs/commands.md).
 
 Commands that need a selection are dimmed while nothing is selected. The Pen, the Layers panel, the toolbar and the theme builder can be opened at any time.
 
@@ -5548,7 +5563,7 @@ Commands that need a selection are dimmed while nothing is selected. The Pen, th
 - [Keyboard shortcuts](https://svgslid.es/docs/keyboard-shortcuts.md)
 - [The toolbar](https://svgslid.es/docs/toolbar.md)
 
-Source: https://svgslid.es/docs/command-palette (SVG to Slides Documentation, User's Guide). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/command-palette (SVG to Slides Documentation, User's Guide). Last reviewed December 13, 2026.
 
 
 ---
@@ -5563,14 +5578,16 @@ One press of Command+Z undoes a whole change made by the extension, even when th
 
 - Union, Subtract, Intersect and Exclude.
 - Mask image with shape.
-- Outline stroke, Outline text and Restore outlined text.
+- Turn stroke into shape, Turn text into shapes, and Turn shapes back into text.
 - Stroke position, a typed stroke weight, Thinner stroke and Thicker stroke.
 - A color, opacity or gradient set in the color panel, and text color.
-- Replace a color, on one slide or across all slides.
+- Replace a color, and a color changed for **This slide** or **All slides** from the color panel.
 - Moving the picture under its mask.
 - Restacking in the Layers panel.
 - Aligning one object to a slide edge.
 - A whole Edit Shape or pen session, from opening the editor to **Done**.
+
+In version 1.4.3 and later, a click that only puts the cursor in a text box, such as a click on an empty placeholder, does not change what Command+Z undoes. Until you type there, it still undoes the extension's last change in one press.
 
 Align and distribute with several objects are a single Slides step to begin with.
 
@@ -5599,7 +5616,7 @@ Inside the editor, Command+Z undoes one edit at a time: one moved point, one pen
 - [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md#done)
 - [PRB: COMMAND+Z undoes only part of a combine or outline](https://svgslid.es/docs/kb/undo-takes-several-presses.md)
 
-Source: https://svgslid.es/docs/undo-redo (SVG to Slides Documentation, User's Guide). Last reviewed December 10, 2026.
+Source: https://svgslid.es/docs/undo-redo (SVG to Slides Documentation, User's Guide). Last reviewed December 13, 2026.
 
 
 ---
@@ -5644,7 +5661,7 @@ Text inside a shape stays editable after conversion.
 
 - [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md)
 - [Rounding corners](https://svgslid.es/docs/round-corners.md)
-- [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md)
+- [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md)
 - [Edit points and polylines](https://svgslid.es/docs/edit-points-and-polylines.md)
 
 Source: https://svgslid.es/docs/convert-slides-shapes (SVG to Slides Documentation, User's Guide). Last reviewed December 10, 2026.
@@ -5770,7 +5787,7 @@ These work whether or not anything is selected.
 | Command | Mac | Windows |
 |---|---|---|
 | Show or hide the toolbar | Option+\ | Alt+\ |
-| Command palette | Command+\ | Ctrl+\ |
+| Find a tool | Command+\ | Ctrl+\ |
 | Show or hide Layers | Option+1 | Alt+1 |
 | Pen | Option+Shift+P | Alt+Shift+P |
 | Theme builder, and back | Option+Shift+M | Alt+Shift+M |
@@ -5817,9 +5834,9 @@ With two or more shapes selected.
 
 | Command | Mac | Windows |
 |---|---|---|
-| Outline stroke | Option+Command+O | Ctrl+Alt+O |
-| Outline text | Option+Command+T | Ctrl+Alt+T |
-| Restore outlined text | Option+Command+T | Ctrl+Alt+T |
+| Turn stroke into shape | Option+Command+O | Ctrl+Alt+O |
+| Turn text into shapes | Option+Command+T | Ctrl+Alt+T |
+| Turn shapes back into text | Option+Command+T | Ctrl+Alt+T |
 
 ## Fill and stroke
 
@@ -5833,7 +5850,7 @@ With two or more shapes selected.
 
 ## Arrange, rotate and resize
 
-These are Google Slides' own shortcuts. The toolbar and the command palette list them, and Slides carries them out.
+These are Google Slides' own shortcuts. The toolbar and Find a tool list them, and Slides carries them out.
 
 | Command | Mac | Windows |
 |---|---|---|
@@ -5881,7 +5898,7 @@ Align and distribute use the keys Figma uses. Rotate, resize, arrange, group and
 ## See also
 
 - [Command reference](https://svgslid.es/docs/commands.md)
-- [The command palette](https://svgslid.es/docs/command-palette.md)
+- [Find a tool](https://svgslid.es/docs/command-palette.md)
 - [The toolbar](https://svgslid.es/docs/toolbar.md)
 - [Document conventions](https://svgslid.es/docs/conventions.md#keys)
 
@@ -5894,14 +5911,14 @@ Source: https://svgslid.es/docs/keyboard-shortcuts (SVG to Slides Documentation,
 
 Applies to: SVG to Slides Chrome extension, version 1.3.0 and later.
 
-Every command the toolbar and the command palette offer, by group, with what each one needs selected.
+Every command the toolbar and Find a tool offer, by group, with what each one needs selected.
 
 ## Tools and panels
 
 | Command | What it does | Needs selected | Shortcut (Mac) |
 |---|---|---|---|
 | Show or hide the toolbar | Opens or closes the toolbar. | Nothing | Option+\ |
-| Command palette | Lists every command with its shortcut. | Nothing | Command+\ |
+| Find a tool | Searches every tool by name, with its shortcut. | Nothing | Command+\ |
 | Show or hide Layers | Opens or closes the Layers panel. | Nothing | Option+1 |
 | Pen | Draws new shapes, or opens the editor on the selection with the pen active. | Nothing | Option+Shift+P |
 | Theme builder, and back | Opens Slides' theme builder on the slide's layout, or returns to the slide. | Nothing | Option+Shift+M |
@@ -5944,9 +5961,9 @@ Every command the toolbar and the command palette offer, by group, with what eac
 
 | Command | What it does | Needs selected | Shortcut (Mac) |
 |---|---|---|---|
-| Outline stroke | Turns a stroke into a filled shape. | A shape or line with a stroke | Option+Command+O |
-| Outline text | Turns text into shapes. | An object with text | Option+Command+T |
-| Restore outlined text | Puts outlined text back as live text. | Text outlined on this computer | Option+Command+T |
+| Turn stroke into shape | Turns a stroke into a filled shape. Called Outline stroke before 1.4.3. | A shape or line with a stroke | Option+Command+O |
+| Turn text into shapes | Turns text into shapes. Called Outline text before 1.4.3. | An object with text | Option+Command+T |
+| Turn shapes back into text | Puts the original text back as live text. | Text turned into shapes on this computer | Option+Command+T |
 
 ## Fill and stroke
 
@@ -5988,11 +6005,11 @@ When a command cannot run, the extension shows a short message under the toolbar
 ## See also
 
 - [Keyboard shortcuts](https://svgslid.es/docs/keyboard-shortcuts.md)
-- [The command palette](https://svgslid.es/docs/command-palette.md)
+- [Find a tool](https://svgslid.es/docs/command-palette.md)
 - [The toolbar](https://svgslid.es/docs/toolbar.md)
 - [Limits and known issues](https://svgslid.es/docs/limits.md)
 
-Source: https://svgslid.es/docs/commands (SVG to Slides Documentation, Reference). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/commands (SVG to Slides Documentation, Reference). Last reviewed December 13, 2026.
 
 
 ---
@@ -6104,13 +6121,13 @@ The storage permission keeps these items in Chrome on the computer you use. None
 | Snapping settings | [Snapping](https://svgslid.es/docs/snapping.md) |
 | Layer names | [The Layers panel](https://svgslid.es/docs/layers.md#stored) |
 | Recent colors | [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#panel) |
-| The original text of outlined text | [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#restore) |
-| The original outline of shapes whose stroke was moved inside or outside | [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#position) |
+| The original text of text turned into shapes | [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#restore) |
+| The original outline of shapes whose stroke was moved inside or outside | [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#position) |
 | Whether the update note has been shown | [Installing and updating](https://svgslid.es/docs/install.md#updates) |
 
 ## Network requests in version 1.3.0
 
-SVG files are not uploaded. The extension makes one kind of network request: **Outline text** downloads the font it needs from Google Fonts. The request names the font family, weight and style and carries nothing from the presentation. See [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#fonts).
+SVG files are not uploaded. The extension makes one kind of network request: **Turn text into shapes** downloads the font it needs from Google Fonts. The request names the font family, weight and style and carries nothing from the presentation. See [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#fonts).
 
 ## Web Uploader
 
@@ -6134,7 +6151,7 @@ SVG files are not uploaded. The extension makes one kind of network request: **O
 - [Privacy Policy](https://svgslid.es/privacy)
 - [Terms](https://svgslid.es/terms)
 
-Source: https://svgslid.es/docs/permissions-privacy (SVG to Slides Documentation, Reference). Last reviewed December 10, 2026.
+Source: https://svgslid.es/docs/permissions-privacy (SVG to Slides Documentation, Reference). Last reviewed December 13, 2026.
 
 
 ---
@@ -6173,7 +6190,7 @@ The limits stated across this library, gathered in one place. Each one links to 
 
 ## Kept on one computer
 
-Layer names, snapping settings, recent colors, the memory that restores outlined text, and the memory of stroke position are kept on the computer you used. They do not travel with the presentation. Hiding an object in Layers affects only your view and ends when the page is reloaded. See [Permissions and data](https://svgslid.es/docs/permissions-privacy.md#storage).
+Layer names, snapping settings, recent colors, the memory that turns shapes back into text, and the memory of stroke position are kept on the computer you used. They do not travel with the presentation. Hiding an object in Layers affects only your view and ends when the page is reloaded. See [Permissions and data](https://svgslid.es/docs/permissions-privacy.md#storage).
 
 ## Undo
 
@@ -6194,7 +6211,7 @@ One-press undo applies right after one of the extension's changes. If you change
 - [Version 1.4.0](https://svgslid.es/docs/release-notes/1-4-0.md#limits)
 - [Version 1.3.0](https://svgslid.es/docs/release-notes/1-3-0.md#limits)
 
-Source: https://svgslid.es/docs/limits (SVG to Slides Documentation, Reference). Last reviewed December 10, 2026.
+Source: https://svgslid.es/docs/limits (SVG to Slides Documentation, Reference). Last reviewed December 13, 2026.
 
 
 ---
@@ -6211,7 +6228,7 @@ Terms used in this library, in alphabetical order.
 
 ### Combine {#combine} To make one shape from several with Union, Subtract, Intersect or Exclude. See [Combining shapes](https://svgslid.es/docs/combine-shapes.md).
 
-### Command palette {#command-palette} A searchable list of every command, opened with Command+\. See [The command palette](https://svgslid.es/docs/command-palette.md).
+### Find a tool {#command-palette} A search over every tool by name, opened with Command+\ or the magnifier on the toolbar. Called the command palette before 1.4.3. See [Find a tool](https://svgslid.es/docs/command-palette.md).
 
 ### Corner point {#corner-point} A point where the outline turns sharply. Drawn as a square in Edit Shape. Compare *smooth point*.
 
@@ -6229,7 +6246,7 @@ Terms used in this library, in alphabetical order.
 
 ### Native shape {#native-shape} A shape that Slides treats as its own: it can be selected, filled, resized, grouped, used in themes and copied to Google Drawings.
 
-### Outline {#outline} As a verb: to turn a stroke or text into filled shapes. As a noun: the path that defines a shape's edge. See [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md).
+### Outline {#outline} As a verb: to turn a stroke or text into filled shapes. As a noun: the path that defines a shape's edge. See [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md).
 
 ### Path {#path} In an SVG file, a sequence of lines and curves. Each path becomes one Slides shape.
 
@@ -6245,7 +6262,7 @@ Terms used in this library, in alphabetical order.
 
 ### Still copy {#still-copy} A picture of the slide that the extension shows while a change takes several steps, so that only the result is seen. See [Multi-step changes and undo](https://svgslid.es/docs/undo-and-still-copy.md).
 
-### Stroke position {#stroke-position} Whether a stroke sits inside, on, or outside a shape's outline. See [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#position).
+### Stroke position {#stroke-position} Whether a stroke sits inside, on, or outside a shape's outline. See [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#position).
 
 ### Theme object {#theme-object} An object drawn on a slide that belongs to the slide's layout or master. It cannot be changed on the slide. See [Theme objects](https://svgslid.es/docs/theme-objects.md).
 
@@ -6258,7 +6275,7 @@ Terms used in this library, in alphabetical order.
 - [Index](https://svgslid.es/docs/a-z-index.md)
 - [Document conventions](https://svgslid.es/docs/conventions.md)
 
-Source: https://svgslid.es/docs/glossary (SVG to Slides Documentation, Reference). Last reviewed November 20, 2026.
+Source: https://svgslid.es/docs/glossary (SVG to Slides Documentation, Reference). Last reviewed December 13, 2026.
 
 
 ---
@@ -6282,6 +6299,7 @@ Every tool, command and term in this library, in alphabetical order. Each entry 
 - adjustment handles: [Editing Slides' own shapes](https://svgslid.es/docs/convert-slides-shapes.md#table)
 - align to slide edge: [Aligning and distributing](https://svgslid.es/docs/align-distribute.md#single)
 - aligning: [Aligning and distributing](https://svgslid.es/docs/align-distribute.md)
+- all slides: [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#scope)
 - All slides: [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#replace)
 - another computer: [PRB: Layer names are missing on another computer](https://svgslid.es/docs/kb/layer-names-missing.md)
 - applies-to box: [Document conventions](https://svgslid.es/docs/conventions.md#versions)
@@ -6299,6 +6317,7 @@ Every tool, command and term in this library, in alphabetical order. Each entry 
 - canceling an insert: [Inserting SVG files](https://svgslid.es/docs/insert-svg.md#cancel)
 - cannot select an object: [INFO: An object in Layers is grayed and marked M](https://svgslid.es/docs/kb/object-grayed-with-m.md)
 - center on page: [Aligning and distributing](https://svgslid.es/docs/align-distribute.md#single)
+- change a color everywhere: [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#scope)
 - changelog: [Version history](https://svgslid.es/docs/release-notes.md)
 - Chrome extension, overview: [What SVG to Slides does](https://svgslid.es/docs/overview.md)
 - chrome://extensions: [Installing and updating](https://svgslid.es/docs/install.md#check-version)
@@ -6309,10 +6328,10 @@ Every tool, command and term in this library, in alphabetical order. Each entry 
 - color panel: [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#panel), [Version 1.4.0](https://svgslid.es/docs/release-notes/1-4-0.md#color)
 - color picker: [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#panel)
 - combining shapes: [Combining shapes](https://svgslid.es/docs/combine-shapes.md)
-- command palette: [The command palette](https://svgslid.es/docs/command-palette.md)
+- command palette: [Find a tool](https://svgslid.es/docs/command-palette.md)
 - command reference: [Command reference](https://svgslid.es/docs/commands.md)
 - COMMAND-click: [The Layers panel](https://svgslid.es/docs/layers.md#direct-select)
-- Commands button: [The command palette](https://svgslid.es/docs/command-palette.md)
+- Commands button: [Find a tool](https://svgslid.es/docs/command-palette.md)
 - commands, list of: [Command reference](https://svgslid.es/docs/commands.md)
 - COMMAND+V prompt: [INFO: The extension asks you to press COMMAND+V](https://svgslid.es/docs/kb/press-command-v-prompt.md)
 - COMMAND+Z: [Undo and redo](https://svgslid.es/docs/undo-redo.md)
@@ -6323,7 +6342,7 @@ Every tool, command and term in this library, in alphabetical order. Each entry 
 - converting a shape: [Editing Slides' own shapes](https://svgslid.es/docs/convert-slides-shapes.md)
 - corner point: [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md#points)
 - corner radius: [Rounding corners](https://svgslid.es/docs/round-corners.md)
-- Couldn't get the font: [PRB: Outline text reports that it could not get the font](https://svgslid.es/docs/kb/outline-text-font.md)
+- Couldn't get the font: [PRB: Turn text into shapes reports that it could not get the font](https://svgslid.es/docs/kb/outline-text-font.md)
 - crop to shape: [Masking an image](https://svgslid.es/docs/mask-image.md)
 - CSS classes: [SVG feature support](https://svgslid.es/docs/svg-compatibility.md#partly), [PRB: Shapes arrive black](https://svgslid.es/docs/kb/colors-arrive-black.md)
 - CTRL+V prompt: [INFO: The extension asks you to press COMMAND+V](https://svgslid.es/docs/kb/press-command-v-prompt.md)
@@ -6359,13 +6378,14 @@ Every tool, command and term in this library, in alphabetical order. Each entry 
 - figures: [Document conventions](https://svgslid.es/docs/conventions.md#figures)
 - fill color: [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md)
 - filters: [SVG feature support](https://svgslid.es/docs/svg-compatibility.md#partly)
+- Find a tool: [Find a tool](https://svgslid.es/docs/command-palette.md)
 - first release: [Versions 1.0.0 and 1.0.1](https://svgslid.es/docs/release-notes/1-0.md)
 - first SVG: [Quick start](https://svgslid.es/docs/quick-start.md)
 - Fit: [Masking an image](https://svgslid.es/docs/mask-image.md#adjust)
 - flat image: [PRB: An SVG placed in Google Slides becomes a flat image](https://svgslid.es/docs/kb/svg-becomes-a-flat-image.md)
-- font access: [PRB: Outline text reports that it could not get the font](https://svgslid.es/docs/kb/outline-text-font.md)
+- font access: [PRB: Turn text into shapes reports that it could not get the font](https://svgslid.es/docs/kb/outline-text-font.md)
 - fontkit: [Version 1.3.0](https://svgslid.es/docs/release-notes/1-3-0.md#packaging)
-- fonts: [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#fonts)
+- fonts: [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#fonts)
 - fonts in SVG: [PRB: Text in an SVG does not appear on the slide](https://svgslid.es/docs/kb/text-missing-after-insert.md)
 - freehand: [Drawing with the pen](https://svgslid.es/docs/pen.md#limits)
 - freeze: [Multi-step changes and undo](https://svgslid.es/docs/undo-and-still-copy.md)
@@ -6373,8 +6393,8 @@ Every tool, command and term in this library, in alphabetical order. Each entry 
 - Google account access: [Permissions and data](https://svgslid.es/docs/permissions-privacy.md)
 - Google Drawings: [What SVG to Slides does](https://svgslid.es/docs/overview.md)
 - Google Drive link: [Web Uploader](https://svgslid.es/docs/web-uploader.md)
-- Google font: [PRB: Outline text reports that it could not get the font](https://svgslid.es/docs/kb/outline-text-font.md)
-- Google Fonts: [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#fonts)
+- Google font: [PRB: Turn text into shapes reports that it could not get the font](https://svgslid.es/docs/kb/outline-text-font.md)
+- Google Fonts: [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#fonts)
 - Google permissions, none needed: [How shapes reach the slide](https://svgslid.es/docs/how-shapes-reach-the-slide.md)
 - Google Workspace Marketplace: [Workspace Add-on](https://svgslid.es/docs/add-on.md)
 - gradient becomes solid: [FIX: A gradient arrives as one solid color](https://svgslid.es/docs/kb/gradient-becomes-solid-color.md)
@@ -6402,7 +6422,7 @@ Every tool, command and term in this library, in alphabetical order. Each entry 
 - Insert SVGs dialog: [Workspace Add-on](https://svgslid.es/docs/add-on.md)
 - inserting SVG files: [Inserting SVG files](https://svgslid.es/docs/insert-svg.md)
 - insertion method: [How shapes reach the slide](https://svgslid.es/docs/how-shapes-reach-the-slide.md)
-- inside stroke: [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#position)
+- inside stroke: [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#position)
 - installing: [Installing and updating](https://svgslid.es/docs/install.md)
 - intersect: [Combining shapes](https://svgslid.es/docs/combine-shapes.md#commands)
 - JavaScript converter: [How conversion works](https://svgslid.es/docs/how-conversion-works.md#javascript)
@@ -6452,9 +6472,11 @@ Every tool, command and term in this library, in alphabetical order. Each entry 
 - opacity: [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#panel), [SVG feature support](https://svgslid.es/docs/svg-compatibility.md#partly)
 - open path: [Drawing with the pen](https://svgslid.es/docs/pen.md#keys)
 - opening the toolbar: [The toolbar](https://svgslid.es/docs/toolbar.md#closed)
-- outlining a stroke: [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#stroke)
-- outlining text: [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#text)
-- outside stroke: [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#position)
+- Outline stroke: [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#stroke)
+- Outline text: [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#text)
+- outlining a stroke: [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#stroke)
+- outlining text: [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#text)
+- outside stroke: [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#position)
 - package size: [Version history](https://svgslid.es/docs/release-notes.md#versions)
 - Paper.js: [Version 1.3.0](https://svgslid.es/docs/release-notes/1-3-0.md#packaging)
 - paste prompt: [INFO: The extension asks you to press COMMAND+V](https://svgslid.es/docs/kb/press-command-v-prompt.md)
@@ -6494,14 +6516,15 @@ Every tool, command and term in this library, in alphabetical order. Each entry 
 - resize shortcuts: [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#transform)
 - resizing: [Quick start](https://svgslid.es/docs/quick-start.md#next)
 - restacking: [The Layers panel](https://svgslid.es/docs/layers.md#actions)
-- restoring text: [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#restore)
+- restoring text: [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#restore)
 - rotate shortcuts: [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#transform)
 - rotated image: [Masking an image](https://svgslid.es/docs/mask-image.md#limits), [PRB: Mask image with shape shows a message and does not mask](https://svgslid.es/docs/kb/cannot-mask-image.md)
 - rotating in Edit Shape: [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md#smart-box)
 - rounding corners: [Rounding corners](https://svgslid.es/docs/round-corners.md)
 - scaling in Edit Shape: [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md#smart-box)
 - scrubbing a number: [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#scrub)
-- searching commands: [The command palette](https://svgslid.es/docs/command-palette.md)
+- searching commands: [Find a tool](https://svgslid.es/docs/command-palette.md)
+- searching tools: [Find a tool](https://svgslid.es/docs/command-palette.md)
 - selecting inside a group: [The Layers panel](https://svgslid.es/docs/layers.md#direct-select)
 - several files: [Inserting SVG files](https://svgslid.es/docs/insert-svg.md#several)
 - several presses: [PRB: COMMAND+Z undoes only part of a combine or outline](https://svgslid.es/docs/kb/undo-takes-several-presses.md)
@@ -6527,7 +6550,7 @@ Every tool, command and term in this library, in alphabetical order. Each entry 
 - stroke corners: [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#corners)
 - stroke icons: [FIX: A line icon inserts nothing](https://svgslid.es/docs/kb/line-icon-inserts-nothing.md)
 - stroke on / off: [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#weight)
-- stroke position: [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#position)
+- stroke position: [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#position)
 - stroke weight: [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#weight)
 - stroke weight field: [The toolbar](https://svgslid.es/docs/toolbar.md#parts)
 - strokes to outlines: [How conversion works](https://svgslid.es/docs/how-conversion-works.md#stages)
@@ -6542,9 +6565,10 @@ Every tool, command and term in this library, in alphabetical order. Each entry 
 - text color: [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#text)
 - text missing: [PRB: Text in an SVG does not appear on the slide](https://svgslid.es/docs/kb/text-missing-after-insert.md)
 - text, SVG: [SVG feature support](https://svgslid.es/docs/svg-compatibility.md#not-converted)
-- text to shapes: [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#text)
+- text to shapes: [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#text)
 - theme builder: [Theme objects](https://svgslid.es/docs/theme-objects.md)
 - theme objects: [Theme objects](https://svgslid.es/docs/theme-objects.md)
+- this slide: [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#scope)
 - too many files: [PRB: Nothing is inserted when more than 25 files are dropped](https://svgslid.es/docs/kb/more-than-25-files.md)
 - toolbar: [The toolbar](https://svgslid.es/docs/toolbar.md)
 - toolbar missing: [PRB: The toolbar does not appear](https://svgslid.es/docs/kb/toolbar-does-not-appear.md)
@@ -6552,6 +6576,7 @@ Every tool, command and term in this library, in alphabetical order. Each entry 
 - tooltips: [The toolbar](https://svgslid.es/docs/toolbar.md#tooltips)
 - transforms: [SVG feature support](https://svgslid.es/docs/svg-compatibility.md#works)
 - troubleshooting: [All articles](https://svgslid.es/docs/kb.md)
+- turning shapes back into text: [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#restore)
 - undo: [Undo and redo](https://svgslid.es/docs/undo-redo.md)
 - undo, how it works: [Multi-step changes and undo](https://svgslid.es/docs/undo-and-still-copy.md)
 - undo partly: [PRB: COMMAND+Z undoes only part of a combine or outline](https://svgslid.es/docs/kb/undo-takes-several-presses.md)
@@ -6851,7 +6876,7 @@ Each article covers one symptom: what you see, why it happens, and what to do. A
 - Q100110: [PRB: Layer names are missing on another computer](https://svgslid.es/docs/kb/layer-names-missing.md)
 - Q100111: [INFO: An object in Layers is grayed and marked M](https://svgslid.es/docs/kb/object-grayed-with-m.md)
 - Q100112: [PRB: Mask image with shape shows a message and does not mask](https://svgslid.es/docs/kb/cannot-mask-image.md)
-- Q100113: [PRB: Outline text reports that it could not get the font](https://svgslid.es/docs/kb/outline-text-font.md)
+- Q100113: [PRB: Turn text into shapes reports that it could not get the font](https://svgslid.es/docs/kb/outline-text-font.md)
 - Q100114: [PRB: A Web Uploader link stops working after 7 days](https://svgslid.es/docs/kb/web-uploader-link-expired.md)
 - Q100115: [FIX: Inserted shapes landed away from the pointer in versions 1.0.0 and 1.0.1](https://svgslid.es/docs/kb/shapes-land-away-from-pointer.md)
 - Q100116: [PRB: The toolbar does not appear](https://svgslid.es/docs/kb/toolbar-does-not-appear.md)
@@ -7008,7 +7033,7 @@ This is a known limit of the extension and the add-on.
 
 - [SVG feature support](https://svgslid.es/docs/svg-compatibility.md#not-converted)
 - [Web Uploader](https://svgslid.es/docs/web-uploader.md)
-- [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md)
+- [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md)
 
 Source: https://svgslid.es/docs/kb/text-missing-after-insert (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.
 
@@ -7200,7 +7225,7 @@ Source: https://svgslid.es/docs/kb/edit-points-missing (SVG to Slides Documentat
 
 # PRB: COMMAND+Z undoes only part of a combine or outline
 
-Article ID: Q100109. Last reviewed: December 10, 2026.
+Article ID: Q100109. Last reviewed: December 13, 2026.
 
 Applies to: SVG to Slides Chrome extension, version 1.3.0 and later.
 
@@ -7231,14 +7256,14 @@ In version 1.2.0, which had no one-press undo, undoing an Edit Shape session alw
 - [Undo and redo](https://svgslid.es/docs/undo-redo.md)
 - [Multi-step changes and undo](https://svgslid.es/docs/undo-and-still-copy.md#undo)
 
-Source: https://svgslid.es/docs/kb/undo-takes-several-presses (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.
+Source: https://svgslid.es/docs/kb/undo-takes-several-presses (SVG to Slides Documentation, Knowledge Base). Last reviewed December 13, 2026.
 
 
 ---
 
 # PRB: Layer names are missing on another computer
 
-Article ID: Q100110. Last reviewed: December 10, 2026.
+Article ID: Q100110. Last reviewed: December 13, 2026.
 
 Applies to: SVG to Slides Chrome extension, version 1.3.0 and later.
 
@@ -7262,7 +7287,7 @@ This behavior is by design.
 
 ## More information
 
-The same applies to snapping settings, the memory that restores outlined text, and stroke position memory. Objects hidden with the eye are hidden only in your view. See [Permissions and data](https://svgslid.es/docs/permissions-privacy.md#storage).
+The same applies to snapping settings, the memory that turns shapes back into text, and stroke position memory. Objects hidden with the eye are hidden only in your view. See [Permissions and data](https://svgslid.es/docs/permissions-privacy.md#storage).
 
 ## See also
 
@@ -7270,7 +7295,7 @@ The same applies to snapping settings, the memory that restores outlined text, a
 - [Permissions and data](https://svgslid.es/docs/permissions-privacy.md#storage)
 - [Limits and known issues](https://svgslid.es/docs/limits.md#local)
 
-Source: https://svgslid.es/docs/kb/layer-names-missing (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.
+Source: https://svgslid.es/docs/kb/layer-names-missing (SVG to Slides Documentation, Knowledge Base). Last reviewed December 13, 2026.
 
 
 ---
@@ -7341,7 +7366,7 @@ Masking rotated images is not supported in version 1.3.0.
 ## See also
 
 - [Masking an image](https://svgslid.es/docs/mask-image.md)
-- [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#text)
+- [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#text)
 - [Limits and known issues](https://svgslid.es/docs/limits.md#shape-tools)
 
 Source: https://svgslid.es/docs/kb/cannot-mask-image (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.
@@ -7349,13 +7374,13 @@ Source: https://svgslid.es/docs/kb/cannot-mask-image (SVG to Slides Documentatio
 
 ---
 
-# PRB: Outline text reports that it could not get the font
+# PRB: Turn text into shapes reports that it could not get the font
 
-Article ID: Q100113. Last reviewed: December 10, 2026.
+Article ID: Q100113. Last reviewed: December 13, 2026.
 
 Applies to: SVG to Slides Chrome extension, version 1.3.0 and later.
 
-Outline text reads letter shapes from the font. It downloads Google fonts from Google Fonts and asks Chrome for access to fonts installed on your computer. If neither works, allow font access when Chrome asks, or set the text in a Google font and outline it again.
+Turn text into shapes reads letter shapes from the font. It downloads Google fonts from Google Fonts and asks Chrome for access to fonts installed on your computer. If neither works, allow font access when Chrome asks, or set the text in a Google font and outline it again.
 
 ## Symptoms
 
@@ -7378,10 +7403,10 @@ For some system fonts that cannot be downloaded, the extension outlines the text
 
 ## See also
 
-- [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#fonts)
+- [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#fonts)
 - [Permissions and data](https://svgslid.es/docs/permissions-privacy.md#network)
 
-Source: https://svgslid.es/docs/kb/outline-text-font (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.
+Source: https://svgslid.es/docs/kb/outline-text-font (SVG to Slides Documentation, Knowledge Base). Last reviewed December 13, 2026.
 
 
 ---
@@ -7662,13 +7687,13 @@ Version 1.4.2 lets you drag every window the extension shows out of the way, dra
 | FIX | Shapes drawn with the Pen and shapes saved from Edit Shape get sharp stroke corners. Before 1.4.2 Slides drew them with slightly rounded corners, which showed when zoomed in. | [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#corners) |
 | NEW | **Stroke corners and ends** on the toolbar: sharp, round or beveled corners, and flat, round or square line ends, on any shape or line, Slides' own included. | [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#corners) |
 | CHG | Edit Shape draws corners and line ends as Slides will. | [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md) |
-| CHG | **Outline stroke** follows the shape's corners and line ends. | [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md) |
+| CHG | **Outline stroke** follows the shape's corners and line ends. | [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md) |
 
 ## Text
 
 | Mark | Change | Topic |
 |---|---|---|
-| FIX | **Outline text** on bold text in a font with no bold face, such as Anton, keeps square corners. Chrome draws that bold with square corners, and the outline now matches it. | [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md) |
+| FIX | **Outline text** on bold text in a font with no bold face, such as Anton, keeps square corners. Chrome draws that bold with square corners, and the outline now matches it. | [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md) |
 
 ## Other
 
@@ -7753,7 +7778,7 @@ Version 1.4.0 gives the toolbar its own color panel, with opacity, an eyedropper
 |---|---|---|
 | FIX | Edit Shape draws a shape's gradient and opacity while you edit. In 1.3.0 a gradient shape was drawn flat. | [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md) |
 | CHG | The tick and the cross on the Edit Shape pill keep or cancel everything changed since the pill came up. Neither leaves the editor. | [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md#exact-values) |
-| FIX | **Outline text** on text set bold with the B button, in a font with no bold face, is drawn as Chrome draws it. | [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md) |
+| FIX | **Outline text** on text set bold with the B button, in a font with no bold face, is drawn as Chrome draws it. | [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md) |
 | FIX | Text boxes that come from a layout can be grouped with shapes. They become plain text boxes first. | [The Layers panel](https://svgslid.es/docs/layers.md) |
 | CHG | A name given in Layers follows a copy of the object to another slide or presentation on the same computer. | [The Layers panel](https://svgslid.es/docs/layers.md#stored) |
 
@@ -7812,7 +7837,7 @@ Version 1.3.0 puts a pen, image masks, shape combining, instant align and a Laye
 | Mark | Change | Topic |
 |---|---|---|
 | NEW | One toolbar at the left edge of the slide canvas, two columns wide. Closed, it is a single round button. Option+\ opens and closes it. The state is remembered. | [The toolbar](https://svgslid.es/docs/toolbar.md) |
-| NEW | Command palette, Command+\: every command by name, with its shortcut. | [The command palette](https://svgslid.es/docs/command-palette.md) |
+| NEW | Command palette, Command+\: every command by name, with its shortcut. | [Find a tool](https://svgslid.es/docs/command-palette.md) |
 | NEW | Tooltips with shortcuts on every button, pop-out item and field. | [The toolbar](https://svgslid.es/docs/toolbar.md#tooltips) |
 | NEW | Stroke weight field in pixels, stroke on and off, thinner and thicker stroke. | [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md) |
 | NEW | On a short canvas the Combine and Outline groups fold into one pop-out button each. | [The toolbar](https://svgslid.es/docs/toolbar.md#short) |
@@ -7835,8 +7860,8 @@ Version 1.3.0 puts a pen, image masks, shape combining, instant align and a Laye
 |---|---|---|
 | NEW | Union, Subtract, Intersect, Exclude, on the slide and inside Edit Shape. | [Combining shapes](https://svgslid.es/docs/combine-shapes.md) |
 | NEW | Mask image with shape, Option+Shift+K. Any shape or group cuts the picture under it, and the picture keeps its position and size. The result is the same kind of object Slides makes when an image is cropped to a shape. | [Masking an image](https://svgslid.es/docs/mask-image.md) |
-| NEW | Outline stroke and Outline text. Outlined text can be restored on the computer that outlined it. | [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md) |
-| NEW | Stroke position: inside, center, outside. | [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#position) |
+| NEW | Outline stroke and Outline text. Outlined text can be restored on the computer that outlined it. | [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md) |
+| NEW | Stroke position: inside, center, outside. | [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#position) |
 | NEW | Align and distribute commands with shortcuts. They run Slides' own Align, Distribute and Center on page behind a still copy of the slide, so objects move once and images stay intact. | [Aligning and distributing](https://svgslid.es/docs/align-distribute.md) |
 | NEW | One object, an image included, aligns to the slide's edges. A 1 pixel helper is placed, used and removed in one undo step. | [Aligning and distributing](https://svgslid.es/docs/align-distribute.md#single) |
 | NEW | One-press undo and redo for the extension's multi-step changes. | [Undo and redo](https://svgslid.es/docs/undo-redo.md) |

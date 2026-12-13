@@ -10,7 +10,7 @@ Terms used in this library, in alphabetical order.
 
 ### Combine {#combine} To make one shape from several with Union, Subtract, Intersect or Exclude. See [Combining shapes](https://svgslid.es/docs/combine-shapes.md).
 
-### Command palette {#command-palette} A searchable list of every command, opened with Command+\. See [The command palette](https://svgslid.es/docs/command-palette.md).
+### Find a tool {#command-palette} A search over every tool by name, opened with Command+\ or the magnifier on the toolbar. Called the command palette before 1.4.3. See [Find a tool](https://svgslid.es/docs/command-palette.md).
 
 ### Corner point {#corner-point} A point where the outline turns sharply. Drawn as a square in Edit Shape. Compare *smooth point*.
 
@@ -28,7 +28,7 @@ Terms used in this library, in alphabetical order.
 
 ### Native shape {#native-shape} A shape that Slides treats as its own: it can be selected, filled, resized, grouped, used in themes and copied to Google Drawings.
 
-### Outline {#outline} As a verb: to turn a stroke or text into filled shapes. As a noun: the path that defines a shape's edge. See [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md).
+### Outline {#outline} As a verb: to turn a stroke or text into filled shapes. As a noun: the path that defines a shape's edge. See [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md).
 
 ### Path {#path} In an SVG file, a sequence of lines and curves. Each path becomes one Slides shape.
 
@@ -44,7 +44,7 @@ Terms used in this library, in alphabetical order.
 
 ### Still copy {#still-copy} A picture of the slide that the extension shows while a change takes several steps, so that only the result is seen. See [Multi-step changes and undo](https://svgslid.es/docs/undo-and-still-copy.md).
 
-### Stroke position {#stroke-position} Whether a stroke sits inside, on, or outside a shape's outline. See [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#position).
+### Stroke position {#stroke-position} Whether a stroke sits inside, on, or outside a shape's outline. See [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#position).
 
 ### Theme object {#theme-object} An object drawn on a slide that belongs to the slide's layout or master. It cannot be changed on the slide. See [Theme objects](https://svgslid.es/docs/theme-objects.md).
 
@@ -57,4 +57,4 @@ Terms used in this library, in alphabetical order.
 - [Index](https://svgslid.es/docs/a-z-index.md)
 - [Document conventions](https://svgslid.es/docs/conventions.md)
 
-Source: https://svgslid.es/docs/glossary (SVG to Slides Documentation, Reference). Last reviewed November 20, 2026.
+Source: https://svgslid.es/docs/glossary (SVG to Slides Documentation, Reference). Last reviewed December 13, 2026.

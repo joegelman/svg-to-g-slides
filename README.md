@@ -75,7 +75,7 @@ Slides has no point editing, no merge or subtract, no layers panel and no SVG im
 | **Color** | Spectrum, opacity, eyedropper, the colors already on the slide, linear and radial gradients, and **Replace a color** across one slide or the whole deck. |
 | **Strokes** | Exact weights, inside, center or outside, and since 1.4.2 sharp, round or beveled corners and line ends. Slides draws every outline with rounded corners and has no setting for it. |
 | **Align** | Align and distribute, even a single object to the slide. |
-| **Command palette** | Every command and its shortcut, one search away (⌘\\). |
+| **Find a tool** | Every tool and its shortcut, one search away (⌘\\). |
 | **Out of the way** | Since 1.4.2, drag the toolbar or any panel aside. Double-click to put it back. |
 
 Full guide: [svgslid.es/docs](https://svgslid.es/docs). Release notes: [svgslid.es/whats-new](https://svgslid.es/whats-new).
@@ -166,7 +166,7 @@ What converts and what doesn't, file by file: [svgslid.es/specs](https://svgslid
 | Command | Keys |
 |---|---|
 | Show or hide the toolbar | ⌥ \\ |
-| Command palette | ⌘ \\ |
+| Find a tool | ⌘ \\ |
 | Layers | ⌥ 1 |
 | Pen | ⌥ ⇧ P |
 | Theme builder, and back | ⌥ ⇧ M |
@@ -175,8 +175,8 @@ What converts and what doesn't, file by file: [svgslid.es/specs](https://svgslid
 | Thinner / thicker stroke | ⌥ ⇧ [ / ⌥ ⇧ ] |
 | Union / Subtract / Intersect / Exclude | ⌥ ⇧ U / S / I / E |
 | Mask image with shape | ⌥ ⇧ K |
-| Outline stroke | ⌥ ⌘ O |
-| Outline text, and restore it | ⌥ ⌘ T |
+| Turn stroke into shape | ⌥ ⌘ O |
+| Turn text into shapes, and back | ⌥ ⌘ T |
 | Align left / center / right | ⌥ A / ⌥ H / ⌥ D |
 | Align top / middle / bottom | ⌥ W / ⌥ V / ⌥ S |
 | Distribute horizontally / vertically | ⌥ ⇧ H / ⌥ ⇧ V |

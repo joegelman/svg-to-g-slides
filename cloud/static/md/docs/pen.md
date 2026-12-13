@@ -53,4 +53,4 @@ The pen draws point by point. There is no freehand mode.
 - [Combining shapes](https://svgslid.es/docs/combine-shapes.md)
 - [Keyboard shortcuts](https://svgslid.es/docs/keyboard-shortcuts.md#editor)
 
-Source: https://svgslid.es/docs/pen (SVG to Slides Documentation, User's Guide). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/pen (SVG to Slides Documentation, User's Guide). Last reviewed December 13, 2026.

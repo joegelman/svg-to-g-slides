@@ -45,10 +45,10 @@ Put a shape over a picture, select both, and mask. Any shape or group of shapes 
 - Adjust the picture: Double-click the group
 - Reference: https://svgslid.es/docs/mask-image.md
 
-## Outline strokes and text
-Outline stroke turns lines and borders into filled shapes. Outline text turns text into shapes whose points you can edit, or use as a mask. On the computer that outlined it, the same command puts the text back.
+## Turn strokes and text into shapes
+Turn stroke into shape makes lines and borders into filled shapes. Turn text into shapes makes text into shapes whose points you can edit, or use as a mask. On the computer that outlined it, the same command puts the text back.
 
-- Outline text: Option+Command+T
+- Turn text into shapes: Option+Command+T
 - Reference: https://svgslid.es/docs/outline-stroke-text.md
 
 ## Color, gradients and Replace a color
@@ -65,10 +65,10 @@ List every object on the slide, front first. Click a row to select it, drag rows
 - Layers: Option+1
 - Reference: https://svgslid.es/docs/layers.md
 
-## Command palette
+## Find a tool
 A searchable list of every command with its shortcut. Type a few letters, move with the arrow keys and press Enter.
 
-- Command palette: Command+\
+- Find a tool: Command+\
 - Open the toolbar: Option+\
 - Reference: https://svgslid.es/docs/command-palette.md
 

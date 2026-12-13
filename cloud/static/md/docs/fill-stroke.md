@@ -71,6 +71,18 @@ Figure 3. Replace a color. The old and the new color are at the top of the panel
 
 > **Note:** The colors of other slides are read from the filmstrip. In a long presentation, slides far down the filmstrip may not be listed until you scroll to them.
 
+## Changing a color for the selection, the slide or the deck
+
+In version 1.4.3 and later, when everything selected has one solid fill (or one solid stroke), **Fill color** and **Stroke color** show **Change** at the top of the panel, with three choices:
+
+| Choice | What changes |
+|---|---|
+| **Selection** | Only what is selected. This is where the panel starts. |
+| **This slide** | Every use of that color on the slide: fills, strokes, gradient stops and text, as in [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#replace). |
+| **All slides** | Every use of that color in the presentation. Shown when the presentation has more than one slide. |
+
+**This slide** and **All slides** take a solid color only, and the tick reads **Replace**. The change is undone with one press of Command+Z.
+
 ## Live preview
 
 While the panel is open, the slide shows the color, opacity, gradient or text color in hand, and the stroke weight as you type or drag it. Nothing is changed in the presentation until you click the tick. The cross puts the slide back.
@@ -94,12 +106,11 @@ Each of these is one undo step. See [Undo and redo](https://svgslid.es/docs/undo
 | Thinner stroke | Option+Shift+[ | Steps down through Slides' weights: 24, 16, 12, 8, 4, 3, 2, 1 pixels. |
 | Thicker stroke | Option+Shift+] | Steps up through the same weights. |
 | **Stroke on / off** | Option+Shift+/ | Removes the stroke or puts it back. |
-| **Stroke position** |  | Inside, center or outside. See [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#position). |
-| **Stroke corners and ends** |  | Sharp, round or beveled corners, and flat, round or square ends. See [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#corners). |
+| **Stroke position, corners and ends** |  | One button. Inside, center or outside, see [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#position); sharp, round or beveled corners and flat, round or square ends, see [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#corners). |
 
 ## Corners and line ends
 
-Slides draws every stroke with slightly rounded corners, which shows when you zoom in, and has no setting to change it. In version 1.4.2 and later, **Stroke corners and ends** on the toolbar sets them:
+Slides draws every stroke with slightly rounded corners, which shows when you zoom in, and has no setting to change it. In version 1.4.2 and later, **Stroke position, corners and ends** on the toolbar sets them (before 1.4.3, a separate **Stroke corners and ends** button):
 
 | Command | What it does |
 |---|---|
@@ -134,8 +145,8 @@ The toolbar has no rotate or resize buttons. Outside Edit Shape, use Slides' own
 ## See also
 
 - [The toolbar](https://svgslid.es/docs/toolbar.md)
-- [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md)
+- [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md)
 - [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md#exact-values)
 - [Keyboard shortcuts](https://svgslid.es/docs/keyboard-shortcuts.md#paint)
 
-Source: https://svgslid.es/docs/fill-stroke (SVG to Slides Documentation, User's Guide). Last reviewed December 10, 2026.
+Source: https://svgslid.es/docs/fill-stroke (SVG to Slides Documentation, User's Guide). Last reviewed December 13, 2026.

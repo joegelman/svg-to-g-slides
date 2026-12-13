@@ -30,7 +30,7 @@ Masking rotated images is not supported in version 1.3.0.
 ## See also
 
 - [Masking an image](https://svgslid.es/docs/mask-image.md)
-- [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#text)
+- [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#text)
 - [Limits and known issues](https://svgslid.es/docs/limits.md#shape-tools)
 
 Source: https://svgslid.es/docs/kb/cannot-mask-image (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.
