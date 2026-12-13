@@ -917,7 +917,7 @@ console.log('[svg2slides] shape-tools.js loaded');
   // The loading bar: a label and a track at the top of the slide area.
   // frac null = no known length (the bar slides); 0..1 = how far along.
   const PROGRESS_LABEL = { fill: 'Changing the fill…', 'stroke color': 'Changing the stroke…', 'text color': 'Changing the text color…', 'replace color': 'Replacing the color…',
-    group: 'Grouping…', mask: 'Masking…', maskAdjust: 'Saving the picture…', 'outline text': 'Outlining text…', 'outline stroke': 'Outlining stroke…' };
+    group: 'Grouping…', mask: 'Masking…', maskAdjust: 'Saving the picture…', 'outline text': 'Turning text into shapes…', 'outline stroke': 'Turning the stroke into a shape…' };
   let pbar = null;
   const pbarShown = () => !!(pbar && pbar.classList.contains('show'));
   function progress(label, frac) {
@@ -1404,7 +1404,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       const inv = pageInv();
       const paths = objectPaths(maskId, inv);
       if (!paths || !paths.length) {
-        throw userError(hasRenderedText(maskId) ? 'Outline the text first (⌥⌘T), then mask with it' : 'The mask has to be a shape (the other object is an image too)');
+        throw userError(hasRenderedText(maskId) ? 'Turn the text into shapes first (⌥⌘T), then mask with it' : 'The mask has to be a shape (the other object is an image too)');
       }
       const use = paths.some((p) => p.hasFill) ? paths.filter((p) => p.hasFill) : paths;
       const subs = use.flatMap((p) => p.subs).filter((sp) => sp.nodes.length >= 2);
@@ -3469,12 +3469,13 @@ console.log('[svg2slides] shape-tools.js loaded');
     const cmds = RK.commandList([
       { act: 'icons', label: 'Icons: search 550,000 and place', group: 'Insert', key: SB.SHORTCUT_LABEL.icons, icon: 'icons' },
       { act: 'insertFile', label: 'Insert SVG files…', group: 'Insert', key: '', icon: 'icons' },
+      { act: 'textNew', label: 'New text box', group: 'Insert', key: SB.SHORTCUT_LABEL.textNew, icon: 'textNew' },
       { act: 'edit', label: 'Edit Shape', group: 'Draw and edit', key: 'Double-click', icon: 'edit' },
       { act: 'pen', label: 'Pen: draw new shapes (or edit the selected ones)', group: 'Draw and edit', key: SB.SHORTCUT_LABEL.pen, icon: 'pen' },
       { act: 'layers', label: panel && panel.classList.contains('show') ? 'Hide layers' : 'Show layers', group: 'Panels', key: SB.SHORTCUT_LABEL.layers, icon: 'layers' },
       { act: 'toggleRail', label: rail && rail.classList.contains('min') ? 'Show the toolbar' : 'Hide the toolbar', group: 'Panels', key: SB.SHORTCUT_LABEL.toggleRail, icon: 'logo' },
       { act: 'themeBuilder', label: 'Theme builder (layouts and master)', group: 'Panels', key: SB.SHORTCUT_LABEL.themeBuilder, icon: 'logo' },
-      { act: 'restoreText', label: 'Restore outlined text', group: 'Outline', key: SB.SHORTCUT_LABEL.outlineText, icon: 'restoreText' },
+      { act: 'restoreText', label: 'Turn shapes back into text', group: 'Turn into shapes', key: SB.SHORTCUT_LABEL.outlineText, icon: 'restoreText' },
       // Each mode by its own name: typing "auto width" found only the
       // cycle, and Enter turned an auto width box into auto height (seen
       // live).
@@ -4822,9 +4823,19 @@ console.log('[svg2slides] shape-tools.js loaded');
     if (!shapes.length) { showSlidesMenu(which); return; }
     const modes = which === 'fill' ? [['solid', 'Solid'], ['linear', 'Linear'], ['radial', 'Radial'], ['none', 'None']] : [['solid', 'Solid'], ['none', 'None']];
     const liveIds = shapes.map((e) => e[1]);
+    // When the selection shares one solid color, the same panel can change
+    // that color across the slide or the deck (one color door: Replace a
+    // color, started from what's selected).
+    const paints = shapes.map((e) => readPaint(e, which));
+    const one = paints.every((p) => p.mode === 'solid' && p.hex === paints[0].hex) ? paints[0].hex : null;
     open({ which, title: which === 'fill' ? 'Fill' : 'Stroke', modes, state: readPaint(shapes[0], which),
-      live: true, onChange: (st) => previewPaint(which, st, liveIds),
-      onMenu: () => showSlidesMenu(which), onDone: (keep, st) => { if (keep) commitWithPreview(() => applyPaintState(which, st)); else clearPreview(); } });
+      scope: one ? { from: one, deck: document.querySelectorAll('.punch-filmstrip-thumbnail').length > 1 } : null,
+      live: true, onChange: (st) => (st.scope && st.scope !== 'sel' ? previewReplace(st) : previewPaint(which, st, liveIds)),
+      onMenu: () => showSlidesMenu(which), onDone: (keep, st) => {
+        if (!keep) { clearPreview(); return; }
+        if (st.scope && st.scope !== 'sel') commitWithPreview(() => replaceColor(Object.assign({}, st, { from: one, deck: st.scope === 'deck' })));
+        else commitWithPreview(() => applyPaintState(which, st));
+      } });
   }
 
   let lastStroke = null; // color to bring back when stroke goes on again
@@ -5182,11 +5193,16 @@ console.log('[svg2slides] shape-tools.js loaded');
     root.append(style);
     // The svgslid.es button opens and closes the toolbar from one spot: it
     // is the whole toolbar when closed and the first button when open.
+    // Insert is the front door: what people arrive with (an icon, a logo,
+    // their own SVG) sits beside the logo, then the two ways to make
+    // something new, then editing, Layers and the tool search.
     rk = RK.mountRail(root, [
-      [{ act: 'toggleRail', tip: 'Hide the toolbar', key: SB.SHORTCUT_LABEL.toggleRail, cls: 'keep logo', node: logoNode() }, { act: 'layers', tip: 'Layers panel', key: SB.SHORTCUT_LABEL.layers },
-        { act: 'edit', tip: 'Edit Shape (double-click a shape)' }, { act: 'pen', tip: 'Pen: draw a shape anywhere', key: SB.SHORTCUT_LABEL.pen },
-        { act: 'icons', tip: 'Icons: search and place', key: SB.SHORTCUT_LABEL.icons },
-        { act: 'palette', tip: 'Commands', key: SB.SHORTCUT_LABEL.palette }],
+      [{ act: 'toggleRail', tip: 'Hide the toolbar', key: SB.SHORTCUT_LABEL.toggleRail, cls: 'keep logo', node: logoNode() },
+        { act: 'icons', tip: 'Insert: icons, logos or your own SVG', key: SB.SHORTCUT_LABEL.icons },
+        { act: 'textNew', tip: 'New text box (click for auto width, drag for a fixed size)', key: SB.SHORTCUT_LABEL.textNew },
+        { act: 'pen', tip: 'Pen: draw a shape anywhere', key: SB.SHORTCUT_LABEL.pen },
+        { act: 'edit', tip: 'Edit Shape (double-click a shape)' }, { act: 'layers', tip: 'Layers panel', key: SB.SHORTCUT_LABEL.layers },
+        { act: 'palette', tip: 'Find a tool', key: SB.SHORTCUT_LABEL.palette }],
     ], [], (act) => command(act), {
       label: 'Shape tools', onEnter: () => refreshSelection(),
       onField: (act, v, how) => {
@@ -5350,7 +5366,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     const outlined = outlinedTextIn(sel);
     set('outlineText', !!outlined || ids.some((id) => hasRenderedText(id)));
     rk.setIcon('outlineText', outlined ? 'restoreText' : 'outlineText');
-    rk.setTip('outlineText', outlined ? 'Restore text' + (outlined.rec.label ? ': “' + outlined.rec.label + '”' : '') : 'Outline text', SB.SHORTCUT_LABEL.outlineText);
+    rk.setTip('outlineText', outlined ? 'Turn back into text' + (outlined.rec.label ? ': “' + outlined.rec.label + '”' : '') : 'Turn text into shapes', SB.SHORTCUT_LABEL.outlineText);
     const firstShape = (sel || []).find((x) => x[0] === 3);
     rk.setIcon('strokeAlign', { center: 'strokeCenter', inside: 'strokeInside', outside: 'strokeOutside' }[firstShape ? alignOf(firstShape) : 'center']);
     rk.setIcon('strokeStyle', styleIcon(firstShape && Array.isArray(firstShape[4]) ? SB.JOIN_NAME[SB.getProp(firstShape[4], SB.JOIN_KEY)] : 'miter'));
@@ -5373,6 +5389,9 @@ console.log('[svg2slides] shape-tools.js loaded');
     modes.delete(null);
         const fit = modes.size === 1 ? [...modes][0] : null;
     Object.keys(FIT_ACT).forEach((a2) => rk.setOn(a2, fit === FIT_ACT[a2]));
+    // The one text button wears the box's resizing mode and names it.
+    rk.setIcon('textPill', fit ? FIT_ICON[fit] : 'textPill');
+    rk.setTip('textPill', 'Text size, spacing and resizing' + (fit ? ' · ' + FIT_NAME[fit] : ''), '');
     ['textPill', 'textColor'].forEach((a2) => set(a2, tids.length > 0 || editingText()));
     if (textPill && ctx === 'text') textPill.sync();
     const wts = [...new Set(paths.filter((q) => q.hasStroke).map((q) => Math.round(q.sw / 381 * 100) / 100).concat(boxStroke))];

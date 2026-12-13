@@ -56,10 +56,10 @@ with sync_playwright() as p:
     rail_acts = lambda: ev("()=>[...document.querySelector('#svg2slides-shape-tools').shadowRoot.querySelectorAll('.rail > [data-act]')].map(n=>n.dataset.act)")
     select(); ev("()=>SVG2S_SHAPES.refresh()"); pg.wait_for_timeout(150)
     acts = rail_acts()
-    check('nothing selected: core (with Pen) plus create', acts == ['toggleRail', 'layers', 'edit', 'pen', 'icons', 'palette', 'textNew', 'replaceColor'], acts)
+    check('nothing selected: Insert first, then create, edit, find; plus the color door', acts == ['toggleRail', 'icons', 'textNew', 'pen', 'edit', 'layers', 'palette', 'replaceColor'], acts)
     select('t1'); ev("()=>SVG2S_SHAPES.refresh()"); pg.wait_for_timeout(150)
     acts = rail_acts()
-    check('a text box: core, the text group in order, then align and paint', acts[:13] == ['toggleRail', 'layers', 'edit', 'pen', 'icons', 'palette', 'textAutoWidth', 'textAutoHeight', 'textFixed', 'textPill', 'textNoPadding', 'textColor', 'outlineText'] and acts.index('align') > 12 and 'fill' in acts and 'union' not in acts, acts)
+    check('a text box: core, one text button, color, turn into shapes, then align and paint', acts[:10] == ['toggleRail', 'icons', 'textNew', 'pen', 'edit', 'layers', 'palette', 'textPill', 'textColor', 'outlineText'] and acts.index('align') > 9 and 'textAutoWidth' not in acts and 'fill' in acts and 'union' not in acts, acts)
     select('t1', 't2'); ev("()=>SVG2S_SHAPES.refresh()"); pg.wait_for_timeout(150)
     check('two text boxes: still the text group', 'textPill' in rail_acts() and 'union' not in rail_acts(), rail_acts())
     shot('rail-text')
@@ -73,7 +73,9 @@ with sync_playwright() as p:
     check('auto height: height follows the wrapped lines', sum(lines('t1')) >= 2 and abs(o[3][3] * BOX - (sum(lines('t1')) * 18 * 12700 / 25 * 1.15 + 2 * 3657)) < 50, (lines('t1'), o[3][3]))
     check('went through the sheet', ev('()=>FAKE.sheetOps') > ops0)
     check('sheet closed again (it was closed)', ev('()=>!FAKE.sheet'))
-    check('rail shows the mode', sh('[data-act="textAutoHeight"]').count() == 0 or True)
+    ev("()=>SVG2S_SHAPES.refresh()"); pg.wait_for_timeout(200)
+    tipx = sh('.rail [data-act="textPill"]').get_attribute('data-tip') or ''
+    check('the one text button names the resizing mode', 'Auto height' in tipx, tipx)
     cmd('textFixed');  check('fixed size', props(obj('t1')).get(165) == 0)
     cmd('textShrink'); check('shrink text', props(obj('t1')).get(165) == 1)
 
