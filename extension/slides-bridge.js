@@ -381,6 +381,14 @@ const SB = (() => {
     const from = redo ? 's0' : 's1', side = redo ? 's1' : 's0';
     if (!atBut(m, from, except)) return false;
     const to = m[side];
+    // With the caret in an untyped box, that box is left out of every
+    // comparison, not just the first: compared whole, the slide never
+    // matched (the box hides its prompt while the caret is in it), so every
+    // counted step was pressed and an overcount undid the person's earlier
+    // work (seen live: Align right, a click in the body box, ⌘Z left the
+    // text right-aligned and wrapped).
+    const sig = () => sigWithout(slideSig(), except);
+    const toX = sigWithout(to, except);
     replaying = true;
     let ok = false;
     try {
@@ -389,13 +397,13 @@ const SB = (() => {
       // there rather than undo something that wasn't ours.
       let done = 0;
       for (let i = 0; i < m.steps; i++) {
-        const before = slideSig();
+        const before = sig();
         undoKey(redo);
-        for (let w = 0; w < 25 && slideSig() === before; w++) await sleep(40);
+        for (let w = 0; w < 25 && sig() === before; w++) await sleep(40);
         if (m.exact) { done++; continue; }
-        if (slideSig() === to) { ok = true; break; }
+        if (sig() === toX) { ok = true; break; }
         if (!redo && m.gone && m.gone()) { ok = true; break; }
-        if (slideSig() === before) break; // history ran out
+        if (sig() === before) break; // history ran out
         done++;
       }
       // Every one of our steps went through: that is the other state, even
@@ -407,8 +415,8 @@ const SB = (() => {
     lastOursAt = Date.now();
     if (!ok) { here = null; return false; }
     here = { m, side };
-    share(m, side, slideSig());
-    settle(m, side);
+    if (!except) share(m, side, slideSig());
+    if (!except) settle(m, side);
     return true;
   }
   // Called on ⌘Z / ⌘⇧Z.

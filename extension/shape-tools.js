@@ -3475,7 +3475,13 @@ console.log('[svg2slides] shape-tools.js loaded');
       { act: 'toggleRail', label: rail && rail.classList.contains('min') ? 'Show the toolbar' : 'Hide the toolbar', group: 'Panels', key: SB.SHORTCUT_LABEL.toggleRail, icon: 'logo' },
       { act: 'themeBuilder', label: 'Theme builder (layouts and master)', group: 'Panels', key: SB.SHORTCUT_LABEL.themeBuilder, icon: 'logo' },
       { act: 'restoreText', label: 'Restore outlined text', group: 'Outline', key: SB.SHORTCUT_LABEL.outlineText, icon: 'restoreText' },
-      { act: 'textFitCycle', label: 'Text resizing: next mode (auto width, auto height, fixed)', group: 'Text box', key: SB.SHORTCUT_LABEL.textFitCycle, icon: 'textAutoWidth' },
+      // Each mode by its own name: typing "auto width" found only the
+      // cycle, and Enter turned an auto width box into auto height (seen
+      // live).
+      { act: 'textAutoWidth', label: 'Auto width (box hugs the text)', group: 'Text box', icon: 'textAutoWidth' },
+      { act: 'textAutoHeight', label: 'Auto height (fixed width, grows down)', group: 'Text box', icon: 'textAutoHeight' },
+      { act: 'textFixed', label: 'Fixed size', group: 'Text box', icon: 'textFixed' },
+      { act: 'textFitCycle', label: 'Text resizing: next mode', group: 'Text box', key: SB.SHORTCUT_LABEL.textFitCycle, icon: 'textAutoWidth' },
     ]).map((c) => Object.assign(c, { enabled: ['icons', 'insertFile', 'layers', 'toggleRail', 'themeBuilder', 'pen', 'fill', 'fillColor', 'textNew', 'replaceColor'].includes(c.act) || n > 0 }));
     // Escape that closes the palette can reach Slides too and drop the
     // selection (seen live): closed without running anything, the
