@@ -366,7 +366,7 @@ const RK = (() => {
         scrub(f, inp, { step: it.step || 0.1, min: 0, onEnd: (v) => { if (opts.onField) opts.onField(it.act, String(v), { commit: true }); } });
         if (state.field.has(it.act)) applyField(f, state.field.get(it.act));
         if (!inFly) items.set(it.act, { it, b: f });
-        if (state.dims.has(it.act)) f.classList.add('dim');
+        if (state.dims.has(it.act)) { f.classList.add('dim'); f.setAttribute('aria-disabled', 'true'); }
         return f;
       }
       const key = it.key !== undefined ? it.key : L(it.act);
@@ -376,7 +376,7 @@ const RK = (() => {
         'data-key': (state.tips.has(it.act) ? state.tips.get(it.act)[1] : key) || undefined, 'aria-label': it.tip,
       }, state.text.has(it.act) ? state.text.get(it.act) : it.text !== undefined ? it.text : it.node ? it.node.cloneNode(true) : icon(state.icon.get(it.act) || it.icon || it.act));
       if (!inFly) items.set(it.act, { it, b });
-      if (state.dims.has(it.act)) b.classList.add('dim');
+      if (state.dims.has(it.act)) { b.classList.add('dim'); b.setAttribute('aria-disabled', 'true'); }
       if (state.on.has(it.act)) b.classList.add('on', 'stay');
       if (state.swatch.has(it.act)) { const c = state.swatch.get(it.act); b.style.setProperty('--sw', c || '#ffffff'); b.classList.toggle('none', !c); }
       return b;
@@ -526,11 +526,12 @@ const RK = (() => {
         const h = rail.offsetHeight; // open height, either way
         if (min) rail.classList.add('min');
         rail.style.left = (r.left + 12) + 'px';
-        // The top stays put while the rail fits, so a rail that grows or
-        // shrinks with the selection doesn't jump under the pointer.
-        const want = r.top + Math.max(12, Math.min(56, (r.bottom - r.top - h) / 2));
-        const keep = topKept !== null && topKept >= r.top + 12 && topKept + h <= r.bottom - 12;
-        topKept = keep ? topKept : want;
+        // One top for every selection: the rail grows and shrinks downward
+        // and its first buttons never move. Centered by height, a short rail
+        // sat 56px down and a tall one re-centered, so Layers, Pen and
+        // Commands each landed somewhere else after a click (seen live).
+        void h;
+        topKept = r.top + 12;
         rail.style.top = topKept + 'px';
       },
       // What the selection is ({ ctx, isGroup, masked, maskable }); the rail
@@ -545,7 +546,8 @@ const RK = (() => {
       },
       setDim(act, on) {
         if (on) state.dims.add(act); else state.dims.delete(act);
-        each(act, (b) => b.classList.toggle('dim', !!on));
+        // Dimmed is unavailable, for screen readers too.
+        each(act, (b) => { b.classList.toggle('dim', !!on); if (on) b.setAttribute('aria-disabled', 'true'); else b.removeAttribute('aria-disabled'); });
         if (act === 'weight') { const rec = items.get(act); if (rec && rec.b._input) rec.b._input.disabled = !!on; }
       },
       setOn(act, on) {
@@ -558,7 +560,7 @@ const RK = (() => {
       },
       setField(act, v) { state.field.set(act, v); const rec = items.get(act); if (rec) applyField(rec.b, v); },
       setText(act, text) { state.text.set(act, text); each(act, (b) => { b.textContent = text; }); },
-      setTip(act, text, key) { state.tips.set(act, [text, key]); each(act, (b) => { b.dataset.tip = text; if (key) b.dataset.key = key; else delete b.dataset.key; }); },
+      setTip(act, text, key) { state.tips.set(act, [text, key]); each(act, (b) => { b.dataset.tip = text; b.setAttribute('aria-label', text); if (key) b.dataset.key = key; else delete b.dataset.key; }); },
       setIcon(act, name) { state.icon.set(act, name); each(act, (b) => b.replaceChildren(icon(name))); },
     };
   }

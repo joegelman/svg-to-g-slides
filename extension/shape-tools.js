@@ -3996,8 +3996,11 @@ console.log('[svg2slides] shape-tools.js loaded');
     if (!E || busy || E.isOpen()) return;
     const sel = SB.readSelection();
     const shapes = (sel || []).filter((x) => x[0] === 3);
-    // Nothing selected: draw new shapes with the pen.
-    if (!shapes.length) { E.openEditor([], { blank: true, tool: 'pen' }); return; }
+    // Nothing selected: draw new shapes with the pen. The pen also draws
+    // fresh over anything it can't add to (a picture, text): it is how a
+    // mask is drawn over a photo, so it must not say no there (seen live: a
+    // picture selected, the pen refused with Edit Shape's message).
+    if (!shapes.length || (tool === 'pen' && !shapes.every(SB.isEditableShape))) { E.openEditor([], { blank: true, tool: 'pen' }); return; }
     if (shapes.every(SB.isEditableShape)) { E.openEditor(sel, { tool }); return; }
     if (shapes.every((x) => SB.isEditableShape(x) || SB.convertibleKind(sel, x))) { E.convertAndOpen(sel, { tool }); return; }
     toast("Images, video and charts can't be edited as shapes");
@@ -5330,7 +5333,12 @@ console.log('[svg2slides] shape-tools.js loaded');
     set('mask', !!masked || (ids.length === 2 && ids.some((id) => pictureOf(sel, id))));
     rk.setIcon('mask', masked ? 'maskAdjust' : 'mask');
     rk.setTip('mask', masked ? 'Adjust the picture under its mask (or double-click it)' : 'Mask image with shape (the shape stays on top, unfilled, grouped with the masked picture)', SB.SHORTCUT_LABEL.mask);
-    Object.keys(OP_LABEL).forEach((op) => set(op, multi));
+    // Pictures can't be combined (Slides has no picture outline to cut), so
+    // with one in the selection, or a masked picture, the shape ops step
+    // back and Mask is the one that applies (seen live: all four live beside
+    // Mask, each ending in an error).
+    const pictured = !!masked || ids.some((id) => pictureOf(sel, id));
+    Object.keys(OP_LABEL).forEach((op) => set(op, multi && !pictured));
     set('combine', multi || ids.length >= 2 || isGroup);
     set('outlineStroke', paths.some((p) => p.hasStroke));
     const outlined = outlinedTextIn(sel);
@@ -5374,8 +5382,10 @@ console.log('[svg2slides] shape-tools.js loaded');
   try {
     chrome.storage.local.get(['layerNames', 'shapeToolsCollapsed', 'layersOpen'], (v) => {
       names = (v && v.layerNames && v.layerNames[presId]) || {};
-      if (v && v.layersOpen) { if (panel) togglePanel(true); else layersAtStart = true; }
-      else if (v && v.shapeToolsCollapsed === false) { collapsed = false; if (rail) setCollapsed(false, false); }
+      // Both are put back: read as either/or, a reload with Layers open
+      // brought the toolbar back closed and Layers with it (seen live).
+      if (v && v.shapeToolsCollapsed === false) { collapsed = false; if (rail) setCollapsed(false, false); }
+      if (v && v.layersOpen) { if (panel && !collapsed) togglePanel(true); else layersAtStart = true; }
       if (panel && panel.classList.contains('show')) renderList();
     });
   } catch { /* storage unavailable */ }
@@ -5439,21 +5449,36 @@ console.log('[svg2slides] shape-tools.js loaded');
     } catch { /* storage unavailable */ }
   }
 
+  // An empty placeholder draws its prompt ("Click to add text", in the
+  // account's language) on the canvas only: its thumbnail in the filmstrip
+  // has no text. Named by its prompt, Layers said "Click to add t…" beside
+  // the Body tag.
+  function promptOnly(id) {
+    const fs = document.querySelector(`[id^="filmstrip-"][id$="-${id}"]`);
+    return !!fs && !fs.querySelector('text');
+  }
   function describe(id) {
     const g = SB.elementFor(id);
     if (!g) return { kind: 'kShape', label: 'Shape' };
     const icon = self.SVG2S_ICONS && self.SVG2S_ICONS.nameFor && self.SVG2S_ICONS.nameFor(id);
     if (icon) return { kind: 'kIcon', label: icon };
     const nested = [...g.querySelectorAll('g[id^="editor-"]')].filter((c) => !/-paragraph|-bg$/.test(c.id) && c.parentNode.closest('g[id^="editor-"]') === g);
+    // Mask makes a group of the picture and its shape: name it for what it is.
+    if (nested.length === 2 && nested.filter((c) => c.querySelector('image')).length === 1) return { kind: 'kGroup', label: 'Masked image' };
     if (nested.length) return { kind: 'kGroup', label: `Group of ${nested.length}` };
     if (g.querySelector('image')) return { kind: 'kImage', label: 'Image' };
     const txt = textElements(id).map((t) => t.textContent).join(' ').replace(/\s+/g, ' ').trim();
+    if (txt && promptOnly(id)) return { kind: 'kText', label: 'Empty' };
     if (txt) return { kind: 'kText', label: txt.length > 40 ? txt.slice(0, 40) + '…' : txt };
     const paths = [...g.querySelectorAll('path')].filter((p) => {
       const cs = getComputedStyle(p);
       return hex(cs.fill) && parseFloat(cs.fillOpacity) !== 0;
     });
-    if (!paths.length && g.querySelector('path')) return { kind: 'kLine', label: 'Line' };
+    // An unfilled outline is a line only when it's open: a closed one (a
+    // shape drawn with the pen has no fill) is a shape (seen live: a pen
+    // diamond listed as Line).
+    const open = [...g.querySelectorAll('path')].every((p) => !/[Zz]\s*$/.test((p.getAttribute('d') || '').trim()));
+    if (!paths.length && g.querySelector('path') && open) return { kind: 'kLine', label: 'Line' };
     return { kind: 'kShape', label: 'Shape' };
   }
 
