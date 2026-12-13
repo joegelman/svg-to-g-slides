@@ -603,12 +603,118 @@ ui.rest = el('div', { class: 'slot' });
 node.append(ui.top, ui.sb, ui.rest);
 """
 
+S_LINE_ART = r"""
+-    return hasText && !framed ? textExtent(id) : box;
++    if (!hasText || framed) return box;
++    // Text blocks its frame's whole width across the rows it fills: an
++    // icon sitting in a title's frame is hard to click (Slides hits line
++    // art on its strokes only), and the text may grow sideways.
++    const ext = textExtent(id);
++    return ext ? { left: box.left, right: box.right, top: ext.top, bottom: ext.bottom } : null;
+"""
+
+S_HIGHLIGHT = r"""
+   g.querySelectorAll('path, text, image').forEach((n) => {
++    // Slides draws a selected (or hovered) object's highlight as a path
++    // of its own, light blue with no fill: not part of the slide, or the
++    // same slide reads as two (seen live: an undo after the pen found
++    // no match and fell through to a single Slides step).
++    if (n.tagName === 'path' && !n.getAttribute('fill') && /^#8ab4f8$/i.test(n.getAttribute('stroke') || '')) return;
+"""
+
+S_RAIL = r"""
+// Insert is the front door: what people arrive with (an icon, a logo,
+// their own SVG) sits beside the logo, then the two ways to make
+// something new, then editing, Layers and the tool search.
+rk = RK.mountRail(root, [
+  [{ act: 'toggleRail', tip: 'Hide the toolbar', key: SB.SHORTCUT_LABEL.toggleRail, cls: 'keep logo', node: logoNode() },
+    { act: 'icons', tip: 'Insert: icons, logos or your own SVG', key: SB.SHORTCUT_LABEL.icons },
+    { act: 'textNew', tip: 'New text box (click for auto width, drag for a fixed size)', key: SB.SHORTCUT_LABEL.textNew },
+    { act: 'pen', tip: 'Pen: draw a shape anywhere', key: SB.SHORTCUT_LABEL.pen },
+    { act: 'edit', tip: 'Edit Shape (double-click a shape)' }, { act: 'layers', tip: 'Layers panel', key: SB.SHORTCUT_LABEL.layers },
+    { act: 'palette', tip: 'Find a tool', key: SB.SHORTCUT_LABEL.palette }],
+"""
+
 def code_label(path, h):
     return f'{path} &middot; <a href="{GH(h)}">{h}</a>'
 
 
 # ------------------------------------------------------------- entries
 ENTRIES = [
+    dict(id="2026-12-13-0205", date="2026-12-13", time="02:05", title="The front door", blocks=[
+        P("The [review](#2026-12-13) came with a list of bigger changes. I said make them all. Except the shortcuts."),
+        P("First, the head of the toolbar. It's the same in every context now: the logo, Insert, New text box, Pen, Edit Shape, Layers, Find a tool."),
+        P("Insert is the front door. What people arrive with (an icon, a logo, their own SVG) sits right next to the logo. Then the two ways to make something new. Then editing."),
+        CODE(code_label("extension/shape-tools.js", "6d4dfaa"), S_RAIL),
+        P("Text boxes carried the three resizing modes and padding twice. Once on the rail, once in the pill."),
+        P("Now it's one button. It wears the box's resizing mode as its icon and opens the pill, which holds all of it."),
+        P("Color gets one door too. Select shapes that share a solid color, open Fill or Stroke, and pick where it changes: Selection, This slide or All slides."),
+        P("Past the selection it's solid only, and the button reads Replace. Same engine as Replace a color, started from what you've got selected."),
+        P("Stroke position, corners and ends share one flyout. Rarely needed, so one button."),
+        P("And some renames:"),
+        UL("Commands is now Find a tool, with a magnifier.",
+           "Outline stroke is Turn stroke into shape.",
+           "Outline text is Turn text into shapes.",
+           "Restore outlined text is Turn shapes back into text."),
+        P("The old words still find them. The docs for the renames wait for the release."),
+        COMMITS_("6d4dfaa"),
+    ]),
+    dict(id="2026-12-13", date="2026-12-13", time="00:20", title="Light blue, no fill", blocks=[
+        P("Just before midnight, the whole product got the same treatment. Six rounds this time."),
+        P("Round one gave graphics one door. Paste SVG code into the icon palette's search box, or drop .svg files on it. It lands clear of everything else, 2 inches on the long side."),
+        P("A logo, not a wallpaper."),
+        P("And the Commands palette learned Slides' words. &ldquo;Border&rdquo; finds the stroke tools. &ldquo;Crop&rdquo; finds Mask. It matches word starts, so &ldquo;line&rdquo; finds Line height, not every Outline command."),
+        P("Round two: ⌘Z pressed while a change was still running got lost. Or it undid the step before."),
+        P("Two reasons. While a change runs, Slides' menus hold the keyboard in the page. So ⌘Z skipped my handler in the text iframe, and Slides undid whatever came before."),
+        P("And Slides writes the last step into its history a beat after the change ends. An undo 0.3 s after Thicker stroke just vanished."),
+        P("Now it's queued, and sent 350 ms after the change ends."),
+        P("Paragraph alignment goes through Slides' own keys now, ⌘⇧L, E, R and J. Those work in any interface language. The menus I walk only know English, and now they say so."),
+        P("Round three is the good one."),
+        P("My one-step undo works by fingerprint. Hash the slide: every path, text and image. To undo, press Slides' undo until the slide matches again."),
+        P("After the pen, an undo found no match. It fell through to a single Slides step. Do that after a combine and the originals are gone."),
+        P("So, what gives?"),
+        P("The selection. Slides draws a selected or hovered object's highlight as a path of its own. Light blue, no fill. Right in among the real shapes."),
+        P("Select something and the same slide hashes as two."),
+        CODE(code_label("extension/slides-bridge.js", "c509829"), S_HIGHLIGHT, diff=True),
+        P("Rounds four to six were mostly undo, too."),
+        P("A new text box, its typing and its fit are one step now. ⌘Z takes the whole box away. ⌘⇧Z brings it back, fitted."),
+        P("The size field and the spacing dialogs each make a Slides step. Uncounted, one ⌘Z undid only the fit, and 4 pt spacing wrapped in the old width."),
+        P("And one more fingerprint gotcha. Click into an empty placeholder and Slides hides its prompt. Nothing else changed, but the slide stopped matching. So the walk pressed every counted step, and undid earlier work along with it."),
+        P("Now the box with the caret sits out of every comparison."),
+        P("Also from the six rounds:"),
+        UL("The pen draws over pictures and text. That's how you draw a mask over a photo, so it can't say no there.",
+           "The text tool edits only when you click the words. The empty part of a box gets a new box, like Figma.",
+           "The rail's top stays put. Its first buttons don't move when the selection changes.",
+           "With a picture selected, Union, Subtract, Intersect and Exclude step back. Mask is the one that applies.",
+           "Layers says &ldquo;Masked image,&rdquo; and &ldquo;Empty&rdquo; for an empty placeholder. A closed pen shape is a Shape, not a Line."),
+        COMMITS_("d1eb7f1", "027fd66", "e85d55f", "c509829", "cb0c5cf", "844168a", "451684f"),
+    ]),
+    dict(id="2026-12-12-2228", date="2026-12-12", time="22:28", title="Swords, plural", blocks=[
+        P("Same loop as [this afternoon](#2026-12-12-1528), now on the icon finder. Three rounds of usability tests on my installed build."),
+        P("One difference. Last time, Claude couldn't load a new build. This time each fix went straight into the build's folder and reloaded through a dev hook. So every fix got checked live."),
+        P("Round one opened with a bad one."),
+        P("Place an icon and it stays selected. Fine. But any click in the palette, even in the search box, turned on Replace. So the next pick swapped out the icon you just placed."),
+        P("A rune sword became &ldquo;swords.&rdquo;"),
+        P("Now the finder remembers what it just placed. Replace starts only when you select a placed icon yourself, on the slide."),
+        P("The other bad one: results for the last word stayed up while a slow search ran. Type &ldquo;star&rdquo; and the sword tiles sat there. Enter picked from them."),
+        P("That took two rounds. First, the deck's own set draws the moment its query returns. Spot illustrations, the slow query, fill in after. Then old results dim and stop taking clicks as soon as you type, until the new ones land."),
+        P("Faster, too. A word's own hits had been waiting on its related-word searches. Now they draw first. About half a second for most words."),
+        P("&ldquo;Calendar&rdquo; still took 3.5. A cold query on the server."),
+        P("Then a Slides quirk."),
+        P("An icon placed in a title's frame, beside the text, couldn't be selected by clicking its middle. The click went to the title."),
+        P("Turns out Slides hits line art on its strokes only. Click between the strokes and you're clicking whatever's underneath."),
+        P("So text now claims its frame's whole width, across the rows it fills. No more icons in a title's band."),
+        CODE(code_label("extension/icon-finder.js", "46ba7c8"), S_LINE_ART, diff=True),
+        P("Typing in a bullet? The icon goes level with that line, just right of the box's longest line. One per bullet, and they line up."),
+        P("The small stuff:"),
+        UL("⌥2 in the search box typed &ldquo;star2.&rdquo; Or ™, on a Mac. Now it closes the palette.",
+           "Layers called icons &ldquo;Shape&rdquo; and &ldquo;Group of 2.&rdquo; Now they go by name.",
+           "&ldquo;Phone&rdquo; showed six skin tones of the same hand. One of each now.",
+           "Picking a color moved it to the front of the swatch row, so the row shifted under the pointer. The order's fixed now."),
+        P("Round three was about saying so. Search &ldquo;zebra&rdquo; and it tells you Lucide has none. Other sets below."),
+        P("Still open: over empty canvas, an outline icon only selects on its strokes. An invisible hit area would fix that. But recoloring would paint it."),
+        COMMITS_("31151e6", "46ba7c8", "d593ab3"),
+    ]),
     dict(id="2026-12-12-1805", date="2026-12-12", time="18:05", title="Clip art, with finesse", blocks=[
         P("Now for the big one. An icon finder, right inside Slides."),
         P("Think clip art in early PowerPoint. Just with a lot more elegance and style."),
