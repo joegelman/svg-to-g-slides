@@ -902,6 +902,7 @@ console.log('[svg2slides] shape-tools.js loaded');
     } finally {
       clearTimeout(barT);
       progress(null);
+      dbg('macro end', name, 'steps', SB.macroSteps());
       SB.endMacro();
       busy = false;
       rail && rail.classList.remove('busy');
@@ -2117,7 +2118,17 @@ console.log('[svg2slides] shape-tools.js loaded');
     while (n && n !== page && n !== document.body) {
       if (n.id && n.id.startsWith('editor-') && !/-paragraph-|-bg$/.test(n.id) && n.parentNode === page) {
         const id = n.id.slice('editor-'.length);
-        return hasRenderedText(id, true) ? id : null;
+        if (!hasRenderedText(id, true)) return null;
+        // On the text itself, as in Figma: the empty part of a box (and an
+        // empty placeholder, whose prompt Slides draws as text) gets a new
+        // box instead (seen live: a click low in an empty body placeholder
+        // typed into it).
+        const pad = 6;
+        const onText = [...n.querySelectorAll('[id*="-paragraph-"]')].some((p) => {
+          const r = p.getBoundingClientRect();
+          return r.width > 0 && x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad;
+        });
+        return onText ? id : null;
       }
       n = n.parentNode;
     }
@@ -2130,8 +2141,13 @@ console.log('[svg2slides] shape-tools.js loaded');
   // Auto width boxes are pasted 10 in wide so nothing wraps while you type;
   // a box left empty is deleted when you leave it, as in Figma.
   const fresh = new Set();
+  // The slide before each new box went in: leaving the box the first time
+  // makes the box, its text and its fit one change, so one ⌘Z takes the
+  // whole box away, as in Figma, never back to the wide box we typed into.
+  const bornFrom = new Map();
   function placeTextBox(at, rect) {
     return run('new text box', async () => {
+      const before = SB.slideSig();
       const ctm = SB.pageCTM();
       const inv = ctm && SB.matInv(ctm);
       if (!inv) throw userError('Open a slide first');
@@ -2157,6 +2173,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       const made = sel && topIdsOf(sel)[0];
       if (!made) { liveStop(); throw userError('Slides didn’t take the new text box'); }
       fresh.add(made);
+      if (before) bornFrom.set(made, before);
       if (!fixed) {
         liveStart(made, false);
         autoW.add(made);
@@ -2361,13 +2378,14 @@ console.log('[svg2slides] shape-tools.js loaded');
     });
   }
   // Fitting when editing ends.
-  function refitAfterEdit(id, tries = 0) {
+  function refitAfterEdit(id, tries = 0, born = null) {
     if (busy) {
-      if (tries < 40) return new Promise((done) => setTimeout(() => done(refitAfterEdit(id, tries + 1)), 50));
+      if (tries < 40) return new Promise((done) => setTimeout(() => done(refitAfterEdit(id, tries + 1, born)), 50));
       if (!live.typing) liveStop();
       return;
     }
     return run('text fit', async () => {
+      if (born) SB.macroFrom(born, () => !SB.elementFor(id));
       try { await refitNow(id); } finally { if (!live.typing) liveStop(); }
     });
   }
@@ -2488,16 +2506,19 @@ console.log('[svg2slides] shape-tools.js loaded');
       catcherStop();
       // A new box left empty goes, as in Figma. Once typed into, it's an
       // ordinary box.
-      if (fresh.delete(id) && isEmptyBox(id)) {
+      const born = fresh.delete(id) ? bornFrom.get(id) : null;
+      bornFrom.delete(id);
+      if (born && isEmptyBox(id)) {
         Promise.resolve(removeEmpty(id)).then(replayClick);
         return;
       }
+      if (born && !(live.id === id || autoW.has(id))) SB.addMacroFrom('new text', born, () => !SB.elementFor(id));
       const was = live.id === id;
       if ((was || autoW.has(id)) && SB.elementFor(id)) {
         // The box is still wide: Slides' frame stays hidden and the outline
         // stays on the text until the fit lands.
         if (was) liveStart(id, false);
-        Promise.resolve(refitAfterEdit(id)).then(replayClick);
+        Promise.resolve(refitAfterEdit(id, 0, born)).then(replayClick);
       } else { liveStop(); replayClick(); }
     }
   }
@@ -3049,9 +3070,12 @@ console.log('[svg2slides] shape-tools.js loaded');
           // Paragraph alignment: Slides' own key first, checked; the menu if
           // the key didn't take.
           if (axis === 'h') {
+            const was = textStyleOf(sel0, ids).hAlign;
             SB.focusTextbox(); nativeAlign(key);
             for (let t = performance.now(); performance.now() - t < 600;) {
-              if (textStyleOf(SB.readSelection(), ids).hAlign === key) return;
+              // Slides' key is one undo step when it changed something (and
+              // the fit after it another): counted, so one ⌘Z undoes both.
+              if (textStyleOf(SB.readSelection(), ids).hAlign === key) { if (was !== key) SB.tick(); return; }
               await sleep(40);
             }
           }
@@ -3097,6 +3121,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       await outOfText();
       const ids = textIdsOf(SB.readSelection());
       if (!ids.length) throw userError('Select a text box first');
+      const was = key === 'pad' ? null : textStyleOf(SB.readSelection(), ids)[key];
       touched = true;
       const hide = document.createElement('style');
       hide.textContent = PILL_HIDE;
@@ -3142,6 +3167,11 @@ console.log('[svg2slides] shape-tools.js loaded');
       // Slides applies the value a moment later; the refit waits for it.
       const landed = () => { const v = textStyleOf(SB.readSelection(), ids); return key === 'pad' || v[key] === null || Math.abs(v[key] - val) < 0.011; };
       for (let t = performance.now(); !landed() && performance.now() - t < 900;) await sleep(40);
+      // The size field and the spacing dialogs are one undo step each when
+      // the value changed (padding counts its own, field by field): counted,
+      // so one ⌘Z undoes the value and the fit after it together (seen live:
+      // it undid only the fit, and 4 pt spacing wrapped in the old width).
+      if (key !== 'pad' && landed() && (was === null || was === undefined || Math.abs(was - val) >= 0.011)) SB.tick();
       // Auto-width boxes hug their text again.
       await nextFrame();
       const aw = ids.filter((id) => autoW.has(id));
@@ -3481,10 +3511,32 @@ console.log('[svg2slides] shape-tools.js loaded');
     if (e.code === 'KeyY' && !e.shiftKey) return 'redo'; // Slides' own redo is ⌘Y on Mac too
     return null;
   }
+  // A click that only put the caret in text (an empty placeholder takes it
+  // on a single click) mustn't change what ⌘Z does: until something is typed
+  // there, our last change is still the one ⌘Z undoes (seen live: a click
+  // off into the body placeholder, then ⌘Z, undid only half of a spacing
+  // change).
+  let lastPress = 0, lastTyped = 0;
+  const TYPING_FREE = new Set(['Shift', 'Meta', 'Control', 'Alt', 'CapsLock', 'Escape', 'Tab', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End', 'PageUp', 'PageDown']);
+  function noteTyping(e) {
+    if (!e.isTrusted) return;
+    if (e.type === 'paste' || e.type === 'cut' || e.type === 'drop') { lastTyped = performance.now(); return; }
+    if (TYPING_FREE.has(e.key) || undoKind(e)) return;
+    if ((e.metaKey || e.ctrlKey) && !/^(v|x|Backspace|Delete)$/i.test(e.key)) return;
+    lastTyped = performance.now();
+  }
+  function notePress(e) { if (e.isTrusted) lastPress = performance.now(); }
   function undoRedoKey(e) {
     const k = undoKind(e);
     if (!k) return false;
-    if (editingText()) return false;
+    let except = null;
+    if (editingText()) {
+      except = lastTyped < lastPress ? editedObjectId() : null;
+      if (!except) return false;
+    }
+    const can = () => (k === 'undo' ? SB.canUndoMacro(except) : SB.canRedoMacro(except));
+    dbg('undo key', k, 'busy', busy, 'except', except, 'can', can(), SB.undoDebug && SB.undoDebug());
+    if (except && !busy && !SB.isReplaying() && !SB.isRecording() && !can()) return false;
     const stop = () => { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); };
     // Still finishing one of ours: wait for it, then decide.
     if (SB.isReplaying() || busy || SB.isRecording()) {
@@ -3495,19 +3547,19 @@ console.log('[svg2slides] shape-tools.js loaded');
         // our change ends; an undo sent sooner is lost (seen live, 0.3 s
         // after Thicker stroke).
         await sleep(350);
-        if (k === 'undo' ? SB.canUndoMacro() : SB.canRedoMacro()) {
+        if (can()) {
           busy = true;
-          try { await frozenWhile(null, () => (k === 'undo' ? SB.undoMacro() : SB.redoMacro())); } finally { busy = false; scheduleRefresh(150); }
+          try { await frozenWhile(null, () => (k === 'undo' ? SB.undoMacro(except) : SB.redoMacro(except))); } finally { busy = false; scheduleRefresh(150); }
         } else {
           SB.nativeUndo(k === 'redo');
         }
       })();
       return true;
     }
-    if (!(k === 'undo' ? SB.canUndoMacro() : SB.canRedoMacro())) return false;
+    if (!can()) return false;
     stop();
     busy = true;
-    frozenWhile(null, () => (k === 'undo' ? SB.undoMacro() : SB.redoMacro())).finally(() => { busy = false; scheduleRefresh(150); });
+    frozenWhile(null, () => (k === 'undo' ? SB.undoMacro(except) : SB.redoMacro(except))).finally(() => { busy = false; scheduleRefresh(150); });
     return true;
   }
   // Slides' toolbar Undo / Redo buttons get the same treatment.
@@ -5762,6 +5814,8 @@ console.log('[svg2slides] shape-tools.js loaded');
         scheduleRefresh(250);
       }, true);
       doc.addEventListener('paste', onPasteSvg, true);
+      ['keydown', 'paste', 'cut', 'drop'].forEach((t) => doc.addEventListener(t, noteTyping, true));
+      doc.addEventListener('pointerdown', notePress, true);
       // Shape tools shortcuts. Only while shapes (not text) are selected,
       // so typing ⌥⇧ characters in a text box still works.
       doc.addEventListener('keydown', (e) => {
@@ -5786,6 +5840,7 @@ console.log('[svg2slides] shape-tools.js loaded');
       if (undoKind(e)) undoRedoKey(e);
     }, true);
     document.addEventListener('paste', onPasteSvg, true);
+    document.addEventListener('pointerdown', notePress, true);
     ['mousedown', 'mouseup', 'click'].forEach((t) => document.addEventListener(t, onUndoButton, true));
     ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'].forEach((t) => document.addEventListener(t, onDeepClick, true));
     hoverBox = el('div', { class: 'hov' }, el('span', { class: 'lb' }));

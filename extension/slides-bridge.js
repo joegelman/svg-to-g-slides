@@ -234,11 +234,36 @@ const SB = (() => {
           (n.tagName === 'text' ? n.textContent + (n.getAttribute('style') || '') : '') +
           (n.tagName === 'image' ? ['x', 'y', 'width', 'height'].map((a) => (n.getAttribute(a) || '').replace(/(\d+\.\d)\d+/g, '$1')).join(',') : '');
       });
-      parts.push(hashStr(t));
+      parts.push(id + ':' + hashStr(t));
     });
     return parts.join(',');
   }
+  // The same picture without one object: the box the caret was just put in
+  // (an empty placeholder hides its prompt then, and nothing else changed).
+  function sigWithout(sig, id) {
+    if (!sig || !id) return sig;
+    const pre = id + ':';
+    return sig.split(',').filter((p) => !p.startsWith(pre)).join(',');
+  }
   function tick() { if (macro && !replaying) macro.steps++; }
+  // The change under way started earlier than its macro: at slide state
+  // sig (a new text box, typed into, then fitted). Undo presses until the
+  // slide is back there or gone() says the earliest step is undone; the
+  // count is only a ceiling, as typing is an unknown number of steps.
+  const FROM_CEILING = 40;
+  function macroFrom(sig, gone) {
+    if (!macro || replaying) return;
+    macro.s0 = sig; macro.gone = gone; macro.force = true;
+    macro.steps += FROM_CEILING;
+    macro.prev = null; macro.prevContig = false;
+  }
+  // The same, with no step of ours to add to (a new box left without a fit).
+  function addMacroFrom(label, sig, gone) {
+    if (macro || replaying) return;
+    beginMacro(label);
+    macroFrom(sig, gone);
+    endMacro();
+  }
   function untick() { if (macro && !replaying && macro.steps > 0) macro.steps--; }
   // The slide is wearing a color preview (not a real change): no picture
   // of it may be kept as a place in the undo stack meanwhile.
@@ -352,9 +377,9 @@ const SB = (() => {
     tb.dispatchEvent(new KeyboardEvent('keydown', o));
     tb.dispatchEvent(new KeyboardEvent('keyup', o));
   }
-  async function walk(m, redo) {
+  async function walk(m, redo, except) {
     const from = redo ? 's0' : 's1', side = redo ? 's1' : 's0';
-    if (!at(m, from)) return false;
+    if (!atBut(m, from, except)) return false;
     const to = m[side];
     replaying = true;
     let ok = false;
@@ -369,6 +394,7 @@ const SB = (() => {
         for (let w = 0; w < 25 && slideSig() === before; w++) await sleep(40);
         if (m.exact) { done++; continue; }
         if (slideSig() === to) { ok = true; break; }
+        if (!redo && m.gone && m.gone()) { ok = true; break; }
         if (slideSig() === before) break; // history ran out
         done++;
       }
@@ -386,18 +412,23 @@ const SB = (() => {
     return true;
   }
   // Called on ⌘Z / ⌘⇧Z.
-  function canUndoMacro() { const m = undoStack[undoStack.length - 1]; return !!(m && !replaying && !macro && at(m, 's1')); }
-  function canRedoMacro() { const m = redoStack[redoStack.length - 1]; return !!(m && !replaying && !macro && at(m, 's0')); }
-  async function undoMacro() {
-    if (!canUndoMacro()) return false;
+  // except: the id of a box the caret sits in, untyped into (see sigWithout).
+  function atBut(m, side, except) {
+    if (!except) return at(m, side);
+    return !!m && sigWithout(slideSig(), except) === sigWithout(m[side], except);
+  }
+  function canUndoMacro(except) { const m = undoStack[undoStack.length - 1]; return !!(m && !replaying && !macro && atBut(m, 's1', except)); }
+  function canRedoMacro(except) { const m = redoStack[redoStack.length - 1]; return !!(m && !replaying && !macro && atBut(m, 's0', except)); }
+  async function undoMacro(except) {
+    if (!canUndoMacro(except)) return false;
     const m = undoStack.pop();
-    if (await walk(m, false)) redoStack.push(m);
+    if (await walk(m, false, except)) redoStack.push(m);
     return true;
   }
-  async function redoMacro() {
-    if (!canRedoMacro()) return false;
+  async function redoMacro(except) {
+    if (!canRedoMacro(except)) return false;
     const m = redoStack.pop();
-    if (await walk(m, true)) undoStack.push(m);
+    if (await walk(m, true, except)) undoStack.push(m);
     return true;
   }
 
@@ -1544,7 +1575,7 @@ const SB = (() => {
     selectionLayer, selectionFrame, frameHandle, dragHandle, dblclickAt,
     FIT_KEY, PAD_KEY, ANCHOR_KEY, FIT, UNITS_PER_IN, DEFAULT_PAD, TEXT_BOX, openFormatSheet, formatSheet, sheetSection, sheetField, setSheetNumber, setSheetCheck, setFitRadio, fitRadio,
     removeProp, paintFromProps, applyPaint, sharpen, JOIN_KEY, MITER_KEY, CAP_KEY, JOINS, CAPS, JOIN_NAME, CAP_NAME, gradientGeometry, matchShortcut, SHORTCUT_LABEL, WEIGHTS, IS_MAC: MAC, pathFingerprint,
-    beginMacro, endMacro, tick, macroSteps: () => (macro ? macro.steps : null), slideSig, undoMacro, redoMacro, canUndoMacro, canRedoMacro, isReplaying: () => replaying,
+    undoDebug: () => { const m = undoStack[undoStack.length - 1]; return m ? { label: m.label, steps: m.steps, atS1: slideSig() === m.s1, quiet: quiet(), depth: undoStack.length } : null; }, beginMacro, endMacro, macroFrom, addMacroFrom, tick, macroSteps: () => (macro ? macro.steps : null), slideSig, undoMacro, redoMacro, canUndoMacro, canRedoMacro, isReplaying: () => replaying,
     isRecording: () => !!macro, nativeUndo: (redo) => { focusTextbox(); undoKey(!!redo); },
   };
 })();
