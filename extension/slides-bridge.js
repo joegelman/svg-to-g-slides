@@ -74,12 +74,34 @@ const SB = (() => {
   }
 
   // ── Synthetic clipboard / keyboard ────────────────────────────────────
+  // The last read's `unresolved` list is kept: it's the only place a
+  // placeholder says it is one (props 54/55, see below).
+  let lastUnresolved = [];
   function readSelection() {
     const tb = textbox();
     if (!tb) return null;
     const dt = new DataTransfer();
     tb.dispatchEvent(new ClipboardEvent('copy', { clipboardData: dt, bubbles: true, cancelable: true }));
-    return unwrap(dt.getData(MIME));
+    const str = dt.getData(MIME);
+    try { const d = JSON.parse(JSON.parse(str).data); lastUnresolved = (d && d.unresolved) || []; } catch { lastUnresolved = []; }
+    return unwrap(str);
+  }
+  // What the last read says an object sets for itself rather than takes
+  // from its layout: its `unresolved` entries (box, then text runs).
+  function ownStyleInLastRead(id) {
+    return lastUnresolved.filter((e) => e[1] === id && (e[0] === 3 || e[0] === 17));
+  }
+  // Placeholders in the last read: id → { kind, index }. Kind follows the
+  // Slides API's PlaceholderType order (1 body, 4 centered title, 12 slide
+  // number, 13 subtitle, 15 title…; checked live for 1, 12 and 15).
+  function placeholdersInLastRead() {
+    const out = new Map();
+    lastUnresolved.forEach((e) => {
+      if (e[0] !== 3 || !Array.isArray(e[4])) return;
+      const kind = getProp(e[4], 54);
+      if (kind !== undefined) out.set(e[1], { kind, index: getProp(e[4], 55) || 0 });
+    });
+    return out;
   }
 
   // Both lists of a copy. Slides keeps what an object inherits from its
@@ -1340,6 +1362,86 @@ const SB = (() => {
     return true;
   }
 
+  // ── Slides' own resize handles, driven by script ──────────────────────
+  // Found live (Dec 11, 2026, scratch deck): a synthetic pointer/mouse drag
+  // on a handle in Slides' selection layer (the sibling SVG of the page in
+  // #workspace) resizes the selected object exactly as a person's drag
+  // does: synchronously (the copied payload has the new size at once), one
+  // undo step, within half a screen pixel, and a resize-to-fit text box
+  // refits its height. With Alt it resizes from the center. A drag ends
+  // text editing. The handles are the small paths around the frame (the
+  // frame is the largest path drawn in #1a73e8).
+  function selectionLayer() {
+    const page = currentPageGroup();
+    const ws = document.getElementById('workspace');
+    if (!page || !ws) return null;
+    return [...ws.querySelectorAll(':scope > svg')].find((sv) => sv !== page.ownerSVGElement) || null;
+  }
+  function selectionFrame() {
+    const layer = selectionLayer();
+    if (!layer) return null;
+    let best = null, area = 0;
+    layer.querySelectorAll('path[stroke="#1a73e8"]').forEach((p) => {
+      const r = p.getBoundingClientRect();
+      if (r.width * r.height > area) { area = r.width * r.height; best = r; }
+    });
+    return best;
+  }
+  function frameHandle(side) {
+    const layer = selectionLayer(), fr = selectionFrame();
+    if (!layer || !fr) return null;
+    const cx = side === 'left' ? fr.left : fr.right, cy = fr.top + fr.height / 2;
+    let best = null, bd = 3;
+    layer.querySelectorAll('path').forEach((p) => {
+      const r = p.getBoundingClientRect();
+      if (r.width < 2 || r.width > 30 || r.height > 30) return;
+      const d = Math.hypot(r.left + r.width / 2 - cx, r.top + r.height / 2 - cy);
+      if (d < bd) { bd = d; best = { x: r.left + r.width / 2, y: r.top + r.height / 2, el: p }; }
+    });
+    return best;
+  }
+  // Drags the selected object's left or right handle by dx screen pixels.
+  function dragHandle(side, dx, opts = {}) {
+    const h = frameHandle(side);
+    if (!h || !isFinite(dx)) return false;
+    const alt = !!opts.alt;
+    // Every event goes to the handle itself: Slides follows the drag from
+    // there, and a move sent to whatever is under an off-screen point is
+    // ignored (a box made wider than the window).
+    const fire = (type, x, buttons) => {
+      const el = h.el;
+      const o = { bubbles: true, cancelable: true, composed: true, clientX: x, clientY: h.y, button: 0, buttons, view: window, detail: 1, altKey: alt };
+      el.dispatchEvent(new (type.startsWith('pointer') ? PointerEvent : MouseEvent)(type, o));
+    };
+    // Mouse events carry whole pixels, so the press and the release are put
+    // on whole pixels and the move is what they say (a step only if it moves).
+    const x0 = Math.round(h.x), x1 = x0 + Math.round(dx);
+    if (x1 === x0) return true;
+    fire('pointerdown', x0, 1); fire('mousedown', x0, 1);
+    // Slides ignores a press that moves less than about 3px (not a drag yet),
+    // so a small correction first goes out 12px and comes back.
+    if (Math.abs(x1 - x0) < 8) { const xo = x0 + Math.sign(x1 - x0) * 12; fire('pointermove', xo, 1); fire('mousemove', xo, 1); }
+    fire('pointermove', x1, 1); fire('mousemove', x1, 1);
+    fire('pointerup', x1, 0); fire('mouseup', x1, 0);
+    tick();
+    return true;
+  }
+  // Double-click at a screen point: on a text box, Slides starts editing
+  // with the caret there (seen live).
+  function dblclickAt(x, y) {
+    if (!document.elementFromPoint(x, y)) return false;
+    // What's under the point is looked up for each event: the first press
+    // selects the box, and Slides may draw it again before the second.
+    const fire = (type, detail, buttons) => {
+      const el = document.elementFromPoint(x, y) || document.body;
+      const o = { bubbles: true, cancelable: true, composed: true, clientX: x, clientY: y, button: 0, buttons, view: window, detail };
+      el.dispatchEvent(new (type.startsWith('pointer') ? PointerEvent : MouseEvent)(type, o));
+    };
+    ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'].forEach((t, i) => fire(t, 1, i < 2 ? 1 : 0));
+    ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click', 'dblclick'].forEach((t, i) => fire(t, 2, i < 2 ? 1 : 0));
+    return true;
+  }
+
   // ── Shortcuts (shared by the editor and the Shape tools rail) ─────────
   // Rotate, resize, arrange and group reuse Slides' own keys, so they mean
   // the same thing inside and outside Edit Shape. The rest follow Figma
@@ -1366,6 +1468,7 @@ const SB = (() => {
     // and the Layers panel (Figma's ⌥1).
     if (altOnly && !e.shiftKey && c === 'Backslash') return 'toggleRail';
     if (altOnly && !e.shiftKey && c === 'Digit1') return 'layers';
+    if (altOnly && !e.shiftKey && c === 'Digit2') return 'icons'; // Figma's ⌥2 is Assets
     if (altOnly && e.shiftKey && c === 'KeyM') return 'themeBuilder'; // M for master
     // Align and distribute: Figma's keys.
     if (altOnly && !e.shiftKey) {
@@ -1375,7 +1478,8 @@ const SB = (() => {
     if (altOnly && e.shiftKey) {
       return ({ KeyU: 'union', KeyS: 'subtract', KeyI: 'intersect', KeyE: 'exclude', Slash: 'strokeToggle',
         BracketLeft: 'strokeThinner', BracketRight: 'strokeThicker', KeyF: 'fillColor', KeyL: 'strokeColor',
-        KeyP: 'pen', KeyH: 'distH', KeyV: 'distV', KeyK: 'mask', KeyT: 'textNew', KeyR: 'textFitCycle' })[c] || null;
+        KeyP: 'pen', KeyH: 'distH', KeyV: 'distV', KeyK: 'mask', KeyT: 'textNew', KeyR: 'textFitCycle',
+        KeyA: 'textAlignCycle', KeyB: 'textAnchorCycle' })[c] || null;
     }
     return null;
   }
@@ -1395,11 +1499,14 @@ const SB = (() => {
     alignTop: K.alt + 'W', alignVMiddle: K.alt + 'V', alignBottom: K.alt + 'S',
     distH: K.alt + K.shift + 'H', distV: K.alt + K.shift + 'V',
     palette: K.cmd + '\\',
+    icons: K.alt + '2',
     toggleRail: K.alt + '\\',
     layers: K.alt + '1',
     themeBuilder: K.alt + K.shift + 'M',
     mask: K.alt + K.shift + 'K',
     textNew: K.alt + K.shift + 'T', textFitCycle: K.alt + K.shift + 'R',
+    textAlignCycle: K.alt + K.shift + 'A', textAnchorCycle: K.alt + K.shift + 'B',
+    textAlignLeft: K.cmd + K.shift + 'L', textAlignCenter: K.cmd + K.shift + 'E', textAlignRight: K.cmd + K.shift + 'R', textAlignJustify: K.cmd + K.shift + 'J',
   };
 
   // A stable id for a path's geometry, independent of object ids (Slides
@@ -1421,14 +1528,15 @@ const SB = (() => {
   const WEIGHTS = [1, 2, 3, 4, 8, 12, 16, 24];
 
   return {
-    MIME, iframe, textbox, focusTextbox, wrap, unwrap,
-    forceMacro, exactMacro, untick, holdSig, readSelection, readSelectionRaw, placeholderIds, readClip, withClip, hasClip: () => !!pasteClip, paste, pressKey, sleep, waitForSelection,
+    MIME, iframe, textbox, focusTextbox, wrap, unwrap, currentPageBg,
+    forceMacro, exactMacro, untick, holdSig, readSelection, readSelectionRaw, placeholderIds, placeholdersInLastRead, ownStyleInLastRead, readClip, withClip, hasClip: () => !!pasteClip, paste, pressKey, sleep, waitForSelection,
     getProp, setProp, newId, pathRecord, isEditableShape,
     matMul, matInv, apply, localToPage, pageCTM, elementFor, currentPageGroup, visibleWorkspaceRect,
     topLevelOrder, topLevelIdOf, pressArrange, moveToIndex,
     ZOOM_MIN, ZOOM_MAX, zoomPctFromCTM, setSlidesZoom, scrollPagePointTo, matchSlidesView,
     decodePath, encodePath, normalizeSubs, typeFor, svgPathD, subsBBox, imageFillProps, pictureRect,
     convertibleKind, convertSelection, KIND_NOTE, parseRenderedD, solveAffine,
+    selectionLayer, selectionFrame, frameHandle, dragHandle, dblclickAt,
     FIT_KEY, PAD_KEY, ANCHOR_KEY, FIT, UNITS_PER_IN, DEFAULT_PAD, TEXT_BOX, openFormatSheet, formatSheet, sheetSection, sheetField, setSheetNumber, setSheetCheck, setFitRadio, fitRadio,
     removeProp, paintFromProps, applyPaint, sharpen, JOIN_KEY, MITER_KEY, CAP_KEY, JOINS, CAPS, JOIN_NAME, CAP_NAME, gradientGeometry, matchShortcut, SHORTCUT_LABEL, WEIGHTS, IS_MAC: MAC, pathFingerprint,
     beginMacro, endMacro, tick, macroSteps: () => (macro ? macro.steps : null), slideSig, undoMacro, redoMacro, canUndoMacro, canRedoMacro, isReplaying: () => replaying,

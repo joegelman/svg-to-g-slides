@@ -30,6 +30,7 @@
         "geo-ops.js",
         "fontkit.js",
         "shape-tools.js",
+        "icon-finder.js",
         "whats-new.js",
         "rate-card.js",
         "first-run.js"

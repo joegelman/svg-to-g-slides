@@ -36,3 +36,14 @@ chrome.runtime.onMessage.addListener((msg) => {
 if (chrome.runtime.getManifest().update_url && chrome.runtime.setUninstallURL) {
   chrome.runtime.setUninstallURL('https://svgslid.es/uninstalled?v=' + encodeURIComponent(chrome.runtime.getManifest().version));
 }
+
+// The icon finder's searches (icon-finder.js): public svgslid.es API, no
+// cookies; only its /api/icons/ paths.
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (!msg || typeof msg.icons !== 'string' || !/^\/api\/icons\/[\w\-/?=&%.,+:]*$/.test(msg.icons)) return undefined;
+  fetch('https://svgslid.es' + msg.icons, { credentials: 'omit' })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
+    .then((json) => sendResponse({ ok: true, json }))
+    .catch((e) => sendResponse({ ok: false, error: String(e) }));
+  return true;
+});
