@@ -4380,8 +4380,6 @@ Source: https://svgslid.es/terms
 
 Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on for Google Slides.
 
-Availability: Version 1.4.2 is not in the Chrome Web Store yet. The store installs version 1.4.1. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
-
 Google Slides has no SVG import. An SVG placed on a slide is flattened into a picture. SVG to Slides converts each path of the SVG into a native Slides shape, so the result can be selected, recolored, resized and reshaped like a shape drawn in Slides.
 
 ## The three products
@@ -4436,8 +4434,6 @@ Source: https://svgslid.es/docs/overview (SVG to Slides Documentation, Getting S
 
 Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2.
 
-Availability: Version 1.4.2 is not in the Chrome Web Store yet. The store installs version 1.4.1. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
-
 The extension installs from the Chrome Web Store and needs no account. It runs only on Google Slides editor pages. Chrome updates it automatically.
 
 ## Requirements
@@ -4490,8 +4486,6 @@ Source: https://svgslid.es/docs/install (SVG to Slides Documentation, Getting St
 # Quick start: your first SVG
 
 Applies to: SVG to Slides Chrome extension, version 1.2.0 and later.
-
-Availability: Version 1.4.2 is not in the Chrome Web Store yet. The store installs version 1.4.1. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
 
 Drag an .svg file onto a slide, click where it goes, and it lands as native shapes. This topic walks through the first insert and the three things most people do next.
 
@@ -6074,8 +6068,6 @@ Source: https://svgslid.es/docs/svg-compatibility (SVG to Slides Documentation, 
 
 Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on for Google Slides.
 
-Availability: Version 1.4.2 is not in the Chrome Web Store yet. The store installs version 1.4.1. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
-
 The extension has no access to your Google account and runs only on Google Slides editor pages. Version 1.3.0 holds one Chrome permission, storage, and converts every file inside your browser.
 
 ## Chrome permissions by version
@@ -6594,8 +6586,6 @@ Source: https://svgslid.es/docs/a-z-index (SVG to Slides Documentation, Referenc
 # How conversion works
 
 Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on for Google Slides.
-
-Availability: Version 1.4.2 is not in the Chrome Web Store yet. The store installs version 1.4.1. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
 
 Conversion turns every drawable element of the SVG into a path, and every path into one Slides shape with one fill. The extension and the add-on write the shapes in Slides' own form. The Web Uploader writes a presentation file.
 
@@ -7504,8 +7494,6 @@ Article ID: Q100117. Last reviewed: December 10, 2026.
 
 Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2.
 
-Availability: Version 1.4.2 is not in the Chrome Web Store yet. The store installs version 1.4.1. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
-
 Type chrome://extensions in Chrome's address bar and find SVG to Slides. The version number is beside the name. On the slide, versions 1.3.0 and later show a round toolbar button at the left of the canvas, and in version 1.4.0 the paint bucket opens a color panel.
 
 **To check the version**
@@ -7540,13 +7528,13 @@ Source: https://svgslid.es/docs/kb/which-version (SVG to Slides Documentation, K
 
 Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on.
 
-Version 1.4.2 is the newest version of the Chrome extension. It is not in the Chrome Web Store yet, and the store installs version 1.4.1. Version 1.4.2 lets you drag the toolbar and panels out of the way, gives strokes sharp corners, and adds a toolbar button for stroke corners and line ends. Version 1.4.0 adds a color panel with opacity and an eyedropper, a gradient builder, Replace a color across a slide or the whole presentation, live preview, and image masks that keep their shape. SVG gradients and transparency now come across on import. Each release has a technical changelog below.
+Version 1.4.2 is the current release of the Chrome extension. Version 1.4.2 lets you drag the toolbar and panels out of the way, gives strokes sharp corners, and adds a toolbar button for stroke corners and line ends. Version 1.4.0 adds a color panel with opacity and an eyedropper, a gradient builder, Replace a color across a slide or the whole presentation, live preview, and image masks that keep their shape. SVG gradients and transparency now come across on import. Each release has a technical changelog below.
 
 ## Chrome extension versions
 
 | Version | Date | What it added | Download | Installed | Chrome permissions |
 |---|---|---|---|---|---|
-| [1.4.2](https://svgslid.es/docs/release-notes/1-4-2.md) | Not in the Chrome Web Store yet | Drag the toolbar and panels out of the way, sharp stroke corners, Stroke corners and ends, square corners on outlined text in a font with no bold, a one-time question after the first insert, a share link on the rating card | 436 KB | 1.3 MB | storage |
+| [1.4.2](https://svgslid.es/docs/release-notes/1-4-2.md) | December 2026 | Drag the toolbar and panels out of the way, sharp stroke corners, Stroke corners and ends, square corners on outlined text in a font with no bold, a one-time question after the first insert, a share link on the rating card | 436 KB | 1.3 MB | storage |
 | 1.4.1 | December 2026 | Asks for a Chrome Web Store rating after a few days of use, at most twice; opens a feedback page when removed |  |  | storage |
 | [1.4.0](https://svgslid.es/docs/release-notes/1-4-0.md) | November 24, 2026 | Color panel, gradient builder, text color, Replace a color, live preview, masks that keep their shape, the picture adjustable under its mask, gradients and transparency on import | 434 KB | 1.3 MB | storage |
 | 1.3.1 | November 2026 | Outline icon sets convert (strokes set on the root element), round caps and joins, colors from CSS classes, currentColor, hsl(), clip paths, use and symbol | 399 KB | 1.1 MB | storage |
@@ -7636,14 +7624,12 @@ Source: https://svgslid.es/docs/release-notes (SVG to Slides Documentation, Rele
 
 Applies to: SVG to Slides Chrome extension, version 1.4.2.
 
-Availability: Version 1.4.2 is not in the Chrome Web Store yet. The store installs version 1.4.1. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
-
 Version 1.4.2 lets you drag every window the extension shows out of the way, draws the strokes it makes with sharp corners, and adds a toolbar button that sets stroke corners and line ends on any shape. Outlined text in a font with no bold face keeps its square corners.
 
 | Item | Detail |
 |---|---|
 | Version | 1.4.2 |
-| Date | Not in the Chrome Web Store yet |
+| Date | December 2026 |
 | Download size | 436 KB (1.4.0: 434 KB) |
 | Installed size | 1.3 MB (unchanged) |
 | Chrome permissions | storage (unchanged) |

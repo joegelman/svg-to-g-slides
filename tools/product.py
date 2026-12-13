@@ -17,9 +17,9 @@ Statements tied to a past release ("since version 1.4.0", "versions before
 VERSION = "1.4.2"
 # The version the Chrome Web Store installs. Set below VERSION to document a
 # release before the store has published it (the docs then add availability notes).
-STORE = "1.4.1"
+STORE = "1.4.2"
 RELEASED = "December 2026"  # month the store published VERSION
-RELEASED_ISO = "2026-12-10"  # set to the store's publish date when STORE becomes VERSION
+RELEASED_ISO = "2026-12-10"
 
 DOWNLOAD_SIZE = "436 KB"
 INSTALLED_SIZE = "1.3 MB"
