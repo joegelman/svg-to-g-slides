@@ -280,7 +280,7 @@ console.log('[svg2slides] icon-finder.js loaded');
     .ifp .ib { width: 32px; height: 32px; border: 0; padding: 0; border-radius: 16px; background: transparent; color: #444746; cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none; }
     .ifp .ib:hover { background: rgba(68,71,70,.08); }
     .ifp .rp { flex: none; display: flex; align-items: center; gap: 8px; margin: 8px 12px 0; padding: 6px 6px 6px 12px; border-radius: 14px; background: #e8f0fe; }
-    .ifp .rp .t { flex: 1; font-size: 12px; }
+    .ifp .rp .t { flex: 1; min-width: 0; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ifp .seg { display: flex; background: #ffffff; border-radius: 14px; padding: 2px; }
     .ifp .seg button { height: 26px; padding: 0 10px; border: 0; border-radius: 13px; background: transparent; color: #444746; font-size: 12px; cursor: pointer; }
     .ifp .seg button.on { background: #d3e3fd; color: #041e49; }
@@ -308,6 +308,7 @@ console.log('[svg2slides] icon-finder.js loaded');
     .ifp .pb { height: 30px; padding: 0 14px; border: 0; border-radius: 15px; background: ${ACCENT}; color: #fff; font-size: 12px; font-weight: 500; cursor: pointer; }
     .ifp .gb { height: 30px; padding: 0 12px; border: 1px solid #c4c7c5; border-radius: 15px; background: #fff; color: #444746; font-size: 12px; font-weight: 500; cursor: pointer; }
     .ifp .slot { display: contents; }
+    .ifp .bd.stale .sec, .ifp .bd.stale .more { opacity: .4; pointer-events: none; transition: opacity .12s .1s; }
     .ifp [hidden] { display: none !important; }
     .ifp .bd { flex: 1; min-height: 0; overflow-y: auto; padding: 2px 16px 12px; display: flex; flex-direction: column; gap: 14px; }
     .ifp .sec .st { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
@@ -352,7 +353,9 @@ console.log('[svg2slides] icon-finder.js loaded');
     const ds = deckStyle();
     S.style = Object.assign({}, DEFAULT_STYLE, store.prefs[presId] || {}, ds || {});
     S.q = ''; S.picks = []; S.note = ''; S.credit = null; S.lastPlaced = null;
-    input.addEventListener('input', () => { S.q = input.value; S.picks = []; S.enterPending = false; schedule(); });
+    // Results for an older word stay in view, dimmed and inert, until the
+    // new ones land: no flicker, and no click lands on the wrong word.
+    input.addEventListener('input', () => { S.q = input.value; S.picks = []; S.enterPending = false; markStale(); schedule(); });
     input.addEventListener('keydown', (e) => {
       e.stopPropagation();
       // ⌘Z here undoes the slide (the last icon placed), not the typing.
@@ -466,9 +469,6 @@ console.log('[svg2slides] icon-finder.js loaded');
       render();
       return;
     }
-    // Old results never show under a new word: clicks and Enter would act
-    // on what's no longer asked for.
-    if (S.shownQ !== S.q) { S.results = []; S.spots = []; S.others = {}; S.ev = { key: '', items: [], page: 0, total: 0, loading: false, done: true }; }
     S.loading = true; render();
     const st = S.style;
     const setParam = S.all ? '' : st.set;
@@ -479,28 +479,42 @@ console.log('[svg2slides] icon-finder.js loaded');
     // the other sets' counts fill in when they come.
     const spP = api('/api/icons/search?' + qs({ q, set: SPOT_SET, limit: 12, facets: 0 }));
     const fcP = S.all ? Promise.resolve(null) : api('/api/icons/search?' + qs({ q, set: HOUSE.map((h) => h.p).join(','), limit: 1, facets: 1 }));
-    const [a, ...alts] = await Promise.all([main(q), ...syn.map((term) => main(term))]);
+    const altPs = syn.map((term) => main(term));
+    const a = await main(q);
     if (!ui || gen !== ui.gen) return;
     const clean = (r) => { const m = (r && r.items) || []; return S.all ? m : tidy(m, st.set, st.variant); };
-    let items = clean(a);
-    // The word's own hits first, then the others taken in turn, so one
-    // broad word ("chart") doesn't bury the rest.
-    const lists = alts.map(clean);
-    const have = new Set(items.map(keyOf));
-    for (let i = 0; lists.some((l) => i < l.length); i++) {
-      lists.forEach((l) => { const x = l[i]; if (x && !have.has(keyOf(x))) { have.add(keyOf(x)); items.push(x); } });
-    }
-    S.results = items.slice(0, 96);
+    // The word's own hits draw at once; what slide words widen to joins
+    // after, taken in turn so one broad word ("chart") doesn't bury the rest.
+    const own = clean(a);
+    S.results = own.slice(0, 96);
     S.loading = false;
     S.failed = !a;
     S.shownQ = S.q;
+    if (S.spotsFor !== q) { S.spots = []; S.others = {}; }
     S.spotsWaiting = true;
+    S.synWaiting = altPs.length > 0;
     resetEvery();
     render();
-    if (S.enterPending) { S.enterPending = false; const t = ui.node.querySelector('.bd .tile'); if (t) t.click(); }
+    // Enter: the word's own first hit if it has one, else the first after widening.
+    if (S.enterPending && own.length) { S.enterPending = false; const t = ui.node.querySelector('.bd .tile'); if (t) t.click(); }
+    if (altPs.length) {
+      const alts = await Promise.all(altPs);
+      if (!ui || gen !== ui.gen) return;
+      const items = own.slice();
+      const lists = alts.map(clean);
+      const have = new Set(items.map(keyOf));
+      for (let i = 0; lists.some((l) => i < l.length); i++) {
+        lists.forEach((l) => { const x = l[i]; if (x && !have.has(keyOf(x))) { have.add(keyOf(x)); items.push(x); } });
+      }
+      S.results = items.slice(0, 96);
+      S.synWaiting = false;
+      render();
+      if (S.enterPending) { S.enterPending = false; const t = ui.node.querySelector('.bd .tile'); if (t) t.click(); }
+    }
     const [sp, fc] = await Promise.all([spP, fcP]);
     if (!ui || gen !== ui.gen) return;
-    S.spots = (sp && sp.items) || []; S.spotsFor = q;
+    // One of each emoji: skin-tone variants of the same hand or person go.
+    S.spots = ((sp && sp.items) || []).filter((x) => !/-(light|medium-light|medium|medium-dark|dark)(-skin-tone)?$/.test(x.name) || !/hand|person|man|woman|people|thumbs|finger|fist|palm|wave|clap|ok|call|raised|vulcan|pinch|writing|muscle|leg|foot|ear|nose|baby|child|boy|girl|adult|older|folded|crossed|backhand|index|horns|love|victory/.test(x.name)); S.spotsFor = q;
     S.others = (fc && fc.facets && fc.facets.set) || {};
     S.spotsWaiting = false;
     render();
@@ -638,11 +652,16 @@ console.log('[svg2slides] icon-finder.js loaded');
         const hasText = !!document.querySelector(`[id^="editor-${CSS.escape(id)}-paragraph-"]`);
         // A frame drawn with a border still counts as itself.
         const framed = [...g.querySelectorAll('path')].some((p) => { const sw = parseFloat(p.getAttribute('stroke-width')); return p.getAttribute('stroke') && p.getAttribute('stroke') !== 'none' && p.getAttribute('stroke-opacity') !== '0' && sw > 0; });
-        return hasText && !framed ? textExtent(id) : box;
+        if (!hasText || framed) return box;
+        // Text blocks its frame's whole width across the rows it fills: an
+        // icon sitting in a title's frame is hard to click (Slides hits line
+        // art on its strokes only), and the text may grow sideways.
+        const ext = textExtent(id);
+        return ext ? { left: box.left, right: box.right, top: ext.top, bottom: ext.bottom } : null;
       }).filter((r) => r && r.right > r.left && r.bottom > r.top) : [];
     // The palette hides what's under it: don't put anything there.
     if (ui) others.push(ui.node.getBoundingClientRect());
-    const pad = px * 0.15;
+    const pad = px * 0.35; // clear space around everything already there
     const inSlide = (l, t, rr, b) => l >= sr.left + margin * 0.5 && t >= sr.top + margin * 0.5 && rr <= sr.right - margin * 0.5 && b <= sr.bottom - margin * 0.5;
     const overlap = (cx, cy) => {
       const l = cx - bw / 2, t = cy - bh / 2, rr = l + bw, b = t + bh;
@@ -835,7 +854,15 @@ console.log('[svg2slides] icon-finder.js loaded');
     const deck = (H.deckColours ? H.deckColours() : []).map((c) => c.toLowerCase());
     const base = ['#202124', '#5f6368'];
     const cur = S.style.color.toLowerCase();
-    return [...new Set([cur, ...deck.filter((c) => c !== '#ffffff'), ...base])].slice(0, 9);
+    // A fixed order, so picking one doesn't shuffle the row under the pointer.
+    const list = [...new Set([...base, ...deck.filter((c) => c !== '#ffffff')])].slice(0, 9);
+    if (!list.includes(cur)) list[list.length < 9 ? list.length : 8] = cur;
+    return list;
+  }
+  function markStale() {
+    if (!ui) return;
+    const bd = ui.node.querySelector('.bd');
+    if (bd) bd.classList.toggle('stale', !!S.q.trim() && (S.loading || S.q !== S.shownQ));
   }
   function render() {
     if (!ui) return;
@@ -910,7 +937,7 @@ console.log('[svg2slides] icon-finder.js loaded');
       }
       const ev = everySection();
       if (ev) bd.append(ev);
-      if (!s1 && !s2 && !ev && !S.loading && !S.spotsWaiting && !S.ev.loading) bd.append(el('div', { class: 'msg' }, S.failed ? 'Couldn’t reach svgslid.es. Check the connection and try again.' : `Nothing for “${q}” here. Try a simpler word.`));
+      if (!s1 && !s2 && !ev && !S.loading && !S.spotsWaiting && !S.synWaiting && !S.ev.loading) bd.append(el('div', { class: 'msg' }, S.failed ? 'Couldn’t reach svgslid.es. Check the connection and try again.' : `Nothing for “${q}” here. Try a simpler word.`));
     }
     kids.push(bd);
 
@@ -933,6 +960,7 @@ console.log('[svg2slides] icon-finder.js loaded');
     ui.top.replaceChildren(...top);
     ui.rest.replaceChildren(...kids);
     const nb = node.querySelector('.bd');
+    markStale();
     if (nb) {
       nb.scrollTop = scroll;
       nb.addEventListener('scroll', () => { if (nb.scrollHeight - nb.scrollTop - nb.clientHeight < 300) loadMore(); }, { passive: true });
@@ -964,7 +992,7 @@ console.log('[svg2slides] icon-finder.js loaded');
     if (ds && !matches) {
       const h2 = SET[ds.set];
       p.append(el('div', { class: 'note' }, `This deck’s icons are ${h2 ? h2.name : ds.set}${ds.variant === 'solid' ? ' solid' : h2 && h2.stroke ? ' at ' + ds.w : ''}. New ones will look different.`),
-        el('div', { class: 'acts' }, btn('gb', 'Use the deck’s style', () => setStyle({ set: ds.set, variant: ds.variant, w: ds.w, color: ds.color }))));
+        el('div', { class: 'acts' }, btn('gb', 'Use the deck’s style', () => setStyle({ set: ds.set, variant: ds.variant, w: ds.w, color: ds.color, size: ds.size }))));
     }
     return p;
   }

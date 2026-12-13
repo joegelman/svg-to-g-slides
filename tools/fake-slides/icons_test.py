@@ -74,9 +74,9 @@ with sync_playwright() as p:
     rp0=pg.evaluate(f"()=>!!{sr}.querySelector('.ifp .rp')")
     check('own placement does not switch to Replace', not rp0)
     # a new word never shows the old word's tiles
-    pg.evaluate(f"()=>{{const i={sr}.querySelector('.ifp .sb input');i.value='zzzq';i.dispatchEvent(new Event('input'))}}"); pg.wait_for_timeout(230)
-    stale=pg.evaluate(f"()=>[...{sr}.querySelectorAll('.ifp .tile')].map(t=>t.title)")
-    check('new word clears old results at once', not any('trending' in t or 'sprout' in t for t in stale), stale[:4])
+    pg.evaluate(f"()=>{{const i={sr}.querySelector('.ifp .sb input');i.value='zzzq';i.dispatchEvent(new Event('input'))}}"); pg.wait_for_timeout(60)
+    stale=pg.evaluate(f"()=>{{const bd={sr}.querySelector('.ifp .bd');const old=[...bd.querySelectorAll('.tile')].filter(t=>/trending|sprout/.test(t.title));return {{dim:bd.classList.contains('stale'),old:old.length,inert:old.length?getComputedStyle(old[0].closest('.sec')).pointerEvents:'none'}}}}")
+    check('older results dim and go inert under a new word', stale['old']==0 or (stale['dim'] and stale['inert']=='none'), stale)
     pg.evaluate(f"()=>{{const i={sr}.querySelector('.ifp .sb input');i.value='growth';i.dispatchEvent(new Event('input'))}}"); pg.wait_for_timeout(900)
     nm=pg.evaluate("(id)=>SVG2S_ICONS.nameFor(id)", pg.evaluate("()=>Object.keys(SVG2S_ICONS._store().meta)[0]"))
     check('Layers gets the icon name', bool(nm), nm)
