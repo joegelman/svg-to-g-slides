@@ -101,6 +101,10 @@ console.log('[svg2slides] icon-finder.js loaded');
     cloud: ['cloud', 'server'], network: ['network', 'share', 'wifi'], integration: ['plug', 'puzzle', 'link'], automation: ['workflow', 'bot', 'zap'], settings: ['settings', 'sliders'],
     mobile: ['smartphone', 'tablet'], email: ['mail', 'inbox'], calendar: ['calendar'], meeting: ['users', 'calendar', 'video'], presentation: ['presentation', 'projector'],
     environment: ['leaf', 'globe', 'recycle'], sustainability: ['leaf', 'recycle', 'sprout'], energy: ['zap', 'battery', 'sun'], home: ['house', 'home'],
+    weather: ['cloud sun', 'cloud rain', 'sun', 'umbrella'], climate: ['thermometer', 'leaf', 'globe'], travel: ['plane', 'luggage', 'map'], food: ['utensils', 'apple', 'coffee'],
+    car: ['car'], transport: ['bus', 'train', 'car'], building: ['building', 'landmark'], office: ['building', 'briefcase'], factory: ['factory'], manufacturing: ['factory', 'cog'],
+    music: ['music', 'headphones'], video: ['video', 'film', 'play'], photo: ['camera', 'image'], design: ['palette', 'pen tool', 'brush'], writing: ['pen', 'pencil', 'notebook'],
+    award: ['award', 'trophy', 'medal'], celebrate: ['party popper', 'sparkles'], love: ['heart'], happy: ['smile'], sad: ['frown'], warningsign: ['alert triangle'],
     legal: ['scale', 'gavel', 'file text'], compliance: ['shield check', 'clipboard check', 'scale'], warning: ['alert triangle', 'warning'], done: ['check', 'circle check'],
   };
 
@@ -926,6 +930,8 @@ console.log('[svg2slides] icon-finder.js loaded');
       bd.append(el('div', { class: 'msg' }, 'Searching…'));
     } else {
       const title = S.all ? 'All sets' : h1.name;
+      if (q && !S.all && !S.results.length && !S.loading && !S.synWaiting) bd.append(el('div', { class: 'msg' }, `No ${h1.name} icon for “${q}”. Other sets below, or try another word.`));
+      else if (q && !S.all && !S.results.length && !S.loading && S.synWaiting) bd.append(el('div', { class: 'msg' }, `Looking for ${h1.name} icons that mean “${q}”…`));
       const s1 = section(title, `${S.results.length}${S.results.length >= 96 ? '+' : ''} ${S.results.length === 1 ? 'match' : 'matches'}`, S.results, { showSet: S.all });
       if (s1) bd.append(s1);
       const s2 = section('Spot illustrations', 'full color', S.spots, {});
