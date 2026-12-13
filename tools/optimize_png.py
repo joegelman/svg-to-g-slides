@@ -6,7 +6,7 @@
     python3 tools/optimize_png.py path/a.png ...  # just these
 
 Keeps a file only when it gets smaller and decodes to identical RGBA pixels. Strips only chunks that don't affect
-rendering (StripChunks.safe keeps colour profiles and gamma). The Dec 11 pass took cloud/static's 148 PNGs from
+rendering (StripChunks.safe keeps color profiles and gamma). The Dec 11 pass took cloud/static's 148 PNGs from
 23.3 to 14.0 MB.
 """
 import glob

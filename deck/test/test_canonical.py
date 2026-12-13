@@ -44,12 +44,12 @@ check(K.validate(PILOT) == [], f"worked example is valid: {K.validate(PILOT)[:3]
 bad = copy.deepcopy(PILOT)
 bad["mode"] = "draft"
 bad["slides"][1]["components"][0]["type"] = "poster"
-bad["slides"][1]["colour"] = "red"
+bad["slides"][1]["tint"] = "red"
 del bad["scqa"]["question"]
 errs = K.validate(bad)
 check(any("mode" in e and "not one of" in e for e in errs), "enum")
 check(any("components[0].type" in e for e in errs), "nested enum through $ref")
-check(any("unknown property colour" in e for e in errs), "additionalProperties false")
+check(any("unknown property tint" in e for e in errs), "additionalProperties false")
 check(any("missing question" in e for e in errs), "required")
 check(any("expected" in e for e in K.validate({**PILOT, "evidence": "none"})), "type")
 

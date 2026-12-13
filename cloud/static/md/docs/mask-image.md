@@ -42,7 +42,7 @@ The mask and the outline shape stay where they are. Only the picture moves. The 
 ![A photograph masked by an arch on a slide. The whole photograph shows faded around the arch, with a dashed frame, corner handles, and a dark bar under the arch holding a Picture percentage field, Fit, a cross and a tick.](https://svgslid.es/static/docs/img/mask-adjust.jpg)
 Figure 2. Adjusting the picture. The part the mask hides is shown faded. *Illustration.*
 
-## Changing the outline afterwards
+## Changing the outline afterward
 
 Select the masked picture inside the group (click the group, then click the picture) and open it in [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md). The picture holds still while the outline changes. The editor draws the shape gray while you edit, and the picture returns when you click **Done**.
 

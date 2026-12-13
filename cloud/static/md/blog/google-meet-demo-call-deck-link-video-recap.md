@@ -2,7 +2,7 @@
 
 *Dec 10, 2026 · svgslid.es blog*
 
-Meet can now hand the file you're presenting to everyone watching, fix their access mid-call, and make a short AI video recap afterwards. What you present, and where the recording goes, are now decisions you make before the call.
+Meet can now hand the file you're presenting to everyone watching, fix their access mid-call, and make a short AI video recap afterward. What you present, and where the recording goes, are now decisions you make before the call.
 
 ## TL;DR
 - The file you present in Meet is now a file the room can open. Present a customer copy, never the working deck.
@@ -11,7 +11,7 @@ Meet can now hand the file you're presenting to everyone watching, fix their acc
 - The recap follows the recording’s sharing, so check who can see the recording before an external call.
 
 Think about the deck you presented on your last demo call. It was probably the working copy, with speaker notes, a hidden slide or two, open comment threads and the pricing slide you skipped. That was fine while the file only existed on your screen.
-It isn’t fine any more. The riskiest file on a sales call used to be the follow-up you sent afterwards. Now it’s the one you present, because Meet can hand it to everyone watching.
+It isn’t fine any more. The riskiest file on a sales call used to be the follow-up you sent afterward. Now it’s the one you present, because Meet can hand it to everyone watching.
 
 ## Deck links from the toolbar
 

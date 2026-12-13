@@ -225,7 +225,7 @@ The shapes appear at that point, selected. Nothing needs pasting.
 
 ## Size and position {#size}
 
-The graphic is fitted to about a fifth of the slide and centered on the point you click. Resize it afterwards with Slides' selection handles.
+The graphic is fitted to about a fifth of the slide and centered on the point you click. Resize it afterward with Slides' selection handles.
 
 From version 1.3.0 a graphic keeps all of its detail however small it lands, so it can be enlarged later without loss. See [[point-precision]].
 
@@ -471,7 +471,7 @@ Hold <<Shift>> while dragging to change the radius in steps of 10 pixels.
 
 ## What you get {#result}
 
-Each path becomes a new shape. The first shape you draw has a 2 pixel dark stroke and no fill. Each later shape starts with the paint of the last one drawn. Set a fill or stroke from the editor's toolbar before you click **Done**, or afterwards on the slide.
+Each path becomes a new shape. The first shape you draw has a 2 pixel dark stroke and no fill. Each later shape starts with the paint of the last one drawn. Set a fill or stroke from the editor's toolbar before you click **Done**, or afterward on the slide.
 
 **Done** places all the new shapes in one undo step.
 
@@ -566,7 +566,7 @@ The mask and the outline shape stay where they are. Only the picture moves. The 
 
 @fig mask-adjust | A photograph masked by an arch on a slide. The whole photograph shows faded around the arch, with a dashed frame, corner handles, and a dark bar under the arch holding a Picture percentage field, Fit, a cross and a tick. | Adjusting the picture. The part the mask hides is shown faded. *Illustration.*
 
-## Changing the outline afterwards {#editing}
+## Changing the outline afterward {#editing}
 
 Select the masked picture inside the group (click the group, then click the picture) and open it in [[edit-shape]]. The picture holds still while the outline changes. The editor draws the shape gray while you edit, and the picture returns when you click **Done**.
 

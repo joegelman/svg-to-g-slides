@@ -17,7 +17,7 @@ Figure 1. After the drop. The preview follows the pointer until you click.
 
 ## Size and position
 
-The graphic is fitted to about a fifth of the slide and centered on the point you click. Resize it afterwards with Slides' selection handles.
+The graphic is fitted to about a fifth of the slide and centered on the point you click. Resize it afterward with Slides' selection handles.
 
 From version 1.3.0 a graphic keeps all of its detail however small it lands, so it can be enlarged later without loss. See [Point precision](https://svgslid.es/docs/point-precision.md).
 

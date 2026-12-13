@@ -1,6 +1,6 @@
 """Fidelity survey: sample icons from every redistributable Iconify set, convert each with the
 1.4 extension converter, render source and result, and compare silhouettes (alpha IoU after
-cropping to the ink). Writes survey.json. Colour is not compared."""
+cropping to the ink). Writes survey.json. Color is not compared."""
 import json, glob, random, base64, io, os, sys, time
 from PIL import Image, ImageChops
 from playwright.sync_api import sync_playwright

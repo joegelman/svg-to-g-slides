@@ -433,7 +433,7 @@ All pen keys · Snapping
 
 ## What you get
 - Each path becomes a new shape. The first shape you draw has a 2 pixel dark stroke and no fill. Each later shape starts with the paint of the last one drawn.
-- Set a fill or stroke from the editor’s toolbar before you click Done, or afterwards on the slide.
+- Set a fill or stroke from the editor’s toolbar before you click Done, or afterward on the slide.
 - With shapes selected when you open the pen, the editor opens on those shapes, and the pen can edit them and draw new ones beside them.
 
 ## Questions
@@ -1008,11 +1008,11 @@ The sections below explain the rows that most often get answered wrong.
 
 Slides’ **Edit points** works on *polylines*, the shapes you draw by clicking corner after corner with the Polyline tool. Double-click one, or right-click it and choose **Edit points**, and you can drag its corners. The segments between them stay straight.
 That’s the limit worth knowing. Slides’ point editor has no model for Bézier curves, the smooth segments with handles that most icons and logos are drawn with. In our tests (https://svgslid.es/docs/edit-points-and-polylines), a curved outline handed to Slides as a polyline drew correctly until the first point was dragged, and then Slides redrew every curve as straight lines. So circles, rounded shapes, and everything from the Shape menu have no Edit points at all.
-The Curve tool draws smooth lines, but through the points you click, with no handles to adjust afterwards. For curves you can shape point by point, you need an editor that adds them; ours is Edit Shape (https://svgslid.es/guides/edit-points-google-slides).
+The Curve tool draws smooth lines, but through the points you click, with no handles to adjust afterward. For curves you can shape point by point, you need an editor that adds them; ours is Edit Shape (https://svgslid.es/guides/edit-points-google-slides).
 
 ## Masks, to preset shapes
 
-Slides has masked images to shapes since March 2014 (https://workspaceupdates.googleblog.com/2014/03/edit-images-right-in-google-slides-and.html). Select an image, click the arrow next to **Crop**, and pick a shape. The shapes come from Slides’ own menus of shapes, arrows, callouts and equation signs, and the colored handles (https://support.google.com/docs/answer/4600160) adjust them afterwards.
+Slides has masked images to shapes since March 2014 (https://workspaceupdates.googleblog.com/2014/03/edit-images-right-in-google-slides-and.html). Select an image, click the arrow next to **Crop**, and pick a shape. The shapes come from Slides’ own menus of shapes, arrows, callouts and equation signs, and the colored handles (https://support.google.com/docs/answer/4600160) adjust them afterward.
 What you can’t do is mask an image with a shape you drew yourself, or with a logo. For that, see cropping an image to any shape (https://svgslid.es/guides/mask-image-custom-shape-google-slides).
 
 ## Color, with an eyedropper
@@ -1476,7 +1476,7 @@ We make SVG to Slides, which is named in this post. Google Slides, Google Drawin
 
 *Dec 10, 2026 · svgslid.es blog*
 
-Meet can now hand the file you're presenting to everyone watching, fix their access mid-call, and make a short AI video recap afterwards. What you present, and where the recording goes, are now decisions you make before the call.
+Meet can now hand the file you're presenting to everyone watching, fix their access mid-call, and make a short AI video recap afterward. What you present, and where the recording goes, are now decisions you make before the call.
 
 ## TL;DR
 - The file you present in Meet is now a file the room can open. Present a customer copy, never the working deck.
@@ -1485,7 +1485,7 @@ Meet can now hand the file you're presenting to everyone watching, fix their acc
 - The recap follows the recording’s sharing, so check who can see the recording before an external call.
 
 Think about the deck you presented on your last demo call. It was probably the working copy, with speaker notes, a hidden slide or two, open comment threads and the pricing slide you skipped. That was fine while the file only existed on your screen.
-It isn’t fine any more. The riskiest file on a sales call used to be the follow-up you sent afterwards. Now it’s the one you present, because Meet can hand it to everyone watching.
+It isn’t fine any more. The riskiest file on a sales call used to be the follow-up you sent afterward. Now it’s the one you present, because Meet can hand it to everyone watching.
 
 ## Deck links from the toolbar
 
@@ -4627,7 +4627,7 @@ Figure 1. After the drop. The preview follows the pointer until you click.
 
 ## Size and position
 
-The graphic is fitted to about a fifth of the slide and centered on the point you click. Resize it afterwards with Slides' selection handles.
+The graphic is fitted to about a fifth of the slide and centered on the point you click. Resize it afterward with Slides' selection handles.
 
 From version 1.3.0 a graphic keeps all of its detail however small it lands, so it can be enlarged later without loss. See [Point precision](https://svgslid.es/docs/point-precision.md).
 
@@ -4945,7 +4945,7 @@ Figure 1. Seven points placed with the grid on. The dashed segment follows the p
 
 ## What you get
 
-Each path becomes a new shape. The first shape you draw has a 2 pixel dark stroke and no fill. Each later shape starts with the paint of the last one drawn. Set a fill or stroke from the editor's toolbar before you click **Done**, or afterwards on the slide.
+Each path becomes a new shape. The first shape you draw has a 2 pixel dark stroke and no fill. Each later shape starts with the paint of the last one drawn. Set a fill or stroke from the editor's toolbar before you click **Done**, or afterward on the slide.
 
 **Done** places all the new shapes in one undo step.
 
@@ -5065,7 +5065,7 @@ The mask and the outline shape stay where they are. Only the picture moves. The 
 ![A photograph masked by an arch on a slide. The whole photograph shows faded around the arch, with a dashed frame, corner handles, and a dark bar under the arch holding a Picture percentage field, Fit, a cross and a tick.](https://svgslid.es/static/docs/img/mask-adjust.jpg)
 Figure 2. Adjusting the picture. The part the mask hides is shown faded. *Illustration.*
 
-## Changing the outline afterwards
+## Changing the outline afterward
 
 Select the masked picture inside the group (click the group, then click the picture) and open it in [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md). The picture holds still while the outline changes. The editor draws the shape gray while you edit, and the picture returns when you click **Done**.
 
@@ -7204,7 +7204,7 @@ Article ID: Q100109. Last reviewed: December 10, 2026.
 
 Applies to: SVG to Slides Chrome extension, version 1.3.0 and later.
 
-A combine, outline or mask is several steps inside Slides. The extension undoes them in one press only while the slide is as it left it. If you changed the slide afterwards, Slides' own undo takes over and goes one step per press. Keep pressing COMMAND+Z until the original returns.
+A combine, outline or mask is several steps inside Slides. The extension undoes them in one press only while the slide is as it left it. If you changed the slide afterward, Slides' own undo takes over and goes one step per press. Keep pressing COMMAND+Z until the original returns.
 
 ## Symptoms
 
