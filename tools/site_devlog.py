@@ -635,12 +635,33 @@ rk = RK.mountRail(root, [
     { act: 'palette', tip: 'Find a tool', key: SB.SHORTCUT_LABEL.palette }],
 """
 
+S_ICON_FETCH = r"""
+// The icon finder's searches (icon-finder.js): public svgslid.es API, no
+// cookies; only its /api/icons/ paths.
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (!msg || typeof msg.icons !== 'string' || !/^\/api\/icons\/[\w\-/?=&%.,+:]*$/.test(msg.icons)) return undefined;
+  fetch('https://svgslid.es' + msg.icons, { credentials: 'omit' })
+"""
+
 def code_label(path, h):
     return f'{path} &middot; <a href="{GH(h)}">{h}</a>'
 
 
 # ------------------------------------------------------------- entries
 ENTRIES = [
+    dict(id="2026-12-13-0228", date="2026-12-13", time="02:28", title="Data, not code", blocks=[
+        P("A loose end from [the icon finder](#2026-12-12-1805). It's a new network call, so the privacy policy needed a line before it ships."),
+        P("Until now, the docs said the extension makes one kind of request. Turn text into shapes downloads its font from Google Fonts."),
+        P("Now there's a second. The icon finder sends the words you type, and the set and style you pick, to svgslid.es. No cookies. Nothing from your presentation."),
+        P("The policy says what the server sees, too. Cloud Run's standard request log keeps the address, which includes those words, plus your IP and the time. The searches aren't kept anywhere else."),
+        P("Then the store review."),
+        P("New permissions? None. Still just `storage`."),
+        P("The search runs in the service worker, and the API already answers any origin with `Access-Control-Allow-Origin: *`. So no host permission. And the worker only fetches `/api/icons/` paths."),
+        CODE(code_label("extension/background.js", "bb56001"), S_ICON_FETCH),
+        P("Remote code? Also no. What comes back is SVG data. Previews draw as plain images, and placing converts it to shapes in your browser."),
+        P("Data, not code."),
+        COMMITS_("0f2aa09"),
+    ]),
     dict(id="2026-12-13-0205", date="2026-12-13", time="02:05", title="The front door", blocks=[
         P("The [review](#2026-12-13) came with a list of bigger changes. I said make them all. Except the shortcuts."),
         P("First, the head of the toolbar. It's the same in every context now: the logo, Insert, New text box, Pen, Edit Shape, Layers, Find a tool."),
