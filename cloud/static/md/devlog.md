@@ -2,6 +2,40 @@
 
 Notes from building SVG to Slides, as it happened. Newest first.
 
+## Data, not code
+
+Sun, Dec 13, 2026 02:28
+
+A loose end from the icon finder. It's a new network call, so the privacy policy needed a line before it ships.
+
+Until now, the docs said the extension makes one kind of request. Turn text into shapes downloads its font from Google Fonts.
+
+Now there's a second. The icon finder sends the words you type, and the set and style you pick, to svgslid.es. No cookies. Nothing from your presentation.
+
+The policy says what the server sees, too. Cloud Run's standard request log keeps the address, which includes those words, plus your IP and the time. The searches aren't kept anywhere else.
+
+Then the store review.
+
+New permissions? None. Still just `storage`.
+
+The search runs in the service worker, and the API already answers any origin with `Access-Control-Allow-Origin: *`. So no host permission. And the worker only fetches `/api/icons/` paths.
+
+extension/background.js · bb56001:
+
+```
+// The icon finder's searches (icon-finder.js): public svgslid.es API, no
+// cookies; only its /api/icons/ paths.
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (!msg || typeof msg.icons !== 'string' || !/^\/api\/icons\/[\w\-/?=&%.,+:]*$/.test(msg.icons)) return undefined;
+  fetch('https://svgslid.es' + msg.icons, { credentials: 'omit' })
+```
+
+Remote code? Also no. What comes back is SVG data. Previews draw as plain images, and placing converts it to shapes in your browser.
+
+Data, not code.
+
+Commits: [0f2aa09](https://github.com/joegelman/svg-to-g-slides/commit/0f2aa09db43c6dc1c7f7f94cc8b0ebafa0e9039d)
+
 ## The front door
 
 Sun, Dec 13, 2026 02:05

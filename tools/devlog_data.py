@@ -6,6 +6,7 @@ DAYS: commits per day across every branch, for the cadence strip.
 """
 
 COMMITS = {
+    '0f2aa09': ('0f2aa09db43c6dc1c7f7f94cc8b0ebafa0e9039d', "Privacy policy and docs: the icon finder's search to svgslid.es (words, set and style; no cookies; Cloud Run request log), effective Dec 13, 2026", '2026-12-13 02:28'),
     '6d4dfaa': ('6d4dfaac68b7c276634e1d5d286d4a8902a7682d', 'Strategy changes: Insert-first toolbar head (Insert, New text box, Pen, Edit Shape, Layers, Find a tool); one text button that shows the resizing mode and opens the size pill; Fill and Stroke can change a solid color for the selection, this slide or all slides; stroke position, corners and ends in one flyout; renames: Find a tool (magnifier), Turn stroke into shape, Turn text into shapes, Turn shapes back into text; mask tip mentions Stroke off', '2026-12-13 02:05'),
     'd1eb7f1': ('d1eb7f1528918ee93694712aa814d87898d063f4', "Whole-product review cycle 1: one door for bringing graphics in (paste SVG code or drop/choose files in the icon palette, placed clear of everything), Commands palette finds Slides' words (border, crop, colour, font, insert) by word start, Insert group with Icons and Insert SVG files, finder placements count as inserts, first-run says 'graphic'", '2026-12-12 23:50'),
     '027fd66': ('027fd66fef1feeaad5700b596a1ac6334e267261', "Cycle 1 follow-up: your own SVG is placed at its real width and height (2 in on the long side), Outline stroke no longer leads a search for 'border'", '2026-12-12 23:53'),
@@ -147,5 +148,5 @@ DAYS = {
     '2026-12-10': 34,
     '2026-12-11': 41,
     '2026-12-12': 28,
-    '2026-12-13': 10,
+    '2026-12-13': 19,
 }
