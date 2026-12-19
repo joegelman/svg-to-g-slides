@@ -180,8 +180,8 @@
   "2026-12-10"
  ],
  "doc:release-notes": [
-  "b31220054d25a0b9",
-  "2026-12-10"
+  "ee61d83d2ccd6f16",
+  "2026-12-19"
  ],
  "doc:release-notes/1-0": [
   "3e738cfc9bc70515",
@@ -200,8 +200,8 @@
   "2026-12-10"
  ],
  "doc:release-notes/1-4-2": [
-  "5310cb84718cb1a7",
-  "2026-12-10"
+  "f4b0d76065bc737e",
+  "2026-12-19"
  ],
  "doc:round-corners": [
   "7bf0a3cab2da3c3e",
@@ -384,8 +384,8 @@
   "2026-12-10"
  ],
  "url:/blog/chrome-extension-vs-add-on-google-slides": [
-  "8784484d734c2324",
-  "2026-12-13"
+  "d7d90faa492ed97f",
+  "2026-12-19"
  ],
  "url:/blog/competitor-matrix-google-sheets-gemini-citations": [
   "deeacbff7d183e6a",
@@ -404,8 +404,8 @@
   "2026-12-13"
  ],
  "url:/blog/google-meet-demo-call-deck-link-video-recap": [
-  "84ea083e84f49d44",
-  "2026-12-13"
+  "b697ae78fd14cd18",
+  "2026-12-19"
  ],
  "url:/blog/google-meet-notes-screenshots-slide-objections": [
   "b34b249b66a3a0e9",
@@ -420,16 +420,16 @@
   "2026-12-13"
  ],
  "url:/blog/google-slides-shape-features": [
-  "56ee58e00018bd2d",
-  "2026-12-13"
+  "7a2f8f4ed11b05cc",
+  "2026-12-19"
  ],
  "url:/blog/google-slides-text-spacing-kerning-line-paragraph": [
-  "29c7b4e7a3c6bb21",
-  "2026-12-13"
+  "0909b9a9e6ba3761",
+  "2026-12-19"
  ],
  "url:/blog/insert-svg-google-slides-every-method": [
-  "f6d1870d1e503147",
-  "2026-12-13"
+  "574f1ede0a0ca7c1",
+  "2026-12-19"
  ],
  "url:/blog/letter-spacing-google-slides": [
   "4c2560a1b3848313",
@@ -456,8 +456,8 @@
   "2026-12-13"
  ],
  "url:/blog/powerpoint-shape-tools-google-slides": [
-  "96fa3d92eda4e31d",
-  "2026-12-13"
+  "cd7555f97c53a178",
+  "2026-12-19"
  ],
  "url:/blog/sales-enablement-quiz-google-forms": [
   "aad2db1b6406c504",
@@ -472,8 +472,8 @@
   "2026-12-10"
  ],
  "url:/blog/svg-not-working-google-slides": [
-  "47acd24a23254a6d",
-  "2026-12-13"
+  "32f3f394cee93834",
+  "2026-12-19"
  ],
  "url:/blog/workspace-studio-shared-files-messaging-flow": [
   "f134f3805b927f1c",
@@ -488,8 +488,8 @@
   "2026-12-14"
  ],
  "url:/docs": [
-  "f6ef8770957a07f5",
-  "2026-12-13"
+  "e14f455935492b1f",
+  "2026-12-19"
  ],
  "url:/docs/a-z-index": [
   "f5d05947845ab471",
@@ -508,12 +508,12 @@
   "2026-12-13"
  ],
  "url:/docs/command-palette": [
-  "16f7f8b00c432141",
-  "2026-12-13"
+  "1cf392af6ea579c5",
+  "2026-12-19"
  ],
  "url:/docs/commands": [
-  "a91269c121129055",
-  "2026-12-13"
+  "8f173af32e5934ab",
+  "2026-12-19"
  ],
  "url:/docs/conventions": [
   "9e8f91456626008f",
@@ -532,28 +532,28 @@
   "2026-12-13"
  ],
  "url:/docs/fill-stroke": [
-  "7df34949b40a1786",
-  "2026-12-13"
+  "292dbf36498026b6",
+  "2026-12-19"
  ],
  "url:/docs/glossary": [
-  "e7700099c473b348",
-  "2026-12-13"
+  "8de13c0dc19241c2",
+  "2026-12-19"
  ],
  "url:/docs/how-conversion-works": [
-  "3ff9e84df9457b17",
-  "2026-12-13"
+  "367902d4950a2086",
+  "2026-12-19"
  ],
  "url:/docs/how-shapes-reach-the-slide": [
   "6cba59b217bf2376",
   "2026-12-13"
  ],
  "url:/docs/insert-svg": [
-  "74ca0ed0773876d3",
-  "2026-12-13"
+  "c7d93ca2878be688",
+  "2026-12-19"
  ],
  "url:/docs/install": [
-  "dd45800eaa4e4101",
-  "2026-12-13"
+  "e107f5fe4a30f573",
+  "2026-12-19"
  ],
  "url:/docs/kb": [
   "eec5a69a27d68ca5",
@@ -576,8 +576,8 @@
   "2026-12-13"
  ],
  "url:/docs/kb/layer-names-missing": [
-  "a9d4f77b0f996cc9",
-  "2026-12-13"
+  "364e0bc6ac7ef420",
+  "2026-12-19"
  ],
  "url:/docs/kb/line-icon-inserts-nothing": [
   "18979b68941eb966",
@@ -592,8 +592,8 @@
   "2026-12-13"
  ],
  "url:/docs/kb/outline-text-font": [
-  "b2454f71d7e7ffa9",
-  "2026-12-13"
+  "787bd3ea614cc0a3",
+  "2026-12-19"
  ],
  "url:/docs/kb/press-command-v-prompt": [
   "c3a84d7c398e02e0",
@@ -616,16 +616,16 @@
   "2026-12-13"
  ],
  "url:/docs/kb/undo-takes-several-presses": [
-  "0ce84ea7b6301d68",
-  "2026-12-13"
+  "0401ba16c60b24b4",
+  "2026-12-19"
  ],
  "url:/docs/kb/web-uploader-link-expired": [
   "41c49fe4bc5824e9",
   "2026-12-13"
  ],
  "url:/docs/kb/which-version": [
-  "fc945c646c1114d0",
-  "2026-12-13"
+  "ec2618f0d6046cd2",
+  "2026-12-19"
  ],
  "url:/docs/keyboard-shortcuts": [
   "948ee39d0daad8aa",
@@ -636,40 +636,40 @@
   "2026-12-13"
  ],
  "url:/docs/limits": [
-  "d76dd433aa96a170",
-  "2026-12-13"
+  "9df24d7a6bc3e556",
+  "2026-12-19"
  ],
  "url:/docs/mask-image": [
-  "a4a3065e6c9d6774",
-  "2026-12-13"
+  "e697f02aa2b3b3cc",
+  "2026-12-19"
  ],
  "url:/docs/outline-stroke-text": [
-  "3fc7bd8eb4961a43",
-  "2026-12-13"
+  "a44811fcccef0d28",
+  "2026-12-19"
  ],
  "url:/docs/overview": [
-  "a2d514f23422911d",
-  "2026-12-13"
+  "e16c456580c51820",
+  "2026-12-19"
  ],
  "url:/docs/pen": [
-  "be5e0958ebf7795d",
-  "2026-12-13"
+  "ed6722af0902d216",
+  "2026-12-19"
  ],
  "url:/docs/permissions-privacy": [
-  "9ec29829ae75785e",
-  "2026-12-13"
+  "bd3e02b3571ad833",
+  "2026-12-19"
  ],
  "url:/docs/point-precision": [
   "5f60a6ea82a30290",
   "2026-12-13"
  ],
  "url:/docs/quick-start": [
-  "4e46d8bc123b71b6",
-  "2026-12-13"
+  "5c76f125ebaa9678",
+  "2026-12-19"
  ],
  "url:/docs/release-notes": [
-  "7ebd7aab2cca990c",
-  "2026-12-13"
+  "dac2f1310e5ae8d6",
+  "2026-12-19"
  ],
  "url:/docs/release-notes/1-0": [
   "38d48dbe5c14700c",
@@ -688,8 +688,8 @@
   "2026-12-13"
  ],
  "url:/docs/release-notes/1-4-2": [
-  "0b572a699b262e8d",
-  "2026-12-13"
+  "53e3e02d9421e477",
+  "2026-12-19"
  ],
  "url:/docs/round-corners": [
   "81e1b91ac4f9353d",
@@ -708,16 +708,16 @@
   "2026-12-13"
  ],
  "url:/docs/toolbar": [
-  "50fd9f795668e5c6",
-  "2026-12-13"
+  "08f2f2c1f6591c25",
+  "2026-12-19"
  ],
  "url:/docs/undo-and-still-copy": [
   "ef8f9f0c3537df8f",
   "2026-12-13"
  ],
  "url:/docs/undo-redo": [
-  "dd29dcaed99142a1",
-  "2026-12-13"
+  "a5eeb752a64c3c54",
+  "2026-12-19"
  ],
  "url:/docs/web-uploader": [
   "f2c34d1fc3917f98",
@@ -836,7 +836,7 @@
   "2026-12-13"
  ],
  "url:/whats-new": [
-  "d5d07867fee8c594",
-  "2026-12-13"
+  "510ea71afbc186d3",
+  "2026-12-19"
  ]
 }

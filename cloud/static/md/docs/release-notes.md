@@ -89,4 +89,4 @@ The illustrated release posts, with animations of each feature, are on the [What
 - [Installing and updating](https://svgslid.es/docs/install.md#updates)
 - [What's new: release posts](https://svgslid.es/whats-new)
 
-Source: https://svgslid.es/docs/release-notes (SVG to Slides Documentation, Release Notes). Last reviewed December 10, 2026.
+Source: https://svgslid.es/docs/release-notes (SVG to Slides Documentation, Release Notes). Last reviewed December 19, 2026.

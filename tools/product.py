@@ -19,7 +19,7 @@ VERSION = "1.4.2"
 # release before the store has published it (the docs then add availability notes).
 STORE = "1.4.2"
 RELEASED = "December 2026"  # month the store published VERSION
-RELEASED_ISO = "2026-12-10"
+RELEASED_ISO = "2026-12-11"  # the store published 1.4.2 on Dec 11
 
 DOWNLOAD_SIZE = "436 KB"
 INSTALLED_SIZE = "1.3 MB"
