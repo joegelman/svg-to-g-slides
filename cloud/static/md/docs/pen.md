@@ -33,7 +33,7 @@ Figure 1. Seven points placed with the grid on. The dashed segment follows the p
 
 ## What you get
 
-Each path becomes a new shape. The first shape you draw has a 2 pixel dark stroke and no fill. Each later shape starts with the paint of the last one drawn. Set a fill or stroke from the editor's toolbar before you click **Done**, or afterwards on the slide.
+Each path becomes a new shape. The first shape you draw has a 2 pixel dark stroke and no fill. Each later shape starts with the paint of the last one drawn. Set a fill or stroke from the editor's toolbar before you click **Done**, or afterward on the slide.
 
 **Done** places all the new shapes in one undo step.
 
@@ -53,4 +53,4 @@ The pen draws point by point. There is no freehand mode.
 - [Combining shapes](https://svgslid.es/docs/combine-shapes.md)
 - [Keyboard shortcuts](https://svgslid.es/docs/keyboard-shortcuts.md#editor)
 
-Source: https://svgslid.es/docs/pen (SVG to Slides Documentation, User's Guide). Last reviewed November 24, 2026.
+Source: https://svgslid.es/docs/pen (SVG to Slides Documentation, User's Guide). Last reviewed December 13, 2026.

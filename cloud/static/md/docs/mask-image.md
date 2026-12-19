@@ -42,7 +42,7 @@ The mask and the outline shape stay where they are. Only the picture moves. The 
 ![A photograph masked by an arch on a slide. The whole photograph shows faded around the arch, with a dashed frame, corner handles, and a dark bar under the arch holding a Picture percentage field, Fit, a cross and a tick.](https://svgslid.es/static/docs/img/mask-adjust.jpg)
 Figure 2. Adjusting the picture. The part the mask hides is shown faded. *Illustration.*
 
-## Changing the outline afterwards
+## Changing the outline afterward
 
 Select the masked picture inside the group (click the group, then click the picture) and open it in [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md). The picture holds still while the outline changes. The editor draws the shape gray while you edit, and the picture returns when you click **Done**.
 
@@ -60,7 +60,7 @@ The outline shape on top is a separate object. It does not follow the edit. Resh
 | Condition | Result |
 |---|---|
 | The mask is a group of shapes | Works. The group counts as one mask. |
-| The mask is text | Outline the text first with Option+Command+T. See [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md). |
+| The mask is text | Outline the text first with Option+Command+T. See [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md). |
 | The image is rotated | Not supported yet. Straighten the image first. |
 | The shape is very thin | The extension reports that the shape is too thin to mask with. |
 | More or fewer than two objects are selected | Select one image and one shape, or one image and one group. |
@@ -70,10 +70,10 @@ See [PRB: Mask image with shape shows a message and does not mask](https://svgsl
 ## See also
 
 - [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md)
-- [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md)
+- [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md)
 - [Combining shapes](https://svgslid.es/docs/combine-shapes.md)
 - [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md)
 - [Undo and redo](https://svgslid.es/docs/undo-redo.md)
 - [PRB: Mask image with shape shows a message and does not mask](https://svgslid.es/docs/kb/cannot-mask-image.md)
 
-Source: https://svgslid.es/docs/mask-image (SVG to Slides Documentation, User's Guide). Last reviewed December 10, 2026.
+Source: https://svgslid.es/docs/mask-image (SVG to Slides Documentation, User's Guide). Last reviewed December 13, 2026.

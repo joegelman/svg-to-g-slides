@@ -258,7 +258,7 @@ The tests behind this rule are described in [[edit-points-and-polylines]].
        "After a combine, outline or mask in Google Slides with SVG to Slides, one press of Command+Z sometimes undoes only part of the change. Cause and resolution.",
        [A13],
        "Why does undo only partly reverse a combine in Google Slides?",
-       "A combine, outline or mask is several steps inside Slides. The extension undoes them in one press only while the slide is as it left it. If you changed the slide afterwards, Slides' own undo takes over and goes one step per press. Keep pressing COMMAND+Z until the original returns.",
+       "A combine, outline or mask is several steps inside Slides. The extension undoes them in one press only while the slide is as it left it. If you changed the slide afterward, Slides' own undo takes over and goes one step per press. Keep pressing COMMAND+Z until the original returns.",
        """
 ## Symptoms {#symptoms}
 
@@ -307,7 +307,7 @@ This behavior is by design.
 
 ## More information {#more}
 
-The same applies to snapping settings, the memory that restores outlined text, and stroke position memory. Objects hidden with the eye are hidden only in your view. See [[permissions-privacy#storage]].
+The same applies to snapping settings, the memory that turns shapes back into text, and stroke position memory. Objects hidden with the eye are hidden only in your view. See [[permissions-privacy#storage]].
 """,
        ["layers#stored", "permissions-privacy#storage", "limits#local"],
        ["layer names missing", "another computer"]),
@@ -366,11 +366,11 @@ Masking rotated images is not supported in version 1.3.0.
        ["mask-image", "outline-stroke-text#text", "limits#shape-tools"],
        ["mask error", "rotated image", "Straighten the image first"]),
 
-    kb(100113, "outline-text-font", "PRB", "Outline text reports that it could not get the font",
-       "Outline text in SVG to Slides needs the font's letter shapes. What to do when it reports that it could not get the font in Google Slides.",
+    kb(100113, "outline-text-font", "PRB", "Turn text into shapes reports that it could not get the font",
+       "Turn text into shapes (Outline text before 1.4.3) in SVG to Slides needs the font's letter shapes. What to do when it reports that it could not get the font in Google Slides.",
        [A13],
-       "Why does Outline text say it couldn't get the font?",
-       "Outline text reads letter shapes from the font. It downloads Google fonts from Google Fonts and asks Chrome for access to fonts installed on your computer. If neither works, allow font access when Chrome asks, or set the text in a Google font and outline it again.",
+       "Why does Turn text into shapes say it couldn't get the font?",
+       "Turn text into shapes reads letter shapes from the font. It downloads Google fonts from Google Fonts and asks Chrome for access to fonts installed on your computer. If neither works, allow font access when Chrome asks, or set the text in a Google font and outline it again.",
        """
 ## Symptoms {#symptoms}
 

@@ -1,0 +1,33 @@
+# What `gcloud builds submit` uploads. The image only needs the files cloud/Dockerfile copies: svg_to_slides.py,
+# cloud/ (service, static, private), mcp/tools.json, mcp/ui, deck/ and tools/icons/. Builds from the push trigger
+# fetch from GitHub and don't read this file.
+.gcloudignore
+.git
+.gitignore
+.github
+**/__pycache__
+**/*.pyc
+**/.cache
+**/node_modules
+
+# not in the image
+extension/
+figma-plugin/
+addon/
+assets/
+watch/
+mcp/src/
+mcp/bin/
+mcp/test/
+mcp/vendor/
+deck/test/
+cloud/data/
+*.command
+*.sh
+!cloud/deploy.sh
+png_to_svg.sh
+
+# tools/: only the icon database builder is used
+tools/*
+!tools/icons/
+tools/icons/.cache/

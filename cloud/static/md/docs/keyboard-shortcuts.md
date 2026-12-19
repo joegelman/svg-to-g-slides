@@ -13,7 +13,7 @@ These work whether or not anything is selected.
 | Command | Mac | Windows |
 |---|---|---|
 | Show or hide the toolbar | Option+\ | Alt+\ |
-| Command palette | Command+\ | Ctrl+\ |
+| Find a tool | Command+\ | Ctrl+\ |
 | Show or hide Layers | Option+1 | Alt+1 |
 | Pen | Option+Shift+P | Alt+Shift+P |
 | Theme builder, and back | Option+Shift+M | Alt+Shift+M |
@@ -60,9 +60,9 @@ With two or more shapes selected.
 
 | Command | Mac | Windows |
 |---|---|---|
-| Outline stroke | Option+Command+O | Ctrl+Alt+O |
-| Outline text | Option+Command+T | Ctrl+Alt+T |
-| Restore outlined text | Option+Command+T | Ctrl+Alt+T |
+| Turn stroke into shape | Option+Command+O | Ctrl+Alt+O |
+| Turn text into shapes | Option+Command+T | Ctrl+Alt+T |
+| Turn shapes back into text | Option+Command+T | Ctrl+Alt+T |
 
 ## Fill and stroke
 
@@ -76,7 +76,7 @@ With two or more shapes selected.
 
 ## Arrange, rotate and resize
 
-These are Google Slides' own shortcuts. The toolbar and the command palette list them, and Slides carries them out.
+These are Google Slides' own shortcuts. The toolbar and Find a tool list them, and Slides carries them out.
 
 | Command | Mac | Windows |
 |---|---|---|
@@ -124,7 +124,7 @@ Align and distribute use the keys Figma uses. Rotate, resize, arrange, group and
 ## See also
 
 - [Command reference](https://svgslid.es/docs/commands.md)
-- [The command palette](https://svgslid.es/docs/command-palette.md)
+- [Find a tool](https://svgslid.es/docs/command-palette.md)
 - [The toolbar](https://svgslid.es/docs/toolbar.md)
 - [Document conventions](https://svgslid.es/docs/conventions.md#keys)
 

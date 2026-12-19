@@ -1,4 +1,4 @@
-"""Writes random SVGs (every path command, arcs, strokes, transforms, colours,
+"""Writes random SVGs (every path command, arcs, strokes, transforms, colors,
 gradients, bad values) for check.py --fuzz."""
 import random, json, os
 random.seed(7)

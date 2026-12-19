@@ -37,7 +37,7 @@ The same four buttons are on the editor's toolbar. There they act on the shapes 
 ## See also
 
 - [Masking an image](https://svgslid.es/docs/mask-image.md)
-- [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md)
+- [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md)
 - [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md)
 - [Undo and redo](https://svgslid.es/docs/undo-redo.md)
 - [Limits and known issues](https://svgslid.es/docs/limits.md)

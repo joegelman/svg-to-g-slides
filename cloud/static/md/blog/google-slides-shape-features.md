@@ -37,11 +37,11 @@ The sections below explain the rows that most often get answered wrong.
 
 Slides’ **Edit points** works on *polylines*, the shapes you draw by clicking corner after corner with the Polyline tool. Double-click one, or right-click it and choose **Edit points**, and you can drag its corners. The segments between them stay straight.
 That’s the limit worth knowing. Slides’ point editor has no model for Bézier curves, the smooth segments with handles that most icons and logos are drawn with. In our tests (https://svgslid.es/docs/edit-points-and-polylines), a curved outline handed to Slides as a polyline drew correctly until the first point was dragged, and then Slides redrew every curve as straight lines. So circles, rounded shapes, and everything from the Shape menu have no Edit points at all.
-The Curve tool draws smooth lines, but through the points you click, with no handles to adjust afterwards. For curves you can shape point by point, you need an editor that adds them; ours is Edit Shape (https://svgslid.es/guides/edit-points-google-slides).
+The Curve tool draws smooth lines, but through the points you click, with no handles to adjust afterward. For curves you can shape point by point, you need an editor that adds them; ours is Edit Shape (https://svgslid.es/guides/edit-points-google-slides).
 
 ## Masks, to preset shapes
 
-Slides has masked images to shapes since March 2014 (https://workspaceupdates.googleblog.com/2014/03/edit-images-right-in-google-slides-and.html). Select an image, click the arrow next to **Crop**, and pick a shape. The shapes come from Slides’ own menus of shapes, arrows, callouts and equation signs, and the colored handles (https://support.google.com/docs/answer/4600160) adjust them afterwards.
+Slides has masked images to shapes since March 2014 (https://workspaceupdates.googleblog.com/2014/03/edit-images-right-in-google-slides-and.html). Select an image, click the arrow next to **Crop**, and pick a shape. The shapes come from Slides’ own menus of shapes, arrows, callouts and equation signs, and the colored handles (https://support.google.com/docs/answer/4600160) adjust them afterward.
 What you can’t do is mask an image with a shape you drew yourself, or with a logo. For that, see cropping an image to any shape (https://svgslid.es/guides/mask-image-custom-shape-google-slides).
 
 ## Color, with an eyedropper

@@ -5,6 +5,7 @@
 *.png
 *.svg
 !assets/icon.png
+!assets/readme/*.png
 !cloud/static/*.png
 !cloud/static/blog/img/*.png
 !cloud/static/guides/img/*.png
@@ -31,3 +32,4 @@ tools/docs_shots/out/
 # Icon library build output
 cloud/data/
 tools/icons/.cache/
+!cloud/static/devlog/*.png

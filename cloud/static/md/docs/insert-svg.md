@@ -17,7 +17,7 @@ Figure 1. After the drop. The preview follows the pointer until you click.
 
 ## Size and position
 
-The graphic is fitted to about a fifth of the slide and centered on the point you click. Resize it afterwards with Slides' selection handles.
+The graphic is fitted to about a fifth of the slide and centered on the point you click. Resize it afterward with Slides' selection handles.
 
 From version 1.3.0 a graphic keeps all of its detail however small it lands, so it can be enlarged later without loss. See [Point precision](https://svgslid.es/docs/point-precision.md).
 
@@ -58,4 +58,4 @@ Paths, basic shapes, arcs, transforms and cut-outs convert. Strokes, including o
 - [PRB: An SVG placed in Google Slides becomes a flat image](https://svgslid.es/docs/kb/svg-becomes-a-flat-image.md)
 - [Guide: How to insert an SVG into Google Slides](https://svgslid.es/guides/insert-svg-into-google-slides)
 
-Source: https://svgslid.es/docs/insert-svg (SVG to Slides Documentation, User's Guide). Last reviewed December 10, 2026.
+Source: https://svgslid.es/docs/insert-svg (SVG to Slides Documentation, User's Guide). Last reviewed December 13, 2026.

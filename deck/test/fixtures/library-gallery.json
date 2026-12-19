@@ -1,0 +1,511 @@
+{
+ "title": "Layout library",
+ "slides": [
+  {
+   "title": "Layout library",
+   "subtitle": "Structures from consulting and pitch decks, on a Brockmann grid"
+  },
+  {
+   "title": "Four findings decide the pricing change",
+   "tracker": "Summary",
+   "findings": [
+    {
+     "headline": "Usage-based plans grow revenue faster than seat plans in every segment we modeled.",
+     "points": [
+      "Largest gap in mid-market accounts"
+     ]
+    },
+    {
+     "headline": "Churn risk is concentrated in accounts with irregular usage.",
+     "points": [
+      "One in five accounts swings more than 40% month to month"
+     ]
+    },
+    {
+     "headline": "A usage floor removes most of the downside for customers and for us.",
+     "points": [
+      "Bills never drop below last year's seat price"
+     ]
+    },
+    {
+     "headline": "Sales needs a calculator before launch, not after.",
+     "points": [
+      "Reps quote seats today; quotes would change on day one"
+     ]
+    }
+   ]
+  },
+  {
+   "context": [
+    {
+     "title": "Customers ask for it",
+     "text": "Usage pricing came up in 34 of 60 lost-deal notes this year."
+    },
+    {
+     "title": "Competitors moved",
+     "text": "Two of the three closest competitors launched usage plans in Q2."
+    },
+    {
+     "title": "Margins hold",
+     "text": "Infrastructure cost per unit of usage fell 18% since last year."
+    }
+   ],
+   "question": "Which pricing model grows revenue without raising churn over the next three years?"
+  },
+  {
+   "title": "Mid-market revenue grows fastest under usage pricing",
+   "tracker": "Revenue",
+   "exhibit": {
+    "chart": {
+     "data": [
+      {
+       "label": "Seats",
+       "value": 12
+      },
+      {
+       "label": "Usage",
+       "value": 31
+      },
+      {
+       "label": "Hybrid",
+       "value": 24
+      }
+     ],
+     "unit": "%"
+    }
+   },
+   "sidebar": [
+    "**Usage plans** add the most revenue in mid-market accounts.",
+    "**Hybrid plans** keep most of the gain with less volatility.",
+    "**Seat plans** grow slowest in every segment."
+   ],
+   "source": "Pricing model, 3-year projection (sample data)"
+  },
+  {
+   "title": "Three ways to move off seat pricing",
+   "options": [
+    {
+     "title": "Keep seats",
+     "icon": "users"
+    },
+    {
+     "title": "Hybrid",
+     "icon": "layers"
+    },
+    {
+     "title": "Usage only",
+     "icon": "gauge"
+    }
+   ],
+   "criteria": [
+    "Customer",
+    "Revenue",
+    "Operations"
+   ],
+   "cells": [
+    [
+     "Predictable bills",
+     "Floor plus usage above it",
+     "Pay for what they use"
+    ],
+    [
+     "Slow growth, low risk",
+     "Most of the upside, bounded risk",
+     "Fastest growth, widest range"
+    ],
+    [
+     "No change",
+     "New metering and a calculator",
+     "New metering, billing and forecasting"
+    ]
+   ],
+   "footer": [
+    "From today",
+    "From Q3",
+    "From next year"
+   ]
+  },
+  {
+   "title": "Hybrid pricing wins in two of three scenarios",
+   "rows": [
+    "High growth",
+    "Base case",
+    "Downturn"
+   ],
+   "columns": [
+    "Seats",
+    "Hybrid",
+    "Usage",
+    "Seats",
+    "Hybrid",
+    "Usage"
+   ],
+   "column_groups": [
+    {
+     "title": "Mid-market",
+     "span": 3
+    },
+    {
+     "title": "Enterprise",
+     "span": 3
+    }
+   ],
+   "values": [
+    [
+     -10,
+     15,
+     30,
+     -5,
+     10,
+     20
+    ],
+    [
+     0,
+     10,
+     15,
+     0,
+     5,
+     5
+    ],
+    [
+     -5,
+     -5,
+     -20,
+     0,
+     0,
+     -10
+    ]
+   ],
+   "unit": "%",
+   "thresholds": [
+    -15,
+    0,
+    15
+   ],
+   "takeaways": [
+    "**Hybrid** never loses more than 5% and gains in growth.",
+    "**Usage only** has the widest range: best in growth, worst in a downturn."
+   ],
+   "legend_title": "Revenue vs today",
+   "source": "Scenario model (sample data)"
+  },
+  {
+   "title": "Six customer types start from different places",
+   "label_title": "Segment",
+   "columns": [
+    "Plan today",
+    "Seats",
+    "Region"
+   ],
+   "bar_title": "Usage per seat",
+   "series": [
+    "This year",
+    "Next year"
+   ],
+   "unit": "",
+   "rows": [
+    {
+     "label": "Startups",
+     "cells": [
+      "Monthly",
+      "5-20",
+      "Global"
+     ],
+     "values": [
+      3.1,
+      4.0
+     ]
+    },
+    {
+     "label": "Agencies",
+     "cells": [
+      "Monthly",
+      "10-50",
+      "US, EU"
+     ],
+     "values": [
+      5.2,
+      5.6
+     ]
+    },
+    {
+     "label": "Mid-market",
+     "cells": [
+      "Annual",
+      "50-500",
+      "US"
+     ],
+     "values": [
+      2.4,
+      3.3
+     ]
+    },
+    {
+     "label": "Enterprise",
+     "cells": [
+      "Annual",
+      "500+",
+      "Global"
+     ],
+     "values": [
+      1.2,
+      1.5
+     ]
+    },
+    {
+     "label": "Education",
+     "cells": [
+      "Annual",
+      "100+",
+      "US"
+     ],
+     "values": [
+      0.8,
+      0.9
+     ]
+    },
+    {
+     "label": "Nonprofit",
+     "cells": [
+      "Monthly",
+      "5-50",
+      "Global"
+     ],
+     "values": [
+      1.0,
+      1.1
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Two segments carry most of the growth",
+   "row_labels": [
+    "Heavy users",
+    "Regular users",
+    "Light users"
+   ],
+   "column_labels": [
+    "Under 2 years",
+    "2 years and over"
+   ],
+   "cells": [
+    [
+     {
+      "title": "New heavy users",
+      "lines": [
+       "8% of accounts",
+       "21% of revenue"
+      ],
+      "badge": "+28%",
+      "highlight": true
+     },
+     {
+      "title": "Established heavy users",
+      "lines": [
+       "9% of accounts",
+       "24% of revenue"
+      ],
+      "badge": "+12%"
+     }
+    ],
+    [
+     {
+      "title": "New regular users",
+      "lines": [
+       "22% of accounts",
+       "18% of revenue"
+      ],
+      "badge": "+24%",
+      "highlight": true
+     },
+     {
+      "title": "Established regular users",
+      "lines": [
+       "25% of accounts",
+       "22% of revenue"
+      ],
+      "badge": "+9%"
+     }
+    ],
+    [
+     {
+      "title": "New light users",
+      "lines": [
+       "20% of accounts",
+       "8% of revenue"
+      ],
+      "badge": "+15%"
+     },
+     {
+      "title": "Established light users",
+      "lines": [
+       "16% of accounts",
+       "7% of revenue"
+      ],
+      "badge": "+3%"
+     }
+    ]
+   ]
+  },
+  {
+   "title": "Usage rises in every region, fastest in Asia",
+   "x_labels": [
+    "2022",
+    "2026"
+   ],
+   "unit": "M",
+   "rows": [
+    {
+     "label": "North America",
+     "points": [
+      "Largest base",
+      "Growth slowing"
+     ],
+     "series": [
+      12,
+      14,
+      15,
+      17,
+      18
+     ]
+    },
+    {
+     "label": "Europe",
+     "points": [
+      "Steady growth",
+      "Pricing pressure"
+     ],
+     "series": [
+      8,
+      9,
+      11,
+      12,
+      14
+     ]
+    },
+    {
+     "label": "Asia",
+     "points": [
+      "Fastest growth",
+      "Most new accounts"
+     ],
+     "series": [
+      3,
+      5,
+      8,
+      11,
+      15
+     ]
+    }
+   ]
+  },
+  {
+   "situation": "Customers pay per seat, but how much they use varies tenfold between accounts.",
+   "complication": "Heavy users get more than they pay for, and light users churn because they feel overcharged.",
+   "resolution": "Move to a hybrid plan: a floor at today's seat price, and usage above it. Revenue grows with use, and bills stay predictable."
+  },
+  {
+   "title": "Usage pricing is both an opportunity and a risk",
+   "left": {
+    "label": "Growth driver",
+    "value": "+24%",
+    "caption": "Revenue from accounts whose usage grows, in the base case."
+   },
+   "right": {
+    "label": "Forecast risk",
+    "value": "\u00b118%",
+    "caption": "Range of next year's revenue, against \u00b14% with seats."
+   }
+  },
+  {
+   "title": "What the hybrid plan needs",
+   "items": [
+    {
+     "label": "Metering",
+     "title": "Count usage per account, daily",
+     "image": "photo:wide"
+    },
+    {
+     "label": "Billing",
+     "title": "Bill the floor plus overage, monthly",
+     "image": "photo:wide"
+    },
+    {
+     "label": "Sales",
+     "title": "Quote with a calculator, not a seat count",
+     "image": "photo:wide"
+    }
+   ]
+  },
+  {
+   "title": "The pilot moved all three numbers",
+   "groups": [
+    {
+     "title": "Revenue per account",
+     "metrics": [
+      {
+       "value": "+11%",
+       "label": "against the control group"
+      }
+     ]
+    },
+    {
+     "title": "Churn",
+     "metrics": [
+      {
+       "value": "-2 pts",
+       "label": "monthly, light users"
+      }
+     ]
+    },
+    {
+     "title": "Sales cycle",
+     "metrics": [
+      {
+       "value": "9 days",
+       "label": "shorter, with the calculator"
+      },
+      {
+       "value": "+6%",
+       "label": "win rate"
+      }
+     ],
+     "focus": true
+    }
+   ]
+  },
+  {
+   "title": "Next steps",
+   "steps": [
+    "Approve the hybrid plan",
+    "Build metering",
+    "Train sales on the calculator",
+    "Pilot with 50 accounts",
+    "Launch"
+   ],
+   "current": 0,
+   "image": "photo:wide"
+  },
+  {
+   "title": "Contacts",
+   "people": [
+    {
+     "name": "Dana Ortiz",
+     "role": "Head of Pricing",
+     "org": "Sample Co."
+    },
+    {
+     "name": "Sam Lee",
+     "role": "Finance Lead",
+     "org": "Sample Co."
+    },
+    {
+     "name": "Priya Rao",
+     "role": "Sales Operations",
+     "org": "Sample Co."
+    }
+   ]
+  }
+ ]
+}

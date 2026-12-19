@@ -59,12 +59,12 @@ TOOLS = [
       "Double-click, drag the picture, resize it, confirm."),
      [("Mask image with shape", "<kbd>&#8997;&#8679;K</kbd>"), ("Adjust the picture", "Double-click the group")],
      "mask-image", None),
-    ("outline", "Outline strokes and text",
-     "<b>Outline stroke</b> turns lines and borders into filled shapes. <b>Outline text</b> turns text into shapes whose "
+    ("outline", "Turn strokes and text into shapes",
+     "<b>Turn stroke into shape</b> makes lines and borders into filled shapes. <b>Turn text into shapes</b> makes text into shapes whose "
      "points you can edit, or use as a mask. On the computer that outlined it, the same command puts the text back.",
      ("lot", "13_beach", "Typing BEACH in a heavy condensed font, outlining it, and masking a beach photo with the letters",
       "Type, outline, select both, mask."),
-     [("Outline text", "<kbd>&#8997;&#8984;T</kbd>")],
+     [("Turn text into shapes", "<kbd>&#8997;&#8984;T</kbd>")],
      "outline-stroke-text", None),
     ("color", "Color, gradients and Replace a color",
      "The paint bucket opens a color panel with opacity, an eyedropper and a gradient builder, for the fill or the stroke. "
@@ -81,11 +81,11 @@ TOOLS = [
       "Three levels down, Command-click, rename."),
      [("Layers", "<kbd>&#8997;1</kbd>")],
      "layers", None),
-    ("palette", "Command palette",
+    ("palette", "Find a tool",
      "A searchable list of every command with its shortcut. Type a few letters, move with the arrow keys and press Enter.",
      ("lot", "13_palette", "Opening the command palette, scrolling through every command group, and searching for mask",
       "&#8984;\\, type, Enter."),
-     [("Command palette", "<kbd>&#8984;\\</kbd>"), ("Open the toolbar", "<kbd>&#8997;\\</kbd>")],
+     [("Find a tool", "<kbd>&#8984;\\</kbd>"), ("Open the toolbar", "<kbd>&#8997;\\</kbd>")],
      "command-palette", None),
 ]
 
@@ -221,10 +221,10 @@ def _it_rows():
                                   "Drive or reach presentations through Google&rsquo;s API."),
         ("Chrome permissions", f"Version {PR.VERSION}: {PR.PERMISSIONS}"),
         ("Files", "Converted inside the browser. Nothing is uploaded."),
-        ("Network", "One kind of request. Outline text downloads its font from Google Fonts. The request names the font "
+        ("Network", "Turn text into shapes downloads its font from Google Fonts, and the icon finder (1.4.3) sends your search words to svgslid.es without cookies. The request names the font "
                     "family, weight and style, is sent without cookies, and carries no text, files or slide content."),
         ("Stored on the computer", "Whether the toolbar and Layers are open, snapping settings, layer names, recent colors, "
-                                   "the original text of outlined text, the original outline of shapes whose stroke was moved, "
+                                   "the original text of text turned into shapes, the original outline of shapes whose stroke was moved, "
                                    "and whether the update note was shown. Not synced. Removed with the extension."),
         ("Tracking", "None in the extension. No account."),
         ("Chrome Web Store ID", f"<code>{CWS_ID}</code>, for an allowlist or force-install in the Google Admin console."),

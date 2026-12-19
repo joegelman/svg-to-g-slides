@@ -9,7 +9,7 @@ FROM python:3.12-slim
 WORKDIR /app
 
 # Inkscape for stroke-to-path preprocessing
-RUN apt-get update && apt-get install -y --no-install-recommends inkscape \
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends inkscape \
     && rm -rf /var/lib/apt/lists/*
 
 # Install deps first (layer cache)
@@ -22,11 +22,16 @@ COPY cloud/main.py       ./main.py
 COPY cloud/drive.py      ./drive.py
 COPY cloud/slides_clip.py ./slides_clip.py
 COPY cloud/icons.py      ./icons.py
+COPY cloud/mcp_server.py ./mcp_server.py
+COPY mcp/tools.json      ./mcp_tools.json
+COPY mcp/ui               ./mcp_ui
+COPY deck/                ./deck/
 COPY --from=iconsdb /b/icons.db ./data/icons.db
 COPY cloud/static/       ./static/
 COPY cloud/private/      ./private/
 
 ENV PORT=8080
+ENV DECK_FONT_CACHE=/tmp/svgslides-fonts
 EXPOSE 8080
 
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]

@@ -30,13 +30,13 @@ The storage permission keeps these items in Chrome on the computer you use. None
 | Snapping settings | [Snapping](https://svgslid.es/docs/snapping.md) |
 | Layer names | [The Layers panel](https://svgslid.es/docs/layers.md#stored) |
 | Recent colors | [Color, gradients and stroke](https://svgslid.es/docs/fill-stroke.md#panel) |
-| The original text of outlined text | [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#restore) |
-| The original outline of shapes whose stroke was moved inside or outside | [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#position) |
+| The original text of text turned into shapes | [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#restore) |
+| The original outline of shapes whose stroke was moved inside or outside | [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#position) |
 | Whether the update note has been shown | [Installing and updating](https://svgslid.es/docs/install.md#updates) |
 
-## Network requests in version 1.3.0
+## Network requests
 
-SVG files are not uploaded. The extension makes one kind of network request: **Outline text** downloads the font it needs from Google Fonts. The request names the font family, weight and style and carries nothing from the presentation. See [Outlining strokes and text](https://svgslid.es/docs/outline-stroke-text.md#fonts).
+SVG files are not uploaded. In version 1.4.3 and later the icon finder searches svgslid.es: the words you type and the set and style you pick are sent without cookies, and the icons come back as SVG data that is converted in your browser. Otherwise the extension makes one kind of network request: **Turn text into shapes** downloads the font it needs from Google Fonts. The request names the font family, weight and style and carries nothing from the presentation. See [Turning strokes and text into shapes](https://svgslid.es/docs/outline-stroke-text.md#fonts).
 
 ## Web Uploader
 
@@ -60,4 +60,4 @@ SVG files are not uploaded. The extension makes one kind of network request: **O
 - [Privacy Policy](https://svgslid.es/privacy)
 - [Terms](https://svgslid.es/terms)
 
-Source: https://svgslid.es/docs/permissions-privacy (SVG to Slides Documentation, Reference). Last reviewed December 10, 2026.
+Source: https://svgslid.es/docs/permissions-privacy (SVG to Slides Documentation, Reference). Last reviewed December 13, 2026.

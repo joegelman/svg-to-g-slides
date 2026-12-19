@@ -1004,6 +1004,10 @@ def main():
     about, about_md = P.about_page(ctx)
     (STATIC / "about.html").write_text(about)
     (MD / "about.md").write_text(about_md)
+    import site_devlog
+    dl, dl_md = site_devlog.devlog_page(ctx)
+    (STATIC / "devlog.html").write_text(dl)
+    (MD / "devlog.md").write_text(dl_md)
     wn, wn_md = P.whats_new_page(ctx)
     (STATIC / "whats-new.html").write_text(wn)
     (MD / "whats-new.md").write_text(wn_md)
@@ -1066,7 +1070,7 @@ def main():
     # 5. sitemap
     urls = [("/", "1.0"), ("/convert", "0.8"), ("/google-slides-addon", "0.8"), ("/figma-plugin", "0.8"), ("/guides", "0.9")] + [(f"/guides/{p['slug']}", "0.8") for p in C.PAGES] + \
            [("/blog", "0.7")] + [(f"/blog/{p['slug']}", "0.7") for p in B.POSTS] + \
-           [("/vector-editor", "0.8"), ("/teachers", "0.7"), ("/specs", "0.7"), ("/whats-new", "0.6"), ("/about", "0.5"), ("/support", "0.4"), ("/privacy", "0.2"), ("/terms", "0.2")]
+           [("/vector-editor", "0.8"), ("/teachers", "0.7"), ("/specs", "0.7"), ("/whats-new", "0.6"), ("/about", "0.5"), ("/devlog", "0.3"), ("/support", "0.4"), ("/privacy", "0.2"), ("/terms", "0.2")]
     urls.insert(urls.index(("/about", "0.5")), ("/features", "0.4"))
     DOC_PRI = {"start": "0.7", "guide": "0.7", "surfaces": "0.7", "reference": "0.7", "technical": "0.6", "kb": "0.6", "release": "0.6"}
     at = urls.index(("/blog", "0.7"))
@@ -1091,17 +1095,29 @@ def main():
     save_lastmod()
 
     # 6. robots
-    bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot",
-            "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot",
-            "Amazonbot", "DuckAssistBot", "Meta-ExternalAgent", "MistralAI-User"]
+    # Crawlers get the pages, not the endless variants. Dec 11, 2026: ClaudeBot made 865k requests in a day,
+    # mostly icon search URLs (/icons?q=...), and a bot-specific "Allow: /" group used to override every
+    # Disallow under "*". So each group carries the full rules. Fetchers acting for a person keep search.
+    private = ["Disallow: /cleanup", "Disallow: /insert-svg-clip", "Disallow: /insert-svg-clip-at",
+               "Disallow: /static/_lobby/", "Disallow: /static/_icons/"]
+    crawl = ["Disallow: /icons?", "Disallow: /icons/*?", "Disallow: /icons/*.md", "Disallow: /icons/*.svg",
+             "Disallow: /api/"]
+    crawlers = ["*", "GPTBot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "Google-Extended",
+                "Applebot-Extended", "CCBot", "Amazonbot", "DuckAssistBot", "Meta-ExternalAgent"]
+    slowed = [("ClaudeBot", 1), ("AhrefsBot", 5), ("SemrushBot", 5)]
+    fetchers = ["ChatGPT-User", "Claude-User", "Perplexity-User", "MistralAI-User"]
     robots = ["# svgslid.es: all public pages are open to search engines and AI agents.",
+              "# Icon search results and the .svg/.md copies of icon pages are left to people and the agents",
+              "# fetching for them; crawlers get the icon pages and sitemaps.",
               f"# Documentation: {C.SITE}/docs",
               f"# Plain-text index for agents: {C.SITE}/llms.txt (every page also answers at <url>.md)",
               f"# Full text of every guide, doc and post: {C.SITE}/llms-full.txt",
-              "User-agent: *", "Content-Signal: search=yes, ai-input=yes", "Allow: /",
-              "Disallow: /cleanup", "Disallow: /insert-svg-clip", "Disallow: /insert-svg-clip-at", "Disallow: /static/_lobby/", "Disallow: /static/_icons/", ""]
-    for b in bots:
-        robots += [f"User-agent: {b}", "Allow: /", ""]
+              f"# MCP server for agents: {C.SITE}/mcp (discovery: {C.SITE}/.well-known/ard.json)",
+              f"# Icon search for agents: {C.SITE}/api/icons/search?q=... (or the MCP server)", ""]
+    robots += [f"User-agent: {b}" for b in crawlers] + ["Content-Signal: search=yes, ai-input=yes", "Allow: /"] + private + crawl + [""]
+    for b, delay in slowed:
+        robots += [f"User-agent: {b}", f"Crawl-delay: {delay}", "Allow: /"] + private + crawl + [""]
+    robots += [f"User-agent: {b}" for b in fetchers] + ["Allow: /"] + private + [""]
     robots += [f"Sitemap: {C.SITE}/sitemap.xml", f"Sitemap: {C.SITE}/sitemap-icons.xml", ""]
     (STATIC / "robots.txt").write_text("\n".join(robots))
 
@@ -1118,6 +1134,14 @@ def main():
         f"- Icon page: {C.SITE}/icons/<set>/<name> (Markdown: .md), e.g. {C.SITE}/icons/lucide/house.md; SVG file: {C.SITE}/icons/<set>/<name>.svg?color=RRGGBB",
         f"- Search API (JSON, read-only): {C.SITE}/api/icons/search?q=<words>&style=outline|solid|duotone|color&kind=icon|brand|emoji|flag&license=no-credit|credit&set=<prefix>&page=0",
         f"- Icon API (JSON: SVG body, license, credit line): {C.SITE}/api/icons/icon/<set>/<name>", ""]
+    MCP_LLMS = [
+        "## MCP server",
+        f"SVG to Slides runs an MCP server for AI agents. Remote, no sign-in (Streamable HTTP): {C.SITE}/mcp. "
+        "Tools: search_icons, get_icon, list_icon_sets, copy_for_slides_link (a svgslid.es link that copies icons or SVGs into Google Slides as editable shapes with one click), "
+        "make_slides_file (a PowerPoint file in Google Drive, one slide per SVG, kept 7 days) and search_help. "
+        "A local server (npx -y svgslides-mcp) adds copy_for_slides, which puts the shapes on the user's clipboard for Cmd+V in Google Slides, and reads SVG files from disk.",
+        f"- [MCP server: setup and tools]({C.SITE}/mcp.md)",
+        f"- Discovery: {C.SITE}/.well-known/ard.json and {C.SITE}/.well-known/mcp/server-card.json", ""]
     llms = [
         "# SVG to Slides", "",
         "> Free Chrome extension (plus web uploader and Google Slides add-on) that inserts SVG files into Google Slides as native, editable shapes. " + C.FREE_LINE, "",
@@ -1146,7 +1170,7 @@ def main():
     llms += [f"- [Web uploader]({C.SITE}/convert.md): upload SVGs, get a Slides-ready Drive file",
              f"- [Google Slides add-on]({C.SITE}/google-slides-addon.md): insert SVGs from a dialog inside Slides",
              f"- [Figma plugin]({C.SITE}/figma-plugin.md): copy Figma layers into Google Slides as native shapes (Figma Community: {C.FIGMA})", ""]
-    llms += ICONS_LLMS + ["## Product documentation"]
+    llms += ICONS_LLMS + MCP_LLMS + ["## Product documentation"]
     llms += [f"- [{t}]({C.SITE}{u}.md): {d}" for u, t, d, _m in docs_listing]
     llms += ["", "## Common questions",
              "Short answers, each linked to the page that explains it."]
@@ -1225,11 +1249,26 @@ def main():
     full += ["# Free icons for Google Slides\n\n" + "\n".join(ICONS_LLMS[1:])]
     (STATIC / "llms-full.txt").write_text("\n\n---\n\n".join(full))
 
-    # 8. 404
-    nf_body = f"""  <section class="wrap close" style="padding-top:80px"><h1>Page not found.</h1><p class="lede" style="margin:20px auto 30px">That page doesn&rsquo;t exist. Here&rsquo;s where to go instead.</p>
-  <div class="ctas"><a class="btn btn-primary" href="{P.cws('404', 'hero')}" data-cta="hero"><img src="/static/chrome-glyph.svg" alt="">Add to Chrome, free</a><a class="btn btn-ghost" href="/guides">Browse guides</a></div></section>"""
+    # 8. 404: the 404 artwork, one line, three links. Random Page draws from the
+    # sitemap minus the home page and the icon library.
+    rnd = sorted(u for u, _pr in urls if u != "/" and not u.startswith("/icons"))
+    nf_css = (".nf{text-align:center;padding:40px 0 88px}"
+              ".nf img{display:block;width:100%;max-width:415px;height:auto;margin:0 auto 24px}"
+              ".nf h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1;max-width:15em;margin:0 auto 22px}"
+              ".nf .go{font:600 18px var(--display);color:var(--mute)}"
+              ".nf .go a{color:var(--blue);text-decoration:none}.nf .go a:hover{text-decoration:underline}"
+              ".nf .go span{margin:0 12px;color:var(--rule)}.nf .go a{white-space:nowrap}"
+              "@media (max-width:480px){.nf .go{font-size:16px}.nf .go span{margin:0 7px}}")
+    nf_body = f"""  <section class="wrap nf">
+    <img src="/static/404.svg" width="1219" height="724" alt="404, drawn as editable vector shapes with their anchor points showing">
+    <h1>Oops! It looks like you&rsquo;ve gone down the wrong path.</h1>
+    <p class="go"><a href="/">Back Home</a><span aria-hidden="true">|</span><a href="/blog/{B.POSTS[0]['slug']}">Latest Blog</a><span aria-hidden="true">|</span><a id="nf-rnd" href="/guides" rel="nofollow">Random Page</a></p>
+  </section>"""
+    nf_tail = ("<script>(function(){var p=" + json.dumps(rnd) + ",a=document.getElementById('nf-rnd'),"
+               "q=p.filter(function(u){return u!==location.pathname});"
+               "if(a&&q.length)a.href=q[Math.floor(Math.random()*q.length)];})();</script>")
     nf = P.shell(title="Page not found | SVG to Slides", desc="Page not found.", path="/404", body=nf_body, campaign="404",
-                 ld_block="", **ctx["common"]).replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n  <meta name="viewport"', 1)
+                 ld_block="", extra_css=nf_css, tail=nf_tail, **ctx["common"]).replace('<meta name="viewport"', '<meta name="robots" content="noindex">\n  <meta name="viewport"', 1)
     (STATIC / "404.html").write_text(nf)
     polish_all()
     import site_specs as SP

@@ -16,12 +16,12 @@
   "2026-11-24"
  ],
  "doc:command-palette": [
-  "200c8d89ad59de6d",
-  "2026-11-24"
+  "b7bdcfaad8aad403",
+  "2026-12-13"
  ],
  "doc:commands": [
-  "0b1537a4d76001b5",
-  "2026-11-24"
+  "115183de6eccd7a6",
+  "2026-12-13"
  ],
  "doc:conventions": [
   "7fd00962d49c45a1",
@@ -40,12 +40,12 @@
   "2026-12-10"
  ],
  "doc:fill-stroke": [
-  "3b6814a37d8cfac6",
-  "2026-12-10"
+  "49d33e33058da14a",
+  "2026-12-13"
  ],
  "doc:glossary": [
-  "9cf9cef7037d6f1d",
-  "2026-11-20"
+  "c921d8655143bf79",
+  "2026-12-13"
  ],
  "doc:how-conversion-works": [
   "8fac3accdc1ab760",
@@ -56,12 +56,12 @@
   "2026-12-10"
  ],
  "doc:index": [
-  "df8d2ea644da682f",
-  "2026-12-10"
+  "bc3d15e35da63771",
+  "2026-12-13"
  ],
  "doc:insert-svg": [
-  "0a758608e40a10f2",
-  "2026-12-10"
+  "87955be462bdee67",
+  "2026-12-13"
  ],
  "doc:install": [
   "b7745fdb2897e9b7",
@@ -88,8 +88,8 @@
   "2026-12-10"
  ],
  "doc:kb/layer-names-missing": [
-  "180fe9ae309f230c",
-  "2026-12-10"
+  "92789eb7a82b6138",
+  "2026-12-13"
  ],
  "doc:kb/line-icon-inserts-nothing": [
   "4f8c0387908179df",
@@ -104,8 +104,8 @@
   "2026-12-10"
  ],
  "doc:kb/outline-text-font": [
-  "99cb0158f5c2b27b",
-  "2026-12-10"
+  "68ea8d025ef3c90f",
+  "2026-12-13"
  ],
  "doc:kb/press-command-v-prompt": [
   "3ea40aa5503ae1b0",
@@ -128,8 +128,8 @@
   "2026-11-24"
  ],
  "doc:kb/undo-takes-several-presses": [
-  "cd38bc1278ace893",
-  "2026-12-10"
+  "adedbf1e56cd4788",
+  "2026-12-13"
  ],
  "doc:kb/web-uploader-link-expired": [
   "8e2d84b7d9c2b1c9",
@@ -148,28 +148,28 @@
   "2026-12-10"
  ],
  "doc:limits": [
-  "9819e62ed4e9ce32",
-  "2026-12-10"
+  "84253fc2c34bbd00",
+  "2026-12-13"
  ],
  "doc:mask-image": [
-  "a7c69843a938b765",
-  "2026-12-10"
+  "d64f032da30348fe",
+  "2026-12-13"
  ],
  "doc:outline-stroke-text": [
-  "f23096af4a31d0e5",
-  "2026-12-10"
+  "76e46e248816fd1d",
+  "2026-12-13"
  ],
  "doc:overview": [
-  "9955a5499ce7c9f7",
-  "2026-12-10"
+  "9eabefeafb3759df",
+  "2026-12-13"
  ],
  "doc:pen": [
-  "d8d2a117acd771b7",
-  "2026-11-24"
+  "e49e876f6c4d0f31",
+  "2026-12-13"
  ],
  "doc:permissions-privacy": [
-  "282217f79c007327",
-  "2026-12-10"
+  "d6f6c02d640448bf",
+  "2026-12-13"
  ],
  "doc:point-precision": [
   "cdb8d53daf6ae89b",
@@ -180,7 +180,7 @@
   "2026-12-10"
  ],
  "doc:release-notes": [
-  "ee61d83d2ccd6f16",
+  "b31220054d25a0b9",
   "2026-12-10"
  ],
  "doc:release-notes/1-0": [
@@ -200,7 +200,7 @@
   "2026-12-10"
  ],
  "doc:release-notes/1-4-2": [
-  "f4b0d76065bc737e",
+  "5310cb84718cb1a7",
   "2026-12-10"
  ],
  "doc:round-corners": [
@@ -220,16 +220,16 @@
   "2026-12-10"
  ],
  "doc:toolbar": [
-  "cf1deef1fbd0119b",
-  "2026-12-10"
+  "08a1b7939924e237",
+  "2026-12-13"
  ],
  "doc:undo-and-still-copy": [
   "afbe49d7f1018abd",
   "2026-11-24"
  ],
  "doc:undo-redo": [
-  "1e1dd76fbca3b416",
-  "2026-12-10"
+  "7515be8c3b4650b6",
+  "2026-12-13"
  ],
  "doc:web-uploader": [
   "49a8b6ed41ca5772",
@@ -256,8 +256,8 @@
   "2026-12-06"
  ],
  "post:chrome-extension-vs-add-on-google-slides": [
-  "7b64c1b04a9a6898",
-  "2026-12-10"
+  "754eb8c81ea58479",
+  "2026-12-13"
  ],
  "post:competitor-matrix-google-sheets-gemini-citations": [
   "80521fe1a3289bcc",
@@ -276,8 +276,8 @@
   "2026-12-10"
  ],
  "post:google-meet-demo-call-deck-link-video-recap": [
-  "4bada3562f9467df",
-  "2026-12-10"
+  "3c9d43979f523316",
+  "2026-12-13"
  ],
  "post:google-meet-notes-screenshots-slide-objections": [
   "4e66d8316dcc5f32",
@@ -292,16 +292,16 @@
   "2026-12-10"
  ],
  "post:google-slides-shape-features": [
-  "ad805531f4e57dbc",
-  "2026-12-10"
+  "363a759fc40e00f9",
+  "2026-12-13"
  ],
  "post:google-slides-text-spacing-kerning-line-paragraph": [
-  "7aaf8f1104429216",
-  "2026-12-10"
+  "605d148930db37cc",
+  "2026-12-13"
  ],
  "post:insert-svg-google-slides-every-method": [
-  "5bf3652bbde6ca9c",
-  "2026-12-10"
+  "38c6b46863b9a8fa",
+  "2026-12-13"
  ],
  "post:letter-spacing-google-slides": [
   "69fa8e19971ca9dd",
@@ -328,8 +328,8 @@
   "2026-12-10"
  ],
  "post:powerpoint-shape-tools-google-slides": [
-  "b1d27eb6d24a6048",
-  "2026-12-10"
+  "ad2df942110eb3d3",
+  "2026-12-13"
  ],
  "post:sales-enablement-quiz-google-forms": [
   "edb16aa405b69fe1",
@@ -344,8 +344,8 @@
   "2026-12-06"
  ],
  "post:svg-not-working-google-slides": [
-  "8dd8f8549c8e43d2",
-  "2026-12-10"
+  "0d2161c1a7777e02",
+  "2026-12-13"
  ],
  "post:workspace-studio-shared-files-messaging-flow": [
   "c183ea1085d3922b",
@@ -360,364 +360,368 @@
   "2026-12-10"
  ],
  "url:/blog": [
-  "93bdffd6fcfb018c",
-  "2026-12-10"
+  "9bbbd7ad52335b63",
+  "2026-12-13"
  ],
  "url:/blog/ai-image-text-google-slides-editable": [
-  "b7ac04c7df313cef",
-  "2026-12-10"
+  "3cb91c09a783db45",
+  "2026-12-13"
  ],
  "url:/blog/apps-script-for-gtm-part-1": [
-  "d5219311c8e40db9",
-  "2026-12-10"
+  "f3443e623f27354b",
+  "2026-12-13"
  ],
  "url:/blog/apps-script-for-gtm-part-2": [
   "7b95bdb62549b1fa",
   "2026-12-10"
  ],
  "url:/blog/audit-gemini-whole-deck-edits-google-slides": [
-  "60ee8163a061e25a",
-  "2026-12-10"
+  "a9fe2409fafa6465",
+  "2026-12-13"
  ],
  "url:/blog/battlecard-site-gemini-notebook": [
   "366d03edab308757",
   "2026-12-10"
  ],
  "url:/blog/chrome-extension-vs-add-on-google-slides": [
-  "4789ada593546c9b",
-  "2026-12-10"
+  "8784484d734c2324",
+  "2026-12-13"
  ],
  "url:/blog/competitor-matrix-google-sheets-gemini-citations": [
   "deeacbff7d183e6a",
   "2026-12-10"
  ],
  "url:/blog/customer-proof-points-expiry-google-sheets": [
-  "fda14c39330614f3",
-  "2026-12-10"
+  "397e00bfc9f9294d",
+  "2026-12-13"
  ],
  "url:/blog/gemini-skills-messaging-recipes": [
-  "e42047e41c6c51ab",
-  "2026-12-10"
+  "e69adb1ef3570fe9",
+  "2026-12-13"
  ],
  "url:/blog/google-docs-captions-cross-references-word-compare": [
-  "6e4a9db4100bf212",
-  "2026-12-10"
+  "4175ed394054b5fe",
+  "2026-12-13"
  ],
  "url:/blog/google-meet-demo-call-deck-link-video-recap": [
-  "b3e0b6242a848625",
-  "2026-12-10"
+  "84ea083e84f49d44",
+  "2026-12-13"
  ],
  "url:/blog/google-meet-notes-screenshots-slide-objections": [
-  "3d1abbd5911ea44a",
-  "2026-12-10"
+  "b34b249b66a3a0e9",
+  "2026-12-13"
  ],
  "url:/blog/google-slides-collateral-messaging-sheet-gemini": [
-  "01ae05973980545c",
-  "2026-12-10"
+  "3ec058108eaec689",
+  "2026-12-13"
  ],
  "url:/blog/google-slides-mcp-server-ai-agents-shapes": [
-  "cec80352c6193c7c",
-  "2026-12-10"
+  "06205829a1c66ab9",
+  "2026-12-13"
  ],
  "url:/blog/google-slides-shape-features": [
-  "814acce5e8a4c4df",
-  "2026-12-10"
+  "56ee58e00018bd2d",
+  "2026-12-13"
  ],
  "url:/blog/google-slides-text-spacing-kerning-line-paragraph": [
-  "f0293fc36644f9f0",
-  "2026-12-10"
+  "29c7b4e7a3c6bb21",
+  "2026-12-13"
  ],
  "url:/blog/insert-svg-google-slides-every-method": [
-  "13a75738bc7116b8",
-  "2026-12-10"
+  "f6d1870d1e503147",
+  "2026-12-13"
  ],
  "url:/blog/letter-spacing-google-slides": [
   "4c2560a1b3848313",
   "2026-12-10"
  ],
  "url:/blog/letter-spacing-google-slides-pdf-export": [
-  "b2722bbc7546413b",
-  "2026-12-10"
+  "2e81aa2acbe8ef72",
+  "2026-12-13"
  ],
  "url:/blog/localize-one-pager-google-slides": [
   "7ac428ee833d5a46",
   "2026-12-10"
  ],
  "url:/blog/messaging-workshop-brand-style-sheet-google-sheets": [
-  "a8208f6bf337e1d2",
-  "2026-12-10"
+  "4377cd787945ef4f",
+  "2026-12-13"
  ],
  "url:/blog/native-ui-mockups-google-slides": [
-  "f3a886f037b339cc",
-  "2026-12-10"
+  "29816ca9225de8e9",
+  "2026-12-13"
  ],
  "url:/blog/on-brand-charts-google-slides": [
-  "379df3c39f1f6a95",
-  "2026-12-10"
+  "26c664898bd59df6",
+  "2026-12-13"
  ],
  "url:/blog/powerpoint-shape-tools-google-slides": [
-  "9306f2bd21652336",
-  "2026-12-10"
+  "96fa3d92eda4e31d",
+  "2026-12-13"
  ],
  "url:/blog/sales-enablement-quiz-google-forms": [
   "aad2db1b6406c504",
   "2026-12-10"
  ],
  "url:/blog/scatter-chart-lines-excel-google-sheets-slides": [
-  "8858a56b274c0260",
-  "2026-12-10"
+  "ef4c149330f08757",
+  "2026-12-13"
  ],
  "url:/blog/share-competitor-matrix-sheets-canvas-link": [
   "8c6ddf5a675d07d0",
   "2026-12-10"
  ],
  "url:/blog/svg-not-working-google-slides": [
-  "44bd9848188d6424",
-  "2026-12-10"
+  "47acd24a23254a6d",
+  "2026-12-13"
  ],
  "url:/blog/workspace-studio-shared-files-messaging-flow": [
-  "3c3c72b66bb295b5",
-  "2026-12-10"
+  "f134f3805b927f1c",
+  "2026-12-13"
  ],
  "url:/convert": [
   "5d7c12786dd2e1e8",
   "2026-12-10"
  ],
+ "url:/devlog": [
+  "6994bde9f15d4005",
+  "2026-12-14"
+ ],
  "url:/docs": [
-  "c33c1f89f6b63f5a",
-  "2026-12-10"
+  "f6ef8770957a07f5",
+  "2026-12-13"
  ],
  "url:/docs/a-z-index": [
-  "c1f27e6b18b426eb",
-  "2026-12-10"
+  "f5d05947845ab471",
+  "2026-12-13"
  ],
  "url:/docs/add-on": [
-  "5570508080349f29",
-  "2026-12-10"
+  "701f3ef116039497",
+  "2026-12-13"
  ],
  "url:/docs/align-distribute": [
-  "292cf18238d64cee",
-  "2026-12-10"
+  "236eab9925d8134c",
+  "2026-12-13"
  ],
  "url:/docs/combine-shapes": [
-  "fcaf3f13bd4154cd",
-  "2026-12-10"
+  "97c0909af6958f2a",
+  "2026-12-13"
  ],
  "url:/docs/command-palette": [
-  "4df28327acbc99e5",
-  "2026-12-10"
+  "16f7f8b00c432141",
+  "2026-12-13"
  ],
  "url:/docs/commands": [
-  "261a68c73112d0c7",
-  "2026-12-10"
+  "a91269c121129055",
+  "2026-12-13"
  ],
  "url:/docs/conventions": [
-  "f214b04653443332",
-  "2026-12-10"
+  "9e8f91456626008f",
+  "2026-12-13"
  ],
  "url:/docs/convert-slides-shapes": [
-  "760e346de78b9118",
-  "2026-12-10"
+  "b9bbc7fcb72fdea0",
+  "2026-12-13"
  ],
  "url:/docs/edit-points-and-polylines": [
-  "e2fc7096c481ee11",
-  "2026-12-10"
+  "e02a9873b2507f9a",
+  "2026-12-13"
  ],
  "url:/docs/edit-shape": [
-  "aac06804b8c59232",
-  "2026-12-10"
+  "943fed39c53e50e1",
+  "2026-12-13"
  ],
  "url:/docs/fill-stroke": [
-  "a4ab26e842e983c7",
-  "2026-12-10"
+  "7df34949b40a1786",
+  "2026-12-13"
  ],
  "url:/docs/glossary": [
-  "2dcdff9621000d44",
-  "2026-12-10"
+  "e7700099c473b348",
+  "2026-12-13"
  ],
  "url:/docs/how-conversion-works": [
-  "4f149075f57fad72",
-  "2026-12-10"
+  "3ff9e84df9457b17",
+  "2026-12-13"
  ],
  "url:/docs/how-shapes-reach-the-slide": [
-  "85de6043b049e87b",
-  "2026-12-10"
+  "6cba59b217bf2376",
+  "2026-12-13"
  ],
  "url:/docs/insert-svg": [
-  "99d7a7d59bbfc3ce",
-  "2026-12-10"
+  "74ca0ed0773876d3",
+  "2026-12-13"
  ],
  "url:/docs/install": [
-  "1478dfc6b6a4fde8",
-  "2026-12-10"
+  "dd45800eaa4e4101",
+  "2026-12-13"
  ],
  "url:/docs/kb": [
-  "04735405320583ae",
-  "2026-12-10"
+  "eec5a69a27d68ca5",
+  "2026-12-13"
  ],
  "url:/docs/kb/cannot-mask-image": [
-  "f8a56a2258b177cc",
-  "2026-12-10"
+  "4d6912143f053ea0",
+  "2026-12-13"
  ],
  "url:/docs/kb/colors-arrive-black": [
-  "485e2ebe62745ae1",
-  "2026-12-10"
+  "b70053264bd44c42",
+  "2026-12-13"
  ],
  "url:/docs/kb/edit-points-missing": [
-  "1fc9758429f84a83",
-  "2026-12-10"
+  "6e515c2562c97293",
+  "2026-12-13"
  ],
  "url:/docs/kb/gradient-becomes-solid-color": [
-  "1cefa6988641ddd7",
-  "2026-12-10"
+  "07f2fc542af3fb94",
+  "2026-12-13"
  ],
  "url:/docs/kb/layer-names-missing": [
-  "d28a1201dce01ea5",
-  "2026-12-10"
+  "a9d4f77b0f996cc9",
+  "2026-12-13"
  ],
  "url:/docs/kb/line-icon-inserts-nothing": [
-  "e48af6e3197ec898",
-  "2026-12-10"
+  "18979b68941eb966",
+  "2026-12-13"
  ],
  "url:/docs/kb/more-than-25-files": [
-  "53cb830d2c4cda31",
-  "2026-12-10"
+  "e84586235be5fde5",
+  "2026-12-13"
  ],
  "url:/docs/kb/object-grayed-with-m": [
-  "c78266fc14daf6cf",
-  "2026-12-10"
+  "43904c5e0572b2e6",
+  "2026-12-13"
  ],
  "url:/docs/kb/outline-text-font": [
-  "8c2432fc180453b1",
-  "2026-12-10"
+  "b2454f71d7e7ffa9",
+  "2026-12-13"
  ],
  "url:/docs/kb/press-command-v-prompt": [
-  "5623efa4e8499ca3",
-  "2026-12-10"
+  "c3a84d7c398e02e0",
+  "2026-12-13"
  ],
  "url:/docs/kb/shapes-land-away-from-pointer": [
-  "2915f9b85fa7efba",
-  "2026-12-10"
+  "c4dd510ac6a4a3a1",
+  "2026-12-13"
  ],
  "url:/docs/kb/svg-becomes-a-flat-image": [
-  "bf02905546908ce8",
-  "2026-12-10"
+  "4de37b722ce4b250",
+  "2026-12-13"
  ],
  "url:/docs/kb/text-missing-after-insert": [
-  "5ae3fa8b6d2aa6ae",
-  "2026-12-10"
+  "611e6a338866b929",
+  "2026-12-13"
  ],
  "url:/docs/kb/toolbar-does-not-appear": [
-  "057dc0cd76f40721",
-  "2026-12-10"
+  "56f48ce0eee90a98",
+  "2026-12-13"
  ],
  "url:/docs/kb/undo-takes-several-presses": [
-  "fc5ff292576af57d",
-  "2026-12-10"
+  "0ce84ea7b6301d68",
+  "2026-12-13"
  ],
  "url:/docs/kb/web-uploader-link-expired": [
-  "a60e3792396eff70",
-  "2026-12-10"
+  "41c49fe4bc5824e9",
+  "2026-12-13"
  ],
  "url:/docs/kb/which-version": [
-  "33c730b03116a231",
-  "2026-12-10"
+  "fc945c646c1114d0",
+  "2026-12-13"
  ],
  "url:/docs/keyboard-shortcuts": [
-  "0b3eb8d07102a2d7",
-  "2026-12-10"
+  "948ee39d0daad8aa",
+  "2026-12-13"
  ],
  "url:/docs/layers": [
-  "ae571dc155df2697",
-  "2026-12-10"
+  "15d8cc6f635ed801",
+  "2026-12-13"
  ],
  "url:/docs/limits": [
-  "e6a6475c42819b40",
-  "2026-12-10"
+  "d76dd433aa96a170",
+  "2026-12-13"
  ],
  "url:/docs/mask-image": [
-  "dd87d3ebd49d81a9",
-  "2026-12-10"
+  "a4a3065e6c9d6774",
+  "2026-12-13"
  ],
  "url:/docs/outline-stroke-text": [
-  "e3af637e41f7e385",
-  "2026-12-10"
+  "3fc7bd8eb4961a43",
+  "2026-12-13"
  ],
  "url:/docs/overview": [
-  "0a4418aa0955006d",
-  "2026-12-10"
+  "a2d514f23422911d",
+  "2026-12-13"
  ],
  "url:/docs/pen": [
-  "c604830932109d6e",
-  "2026-12-10"
+  "be5e0958ebf7795d",
+  "2026-12-13"
  ],
  "url:/docs/permissions-privacy": [
-  "922614dda7bdc890",
-  "2026-12-10"
+  "9ec29829ae75785e",
+  "2026-12-13"
  ],
  "url:/docs/point-precision": [
-  "778e9da15b3dd84d",
-  "2026-12-10"
+  "5f60a6ea82a30290",
+  "2026-12-13"
  ],
  "url:/docs/quick-start": [
-  "28be82ae71a4292c",
-  "2026-12-10"
+  "4e46d8bc123b71b6",
+  "2026-12-13"
  ],
  "url:/docs/release-notes": [
-  "9be95268c6a85988",
-  "2026-12-10"
+  "7ebd7aab2cca990c",
+  "2026-12-13"
  ],
  "url:/docs/release-notes/1-0": [
-  "117ee6c9033998aa",
-  "2026-12-10"
+  "38d48dbe5c14700c",
+  "2026-12-13"
  ],
  "url:/docs/release-notes/1-2-0": [
-  "102461a98e765813",
-  "2026-12-10"
+  "b8127737a68d0c10",
+  "2026-12-13"
  ],
  "url:/docs/release-notes/1-3-0": [
-  "d9ebfab0cd7657d3",
-  "2026-12-10"
+  "24051effa37007ef",
+  "2026-12-13"
  ],
  "url:/docs/release-notes/1-4-0": [
-  "5e40117dce5a235a",
-  "2026-12-10"
+  "76c9b7e86f5eadf4",
+  "2026-12-13"
  ],
  "url:/docs/release-notes/1-4-2": [
-  "42191420f44ea0a4",
-  "2026-12-10"
+  "0b572a699b262e8d",
+  "2026-12-13"
  ],
  "url:/docs/round-corners": [
-  "0b175978445a7bde",
-  "2026-12-10"
+  "81e1b91ac4f9353d",
+  "2026-12-13"
  ],
  "url:/docs/snapping": [
-  "9105001a67e86560",
-  "2026-12-10"
+  "776bfafc06e066af",
+  "2026-12-13"
  ],
  "url:/docs/svg-compatibility": [
-  "4dd9936c11b6906d",
-  "2026-12-10"
+  "99eeccb38429e97e",
+  "2026-12-13"
  ],
  "url:/docs/theme-objects": [
-  "8c23bf253e733a13",
-  "2026-12-10"
+  "d51d9e1eb92b3664",
+  "2026-12-13"
  ],
  "url:/docs/toolbar": [
-  "81bde2e1cc22fd8b",
-  "2026-12-10"
+  "50fd9f795668e5c6",
+  "2026-12-13"
  ],
  "url:/docs/undo-and-still-copy": [
-  "8551836ccdb5614f",
-  "2026-12-10"
+  "ef8f9f0c3537df8f",
+  "2026-12-13"
  ],
  "url:/docs/undo-redo": [
-  "965abea93f6746a0",
-  "2026-12-10"
+  "dd29dcaed99142a1",
+  "2026-12-13"
  ],
  "url:/docs/web-uploader": [
-  "1c274416578bb15f",
-  "2026-12-10"
+  "f2c34d1fc3917f98",
+  "2026-12-13"
  ],
  "url:/features": [
   "66cfbe404c29903b",
@@ -736,8 +740,8 @@
   "2026-12-10"
  ],
  "url:/guides": [
-  "3550448494d44898",
-  "2026-12-10"
+  "c37afdbf73713755",
+  "2026-12-13"
  ],
  "url:/guides/combine-shapes-google-slides": [
   "38d91c07cd485de7",
@@ -776,8 +780,8 @@
   "2026-12-10"
  ],
  "url:/guides/outline-text-google-slides": [
-  "3d17ff2a99f78f02",
-  "2026-12-10"
+  "6dc239e1dbb80733",
+  "2026-12-13"
  ],
  "url:/guides/pen-tool-google-slides": [
   "f7e88d0afa934104",
@@ -808,8 +812,8 @@
   "2026-12-10"
  ],
  "url:/privacy": [
-  "7f10399dbc5e746f",
-  "2026-12-10"
+  "1be99a3c793e9329",
+  "2026-12-13"
  ],
  "url:/specs": [
   "4d6e34060fd1e5d4",
@@ -820,19 +824,19 @@
   "2026-12-10"
  ],
  "url:/teachers": [
-  "4d462d9f1cdde39e",
-  "2026-12-10"
+  "53461ac419f73b74",
+  "2026-12-13"
  ],
  "url:/terms": [
   "5facda08ca6bd723",
   "2026-12-10"
  ],
  "url:/vector-editor": [
-  "6fbf64f21b996846",
-  "2026-12-10"
+  "7c958a089d64af4a",
+  "2026-12-13"
  ],
  "url:/whats-new": [
-  "9d965d80752a60ce",
-  "2026-12-10"
+  "d5d07867fee8c594",
+  "2026-12-13"
  ]
 }

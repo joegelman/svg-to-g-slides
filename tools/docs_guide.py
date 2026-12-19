@@ -49,7 +49,7 @@ From version 1.2.0 the extension edits shapes as well as importing them. Version
 | Align and distribute | Instant, images included. | [[align-distribute]] |
 | Layers | List, rename, hide and restack objects. | [[layers]] |
 | Outline | Turn strokes and text into shapes. | [[outline-stroke-text]] |
-| Command palette | Every command and its shortcut. | [[command-palette]] |
+| Find a tool | Every tool and its shortcut, searched by name. | [[command-palette]] |
 
 ## Price and account {#price}
 
@@ -225,7 +225,7 @@ The shapes appear at that point, selected. Nothing needs pasting.
 
 ## Size and position {#size}
 
-The graphic is fitted to about a fifth of the slide and centered on the point you click. Resize it afterwards with Slides' selection handles.
+The graphic is fitted to about a fifth of the slide and centered on the point you click. Resize it afterward with Slides' selection handles.
 
 From version 1.3.0 a graphic keeps all of its detail however small it lands, so it can be enlarged later without loss. See [[point-precision]].
 
@@ -276,16 +276,16 @@ The toolbar starts closed. Once you open or close it, the extension remembers th
 
 ## The toolbar, open {#parts}
 
-@fig toolbar-open | The open toolbar: a two-column strip of icon buttons at the left of the slide, with numbered markers | The toolbar when open, with the logo selected. Buttons that do not apply to the selection are dimmed. | 1=svgslid.es button. Closes the toolbar.; 2=**Layers**. Opens the [[layers|Layers panel]].; 3=**Edit Shape**. Opens the [[edit-shape|point editor]] on the selection.; 4=**Pen**. [[pen|Draws a new shape]].; 5=**Commands**. Opens the [[command-palette|command palette]].; 6=**Arrange**. Bring forward, send backward, front, back.; 7=**Align and distribute**. See [[align-distribute]].; 8=**Combine**. Union, subtract, intersect, exclude. See [[combine-shapes]].; 9=**Group**, **Ungroup** and **Mask image with shape**. See [[mask-image]].; 10=**Outline stroke** and **Outline text**. See [[outline-stroke-text]].; 11=**Fill color** and **Stroke color**.; 12=Stroke weight in pixels. Type a value. 0 means no stroke.; 13=**Stroke position** and **Stroke on / off**. See [[fill-stroke]].
+@fig toolbar-open | The open toolbar: a two-column strip of icon buttons at the left of the slide, with numbered markers | The toolbar when open, with the logo selected. Buttons that do not apply to the selection are dimmed. | 1=svgslid.es button. Closes the toolbar.; 2=**Insert**. Opens the icon finder: icons, logos or your own SVG.; 3=**New text box**.; 4=**Pen**. [[pen|Draws a new shape]].; 5=**Edit Shape**. Opens the [[edit-shape|point editor]] on the selection.; 6=**Layers**. Opens the [[layers|Layers panel]].; 7=**Find a tool**. Searches every tool by name. See [[command-palette]].; 8=**Arrange**. Bring forward, send backward, front, back.; 9=**Align and distribute**. See [[align-distribute]].; 10=**Combine**. Union, subtract, intersect, exclude. See [[combine-shapes]].; 11=**Group**, **Ungroup** and **Mask image with shape**. See [[mask-image]].; 12=**Turn stroke into shape** and **Turn text into shapes**. See [[outline-stroke-text]].; 13=**Fill color** and **Stroke color**.; 14=Stroke weight in pixels. Type a value. 0 means no stroke.; 15=**Stroke position, corners and ends** and **Stroke on / off**. See [[fill-stroke]].
 
 | Section | Buttons | Shortcuts |
 |---|---|---|
-| Top | svgslid.es button, Layers, Edit Shape, Pen, Commands | <<Option+\\>>, <<Option+1>>, double-click, <<Option+Shift+P>>, <<Command+\\>> |
+| Top | svgslid.es button, Insert, New text box, Pen, Edit Shape, Layers, Find a tool | <<Option+\\>>, <<Option+2>>, <<Option+Shift+T>>, <<Option+Shift+P>>, double-click, <<Option+1>>, <<Command+\\>> |
 | Place | Arrange, Align and distribute | See [[keyboard-shortcuts#arrange]] |
 | Combine | Union, Subtract, Intersect, Exclude | <<Option+Shift+U>>, <<Option+Shift+S>>, <<Option+Shift+I>>, <<Option+Shift+E>> |
 | Group | Group, Ungroup, Mask image with shape | <<Command+Option+G>>, <<Shift+Command+Option+G>>, <<Option+Shift+K>> |
-| Outline | Outline stroke, Outline text | <<Option+Command+O>>, <<Option+Command+T>> |
-| Paint | Fill color, Stroke color, weight, Stroke position, Stroke corners and ends (version 1.4.2), Stroke on / off | <<Option+Shift+F>>, <<Option+Shift+L>>, <<Option+Shift+[>> and <<Option+Shift+]>>, <<Option+Shift+/>> |
+| Turn into shapes | Turn stroke into shape, Turn text into shapes | <<Option+Command+O>>, <<Option+Command+T>> |
+| Paint | Fill color, Stroke color, weight, Stroke position, corners and ends, Stroke on / off | <<Option+Shift+F>>, <<Option+Shift+L>>, <<Option+Shift+[>> and <<Option+Shift+]>>, <<Option+Shift+/>> |
 
 ## Tooltips {#tooltips}
 
@@ -295,13 +295,13 @@ Point at any button, pop-out item or field to see its name and shortcut.
 
 ## Pop-out menus {#pop-outs}
 
-Buttons with a small mark in the corner open a row of commands beside the toolbar. Arrange, Align and distribute, Stroke position, and Stroke corners and ends work this way.
+Buttons with a small mark in the corner open a row of commands beside the toolbar. Arrange, Align and distribute, and Stroke position, corners and ends work this way.
 
 @fig align-flyout | The Align and distribute button open, showing eight align and distribute buttons in a row, with a tooltip on Align centers horizontally | The Align and distribute pop-out, with three objects selected.
 
 ## Moving the toolbar and panels {#move}
 
-In version 1.4.2 and later, every window the extension shows can be dragged out of the way: the toolbar, the Layers panel, the color panel, the pop-out menus, the command palette, the bars that appear while you edit, and the cards.
+In version 1.4.2 and later, every window the extension shows can be dragged out of the way: the toolbar, the Layers panel, the color panel, the pop-out menus, Find a tool, the bars that appear while you edit, and the cards.
 
 | To | Do this |
 |---|---|
@@ -315,7 +315,7 @@ The extension remembers where you put the toolbar and the Layers panel, on this 
 
 ## Dimmed buttons {#dimmed}
 
-A button is dimmed when its command does not apply to what is selected. Outline text, for example, is dimmed unless the selection has text. Clicking a dimmed command shows a short message that says what to select.
+A button is dimmed when its command does not apply to what is selected. Turn text into shapes, for example, is dimmed unless the selection has text. Clicking a dimmed command shows a short message that says what to select.
 
 ## Short screens {#short}
 
@@ -471,7 +471,7 @@ Hold <<Shift>> while dragging to change the radius in steps of 10 pixels.
 
 ## What you get {#result}
 
-Each path becomes a new shape. The first shape you draw has a 2 pixel dark stroke and no fill. Each later shape starts with the paint of the last one drawn. Set a fill or stroke from the editor's toolbar before you click **Done**, or afterwards on the slide.
+Each path becomes a new shape. The first shape you draw has a 2 pixel dark stroke and no fill. Each later shape starts with the paint of the last one drawn. Set a fill or stroke from the editor's toolbar before you click **Done**, or afterward on the slide.
 
 **Done** places all the new shapes in one undo step.
 
@@ -566,7 +566,7 @@ The mask and the outline shape stay where they are. Only the picture moves. The 
 
 @fig mask-adjust | A photograph masked by an arch on a slide. The whole photograph shows faded around the arch, with a dashed frame, corner handles, and a dark bar under the arch holding a Picture percentage field, Fit, a cross and a tick. | Adjusting the picture. The part the mask hides is shown faded. *Illustration.*
 
-## Changing the outline afterwards {#editing}
+## Changing the outline afterward {#editing}
 
 Select the masked picture inside the group (click the group, then click the picture) and open it in [[edit-shape]]. The picture holds still while the outline changes. The editor draws the shape gray while you edit, and the picture returns when you click **Done**.
 
@@ -749,38 +749,38 @@ A <<Command>>-click on a theme object on the slide follows the same two steps.
         see=["layers", "kb/object-grayed-with-m", "keyboard-shortcuts#anytime"],
     ),
     dict(
-        slug="outline-stroke-text", book="guide", kind="How to", nav="Outlining strokes and text",
-        title="Outlining strokes and text",
-        desc="Outline stroke and Outline text in Google Slides: turn lines, borders and text into shapes you can reshape, restore outlined text, set stroke position.",
-        applies=[A13],
-        summary="**Outline stroke** turns lines and borders into filled shapes. **Outline text** turns text into shapes whose points you can edit. On the computer that outlined it, the same command puts the text back.",
-        keys=["outlining a stroke#stroke", "outlining text#text", "text to shapes#text", "restoring text#restore", "fonts#fonts", "Google Fonts#fonts", "stroke position#position", "inside stroke#position", "outside stroke#position"],
+        slug="outline-stroke-text", book="guide", kind="How to", nav="Turning strokes and text into shapes",
+        title="Turning strokes and text into shapes",
+        desc="Turn stroke into shape and Turn text into shapes in Google Slides: make lines, borders and text into shapes you can reshape, turn shapes back into text, set stroke position.",
+        applies=[A13, "The names Turn stroke into shape and Turn text into shapes: version 1.4.3. Earlier versions call them Outline stroke and Outline text."],
+        summary="**Turn stroke into shape** makes lines and borders into filled shapes. **Turn text into shapes** makes text into shapes whose points you can edit. On the computer that did it, the same command turns the shapes back into text.",
+        keys=["outlining a stroke#stroke", "Outline stroke#stroke", "outlining text#text", "Outline text#text", "text to shapes#text", "restoring text#restore", "turning shapes back into text#restore", "fonts#fonts", "Google Fonts#fonts", "stroke position#position", "inside stroke#position", "outside stroke#position"],
         body="""
-## Outline stroke {#stroke}
+## Turn stroke into shape {#stroke}
 
 >> To turn a stroke into a shape
 1. Select a shape or line that has a stroke.
-2. Press <<Option+Command+O>>, or click **Outline stroke** on the toolbar.
+2. Press <<Option+Command+O>>, or click **Turn stroke into shape** on the toolbar.
 
 The stroke becomes a filled shape in the stroke's color, as wide as the stroke was. A shape that had both a fill and a stroke becomes two shapes: the fill, and the outline that was its stroke. Use it when a border has to be reshaped, combined or used as a mask like any other shape.
 
-## Outline text {#text}
+## Turn text into shapes {#text}
 
 >> To turn text into shapes
 1. Select the text box or the shape that holds the text.
-2. Press <<Option+Command+T>>, or click **Outline text** on the toolbar.
+2. Press <<Option+Command+T>>, or click **Turn text into shapes** on the toolbar.
 
 The text becomes filled shapes in the form of its letters. A shape that held the text stays as it was, without the text. The letter shapes can then be reshaped in [[edit-shape]], combined, or used as a mask.
 
-## Restoring text {#restore}
+## Turning shapes back into text {#restore}
 
-Select the outlined text and press <<Option+Command+T>> again, or choose **Restore outlined text** from the [[command-palette]]. The original text returns as live text, at the place and size the outlines have now.
+Select the letter shapes and press <<Option+Command+T>> again, or choose **Turn shapes back into text** in [[command-palette|Find a tool]]. The original text returns as live text, at the place and size the outlines have now.
 
-!!! Important: Text can be restored only on the computer that outlined it. The extension keeps the original text on that computer. The presentation does not hold it.
+!!! Important: Shapes can be turned back into text only on the computer that made them. The extension keeps the original text on that computer. The presentation does not hold it.
 
 ## Fonts {#fonts}
 
-To outline text the extension needs the font's letter shapes.
+To turn text into shapes the extension needs the font's letter shapes.
 
 | Font | Where the letter shapes come from |
 |---|---|
@@ -792,15 +792,15 @@ If no source works, the extension reports that it could not get the font. See [[
 
 ## Stroke position {#position}
 
-**Stroke position** on the toolbar sets whether a closed shape's stroke sits inside the outline, centered on it, or outside it. Slides always centers a stroke, so the extension moves the outline by half the stroke weight to get the other two.
+**Stroke position, corners and ends** on the toolbar opens a row of buttons. The first three set whether a closed shape's stroke sits inside the outline, centered on it, or outside it. Slides always centers a stroke, so the extension moves the outline by half the stroke weight to get the other two.
 
 The extension remembers the original outline on this computer, so **Center stroke** returns to it.
 
 ## Limits {#limits}
 
-- Gradients, pattern fills, transparency and shadows are not carried into outlined shapes.
-- Images, video and charts cannot be outlined.
-- Outlined-text memory and stroke-position memory are kept on the computer you used.
+- Gradients, pattern fills, transparency and shadows are not carried into the new shapes.
+- Images, video and charts cannot be turned into shapes.
+- The memory of the original text and of the stroke position is kept on the computer you used.
 """,
         see=["fill-stroke", "combine-shapes", "mask-image", "kb/outline-text-font", "permissions-privacy#network"],
     ),
@@ -810,7 +810,7 @@ The extension remembers the original outline on this computer, so **Center strok
         desc="The SVG to Slides color panel for Google Slides: fill and stroke color with opacity, gradients, text color, replacing a color across a deck, stroke weight.",
         applies=[A13 + ". The color panel, gradients, text color, Replace a color and live preview: version 1.4.0."],
         summary="The Paint section of the toolbar opens a color panel for the fill or the stroke of the selection, with opacity, an eyedropper and a gradient builder. With text highlighted it sets the color of those words. With nothing selected it replaces one color across the slide or the whole presentation. The slide shows each change while you pick.",
-        keys=["fill color", "stroke color", "stroke corners#corners", "sharp corners#corners", "line ends#corners", "line caps#corners", "line joins#corners", "color panel#panel", "color picker#panel", "opacity#panel", "eyedropper#panel", "hex color#panel", "gradients#gradients", "linear gradient#gradients", "radial gradient#gradients", "gradient stops#gradients", "text color#text", "Replace a color#replace", "All slides#replace", "live preview#preview", "stroke weight#weight", "stroke on / off#weight", "scrubbing a number#scrub", "rotate shortcuts#transform", "resize shortcuts#transform"],
+        keys=["fill color", "stroke color", "this slide#scope", "all slides#scope", "change a color everywhere#scope", "stroke corners#corners", "sharp corners#corners", "line ends#corners", "line caps#corners", "line joins#corners", "color panel#panel", "color picker#panel", "opacity#panel", "eyedropper#panel", "hex color#panel", "gradients#gradients", "linear gradient#gradients", "radial gradient#gradients", "gradient stops#gradients", "text color#text", "Replace a color#replace", "All slides#replace", "live preview#preview", "stroke weight#weight", "stroke on / off#weight", "scrubbing a number#scrub", "rotate shortcuts#transform", "resize shortcuts#transform"],
         howto=False,
         body="""
 ## The color panel {#panel}
@@ -875,6 +875,18 @@ Fills, strokes, gradient stops and text are changed, inside groups too. A run ac
 
 !!! Note: The colors of other slides are read from the filmstrip. In a long presentation, slides far down the filmstrip may not be listed until you scroll to them.
 
+## Changing a color for the selection, the slide or the deck {#scope}
+
+In version 1.4.3 and later, when everything selected has one solid fill (or one solid stroke), **Fill color** and **Stroke color** show **Change** at the top of the panel, with three choices:
+
+| Choice | What changes |
+|---|---|
+| **Selection** | Only what is selected. This is where the panel starts. |
+| **This slide** | Every use of that color on the slide: fills, strokes, gradient stops and text, as in [[fill-stroke#replace]]. |
+| **All slides** | Every use of that color in the presentation. Shown when the presentation has more than one slide. |
+
+**This slide** and **All slides** take a solid color only, and the tick reads **Replace**. The change is undone with one press of <<Command+Z>>.
+
 ## Live preview {#preview}
 
 While the panel is open, the slide shows the color, opacity, gradient or text color in hand, and the stroke weight as you type or drag it. Nothing is changed in the presentation until you click the tick. The cross puts the slide back.
@@ -898,12 +910,11 @@ Each of these is one undo step. See [[undo-redo]].
 | Thinner stroke | <<Option+Shift+[>> | Steps down through Slides' weights: 24, 16, 12, 8, 4, 3, 2, 1 pixels. |
 | Thicker stroke | <<Option+Shift+]>> | Steps up through the same weights. |
 | **Stroke on / off** | <<Option+Shift+/>> | Removes the stroke or puts it back. |
-| **Stroke position** | | Inside, center or outside. See [[outline-stroke-text#position]]. |
-| **Stroke corners and ends** | | Sharp, round or beveled corners, and flat, round or square ends. See [[fill-stroke#corners]]. |
+| **Stroke position, corners and ends** | | One button. Inside, center or outside, see [[outline-stroke-text#position]]; sharp, round or beveled corners and flat, round or square ends, see [[fill-stroke#corners]]. |
 
 ## Corners and line ends {#corners}
 
-Slides draws every stroke with slightly rounded corners, which shows when you zoom in, and has no setting to change it. In version 1.4.2 and later, **Stroke corners and ends** on the toolbar sets them:
+Slides draws every stroke with slightly rounded corners, which shows when you zoom in, and has no setting to change it. In version 1.4.2 and later, **Stroke position, corners and ends** on the toolbar sets them (before 1.4.3, a separate **Stroke corners and ends** button):
 
 | Command | What it does |
 |---|---|
@@ -938,25 +949,27 @@ The toolbar has no rotate or resize buttons. Outside Edit Shape, use Slides' own
         see=["toolbar", "outline-stroke-text", "edit-shape#exact-values", "keyboard-shortcuts#paint"],
     ),
     dict(
-        slug="command-palette", book="guide", kind="How to", nav="The command palette",
-        title="The command palette",
-        desc="Open the SVG to Slides command palette in Google Slides with Command+\\ to search and run every command by name, with its keyboard shortcut shown.",
-        applies=[A13],
-        summary="Press <<Command+\\>> to open a searchable list of every command with its shortcut. Type a few letters, move with the arrow keys and press <<Enter>> to run the command.",
-        keys=["command palette", "Commands button", "searching commands"],
+        slug="command-palette", book="guide", kind="How to", nav="Find a tool",
+        title="Find a tool",
+        desc="Find a tool in SVG to Slides for Google Slides: press Command+\\ to search every tool by name and run it, with its keyboard shortcut shown.",
+        applies=[A13, "The name Find a tool: version 1.4.3. Earlier versions call it the command palette, opened with the Commands button."],
+        summary="Press <<Command+\\>> to search every tool by name, with its shortcut. Type a few letters, move with the arrow keys and press <<Enter>> to run it.",
+        keys=["Find a tool", "command palette", "Commands button", "searching commands", "searching tools"],
         body="""
->> To run a command by name
-1. Press <<Command+\\>>, or click **Commands** on the toolbar.
+>> To run a tool by name
+1. Press <<Command+\\>>, or click **Find a tool** (the magnifier) on the toolbar.
 2. Type part of the command's name. The list narrows as you type.
 3. Press <<Up Arrow>> or <<Down Arrow>> to move, and <<Enter>> to run the command.
 
-Press <<Esc>>, or <<Command+\\>> again, to close the palette without running anything.
+Press <<Esc>>, or <<Command+\\>> again, to close it without running anything.
 
-@fig command-palette | The command palette open over a slide: a search field reading Type a command and a list grouped under Shape tools, Outline, Arrange, and Align and distribute, each command with its shortcut at the right | The command palette. Shortcuts are listed at the right of each command.
+Words you might use for a tool find it too: "border" finds the stroke tools, "crop" finds Mask image with shape, "outline" finds Turn text into shapes.
 
-## What the palette lists {#lists}
+@fig command-palette | Find a tool open over a slide: a search field reading Find a tool and a list grouped under Insert, Draw and edit, Panels, Turn into shapes, Arrange, and Align and distribute, each tool with its shortcut at the right | Find a tool. Shortcuts are listed at the right of each tool.
 
-Commands are grouped: Shape tools, Outline, Arrange, Align and distribute, Combine, Group, Fill and stroke, Transform and stroke. The full list with descriptions is in [[commands]].
+## What it lists {#lists}
+
+Tools are grouped: Insert, Draw and edit, Panels, Turn into shapes, Text box, Arrange, Align and distribute, Combine, Group, Color, Fill and stroke, Transform and stroke. The full list with descriptions is in [[commands]].
 
 Commands that need a selection are dimmed while nothing is selected. The Pen, the Layers panel, the toolbar and the theme builder can be opened at any time.
 """,
@@ -975,14 +988,16 @@ Commands that need a selection are dimmed while nothing is selected. The Pen, th
 
 - Union, Subtract, Intersect and Exclude.
 - Mask image with shape.
-- Outline stroke, Outline text and Restore outlined text.
+- Turn stroke into shape, Turn text into shapes, and Turn shapes back into text.
 - Stroke position, a typed stroke weight, Thinner stroke and Thicker stroke.
 - A color, opacity or gradient set in the color panel, and text color.
-- Replace a color, on one slide or across all slides.
+- Replace a color, and a color changed for **This slide** or **All slides** from the color panel.
 - Moving the picture under its mask.
 - Restacking in the Layers panel.
 - Aligning one object to a slide edge.
 - A whole Edit Shape or pen session, from opening the editor to **Done**.
+
+In version 1.4.3 and later, a click that only puts the cursor in a text box, such as a click on an empty placeholder, does not change what <<Command+Z>> undoes. Until you type there, it still undoes the extension's last change in one press.
 
 Align and distribute with several objects are a single Slides step to begin with.
 

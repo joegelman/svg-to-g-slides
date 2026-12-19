@@ -1,19 +1,35 @@
+# Build with Kaniko so every layer is cached in Artifact Registry between builds. A code-only change reuses the
+# icon database (~377 MB, 259 pinned sets), the Inkscape layer (~387 MB) and the Python packages, so those are
+# neither rebuilt, nor pushed again, nor pulled again by Cloud Run. They rebuild only when tools/icons/,
+# cloud/requirements.txt or the Dockerfile lines above them change. The first build after this change fills the
+# cache and is as slow as before.
 steps:
-  - name: 'gcr.io/cloud-builders/docker'
-    args: ['build', '-f', 'cloud/Dockerfile', '-t', 'us-central1-docker.pkg.dev/svgslides-prod/svg-to-slides/svg-to-slides', '.']
-  - name: 'gcr.io/cloud-builders/docker'
-    args: ['push', 'us-central1-docker.pkg.dev/svgslides-prod/svg-to-slides/svg-to-slides']
-  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+  - id: build
+    name: 'gcr.io/kaniko-project/executor:latest'
     args:
-      - gcloud
+      - --dockerfile=cloud/Dockerfile
+      - --context=dir:///workspace
+      - --destination=us-central1-docker.pkg.dev/svgslides-prod/svg-to-slides/svg-to-slides:$BUILD_ID
+      - --destination=us-central1-docker.pkg.dev/svgslides-prod/svg-to-slides/svg-to-slides:latest
+      - --cache=true
+      - --cache-ttl=720h
+      - --cache-repo=us-central1-docker.pkg.dev/svgslides-prod/svg-to-slides/cache
+      - --snapshot-mode=redo
+  # The slim SDK image is a fraction of the full one, which the deploy step used to pull on every build.
+  - id: deploy
+    name: 'gcr.io/google.com/cloudsdktool/cloud-sdk:slim'
+    entrypoint: gcloud
+    args:
       - run
       - deploy
       - svg-to-slides
-      - --image=us-central1-docker.pkg.dev/svgslides-prod/svg-to-slides/svg-to-slides
+      - --image=us-central1-docker.pkg.dev/svgslides-prod/svg-to-slides/svg-to-slides:$BUILD_ID
       - --region=us-central1
       - --max-instances=3
+      - --cpu-boost
       - --project=svgslides-prod
-images:
-  - 'us-central1-docker.pkg.dev/svgslides-prod/svg-to-slides/svg-to-slides'
+# Kaniko pushes the image itself, so there is no images: block. A cold build (empty cache) can run past the
+# default 10 minutes.
+timeout: 1800s
 options:
   logging: CLOUD_LOGGING_ONLY

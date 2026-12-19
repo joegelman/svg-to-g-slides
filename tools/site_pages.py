@@ -34,7 +34,7 @@ FOOTER_COLS = [
     ("Products", [("Chrome Extension", "CWS"), ("Vector Editor", "/vector-editor"), ("Workspace Add-on", "/google-slides-addon"), ("Figma Plugin", "/figma-plugin"), ("Web Uploader", "/convert")]),
     ("Resources", [("Icons", "/icons"), ("Guides", "/guides"), ("Docs", "/docs"), ("Specs", "/specs"), ("Blog", "/blog"), ("For Teachers", "/teachers")]),
     ("Details", [("Privacy", "/privacy"), ("Terms", "/terms")]),
-    ("About", [("About", "/about")]),
+    ("About", [("About", "/about"), ("Dev log", "/devlog")]),
     ("Contact", [("joe@glmn.co", "mailto:joe@glmn.co"), ("Support", "/support")]),
 ]
 
@@ -541,7 +541,7 @@ def whats_new_page(ctx):
     <p>While the panel is open, the slide shows the color, opacity, gradient or stroke width in hand. &#10003; keeps it. &#10005; puts the slide back.</p>
     @@preview|A highlighted word changing color as the panel is dragged|Highlighted words take the color while you are still picking.@@
     <h2 id="mask-adjust">Masks you can keep working with</h2>
-    <p><b>Mask image with shape</b> (<kbd>&#8997;&#8679;K</kbd>) now keeps the shape. It sits on top as an outline with no fill, grouped with the masked picture, so you can restyle its stroke afterwards.</p>
+    <p><b>Mask image with shape</b> (<kbd>&#8997;&#8679;K</kbd>) now keeps the shape. It sits on top as an outline with no fill, grouped with the masked picture, so you can restyle its stroke afterward.</p>
     <p>Double-click the group, or press Mask again, to adjust the picture under its mask. Drag to move it, drag a corner to resize, nudge with the arrow keys, type a percentage, or press <b>Fit</b>. <kbd>&#8629;</kbd> keeps the change and <kbd>Esc</kbd> cancels.</p>
     @@mask|Double-clicking a photo masked by an arch, dragging and resizing the whole picture under it, then confirming|Double-click, drag the picture, resize it, confirm.@@
     <h2 id="import-gradients">Gradients and opacity on import</h2>

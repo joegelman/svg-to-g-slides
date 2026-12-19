@@ -1,0 +1,322 @@
+{
+  "server": {
+    "name": "svg-to-slides",
+    "title": "SVG to Slides",
+    "instructions_remote": "Decks (this server): for a presentation, first call get_presentation_skill and follow it: it turns material into an argument (contract, SCQA, a pyramid of claims grounded in evidence, slides whose headlines argue the answer) and a deck object. Take the theme from the user's site with infer_theme and show it to them. Run check_deck on the deck object and repair what fails, then build_deck with deck and theme. Report the validation it returns, including gates marked not_verified and anything the renderer showed differently. Don't claim a gate passed that wasn't checked. Layouts: list_layouts lists the general layouts and the library (executive summary, key question, heatmap, segment matrix and more); every layout sits on the theme's grid. make_grid works out a Brockmann/Vignelli grid and type sizes and pastes the grid onto a slide; build_deck takes grid: true to add it to every slide. unslop checks slides or copy for what makes a deck read as machine-made; build_deck and check_deck report the same tells, and get_presentation_skill lists them so you avoid them while writing.",
+    "instructions": "SVG to Slides (svgslid.es) puts vector graphics into Google Slides as native, editable shapes. Google Slides cannot import SVG files and its API cannot draw custom shapes, so shapes reach a deck through the clipboard: the user clicks a slide and presses Cmd+V (Ctrl+V on Windows). Find icons with search_icons (about 550,000 open-license icons, logos, emoji and flags). To deliver icons or SVGs: copy_for_slides puts them on this computer's clipboard (local server only); copy_for_slides_link gives a svgslid.es link that copies them with one click in any desktop browser; make_slides_file makes a PowerPoint file in Google Drive with one slide per SVG. Icons marked credit_required are CC BY: give the user the credit line. Logos belong to their owners."
+  },
+  "ui": {
+    "uri": "ui://svg-to-slides/icons.html",
+    "name": "Icon preview",
+    "description": "Previews icons inline, with color, size and Copy for Slides.",
+    "file": "ui/icons.html",
+    "meta": { "csp": { "resourceDomains": ["https://svgslid.es"] }, "permissions": { "clipboardWrite": {} }, "prefersBorder": true }
+  },
+  "tools": [
+    {
+      "name": "search_icons",
+      "preview": true,
+      "title": "Search icons",
+      "surfaces": ["remote", "local"],
+      "description": "Search the svgslid.es icon library: about 550,000 open-license icons, brand logos, emoji and flags from 257 sets (Lucide, Material Symbols, Tabler, Phosphor, Simple Icons and more). Every result pastes into Google Slides as editable shapes. Returns each icon's id (set:name, for get_icon and the copy tools), set, style, type, whether a credit line is required, and its page.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "description": "What the icon shows, in a few words, e.g. \"rocket\", \"github logo\", \"shopping cart\". Empty lists the most popular icons." },
+          "style": { "type": "string", "enum": ["outline", "solid", "duotone", "color"], "description": "Drawing style. Outline and solid icons take one color; color icons keep their own colors." },
+          "kind": { "type": "string", "enum": ["icon", "brand", "emoji", "flag"], "description": "icon, brand (logos), emoji or flag." },
+          "credit_free": { "type": "boolean", "description": "Only icons that need no credit line on the slide." },
+          "set": { "type": "string", "description": "Limit to one or more sets by prefix, comma-separated, e.g. \"lucide\" or \"tabler,ph\". See list_icon_sets." },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 50, "description": "How many results (default 20)." },
+          "page": { "type": "integer", "minimum": 0, "description": "Page of results, from 0." }
+        }
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": false }
+    },
+    {
+      "name": "get_icon",
+      "preview": true,
+      "title": "Get an icon",
+      "surfaces": ["remote", "local"],
+      "description": "One icon's SVG markup, license, author and the credit line to use, by id (set:name, as search_icons returns it). Optionally recolored.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "icon": { "type": "string", "description": "Icon id as set:name, e.g. \"lucide:house\". An svgslid.es icon page URL also works." },
+          "color": { "type": "string", "description": "Hex color for single-color icons, e.g. \"#0066FF\". Default black." }
+        },
+        "required": ["icon"]
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": false }
+    },
+    {
+      "name": "list_icon_sets",
+      "title": "List icon sets",
+      "surfaces": ["remote", "local"],
+      "description": "The icon sets in the svgslid.es library with their prefix, size, license, whether credit is required, and collection. Use a prefix as the set filter in search_icons.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "description": "Filter by set name or prefix, e.g. \"material\"." },
+          "collection": { "type": "string", "description": "Filter by collection, e.g. \"Logos\", \"Emoji\", \"Flags / Maps\", \"Material\"." },
+          "credit_free": { "type": "boolean", "description": "Only sets that need no credit line." },
+          "featured_only": { "type": "boolean", "description": "Only the popular sets shown first on svgslid.es/icons." },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 300, "description": "How many sets (default 60)." }
+        }
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": false }
+    },
+    {
+      "name": "copy_for_slides",
+      "preview": true,
+      "title": "Copy for Slides (clipboard)",
+      "surfaces": ["local"],
+      "description": "Put icons or SVGs on this computer's clipboard as Google Slides shapes. Then tell the user to click a slide in Google Slides (in Chrome or another Chromium browser) and press Cmd+V (Ctrl+V on Windows). One item lands centered on a 16:9 slide; several land as a centered grid, each its own group. The shapes are native: recolor, resize and edit them like any Slides shape.",
+      "inputSchema": { "$ref": "#/definitions/items" },
+      "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": true, "openWorldHint": true }
+    },
+    {
+      "name": "copy_for_slides_link",
+      "preview": true,
+      "title": "Copy for Slides link",
+      "surfaces": ["remote", "local"],
+      "description": "Make a svgslid.es link that copies icons or SVGs into Google Slides as editable shapes. The user opens it in a desktop browser, clicks Copy for Slides, then clicks a slide and presses Cmd+V (Ctrl+V on Windows). SVG markup travels in the link's #fragment, which the browser never sends to a server. Use this when you cannot reach the user's clipboard. Give the user the link as is.",
+      "inputSchema": { "$ref": "#/definitions/items" },
+      "annotations": { "readOnlyHint": true, "openWorldHint": true }
+    },
+    {
+      "name": "make_slides_file",
+      "title": "Make a Slides file",
+      "surfaces": ["remote", "local"],
+      "description": "Convert SVGs or icons into a PowerPoint file in Google Drive, one slide per SVG, every path a native shape (gradients kept). Returns a view link that opens in Google Slides. The file is deleted after 7 days; the user keeps it with File > Make a copy. Use when the user wants a whole deck or a file, rather than shapes on a slide they already have open.",
+      "inputSchema": { "$ref": "#/definitions/items_no_layout" },
+      "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": false, "openWorldHint": true }
+    },
+    {
+      "name": "svg_to_slides_payload",
+      "title": "Slides clipboard payload",
+      "surfaces": ["local"],
+      "description": "For developers and browser automation: convert icons or SVGs to the raw Google Slides clipboard payload (MIME type application/x-vnd.google-docs-drawings-object+wrapped). Write it with clipboardData.setData in a copy event inside a user gesture, then paste into a slide. Most users want copy_for_slides instead.",
+      "inputSchema": { "$ref": "#/definitions/items" },
+      "annotations": { "readOnlyHint": true, "openWorldHint": true }
+    },
+    {
+      "name": "infer_theme",
+      "title": "Infer a slide theme",
+      "surfaces": ["remote"],
+      "description": "Work out a slide theme when the user has no theme or template: colors by role (text, background, a second text and surface color, six accents, link), heading and body fonts matched to Google Fonts (what Google Slides can use), a type scale in points, corner radius, icon set and logo. From a website URL (reads its CSS: brand colors weighted by where they're used, fonts, heading sizes, button corners), from hints (colors and fonts the user named, or ones you chose from their description), or both; hints win. Fills every gap by rule and says where each value came from. Show the user the result before building slides with it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": { "type": "string", "description": "The brand's website, e.g. https://example.com." },
+          "name": { "type": "string", "description": "Theme name. Default: the site's name." },
+          "colors": { "type": "object", "description": "Colors by role, any CSS color: text, background, text2, background2, accent1 to accent6, link. E.g. {\"accent1\": \"#FF5A5F\"}.", "additionalProperties": { "type": "string" } },
+          "heading_font": { "type": "string", "description": "Heading font name or CSS stack, any font; it is matched to a Google Font." },
+          "body_font": { "type": "string", "description": "Body font name or CSS stack." },
+          "type_ratio": { "type": "number", "minimum": 1.1, "maximum": 1.6, "description": "Type scale ratio, e.g. 1.25. Larger means more contrast between titles and body." },
+          "radius": { "type": "number", "minimum": 0, "maximum": 40, "description": "Corner radius in points for cards and buttons." }
+        }
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": true }
+    },
+    {
+      "name": "match_font",
+      "title": "Match a font to Google Fonts",
+      "surfaces": ["remote"],
+      "description": "Find what Google Slides can use for any font name or CSS font stack: the same family when Google Fonts has it, a metric-compatible stand-in (Arial → Arimo keeps line breaks), a look-alike for common commercial fonts (Proxima Nova → Montserrat), or the nearest by measurement (x-height, cap height, width), with alternatives.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "font": { "type": "string", "description": "A font name (\"Helvetica Neue\") or a CSS stack (\"'GT America', Helvetica, sans-serif\")." },
+          "weight": { "type": "integer", "minimum": 100, "maximum": 900, "description": "The weight needed, e.g. 700." }
+        },
+        "required": ["font"]
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": false }
+    },
+    {
+      "name": "get_presentation_skill",
+      "title": "Get the presentation-reasoning skill",
+      "surfaces": ["remote"],
+      "description": "Instructions for planning a deck as an argument before building it: contract, SCQA, a pyramid of claims grounded in evidence, slide headlines that argue the answer, exhibits chosen by the relationship they show, quality gates G1-G12. Returns the skill text, the reference (framework router, repair patterns) or the deck object schema that check_deck and build_deck take. Call it before writing any deck.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "part": { "type": "string", "enum": ["skill", "reference", "schema", "all"], "description": "skill (default), reference, schema or all." }
+        }
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": false }
+    },
+    {
+      "name": "check_deck",
+      "title": "Check a deck object",
+      "surfaces": ["remote"],
+      "description": "Check a presentation-reasoning deck object before building: schema and cross-references (G12), structure of the claim pyramid (single children, deductive/inductive order, ranking criteria, mixed causes/actions/effects), evidence (unsupported leaf claims, contradicted evidence, quantitative exhibits without sources), duplicate or label-like headlines, one primary component per slide, and a dry run of the layout with the theme: text that won't fit, with character budgets (G11), and exhibits this renderer shows differently. Returns the gates in the skill's format and the headline sequence for the headline-only test. Makes no file.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deck": { "type": "object", "description": "The deck object (deck.schema.json)." },
+          "theme": { "type": "object", "description": "A theme from infer_theme; without one, hints or the default theme are used for the fit check." },
+          "url": { "type": "string", "description": "No theme: infer one from this website." }
+        },
+        "required": ["deck"]
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": true }
+    },
+    {
+      "name": "build_deck",
+      "title": "Build a slide deck",
+      "surfaces": ["remote"],
+      "description": "Build a Google Slides deck. Best input: deck, the deck object from the presentation-reasoning skill (call get_presentation_skill first and run check_deck); the result then reports the skill's validation gates. Simple input: slides, content per slide (items → cards with icons, stats → big numbers, steps → process, columns → two columns or comparison, table, quote, agenda, chart, image + body → text beside a picture; first slide cover, last slide with cta closing). Theme: pass the theme from infer_theme (show it to the user first), or url / colors / fonts hints. Returns a link to a PowerPoint file that opens in Google Slides with the theme's colors, fonts and layouts, icons as editable shapes and every text fitted with the fonts' real metrics, plus the text that didn't fit and how many characters would. Text sits in placeholders on each slide's own layout and takes its font from the master, so changing the theme's fonts in Slides changes every slide; the result says which text keeps its own font and why.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string", "description": "File name for the deck." },
+          "slides": {
+            "type": "array", "maxItems": 40, "description": "Slides in order.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "layout": { "type": "string", "enum": ["cover", "section", "statement", "bullets", "two_column", "text_image", "stats", "cards", "process", "comparison", "quote", "agenda", "chart", "table", "closing", "exec_summary", "key_question", "exhibit_sidebar", "options_matrix", "heatmap", "table_bars", "segment_matrix", "sparkline_rows", "scr", "dilemma", "feature_trio", "results_focus", "next_steps", "people"], "description": "Optional; inferred from the fields when left out. The library layouts (exec_summary through people) take the fields list_layouts gives." },
+                "eyebrow": { "type": "string", "description": "Short label above the title." },
+                "title": { "type": "string" },
+                "subtitle": { "type": "string", "description": "Cover and closing slides." },
+                "lead": { "type": "string", "description": "One or two lines under the title." },
+                "body": { "description": "Text, or a list of lines (a list becomes bullets; an item can be {\"text\", \"sub\": [...]} for a second level). **bold** works inside text." },
+                "bullets": { "description": "Text, or a list of lines (a list becomes bullets; an item can be {\"text\", \"sub\": [...]} for a second level). **bold** works inside text." },
+                "statement": { "type": "string", "description": "One big sentence (statement layout)." },
+                "support": { "type": "string", "description": "A line under the statement." },
+                "items": { "type": "array", "maxItems": 6, "description": "Cards: {icon, title, text}. icon is a name in the theme's icon set (e.g. \"shield-check\") or set:name.", "items": {"type": "object", "properties": {"icon": {"type": "string"}, "title": {"type": "string"}, "text": {"type": "string"}}} },
+                "stats": { "type": "array", "maxItems": 4, "items": {"type": "object", "properties": {"value": {"type": "string"}, "label": {"type": "string"}}} },
+                "steps": { "type": "array", "maxItems": 6, "items": {"type": "object", "properties": {"title": {"type": "string"}, "text": {"type": "string"}}} },
+                "columns": { "type": "array", "maxItems": 3, "description": "Two columns: {title, text or bullets}. Comparison: {title, points, highlight}.", "items": {"type": "object"} },
+                "quote": { "type": "string" },
+                "by": { "type": "string" },
+                "role": { "type": "string" },
+                "agenda": { "type": "array", "maxItems": 8, "items": {"type": "string"} },
+                "chart": { "type": "object", "description": "Bar chart: {data: [{label, value}], unit, highlight (index)}." },
+                "takeaway": { "type": "string", "description": "Chart slides: the point of the chart." },
+                "image": { "type": "string", "description": "https URL or data: URI of a photo (PNG, JPEG, GIF, WebP)." },
+                "icon": { "type": "string" },
+                "aside": { "type": "string", "description": "Bullets slides: one thing to remember, in a panel." },
+                "number": { "type": ["integer", "string"], "description": "Section number." },
+                "cta": { "type": "string", "description": "Closing slides: the call to action or contact." },
+                "meta": { "type": "string", "description": "Cover: date, presenter or URL." },
+                "notes": { "type": "string", "description": "Speaker notes." },
+                "tracker": { "type": "string", "description": "Section label, as typed, in the top-right margin. Shown on the first slide of each section only (repeat the same label on the section's slides); use it in long decks, not on every slide." },
+                "grid": { "description": "Grid guides: true, false, or {show: [margins, columns, rows, baseline, units]}. Written as Google Slides guides, which are deck-wide (View > Guides > Show guides), so per-slide settings add to the deck's guides; {as: \"shapes\"} draws this slide's grid as a group of shapes instead." }
+              }
+            }
+          },
+          "deck": { "type": "object", "description": "The deck object from the presentation-reasoning skill (get_presentation_skill; deck.schema.json). Use instead of slides: claims, evidence and sources are kept, and the result carries the skill's validation gates." },
+          "theme": { "type": "object", "description": "A theme from infer_theme (its structured result)." },
+          "url": { "type": "string", "description": "No theme: infer one from this website." },
+          "colors": { "type": "object", "additionalProperties": {"type": "string"}, "description": "No theme: colors by role, as infer_theme takes them." },
+          "heading_font": { "type": "string" },
+          "body_font": { "type": "string" },
+          "type_system": { "type": "string", "enum": ["canon", "modular"], "description": "canon: Vignelli's restraint (body, headings at twice the body, subheads at body size in bold, few sizes). modular: a ratio scale. Default: the theme's." },
+          "grid": { "description": "Layouts always sit on the theme's grid. true writes it as native Google Slides guides (deck-wide; View > Guides > Show guides); {columns, rows, show} changes the grid (columns 1-24, rows 1-12); {as: \"shapes\"} draws it on every slide as a group of shapes instead." }
+        },
+        "required": []
+      },
+      "annotations": { "readOnlyHint": false, "openWorldHint": true }
+    },
+    {
+      "name": "list_layouts",
+      "title": "List slide layouts",
+      "surfaces": ["remote"],
+      "description": "The layouts build_deck can use, with when to use each and the fields it reads: the general ones (cover, cards, chart, table...) and a library of structures from consulting and pitch decks (executive summary, key question, exhibit with key-results panel, options matrix, heatmap, table with bars, segment matrix, small multiples, situation-complication-resolution, dilemma, feature trio, results focus, next steps, people), plus planned ones. Every layout is placed on the theme's grid.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "family": { "type": "string", "enum": ["core", "consulting", "pitch"], "description": "Only this family." },
+          "built_only": { "type": "boolean", "description": "Leave out planned layouts." }
+        },
+        "required": []
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": false }
+    },
+    {
+      "name": "make_grid",
+      "title": "Make a layout grid",
+      "surfaces": ["remote"],
+      "description": "A modular grid for a slide, worked out the way Brockmann's Grid Systems and the Vignelli Canon do it: the body text's leading sets the baseline, gutters and field intervals are whole lines, fields are whole lines tall, margins follow from the type area. Returns the grid's measurements, type sizes with their leading on the baseline, findings against the books' rules, an SVG of the guides and a Copy for Slides link that pastes the grid onto a slide as an editable group (the clipboard carries shapes only; build_deck with grid: true writes the same grid as native Slides guides). Give a theme (from infer_theme) to use its fonts and sizes, or body size and slide size.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "columns": { "type": "integer", "minimum": 1, "maximum": 24, "description": "Columns (default 12)." },
+          "rows": { "type": "integer", "minimum": 1, "maximum": 12, "description": "Rows of fields (default 4)." },
+          "body": { "type": "number", "minimum": 8, "maximum": 48, "description": "Body text size in pt (default 18). Ignored with a theme." },
+          "width": { "type": "number", "description": "Slide width in pt (default 720, Google Slides 16:9)." },
+          "height": { "type": "number", "description": "Slide height in pt (default 405)." },
+          "gutter_lines": { "type": "number", "description": "Gutter in lines of body text (default 1)." },
+          "interval_lines": { "type": "number", "description": "Space between rows of fields in lines (default 1)." },
+          "margin_lines": { "type": "number", "description": "Side margins in lines (default 1.5)." },
+          "show": { "type": "array", "items": { "type": "string", "enum": ["margins", "columns", "rows", "baseline", "units"] }, "description": "Which guides to draw (default margins, columns, rows)." },
+          "theme": { "type": "object", "description": "A theme from infer_theme." },
+          "type_system": { "type": "string", "enum": ["canon", "modular"], "description": "With a theme: recompute its sizes as the canon or a modular scale." }
+        },
+        "required": []
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": false }
+    },
+    {
+      "name": "unslop",
+      "title": "Find what makes slides read as machine-made",
+      "surfaces": ["remote"],
+      "description": "Checks slides or copy against a growing catalog of tells that make a deck read as AI-generated: labels or pills above titles, overlapping text, 'Topic: punchline' and dash-twist titles, 'it's not X, it's Y', takeaway boxes on most slides, boxes with one colored edge, three of everything, inflated significance, oversized numbers, a pre-title, title and post-title, image-heavy decks and em dashes. Each finding names the slides and a fix. With no input, returns the catalog and its sources. build_deck and check_deck run the same checks.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slides": { "type": "array", "description": "Slides as build_deck takes them (laid out with the theme, then checked)." },
+          "deck": { "type": "object", "description": "A presentation-reasoning deck object instead of slides." },
+          "titles": { "description": "Titles to check: a string or a list." },
+          "text": { "description": "Other copy to check: a string or a list." },
+          "theme": { "type": "object", "description": "A theme from infer_theme for the layout check." }
+        },
+        "required": []
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": false }
+    },
+    {
+      "name": "search_help",
+      "title": "Search SVG to Slides help",
+      "surfaces": ["remote"],
+      "description": "Search the svgslid.es guides, documentation and blog about Google Slides shapes: inserting SVGs, editable icons, edit points, combining shapes, masks, layers, outlining text. Returns matching pages with a URL and a one-line answer.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "description": "What the user wants to do, e.g. \"merge shapes in Google Slides\"." },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 10, "description": "How many results (default 5)." }
+        },
+        "required": ["query"]
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": false }
+    }
+  ],
+  "definitions": {
+    "items": {
+      "type": "object",
+      "properties": {
+        "icons": { "type": "array", "items": { "type": "string" }, "maxItems": 48, "description": "Icon ids as set:name, from search_icons." },
+        "svg": { "type": "array", "items": { "type": "string" }, "maxItems": 25, "description": "SVG markup, one string per graphic." },
+        "urls": { "type": "array", "items": { "type": "string" }, "maxItems": 25, "description": "Public http(s) URLs of .svg files." },
+        "files": { "type": "array", "items": { "type": "string" }, "maxItems": 25, "description": "Paths of .svg files on this computer.", "x-local": true },
+        "color": { "type": "string", "description": "Hex color, e.g. \"#0066FF\", for single-color icons and any SVG drawn in currentColor. Other colors are kept." },
+        "size": { "type": "string", "enum": ["small", "medium", "large"], "description": "Longest side on a 16:9 slide: small 36 pt, medium 72 pt, large 144 pt. Default medium for icons, large otherwise. A grid shrinks to fit the slide." },
+        "size_pt": { "type": "number", "minimum": 8, "maximum": 700, "description": "Exact longest side in points, instead of size." }
+      }
+    },
+    "items_no_layout": {
+      "type": "object",
+      "properties": {
+        "icons": { "type": "array", "items": { "type": "string" }, "maxItems": 25, "description": "Icon ids as set:name, from search_icons." },
+        "svg": { "type": "array", "items": { "type": "string" }, "maxItems": 25, "description": "SVG markup, one string per graphic." },
+        "urls": { "type": "array", "items": { "type": "string" }, "maxItems": 25, "description": "Public http(s) URLs of .svg files." },
+        "files": { "type": "array", "items": { "type": "string" }, "maxItems": 25, "description": "Paths of .svg files on this computer.", "x-local": true },
+        "color": { "type": "string", "description": "Hex color for single-color icons and any SVG drawn in currentColor." },
+        "title": { "type": "string", "description": "File name for the deck, without extension." }
+      }
+    }
+  }
+}
