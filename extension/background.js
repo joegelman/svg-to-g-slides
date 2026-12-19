@@ -1,10 +1,11 @@
 // SVG to Slides — service worker.
-// Its only job: when an existing install updates across a release with
-// something worth announcing, leave a flag for the content script, which
-// shows a one-time "What's new" card inside Slides. A fresh install gets a
+// When an existing install updates across a release with something worth
+// announcing, it leaves a flag for the content script, which shows a
+// one-time "What's new" card inside Slides. It also fetches the icon
+// finder's searches (below). A fresh install gets a
 // different flag: first-run.js asks once, after the first insert, how the
 // person found the extension (see that file).
-const ANNOUNCE = '1.4.2'; // bump when a release deserves the card again
+const ANNOUNCE = '1.4.3'; // bump when a release deserves the card again
 
 function older(a, b) {
   const pa = String(a).split('.').map(Number);
