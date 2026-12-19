@@ -2,6 +2,8 @@
 
 Applies to: SVG to Slides Chrome extension, version 1.3.0 and later; The names Turn stroke into shape and Turn text into shapes: version 1.4.3. Earlier versions call them Outline stroke and Outline text..
 
+Availability: Version 1.4.3 is not in the Chrome Web Store yet. The store installs version 1.4.2. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
+
 **Turn stroke into shape** makes lines and borders into filled shapes. **Turn text into shapes** makes text into shapes whose points you can edit. On the computer that did it, the same command turns the shapes back into text.
 
 ## Turn stroke into shape

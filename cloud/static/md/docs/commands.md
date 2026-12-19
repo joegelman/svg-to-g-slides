@@ -10,6 +10,8 @@ Every command the toolbar and Find a tool offer, by group, with what each one ne
 |---|---|---|---|
 | Show or hide the toolbar | Opens or closes the toolbar. | Nothing | Option+\ |
 | Find a tool | Searches every tool by name, with its shortcut. | Nothing | Command+\ |
+| Insert: the icon finder | Opens or closes the icon finder: search icons, or place your own SVG. Version 1.4.3. | Nothing | Option+2 |
+| New text box | Click for a box that hugs its words, drag for a fixed size. Version 1.4.3. | Nothing | Option+Shift+T |
 | Show or hide Layers | Opens or closes the Layers panel. | Nothing | Option+1 |
 | Pen | Draws new shapes, or opens the editor on the selection with the pen active. | Nothing | Option+Shift+P |
 | Theme builder, and back | Opens Slides' theme builder on the slide's layout, or returns to the slide. | Nothing | Option+Shift+M |
@@ -48,7 +50,20 @@ Every command the toolbar and Find a tool offer, by group, with what each one ne
 | Ungroup | Ungroups the selected group. | A group | Shift+Command+Option+G |
 | Mask image with shape | The shape on top cuts out the picture under it. On a masked picture or its group, opens the picture for moving and resizing under the mask. | One image and one shape or group, or a masked picture | Option+Shift+K |
 
-## Outline
+## Text boxes
+
+| Command | What it does | Needs selected | Shortcut (Mac) |
+|---|---|---|---|
+| Switch resizing mode | Auto width, auto height, fixed size, in turn. Works while typing. | A text box | Option+Shift+R |
+| Auto width | The box grows sideways with its words. | A text box |  |
+| Auto height | The box keeps its width, wraps and grows down. | A text box |  |
+| Fixed size | The box stays the size you set. | A text box |  |
+| Shrink text to fit | Slides' own mode, the default for titles. | A text box |  |
+| Remove padding | Sets the box's padding to 0 on every side. | A text box |  |
+| Next paragraph alignment | Left, center, right, justified, in turn. | A text box | Option+Shift+A |
+| Next vertical alignment | Top, middle, bottom, in turn. | A text box | Option+Shift+B |
+
+## Turn into shapes
 
 | Command | What it does | Needs selected | Shortcut (Mac) |
 |---|---|---|---|

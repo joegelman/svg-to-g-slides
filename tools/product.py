@@ -14,15 +14,15 @@ Statements tied to a past release ("since version 1.4.0", "versions before
 """
 
 # Newest Chrome extension version the site documents.
-VERSION = "1.4.2"
+VERSION = "1.4.3"
 # The version the Chrome Web Store installs. Set below VERSION to document a
 # release before the store has published it (the docs then add availability notes).
 STORE = "1.4.2"
-RELEASED = "December 2026"  # month the store published VERSION
-RELEASED_ISO = "2026-12-11"  # the store published 1.4.2 on Dec 11
+RELEASED = "December 2026"  # month the store published VERSION (set when STORE becomes VERSION)
+RELEASED_ISO = "2026-12-11"  # store publish date of STORE; set to 1.4.3's date when STORE becomes VERSION
 
-DOWNLOAD_SIZE = "436 KB"
-INSTALLED_SIZE = "1.3 MB"
+DOWNLOAD_SIZE = "498 KB"
+INSTALLED_SIZE = "1.4 MB"
 
 # Chrome permissions of VERSION, in the launch-kit wording. Never "no host
 # permission" or "basic Google permissions".
@@ -38,7 +38,9 @@ ADDED = {
             "Replace a color across one slide or the whole presentation, live preview, and image masks that keep "
             "their shape and let you move the picture under them. SVG gradients and opacity now come across on import. "
             "Version 1.4.2 lets you drag the toolbar and panels out of the way, draws strokes with sharp corners, "
-            "and adds a toolbar button for stroke corners and line ends"),
+            "and adds a toolbar button for stroke corners and line ends. Version 1.4.3 adds an icon finder that searches "
+            "550,000 open-license icons and places them in the deck's style, text boxes that fit their words, and color changes "
+            "that reach the whole slide or presentation"),
 }
 
 

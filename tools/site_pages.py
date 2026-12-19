@@ -509,6 +509,22 @@ def whats_new_page(ctx):
         return (f'<div class="clip"><div class="lot" data-lottie="/static/lottie/svgslides_13_{name}.json" '
                 f'style="aspect-ratio:16/9" role="img" aria-label="{label}"></div></div><p class="cap">{cap}</p>')
     keys13 = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in KEYS_13)
+    v143 = """  <article class="about wn" id="v143">
+    <div class="rel">Version 1.4.3 &middot; December 2026</div>
+    <p>Version 1.4.3 is about getting things onto the slide. Icons come from a search box beside the toolbar, text boxes fit their words, and a color change can reach the whole deck from the shape in front of you.</p>
+    <h2 id="icons">An icon finder</h2>
+    <p>Click <b>Insert</b> on the toolbar, or press <kbd>&#8997;2</kbd>, and type a word. The finder searches about 550,000 open-license icons, eight house sets first: Lucide, Phosphor, Tabler, Material Symbols, Heroicons, Iconoir, Remix and Fluent. Click one and it lands in open space as editable Slides shapes.</p>
+    <p>New icons follow the ones already in the deck: same set, weight, color and size. Select an icon the finder placed and pick another to swap it, on its own or every copy on the slide. Icons that need a credit say so and give you the line to copy.</p>
+    <p>Paste SVG code into the same search box, or drop SVG files on it, and your own graphics land the same way.</p>
+    <h2 id="text">Text boxes that fit</h2>
+    <p><b>New text box</b> (<kbd>&#8997;&#8679;T</kbd>) works the way Figma does. Click and type: the box grows sideways with your words. Drag instead for a box of a fixed size. <kbd>&#8997;&#8679;R</kbd> switches between auto width, auto height and fixed.</p>
+    <p>With a text box selected, one toolbar button shows its resizing mode and opens a bar under the box: font size, line height, letter spacing, padding, alignment and case. Each change, and the refit after it, undoes in one press.</p>
+    <h2 id="color-scope">One color, everywhere</h2>
+    <p>When everything selected shares one solid color, <b>Fill</b> and <b>Stroke</b> ask where to change it: the selection, this slide, or all slides. Beyond the selection it works like Replace a color, fills, strokes, gradient stops and text included, with the slide previewing as you pick.</p>
+    <h2 id="find-a-tool">Find a tool</h2>
+    <p>The toolbar now starts with Insert, New text box, Pen, Edit Shape, Layers and <b>Find a tool</b> (<kbd>&#8984;\\</kbd>), and they stay put whatever you select. Find a tool is the command palette under a plainer name, and it knows Slides&rsquo; words: &ldquo;border&rdquo; finds the stroke tools, &ldquo;crop&rdquo; finds masks. <b>Outline text</b> and <b>Outline stroke</b> are now <b>Turn text into shapes</b> and <b>Turn stroke into shape</b>.</p>
+    <p>1.4.3 asks for nothing new: access to Google Slides pages, where the tools run, and <b>storage</b>. The icon finder sends the words you search to svgslid.es, without cookies; nothing from the presentation goes with them. See the <a href="/privacy#private-by-design">privacy policy</a>.</p>
+  </article>"""
     v142 = """  <article class="about wn" id="v142">
     <div class="rel">Version 1.4.2 &middot; December 2026</div>
     <p>Version 1.4.2 is about getting out of the way. Every window the extension shows can be dragged aside, and strokes get the sharp corners Slides never had.</p>
@@ -564,9 +580,10 @@ def whats_new_page(ctx):
     body = f"""  <div class="wrap"><p class="crumb"><a href="/">SVG to Slides</a> &rsaquo; What&rsquo;s new</p></div>
   <section class="wrap phero wnp">
     <h1>Draw, mask and combine inside Slides.</h1>
-    <p class="lede">1.4.2 lets you drag the toolbar out of the way and gives strokes sharp corners. 1.4 added a color picker, gradients, replace a color and masks you can adjust. 1.3 added the pen, masks, layers and shape combining. Free, and nothing is uploaded.</p>
-    <div class="ctas"><a class="btn btn-primary" href="{cws('whats-new', 'hero')}" data-cta="hero"><img src="/static/chrome-glyph.svg" alt="">Add to Chrome, free</a><a class="btn btn-ghost" href="#v142">New in 1.4.2</a></div>
+    <p class="lede">1.4.3 adds an icon finder and text boxes that fit their words. 1.4.2 lets you drag the toolbar out of the way and gives strokes sharp corners. 1.4 added a color picker, gradients, replace a color and masks you can adjust. 1.3 added the pen, masks, layers and shape combining. Free, and nothing is uploaded.</p>
+    <div class="ctas"><a class="btn btn-primary" href="{cws('whats-new', 'hero')}" data-cta="hero"><img src="/static/chrome-glyph.svg" alt="">Add to Chrome, free</a><a class="btn btn-ghost" href="#v143">New in 1.4.3</a></div>
   </section>
+{v143}
 {v142}
 {v14}
   <section class="glance top" id="glance">
@@ -786,13 +803,21 @@ def whats_new_page(ctx):
     <div class="ctas"><a class="btn btn-primary" href="{cws('whats-new', 'close')}" data-cta="close"><img src="/static/chrome-glyph.svg" alt="">Add to Chrome, free</a><a class="btn btn-ghost" href="/guides/insert-svg-into-google-slides">Read the guide</a></div>
   </section>"""
     ld = [{"@context": "https://schema.org", "@type": "WebPage", "name": "What's new in SVG to Slides", "url": C.SITE + "/whats-new",
-           "about": {"@id": C.SITE + "/#app"}, "dateModified": "2026-12-10"},
+           "about": {"@id": C.SITE + "/#app"}, "dateModified": "2026-12-19"},
           ctx["crumbs"]([("What's new", "/whats-new")])]
-    doc = shell(title="What's New in 1.4: Color Picker, Gradients and Replace Color in Google Slides | SVG to Slides",
-                desc="SVG to Slides 1.4 adds a color picker with opacity and eyedropper, a gradient builder, replace a color across a slide or deck, live preview and adjustable image masks to Google Slides. 1.3 added the pen, layers and shape combining.",
+    doc = shell(title="What's New in 1.4.3: Icon Finder, Text Boxes That Fit, Color Picker in Google Slides | SVG to Slides",
+                desc="SVG to Slides 1.4.3 adds an icon finder with 550,000 open-license icons and text boxes that fit their words. 1.4 added a color picker, gradients, replace a color across a slide or deck and adjustable image masks to Google Slides.",
                 path="/whats-new", body=body, md="/whats-new.md", extra_css=ABOUT_CSS + WHATS_NEW_CSS, campaign="whats-new",
                 ld_block=ctx["ld_block"](ld), tail=ctx["lottie_js"], **ctx["common"])
     md = f"""# What's new in SVG to Slides
+
+## 1.4.3 (December 2026)
+
+- Icon finder: Insert on the toolbar (Option+2) searches about 550,000 open-license icons, eight house sets first, and places them as editable shapes in the style of the deck's icons. Swap a placed icon on its own or every copy on the slide. Icons that need a credit give the line to copy. Paste SVG code or drop SVG files there to place your own.
+- Text boxes that fit: New text box (Option+Shift+T) grows sideways with its words, or drag for a fixed size. Option+Shift+R switches auto width, auto height and fixed. One toolbar button opens a bar with font size, line height, letter spacing, padding, alignment and case.
+- One color, everywhere: with one solid color selected, Fill and Stroke can change it on the selection, the slide or all slides.
+- Find a tool (Command+\\) is the command palette's new name. Outline text and Outline stroke are now Turn text into shapes and Turn stroke into shape. The toolbar starts with Insert, New text box, Pen, Edit Shape, Layers and Find a tool.
+- Permissions unchanged. The icon finder sends the words you search to svgslid.es, without cookies.
 
 ## 1.4.2 (December 2026)
 

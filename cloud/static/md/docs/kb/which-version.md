@@ -1,8 +1,10 @@
 # HOWTO: Find which version of the extension is installed
 
-Article ID: Q100117. Last reviewed: December 10, 2026.
+Article ID: Q100117. Last reviewed: December 19, 2026.
 
-Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2.
+Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.3.
+
+Availability: Version 1.4.3 is not in the Chrome Web Store yet. The store installs version 1.4.2. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
 
 Type chrome://extensions in Chrome's address bar and find SVG to Slides. The version number is beside the name. On the slide, versions 1.3.0 and later show a round toolbar button at the left of the canvas, and in version 1.4.0 the paint bucket opens a color panel.
 
@@ -29,4 +31,4 @@ Chrome installs new versions on its own, usually within a few hours of their rel
 - [Installing and updating](https://svgslid.es/docs/install.md#check-version)
 - [Version history](https://svgslid.es/docs/release-notes.md)
 
-Source: https://svgslid.es/docs/kb/which-version (SVG to Slides Documentation, Knowledge Base). Last reviewed December 10, 2026.
+Source: https://svgslid.es/docs/kb/which-version (SVG to Slides Documentation, Knowledge Base). Last reviewed December 19, 2026.

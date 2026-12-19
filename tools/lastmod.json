@@ -48,24 +48,28 @@
   "2026-12-13"
  ],
  "doc:how-conversion-works": [
-  "8fac3accdc1ab760",
-  "2026-12-10"
+  "327360fd52b474fb",
+  "2026-12-19"
  ],
  "doc:how-shapes-reach-the-slide": [
-  "706c0e2606674acb",
-  "2026-12-10"
+  "3ad2fa651b164863",
+  "2026-12-19"
+ ],
+ "doc:icon-finder": [
+  "1019dc0f6c065494",
+  "2026-12-19"
  ],
  "doc:index": [
-  "bc3d15e35da63771",
-  "2026-12-13"
+  "fce1a8979d186890",
+  "2026-12-19"
  ],
  "doc:insert-svg": [
-  "87955be462bdee67",
-  "2026-12-13"
+  "da4f123c96c27ec7",
+  "2026-12-19"
  ],
  "doc:install": [
-  "b7745fdb2897e9b7",
-  "2026-12-10"
+  "986b88488ba78bfb",
+  "2026-12-19"
  ],
  "doc:kb": [
   "56319f6cc74f93b7",
@@ -76,8 +80,8 @@
   "2026-12-10"
  ],
  "doc:kb/colors-arrive-black": [
-  "b5f7118449917534",
-  "2026-12-10"
+  "8337c0e18fe61a52",
+  "2026-12-19"
  ],
  "doc:kb/edit-points-missing": [
   "cc1d4932fb49c169",
@@ -96,8 +100,8 @@
   "2026-12-10"
  ],
  "doc:kb/more-than-25-files": [
-  "21d1dc1c4b091422",
-  "2026-12-10"
+  "ebac900cad541544",
+  "2026-12-19"
  ],
  "doc:kb/object-grayed-with-m": [
   "31c4515cec410d1e",
@@ -116,12 +120,12 @@
   "2026-12-10"
  ],
  "doc:kb/svg-becomes-a-flat-image": [
-  "c2df83b7bd627131",
-  "2026-12-10"
+  "1d283c5d9203bea1",
+  "2026-12-19"
  ],
  "doc:kb/text-missing-after-insert": [
-  "a6873578d5843573",
-  "2026-12-10"
+  "7dd2c6c69d3ed5ae",
+  "2026-12-19"
  ],
  "doc:kb/toolbar-does-not-appear": [
   "5195efaa7dfa02c2",
@@ -136,8 +140,8 @@
   "2026-12-10"
  ],
  "doc:kb/which-version": [
-  "af7d202e3cd3f679",
-  "2026-12-10"
+  "9104741dbe7e05bb",
+  "2026-12-19"
  ],
  "doc:keyboard-shortcuts": [
   "5975f25acfd816f3",
@@ -160,16 +164,16 @@
   "2026-12-13"
  ],
  "doc:overview": [
-  "9eabefeafb3759df",
-  "2026-12-13"
+  "f2f1da3ee010c2e7",
+  "2026-12-19"
  ],
  "doc:pen": [
   "e49e876f6c4d0f31",
   "2026-12-13"
  ],
  "doc:permissions-privacy": [
-  "d6f6c02d640448bf",
-  "2026-12-13"
+  "4d2e4f13efe4d705",
+  "2026-12-19"
  ],
  "doc:point-precision": [
   "cdb8d53daf6ae89b",
@@ -180,7 +184,7 @@
   "2026-12-10"
  ],
  "doc:release-notes": [
-  "ee61d83d2ccd6f16",
+  "f3e2aed1dbb70451",
   "2026-12-19"
  ],
  "doc:release-notes/1-0": [
@@ -200,7 +204,11 @@
   "2026-12-10"
  ],
  "doc:release-notes/1-4-2": [
-  "f4b0d76065bc737e",
+  "2457199d5bacf7e4",
+  "2026-12-19"
+ ],
+ "doc:release-notes/1-4-3": [
+  "1a51de4493b2de5d",
   "2026-12-19"
  ],
  "doc:round-corners": [
@@ -212,16 +220,20 @@
   "2026-12-10"
  ],
  "doc:svg-compatibility": [
-  "bb455b34b98c8be8",
-  "2026-12-10"
+  "e84efc1fc8118bfa",
+  "2026-12-19"
+ ],
+ "doc:text-boxes": [
+  "868f5155d27ba93e",
+  "2026-12-19"
  ],
  "doc:theme-objects": [
   "9c3d5443c6ee62d2",
   "2026-12-10"
  ],
  "doc:toolbar": [
-  "08a1b7939924e237",
-  "2026-12-13"
+  "0de58af05427c8ad",
+  "2026-12-19"
  ],
  "doc:undo-and-still-copy": [
   "afbe49d7f1018abd",
@@ -488,240 +500,252 @@
   "2026-12-14"
  ],
  "url:/docs": [
-  "e14f455935492b1f",
+  "ce69d85ea57a5d5d",
   "2026-12-19"
  ],
  "url:/docs/a-z-index": [
-  "f5d05947845ab471",
-  "2026-12-13"
+  "d02d1f14837ebb22",
+  "2026-12-19"
  ],
  "url:/docs/add-on": [
-  "701f3ef116039497",
-  "2026-12-13"
+  "67cb23d0da2929bd",
+  "2026-12-19"
  ],
  "url:/docs/align-distribute": [
-  "236eab9925d8134c",
-  "2026-12-13"
+  "68e4cc418ae83e48",
+  "2026-12-19"
  ],
  "url:/docs/combine-shapes": [
-  "97c0909af6958f2a",
-  "2026-12-13"
+  "9915204925c94126",
+  "2026-12-19"
  ],
  "url:/docs/command-palette": [
-  "1cf392af6ea579c5",
+  "983209d3887c0958",
   "2026-12-19"
  ],
  "url:/docs/commands": [
-  "8f173af32e5934ab",
+  "a5fb6dde75606236",
   "2026-12-19"
  ],
  "url:/docs/conventions": [
-  "9e8f91456626008f",
-  "2026-12-13"
+  "45a4fd77b639ae22",
+  "2026-12-19"
  ],
  "url:/docs/convert-slides-shapes": [
-  "b9bbc7fcb72fdea0",
-  "2026-12-13"
+  "862c80105de4bee0",
+  "2026-12-19"
  ],
  "url:/docs/edit-points-and-polylines": [
-  "e02a9873b2507f9a",
-  "2026-12-13"
+  "c094ae75cedb28fa",
+  "2026-12-19"
  ],
  "url:/docs/edit-shape": [
-  "943fed39c53e50e1",
-  "2026-12-13"
+  "b5772fe35cbb076f",
+  "2026-12-19"
  ],
  "url:/docs/fill-stroke": [
-  "292dbf36498026b6",
+  "214913c702b42bee",
   "2026-12-19"
  ],
  "url:/docs/glossary": [
-  "8de13c0dc19241c2",
+  "1f581af17cf89d28",
   "2026-12-19"
  ],
  "url:/docs/how-conversion-works": [
-  "367902d4950a2086",
+  "fb8dc22a25ff3a28",
   "2026-12-19"
  ],
  "url:/docs/how-shapes-reach-the-slide": [
-  "6cba59b217bf2376",
-  "2026-12-13"
+  "d05531485dc1ce23",
+  "2026-12-19"
+ ],
+ "url:/docs/icon-finder": [
+  "e4c87f943042fceb",
+  "2026-12-19"
  ],
  "url:/docs/insert-svg": [
-  "c7d93ca2878be688",
+  "b531e81aaf6f8099",
   "2026-12-19"
  ],
  "url:/docs/install": [
-  "e107f5fe4a30f573",
+  "50b844fe53c1981c",
   "2026-12-19"
  ],
  "url:/docs/kb": [
-  "eec5a69a27d68ca5",
-  "2026-12-13"
+  "fb65539f3a46c74c",
+  "2026-12-19"
  ],
  "url:/docs/kb/cannot-mask-image": [
-  "4d6912143f053ea0",
-  "2026-12-13"
+  "2a14e47dc0413c18",
+  "2026-12-19"
  ],
  "url:/docs/kb/colors-arrive-black": [
-  "b70053264bd44c42",
-  "2026-12-13"
+  "f56672d482363d29",
+  "2026-12-19"
  ],
  "url:/docs/kb/edit-points-missing": [
-  "6e515c2562c97293",
-  "2026-12-13"
+  "19b84b976b42573a",
+  "2026-12-19"
  ],
  "url:/docs/kb/gradient-becomes-solid-color": [
-  "07f2fc542af3fb94",
-  "2026-12-13"
+  "56f1ba526e4e8f74",
+  "2026-12-19"
  ],
  "url:/docs/kb/layer-names-missing": [
-  "364e0bc6ac7ef420",
+  "75d74928fa6b012f",
   "2026-12-19"
  ],
  "url:/docs/kb/line-icon-inserts-nothing": [
-  "18979b68941eb966",
-  "2026-12-13"
+  "42f1710aa7295578",
+  "2026-12-19"
  ],
  "url:/docs/kb/more-than-25-files": [
-  "e84586235be5fde5",
-  "2026-12-13"
+  "563a051328b07bad",
+  "2026-12-19"
  ],
  "url:/docs/kb/object-grayed-with-m": [
-  "43904c5e0572b2e6",
-  "2026-12-13"
+  "b60d4974b81128e3",
+  "2026-12-19"
  ],
  "url:/docs/kb/outline-text-font": [
-  "787bd3ea614cc0a3",
+  "0b34bc0e6c4a6786",
   "2026-12-19"
  ],
  "url:/docs/kb/press-command-v-prompt": [
-  "c3a84d7c398e02e0",
-  "2026-12-13"
+  "4ecb30deccc1cb28",
+  "2026-12-19"
  ],
  "url:/docs/kb/shapes-land-away-from-pointer": [
-  "c4dd510ac6a4a3a1",
-  "2026-12-13"
+  "65c5b0ee4341e95c",
+  "2026-12-19"
  ],
  "url:/docs/kb/svg-becomes-a-flat-image": [
-  "4de37b722ce4b250",
-  "2026-12-13"
+  "31c8a1d963de6a93",
+  "2026-12-19"
  ],
  "url:/docs/kb/text-missing-after-insert": [
-  "611e6a338866b929",
-  "2026-12-13"
+  "07dda3dd9decf50d",
+  "2026-12-19"
  ],
  "url:/docs/kb/toolbar-does-not-appear": [
-  "56f48ce0eee90a98",
-  "2026-12-13"
+  "d4e229d39f437f28",
+  "2026-12-19"
  ],
  "url:/docs/kb/undo-takes-several-presses": [
-  "0401ba16c60b24b4",
+  "0c22c506fd953e4b",
   "2026-12-19"
  ],
  "url:/docs/kb/web-uploader-link-expired": [
-  "41c49fe4bc5824e9",
-  "2026-12-13"
+  "2a5a29bd74517db7",
+  "2026-12-19"
  ],
  "url:/docs/kb/which-version": [
-  "ec2618f0d6046cd2",
+  "612697d7bb37a99a",
   "2026-12-19"
  ],
  "url:/docs/keyboard-shortcuts": [
-  "948ee39d0daad8aa",
-  "2026-12-13"
+  "d25acae90279182e",
+  "2026-12-19"
  ],
  "url:/docs/layers": [
-  "15d8cc6f635ed801",
-  "2026-12-13"
+  "7743ea2bf2228a89",
+  "2026-12-19"
  ],
  "url:/docs/limits": [
-  "9df24d7a6bc3e556",
+  "37e6cee2ef9b6cac",
   "2026-12-19"
  ],
  "url:/docs/mask-image": [
-  "e697f02aa2b3b3cc",
+  "739f8f4c98febb23",
   "2026-12-19"
  ],
  "url:/docs/outline-stroke-text": [
-  "a44811fcccef0d28",
+  "b2e9af41a0ca1bec",
   "2026-12-19"
  ],
  "url:/docs/overview": [
-  "e16c456580c51820",
+  "b9b25b20b9ad255f",
   "2026-12-19"
  ],
  "url:/docs/pen": [
-  "ed6722af0902d216",
+  "a579d55d728a0c1f",
   "2026-12-19"
  ],
  "url:/docs/permissions-privacy": [
-  "bd3e02b3571ad833",
+  "b72ebb239054e055",
   "2026-12-19"
  ],
  "url:/docs/point-precision": [
-  "5f60a6ea82a30290",
-  "2026-12-13"
+  "8b74930f39112335",
+  "2026-12-19"
  ],
  "url:/docs/quick-start": [
-  "5c76f125ebaa9678",
+  "56a041fc8cdb7c82",
   "2026-12-19"
  ],
  "url:/docs/release-notes": [
-  "dac2f1310e5ae8d6",
+  "a726ab1ff24c6a2d",
   "2026-12-19"
  ],
  "url:/docs/release-notes/1-0": [
-  "38d48dbe5c14700c",
-  "2026-12-13"
+  "400c848d02598edc",
+  "2026-12-19"
  ],
  "url:/docs/release-notes/1-2-0": [
-  "b8127737a68d0c10",
-  "2026-12-13"
+  "422a91e2311eef8f",
+  "2026-12-19"
  ],
  "url:/docs/release-notes/1-3-0": [
-  "24051effa37007ef",
-  "2026-12-13"
+  "221877306d12afe3",
+  "2026-12-19"
  ],
  "url:/docs/release-notes/1-4-0": [
-  "76c9b7e86f5eadf4",
-  "2026-12-13"
+  "7ffbff798ac4586c",
+  "2026-12-19"
  ],
  "url:/docs/release-notes/1-4-2": [
-  "53e3e02d9421e477",
+  "c45068f7926f7d4e",
+  "2026-12-19"
+ ],
+ "url:/docs/release-notes/1-4-3": [
+  "5845f8c14f70e656",
   "2026-12-19"
  ],
  "url:/docs/round-corners": [
-  "81e1b91ac4f9353d",
-  "2026-12-13"
+  "f144be96323c807f",
+  "2026-12-19"
  ],
  "url:/docs/snapping": [
-  "776bfafc06e066af",
-  "2026-12-13"
+  "c292ea4828bea9af",
+  "2026-12-19"
  ],
  "url:/docs/svg-compatibility": [
-  "99eeccb38429e97e",
-  "2026-12-13"
+  "3280550b521eb750",
+  "2026-12-19"
+ ],
+ "url:/docs/text-boxes": [
+  "8a7c2bfbc0e05501",
+  "2026-12-19"
  ],
  "url:/docs/theme-objects": [
-  "d51d9e1eb92b3664",
-  "2026-12-13"
+  "dbd4f484bb901aa3",
+  "2026-12-19"
  ],
  "url:/docs/toolbar": [
-  "08f2f2c1f6591c25",
+  "cdb766c03a7846c6",
   "2026-12-19"
  ],
  "url:/docs/undo-and-still-copy": [
-  "ef8f9f0c3537df8f",
-  "2026-12-13"
+  "076146d986690264",
+  "2026-12-19"
  ],
  "url:/docs/undo-redo": [
-  "a5eeb752a64c3c54",
+  "fcb793e9dfd8f638",
   "2026-12-19"
  ],
  "url:/docs/web-uploader": [
-  "f2c34d1fc3917f98",
-  "2026-12-13"
+  "525c31cea3e61bf7",
+  "2026-12-19"
  ],
  "url:/features": [
   "66cfbe404c29903b",
@@ -812,31 +836,31 @@
   "2026-12-10"
  ],
  "url:/privacy": [
-  "1be99a3c793e9329",
-  "2026-12-13"
+  "b378d5d9c20a7304",
+  "2026-12-19"
  ],
  "url:/specs": [
-  "4d6e34060fd1e5d4",
-  "2026-12-10"
+  "104be0810a4e5f06",
+  "2026-12-19"
  ],
  "url:/support": [
   "2a5ad3c38b0c0896",
   "2026-12-10"
  ],
  "url:/teachers": [
-  "53461ac419f73b74",
-  "2026-12-13"
+  "52e531716223e244",
+  "2026-12-19"
  ],
  "url:/terms": [
   "5facda08ca6bd723",
   "2026-12-10"
  ],
  "url:/vector-editor": [
-  "7c958a089d64af4a",
-  "2026-12-13"
+  "0723ba9116222931",
+  "2026-12-19"
  ],
  "url:/whats-new": [
-  "510ea71afbc186d3",
+  "7ec53cbc4df8fcc1",
   "2026-12-19"
  ]
 }

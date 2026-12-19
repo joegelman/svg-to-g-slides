@@ -21,6 +21,8 @@ AADD = "SVG to Slides Workspace Add-on for Google Slides"
 COMMANDS = [
     ("toggle-toolbar", "anytime", "Show or hide the toolbar", "Option+\\", "Opens or closes the toolbar.", "Nothing", "toolbar", "ext"),
     ("palette", "anytime", "Find a tool", "Command+\\", "Searches every tool by name, with its shortcut.", "Nothing", "command-palette", "ext"),
+    ("icons", "anytime", "Insert: the icon finder", "Option+2", "Opens or closes the icon finder: search icons, or place your own SVG. Version 1.4.3.", "Nothing", "icon-finder", "ext"),
+    ("text-new", "anytime", "New text box", "Option+Shift+T", "Click for a box that hugs its words, drag for a fixed size. Version 1.4.3.", "Nothing", "text-boxes", "ext"),
     ("layers", "anytime", "Show or hide Layers", "Option+1", "Opens or closes the Layers panel.", "Nothing", "layers", "ext"),
     ("pen", "anytime", "Pen", "Option+Shift+P", "Draws new shapes, or opens the editor on the selection with the pen active.", "Nothing", "pen", "ext"),
     ("theme-builder", "anytime", "Theme builder, and back", "Option+Shift+M", "Opens Slides' theme builder on the slide's layout, or returns to the slide.", "Nothing", "theme-objects", "ext"),
@@ -28,6 +30,15 @@ COMMANDS = [
     ("direct-select", "anytime", "Select inside a group", "", "Command-click selects the innermost object under the pointer. Shift+Command-click adds.", "Nothing", "layers#direct-select", "ext"),
     ("undo", "anytime", "Undo one of the extension's changes", "Command+Z", "Undoes a multi-step change in one press.", "Right after the change", "undo-redo", "ext"),
     ("redo", "anytime", "Redo it", "Shift+Command+Z", "Redoes it in one press. Command+Y does the same.", "Right after an undo", "undo-redo", "ext"),
+
+    ("text-fit-cycle", "text", "Switch resizing mode", "Option+Shift+R", "Auto width, auto height, fixed size, in turn. Works while typing.", "A text box", "text-boxes#modes", "ext"),
+    ("text-auto-width", "text", "Auto width", "", "The box grows sideways with its words.", "A text box", "text-boxes#modes", "ext"),
+    ("text-auto-height", "text", "Auto height", "", "The box keeps its width, wraps and grows down.", "A text box", "text-boxes#modes", "ext"),
+    ("text-fixed", "text", "Fixed size", "", "The box stays the size you set.", "A text box", "text-boxes#modes", "ext"),
+    ("text-shrink", "text", "Shrink text to fit", "", "Slides' own mode, the default for titles.", "A text box", "text-boxes#modes", "ext"),
+    ("text-no-padding", "text", "Remove padding", "", "Sets the box's padding to 0 on every side.", "A text box", "text-boxes#bar", "ext"),
+    ("text-align-cycle", "text", "Next paragraph alignment", "Option+Shift+A", "Left, center, right, justified, in turn.", "A text box", "text-boxes#keys", "ext"),
+    ("text-anchor-cycle", "text", "Next vertical alignment", "Option+Shift+B", "Top, middle, bottom, in turn.", "A text box", "text-boxes#keys", "ext"),
 
     ("align-left", "align", "Align left", "Option+A", "Aligns left edges. One object: to the slide's left edge.", "One object or more", "align-distribute", "ext"),
     ("align-center", "align", "Align centers horizontally", "Option+H", "Aligns centers on a vertical line. One object: centers it on the page.", "One object or more", "align-distribute", "ext"),
@@ -80,7 +91,8 @@ GROUPS = [
     ("align", "Align and distribute", "With objects selected. Not while typing in a text box."),
     ("combine", "Combine", "With two or more shapes selected."),
     ("group", "Group and mask", ""),
-    ("outline", "Outline", ""),
+    ("text", "Text boxes", "With a text box selected. Version 1.4.3."),
+    ("outline", "Turn into shapes", ""),
     ("paint", "Fill and stroke", ""),
     ("arrange", "Arrange, rotate and resize", "These are Google Slides' own shortcuts. The toolbar and Find a tool list them, and Slides carries them out."),
 ]
@@ -404,6 +416,9 @@ The storage permission keeps these items in Chrome on the computer you use. None
 | The original text of text turned into shapes | [[outline-stroke-text#restore]] |
 | The original outline of shapes whose stroke was moved inside or outside | [[outline-stroke-text#position]] |
 | Whether the update note has been shown | [[install#updates]] |
+| Which icons the finder placed in each presentation (set, name and style), recent icons, and the style you picked (version 1.4.3 and later) | [[icon-finder#style]] |
+| Which text boxes are auto width, and whether the text bar stays open (version 1.4.3 and later) | [[text-boxes]] |
+| Whether the one-time question after the first insert, and the rating card, have been shown | [[permissions-privacy]] |
 
 ## Network requests {#network}
 

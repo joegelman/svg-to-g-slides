@@ -10,6 +10,7 @@ import product as PR
 A13 = "SVG to Slides Chrome extension, version 1.3.0 and later"
 A14 = "SVG to Slides Chrome extension, version 1.4.0"
 A12 = "SVG to Slides Chrome extension, version 1.2.0 and later"
+A143 = "SVG to Slides Chrome extension, version 1.4.3 and later"
 AALL = f"SVG to Slides Chrome extension, versions 1.0.0 through {PR.VERSION}"
 AWEB = "SVG to Slides Web Uploader"
 AADD = "SVG to Slides Workspace Add-on for Google Slides"
@@ -260,6 +261,136 @@ Paths, basic shapes, arcs, transforms and cut-outs convert. Strokes, including o
         see=["quick-start", "svg-compatibility", "web-uploader", "how-shapes-reach-the-slide", "kb/svg-becomes-a-flat-image", ("Guide: How to insert an SVG into Google Slides", "/guides/insert-svg-into-google-slides")],
     ),
     dict(
+        slug="icon-finder", book="guide", kind="How to", nav="Finding and placing icons",
+        title="Finding and placing icons",
+        desc="Search 550,000 open-license icons from Google Slides and place them as editable shapes in your deck's style. Swap them, restyle them, or place your own SVG.",
+        applies=[A143],
+        summary="**Insert** on the toolbar, or <<Option+2>>, opens the icon finder. Type a word and click an icon: it lands on the slide as editable shapes, in the set, weight, color and size of the icons already in the deck. Paste SVG code or drop SVG files there to place your own.",
+        keys=["icon finder", "icons", "Insert button", "clip art", "logos#own", "pasting SVG code#own", "swapping an icon#replace", "icon style#style", "credits#credits", "CC BY#credits", "emoji#sets"],
+        body="""
+>> To place an icon
+1. Press <<Option+2>>, or click **Insert** on the toolbar. The finder opens beside the toolbar and stays open while you work.
+2. Type what you need: "rocket", "growth", "support". Results start with the deck's set and fill in as you type.
+3. Click an icon. It lands in open space on the slide, or beside the line you are typing in, as native Slides shapes.
+
+<<Enter>> places the first result. <<Down Arrow>> moves into the results. <<Esc>> clears the search, then closes the finder.
+
+## What it searches {#sets}
+
+About 550,000 open-license icons, logos, emoji and flags from the svgslid.es library. Eight house sets come first: Lucide, Phosphor, Tabler, Material Symbols, Heroicons, Iconoir, Remix and Fluent. Each idea shows one drawing per set.
+
+| Part of the results | What it holds |
+|---|---|
+| The deck's set | Matches from the set the deck already uses. Lucide when the deck has none. |
+| Spot illustrations | Full-color Fluent emoji, placed larger than icons. |
+| Also in | Other sets with matches. Click one to search it. |
+| Every set | Matches from every set, free icons before those that need a credit, 60 at a time as you scroll. |
+
+With the search box empty, the finder shows the icons in this deck, the ones you placed lately, topics to browse, and the whole house set.
+
+## In the deck's style {#style}
+
+The finder looks at the icons it has placed in this presentation and uses their set, weight, color and size for new ones. The chip at the top reads **Matches this deck**. Open it to pick another set, weight (outline or fill, and stroke width), color or size. The chip then reads **Not the deck's style**; **Use the deck's style** puts it back.
+
+## Several at once {#several}
+
+<<Shift>>-click icons to pick several, choose **Row** or **Grid**, then **Place**. They go on the slide in one paste, fitted into open space together.
+
+## Swapping and restyling an icon {#replace}
+
+Select an icon the finder placed, on the slide, then pick another in the finder. Choose **This one**, or **All** to swap every copy of it on the slide. The new icon takes the old one's place and size.
+
+With a placed icon selected, change its weight, color or size in the finder's style panel, then **Apply to this icon** or **Apply to all of them here**.
+
+## Your own SVG {#own}
+
+- Paste SVG code into the search box. It is placed on the slide.
+- Drop SVG files on the finder, or click **Choose files**.
+
+Your own graphics are placed at their own proportions, 2 inches on the long side, in open space. Use logos you have the right to use.
+
+## Credits {#credits}
+
+Some icons are licensed CC BY, which asks for a credit. They carry a small **CC** tag, and placing one shows the credit line with a **Copy** button. Free icons are listed before them.
+
+## What leaves your computer {#privacy}
+
+The words you type and the set and style you pick are sent to svgslid.es, without cookies. The icons come back as SVG data and are converted in your browser. Nothing from the presentation is sent. See [[permissions-privacy#network]].
+
+## Limits {#limits}
+
+- Searching needs a connection to svgslid.es. A word the server hasn't seen lately can take a few seconds.
+- Swapping and restyling work on the current slide.
+- Which icons the finder placed is remembered on this computer, so on another computer the finder starts without the deck's style.
+""",
+        see=["insert-svg", "toolbar", "fill-stroke", "layers"],
+    ),
+    dict(
+        slug="text-boxes", book="guide", kind="How to", nav="Text boxes that fit",
+        title="Text boxes that fit their words",
+        desc="Google Slides text boxes that hug their words as you type: auto width, auto height or fixed size, with size, spacing, padding and alignment in one bar.",
+        applies=[A143],
+        summary="**New text box** (<<Option+Shift+T>>) makes a box that grows sideways with its words, the way Figma does. One toolbar button opens a bar with size, line height, letter spacing, padding, alignment, case and the resizing modes.",
+        keys=["text boxes", "auto width", "auto height", "fixed size#modes", "hug contents#modes", "letter spacing#bar", "padding#bar", "line height#bar", "text alignment#keys"],
+        body="""
+>> To make a text box
+1. Press <<Option+Shift+T>>, or click **New text box** on the toolbar.
+2. Click on the slide for a box that hugs its words, or drag to draw a box of a fixed size.
+3. Type. The outline follows the words. Click off, or press <<Esc>>, when you are done; the box fits its text.
+
+A new box left empty is removed when you press <<Esc>> or click off.
+
+## Resizing modes {#modes}
+
+| Mode | What the box does |
+|---|---|
+| Auto width | Grows sideways with its words. Lines break only where you press <<Enter>>. |
+| Auto height | Keeps its width, wraps, and grows down. |
+| Fixed size | Stays the size you set. |
+| Shrink text on overflow | Slides' own mode, the default for titles. |
+
+<<Option+Shift+R>> switches between auto width, auto height and fixed size. Dragging a side handle of an auto width box makes it auto height. Double-clicking a side handle fits the width to the text; double-clicking the top or bottom handle sets auto height.
+
+## The text bar {#bar}
+
+With a text box selected, the text button on the toolbar shows the box's resizing mode. Click it to open a bar under the box:
+
+| Control | Sets |
+|---|---|
+| Font size | Points. |
+| Line height | A multiple of the font size. |
+| Letter spacing | Points. |
+| Padding | Inches, all sides. 0 removes it. |
+| Alignment | Left, center, right, justified; and top, middle, bottom. |
+| Aa | UPPERCASE, lowercase, Title Case. |
+| Resizing | The modes above. |
+
+Type a value and press <<Enter>>, or drag a field's icon sideways (<<Shift>> for bigger steps). An auto width box refits after each change.
+
+## Keys {#keys}
+
+| To do this | Press |
+|---|---|
+| New text box | <<Option+Shift+T>> |
+| Switch resizing mode | <<Option+Shift+R>> |
+| Step through left, center, right, justified | <<Option+Shift+A>> |
+| Step through top, middle, bottom | <<Option+Shift+B>> |
+| Align left, center, right, justified | <<Shift+Command+L>>, <<Shift+Command+E>>, <<Shift+Command+R>>, <<Shift+Command+J>> (Slides' own) |
+
+## Undo {#undo}
+
+A new text box, its typing and its fit undo in one press of <<Command+Z>>. So does a change from the text bar with the refit after it. See [[undo-redo]].
+
+## Limits {#limits}
+
+- Slides snaps handle drags to guides, so a fitted box can end a few pixels wider than its text, never narrower.
+- A corner drag on an auto width box makes it auto height. Slides always refits the height of a box set to grow.
+- Line height, letter spacing, vertical alignment and case go through Slides' Format menu, which the extension reads in English only. In other languages it says so.
+- Which boxes are auto width is remembered on this computer.
+""",
+        see=["toolbar", "undo-redo", "command-palette"],
+    ),
+    dict(
         slug="toolbar", book="guide", kind="Reference", nav="The toolbar",
         title="The toolbar",
         desc="The SVG to Slides toolbar in Google Slides: where it is, how to open it, and what each button does: Layers, Edit Shape, Pen, Align, Combine, Outline.",
@@ -276,7 +407,7 @@ The toolbar starts closed. Once you open or close it, the extension remembers th
 
 ## The toolbar, open {#parts}
 
-@fig toolbar-open | The open toolbar: a two-column strip of icon buttons at the left of the slide, with numbered markers | The toolbar when open, with the logo selected. Buttons that do not apply to the selection are dimmed. | 1=svgslid.es button. Closes the toolbar.; 2=**Insert**. Opens the icon finder: icons, logos or your own SVG.; 3=**New text box**.; 4=**Pen**. [[pen|Draws a new shape]].; 5=**Edit Shape**. Opens the [[edit-shape|point editor]] on the selection.; 6=**Layers**. Opens the [[layers|Layers panel]].; 7=**Find a tool**. Searches every tool by name. See [[command-palette]].; 8=**Arrange**. Bring forward, send backward, front, back.; 9=**Align and distribute**. See [[align-distribute]].; 10=**Combine**. Union, subtract, intersect, exclude. See [[combine-shapes]].; 11=**Group**, **Ungroup** and **Mask image with shape**. See [[mask-image]].; 12=**Turn stroke into shape** and **Turn text into shapes**. See [[outline-stroke-text]].; 13=**Fill color** and **Stroke color**.; 14=Stroke weight in pixels. Type a value. 0 means no stroke.; 15=**Stroke position, corners and ends** and **Stroke on / off**. See [[fill-stroke]].
+@fig toolbar-open | The open toolbar: a two-column strip of icon buttons at the left of the slide, with numbered markers | The toolbar when open, with the logo selected. Buttons that do not apply to the selection are dimmed. | 1=svgslid.es button. Closes the toolbar.; 2=**Insert**. Opens the [[icon-finder|icon finder]]: icons, logos or your own SVG.; 3=**New text box**. See [[text-boxes]].; 4=**Pen**. [[pen|Draws a new shape]].; 5=**Edit Shape**. Opens the [[edit-shape|point editor]] on the selection.; 6=**Layers**. Opens the [[layers|Layers panel]].; 7=**Find a tool**. Searches every tool by name. See [[command-palette]].; 8=**Arrange**. Bring forward, send backward, front, back.; 9=**Align and distribute**. See [[align-distribute]].; 10=**Combine**. Union, subtract, intersect, exclude. See [[combine-shapes]].; 11=**Group**, **Ungroup** and **Mask image with shape**. See [[mask-image]].; 12=**Turn stroke into shape** and **Turn text into shapes**. See [[outline-stroke-text]].; 13=**Fill color** and **Stroke color**.; 14=Stroke weight in pixels. Type a value. 0 means no stroke.; 15=**Stroke position, corners and ends** and **Stroke on / off**. See [[fill-stroke]].
 
 | Section | Buttons | Shortcuts |
 |---|---|---|
