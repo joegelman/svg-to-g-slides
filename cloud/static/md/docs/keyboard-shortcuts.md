@@ -14,6 +14,8 @@ These work whether or not anything is selected.
 |---|---|---|
 | Show or hide the toolbar | Option+\ | Alt+\ |
 | Find a tool | Command+\ | Ctrl+\ |
+| Insert: the icon finder | Option+2 | Alt+2 |
+| New text box | Option+Shift+T | Alt+Shift+T |
 | Show or hide Layers | Option+1 | Alt+1 |
 | Pen | Option+Shift+P | Alt+Shift+P |
 | Theme builder, and back | Option+Shift+M | Alt+Shift+M |
@@ -56,7 +58,17 @@ With two or more shapes selected.
 | Ungroup | Shift+Command+Option+G | Ctrl+Alt+Shift+G |
 | Mask image with shape | Option+Shift+K | Alt+Shift+K |
 
-## Outline
+## Text boxes
+
+With a text box selected. Version 1.4.3.
+
+| Command | Mac | Windows |
+|---|---|---|
+| Switch resizing mode | Option+Shift+R | Alt+Shift+R |
+| Next paragraph alignment | Option+Shift+A | Alt+Shift+A |
+| Next vertical alignment | Option+Shift+B | Alt+Shift+B |
+
+## Turn into shapes
 
 | Command | Mac | Windows |
 |---|---|---|

@@ -17,8 +17,8 @@ The toolbar starts closed. Once you open or close it, the extension remembers th
 ![The open toolbar: a two-column strip of icon buttons at the left of the slide, with numbered markers](https://svgslid.es/static/docs/img/toolbar-open.jpg)
 Figure 2. The toolbar when open, with the logo selected. Buttons that do not apply to the selection are dimmed.
 1. svgslid.es button. Closes the toolbar.
-2. **Insert**. Opens the icon finder: icons, logos or your own SVG.
-3. **New text box**.
+2. **Insert**. Opens the [icon finder](https://svgslid.es/docs/icon-finder.md): icons, logos or your own SVG.
+3. **New text box**. See [Text boxes that fit](https://svgslid.es/docs/text-boxes.md).
 4. **Pen**. [Draws a new shape](https://svgslid.es/docs/pen.md).
 5. **Edit Shape**. Opens the [point editor](https://svgslid.es/docs/edit-shape.md) on the selection.
 6. **Layers**. Opens the [Layers panel](https://svgslid.es/docs/layers.md).
@@ -93,4 +93,4 @@ The toolbar is hidden while Edit Shape is open, because the editor has its own t
 - [The Layers panel](https://svgslid.es/docs/layers.md)
 - [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md)
 
-Source: https://svgslid.es/docs/toolbar (SVG to Slides Documentation, User's Guide). Last reviewed December 13, 2026.
+Source: https://svgslid.es/docs/toolbar (SVG to Slides Documentation, User's Guide). Last reviewed December 19, 2026.

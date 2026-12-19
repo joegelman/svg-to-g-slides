@@ -1,6 +1,8 @@
 # How conversion works
 
-Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on for Google Slides.
+Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.3; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on for Google Slides.
+
+Availability: Version 1.4.3 is not in the Chrome Web Store yet. The store installs version 1.4.2. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
 
 Conversion turns every drawable element of the SVG into a path, and every path into one Slides shape with one fill. The extension and the add-on write the shapes in Slides' own form. The Web Uploader writes a presentation file.
 
@@ -48,4 +50,4 @@ A Slides shape has one outline and one fill. SVG features that depend on somethi
 - [Point precision](https://svgslid.es/docs/point-precision.md)
 - [Edit points and polylines](https://svgslid.es/docs/edit-points-and-polylines.md)
 
-Source: https://svgslid.es/docs/how-conversion-works (SVG to Slides Documentation, Technical Notes). Last reviewed December 10, 2026.
+Source: https://svgslid.es/docs/how-conversion-works (SVG to Slides Documentation, Technical Notes). Last reviewed December 19, 2026.

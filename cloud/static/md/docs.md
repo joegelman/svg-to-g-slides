@@ -1,6 +1,8 @@
 # SVG to Slides Documentation
 
-Documents the SVG to Slides Chrome extension (version 1.4.2), the Web Uploader and the Workspace Add-on.
+Documents the SVG to Slides Chrome extension (version 1.4.3), the Web Uploader and the Workspace Add-on.
+
+Availability: Version 1.4.3 is not in the Chrome Web Store yet. The store installs version 1.4.2. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
 
 ## Getting Started
 What SVG to Slides is, how to install it, and how these documents are written.
@@ -14,6 +16,8 @@ What SVG to Slides is, how to install it, and how these documents are written.
 Every tool in the Chrome extension, one topic each, with procedures.
 
 - [Inserting SVG files](https://svgslid.es/docs/insert-svg.md): Insert SVG files into Google Slides with the SVG to Slides extension: drag and drop, click to place, several files at once, pasting SVG code, size and position.
+- [Finding and placing icons](https://svgslid.es/docs/icon-finder.md): Search 550,000 open-license icons from Google Slides and place them as editable shapes in your deck's style. Swap them, restyle them, or place your own SVG.
+- [Text boxes that fit their words](https://svgslid.es/docs/text-boxes.md): Google Slides text boxes that hug their words as you type: auto width, auto height or fixed size, with size, spacing, padding and alignment in one bar.
 - [The toolbar](https://svgslid.es/docs/toolbar.md): The SVG to Slides toolbar in Google Slides: where it is, how to open it, and what each button does: Layers, Edit Shape, Pen, Align, Combine, Outline.
 - [Edit Shape: points and curves](https://svgslid.es/docs/edit-shape.md): Edit the points and curves of any shape in Google Slides with Edit Shape: drag points and handles, add and remove points, scale, rotate, skew, type exact sizes.
 - [Rounding corners](https://svgslid.es/docs/round-corners.md): Round the corners of shapes in Google Slides by dragging a corner handle or typing a radius in pixels. Round one corner, a whole shape, or several shapes at once.
@@ -82,6 +86,7 @@ Numbered articles: one symptom, its cause, and what to do.
 Version history and a technical changelog for each release.
 
 - [Release notes and version history](https://svgslid.es/docs/release-notes.md): SVG to Slides version history: what each Chrome extension release added, package sizes, permissions by version, and a feature availability table for versions 1.0 to 1.4.
+- [Version 1.4.3: technical changelog](https://svgslid.es/docs/release-notes/1-4-3.md): SVG to Slides 1.4.3 changelog: icon finder with 550,000 open-license icons, text boxes that fit their words, color changes for the slide or deck, Find a tool.
 - [Version 1.4.2: technical changelog](https://svgslid.es/docs/release-notes/1-4-2.md): SVG to Slides 1.4.2 changelog: drag the toolbar and panels aside, sharp stroke corners, a Stroke corners and ends button, square corners on outlined bold text.
 - [Version 1.4.0: technical changelog](https://svgslid.es/docs/release-notes/1-4-0.md): Technical changelog for SVG to Slides 1.4.0: color panel, gradient builder, Replace a color, live preview, masks that keep their shape, gradients on import.
 - [Version 1.3.0: technical changelog](https://svgslid.es/docs/release-notes/1-3-0.md): Technical changelog for SVG to Slides 1.3.0: toolbar, pen, snapping, image masks, combine, one-press undo, Layers, JavaScript converter, 92% smaller.

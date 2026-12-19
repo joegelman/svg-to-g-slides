@@ -1,5 +1,13 @@
 # What's new in SVG to Slides
 
+## 1.4.3 (December 2026)
+
+- Icon finder: Insert on the toolbar (Option+2) searches about 550,000 open-license icons, eight house sets first, and places them as editable shapes in the style of the deck's icons. Swap a placed icon on its own or every copy on the slide. Icons that need a credit give the line to copy. Paste SVG code or drop SVG files there to place your own.
+- Text boxes that fit: New text box (Option+Shift+T) grows sideways with its words, or drag for a fixed size. Option+Shift+R switches auto width, auto height and fixed. One toolbar button opens a bar with font size, line height, letter spacing, padding, alignment and case.
+- One color, everywhere: with one solid color selected, Fill and Stroke can change it on the selection, the slide or all slides.
+- Find a tool (Command+\) is the command palette's new name. Outline text and Outline stroke are now Turn text into shapes and Turn stroke into shape. The toolbar starts with Insert, New text box, Pen, Edit Shape, Layers and Find a tool.
+- Permissions unchanged. The icon finder sends the words you search to svgslid.es, without cookies.
+
 ## 1.4.2 (December 2026)
 
 - Drag the toolbar by the bar at its top, or any panel by an empty spot (Layers, color panel, command palette, editing bars, cards). Option-drag works from anywhere, buttons included. Double-click puts a window back. The toolbar and Layers panel positions are remembered on this computer.

@@ -10,6 +10,7 @@ import site_docs as D
 A13 = "SVG to Slides Chrome extension, version 1.3.0"
 A14 = "SVG to Slides Chrome extension, version 1.4.0"
 A142 = "SVG to Slides Chrome extension, version 1.4.2"
+A143 = "SVG to Slides Chrome extension, version 1.4.3"
 
 # Wording that depends on whether the Chrome Web Store has published the current version
 # (site_docs.STORE). The %...% tokens in the topics below are filled in at the end of this module.
@@ -18,11 +19,15 @@ _ADDS = ("adds a color panel with opacity and an eyedropper, a gradient builder,
          "now come across on import. Each release has a technical changelog below.")
 _ADDS142 = ("Version 1.4.2 lets you drag the toolbar and panels out of the way, gives strokes sharp corners, and adds "
             "a toolbar button for stroke corners and line ends.")
+_ADDS143 = ("Version 1.4.3 adds an icon finder that searches 550,000 open-license icons and places them in the deck's style, "
+            "text boxes that fit their words as you type, and color changes that reach the whole slide or presentation. "
+            "Commands is now called Find a tool.")
 TOKENS = {
-    "%SUMMARY%": (f"Version 1.4.2 is the newest version of the Chrome extension. It is not in the Chrome Web Store yet, "
-                  f"and the store installs version {D.STORE}. {_ADDS142} Version 1.4.0 {_ADDS}") if D.PENDING
-                 else f"Version 1.4.2 is the current release of the Chrome extension. {_ADDS142} Version 1.4.0 {_ADDS}",
-    "%DATE142%": "Not in the Chrome Web Store yet" if D.PENDING else D.CURRENT_DATE,
+    "%SUMMARY%": (f"Version 1.4.3 is the newest version of the Chrome extension. It is not in the Chrome Web Store yet, "
+                  f"and the store installs version {D.STORE}. {_ADDS143} {_ADDS142} Version 1.4.0 {_ADDS}") if D.PENDING
+                 else f"Version 1.4.3 is the current release of the Chrome extension. {_ADDS143} {_ADDS142} Version 1.4.0 {_ADDS}",
+    "%DATE143%": "Not in the Chrome Web Store yet" if D.PENDING else D.CURRENT_DATE,
+    "%DATE142%": "December 11, 2026",
     "%DATE140%": "November 24, 2026",
     "%DATE130%": "November 2026",
 }
@@ -41,16 +46,17 @@ TOPICS = [
         slug="release-notes", book="release", kind="Version history", nav="Version history",
         title="Release notes and version history",
         desc="SVG to Slides version history: what each Chrome extension release added, package sizes, permissions by version, and a feature availability table for versions 1.0 to 1.4.",
-        applies=["SVG to Slides Chrome extension, versions 1.0.0 through 1.4.2", "SVG to Slides Web Uploader", "SVG to Slides Workspace Add-on"],
+        applies=["SVG to Slides Chrome extension, versions 1.0.0 through 1.4.3", "SVG to Slides Web Uploader", "SVG to Slides Workspace Add-on"],
         summary="%SUMMARY%",
         keys=["release notes", "version history", "changelog", "what's new", "versions#versions", "feature availability#matrix", "package size#versions"],
         howto=False,
-        version="1.4.2",
+        version="1.4.3",
         body="""
 ## Chrome extension versions {#versions}
 
 | Version | Date | What it added | Download | Installed | Chrome permissions |
 |---|---|---|---|---|---|
+| [[release-notes/1-4-3|1.4.3]] | %DATE143% | Icon finder (550,000 open-license icons, placed in the deck's style; your own SVG by paste or drop), text boxes that fit their words, one button for text size, spacing and resizing, color changes for the selection, the slide or all slides, Find a tool (was Commands), one-step undo for new text boxes and text settings | 498 KB | 1.4 MB | storage |
 | [[release-notes/1-4-2|1.4.2]] | %DATE142% | Drag the toolbar and panels out of the way, sharp stroke corners, Stroke corners and ends, square corners on outlined text in a font with no bold, a one-time question after the first insert, a share link on the rating card | 436 KB | 1.3 MB | storage |
 | 1.4.1 | December 2026 | Asks for a Chrome Web Store rating after a few days of use, at most twice; opens a feedback page when removed | | | storage |
 | [[release-notes/1-4-0|1.4.0]] | %DATE140% | Color panel, gradient builder, text color, Replace a color, live preview, masks that keep their shape, the picture adjustable under its mask, gradients and transparency on import | 434 KB | 1.3 MB | storage |
@@ -99,6 +105,9 @@ Version 1.1.0 was an internal build and was not released. Its changes shipped in
 | [[insert-svg#converts|Gradients and transparency on import]] | | | | Yes |
 | [[toolbar#move|Drag the toolbar and panels aside]] | | | | 1.4.2 |
 | [[fill-stroke#corners|Stroke corners and ends]] | | | | 1.4.2 |
+| [[icon-finder|Icon finder]] | | | | 1.4.3 |
+| [[text-boxes|Text boxes that fit their words]] | | | | 1.4.3 |
+| [[fill-stroke#scope|Change a color for the slide or all slides from Fill and Stroke]] | | | | 1.4.3 |
 
 ## Web Uploader and Workspace Add-on {#other}
 
@@ -115,7 +124,82 @@ Both are updated in place and carry no version number in these notes.
 
 The illustrated release posts, with animations of each feature, are on the [What's new](/whats-new) page.
 """,
-        see=["release-notes/1-4-2", "release-notes/1-4-0", "release-notes/1-3-0", "release-notes/1-2-0", "release-notes/1-0", "install#updates", ("What's new: release posts", "/whats-new")],
+        see=["release-notes/1-4-3", "release-notes/1-4-2", "release-notes/1-4-0", "release-notes/1-3-0", "release-notes/1-2-0", "release-notes/1-0", "install#updates", ("What's new: release posts", "/whats-new")],
+    ),
+    dict(
+        slug="release-notes/1-4-3", book="release", kind="Technical changelog", nav="Version 1.4.3",
+        title="Version 1.4.3: technical changelog",
+        desc="SVG to Slides 1.4.3 changelog: icon finder with 550,000 open-license icons, text boxes that fit their words, color changes for the slide or deck, Find a tool.",
+        applies=[A143],
+        summary="Version 1.4.3 adds an icon finder that searches 550,000 open-license icons and places them in the deck's style, and text boxes that fit their words as you type. Fill and Stroke can change a color on the selection, the slide or every slide. The toolbar puts Insert first, and Commands is now called Find a tool.",
+        keys=["version 1.4.3", "1.4.3", "icon finder#insert", "text boxes#text", "toolbar order#toolbar"],
+        howto=False,
+        version="1.4.3",
+        body="""
+| Item | Detail |
+|---|---|
+| Version | 1.4.3 |
+| Date | %DATE143% |
+| Download size | 498 KB (1.4.2: 436 KB) |
+| Installed size | 1.4 MB (1.4.2: 1.3 MB) |
+| Chrome permissions | storage (unchanged) |
+| Network | The icon finder searches svgslid.es. See [[permissions-privacy#network]]. |
+
+## Insert {#insert}
+
+| Mark | Change | Topic |
+|---|---|---|
+| NEW | **Insert** (<<Option+2>>) opens the icon finder: search 550,000 open-license icons in eight house sets and every other set, and place them in the style of the deck's icons. | [[icon-finder]] |
+| NEW | Paste SVG code into the finder's search box, or drop or choose SVG files there, to place your own graphics. | [[icon-finder#own]] |
+| NEW | Select an icon the finder placed and pick another to swap it, on its own or every copy on the slide. Change its weight, color or size from the finder. | [[icon-finder#replace]] |
+| NEW | Icons that need a credit (CC BY) are marked, and the finder gives the credit line to copy. | [[icon-finder#credits]] |
+
+## Text boxes {#text}
+
+| Mark | Change | Topic |
+|---|---|---|
+| NEW | **New text box** (<<Option+Shift+T>>): click for a box that hugs its words as you type, drag for a fixed size. | [[text-boxes]] |
+| NEW | One toolbar button shows the box's resizing mode and opens a bar with size, line height, letter spacing, padding, alignment, case and the resizing modes. | [[text-boxes#bar]] |
+| NEW | Auto width, auto height and fixed size, with <<Option+Shift+R>> to switch. A side-handle drag makes an auto width box auto height; a side-handle double-click fits the width. | [[text-boxes#modes]] |
+| NEW | <<Option+Shift+A>> and <<Option+Shift+B>> step through paragraph alignment and vertical anchor. | [[text-boxes#keys]] |
+| CHG | Paragraph alignment uses Slides' own keys, so it works with Slides in any language. | [[text-boxes#keys]] |
+
+## Toolbar and tools {#toolbar}
+
+| Mark | Change | Topic |
+|---|---|---|
+| CHG | The toolbar's top rows read Insert, New text box, Pen, Edit Shape, Layers and Find a tool, in the same place whatever is selected. | [[toolbar]] |
+| CHG | **Commands** is now **Find a tool**, with a magnifier. Words like "border", "crop" or "outline" find the matching tools. | [[command-palette]] |
+| CHG | **Outline stroke** and **Outline text** are now **Turn stroke into shape** and **Turn text into shapes**. | [[outline-stroke-text]] |
+| NEW | With one solid color selected, **Fill** and **Stroke** can change that color on the selection, the slide or every slide. | [[fill-stroke#scope]] |
+| CHG | Stroke position, corners and ends share one toolbar button. | [[fill-stroke#corners]] |
+| CHG | With a picture selected, the pen draws a new shape over it, and the combine commands are unavailable. | [[mask-image]] |
+| NEW | Layers names empty placeholders "Empty", masked pictures "Masked image" and icons by their name. | [[layers]] |
+
+## Undo {#undo}
+
+| Mark | Change | Topic |
+|---|---|---|
+| FIX | A new text box, its typing and its fit undo in one press. | [[undo-redo]] |
+| FIX | A size, spacing or alignment change and the refit after it undo in one press. | [[undo-redo]] |
+| FIX | A click that only puts the cursor in a text box no longer changes what <<Command+Z>> undoes. | [[undo-redo]] |
+| FIX | <<Command+Z>> pressed while a change is still running waits for it, instead of being lost. | [[undo-redo]] |
+
+## Limits in this version {#limits}
+
+| Limit | Detail |
+|---|---|
+| Icon search | Needs a connection to svgslid.es. A word the server hasn't seen lately can take a few seconds. |
+| Swapping and restyling icons | Works on the current slide. |
+| Icon tags | Which icons the finder placed is remembered on this computer, so another computer, or a reinstall, starts without them. |
+| Resizing text | Slides snaps handle drags to guides, so a fitted box can end a few pixels wider than its text, never narrower. |
+| Menu-driven text settings | Line spacing, letter spacing, vertical anchor and case go through Slides' Format menu, which the extension reads in English only. |
+
+## Release post {#post}
+
+The release post is on the [What's new](/whats-new#v143) page.
+""",
+        see=["release-notes", "icon-finder", "text-boxes", "release-notes/1-4-2"],
     ),
     dict(
         slug="release-notes/1-4-2", book="release", kind="Technical changelog", nav="Version 1.4.2",

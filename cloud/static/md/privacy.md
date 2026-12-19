@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Effective: December 13, 2026  ·  Contact: shares@svgslid.es (mailto:shares@svgslid.es)
+Effective: December 19, 2026  ·  Contact: shares@svgslid.es (mailto:shares@svgslid.es)
 
 ## What svgslid.es does
 
@@ -96,7 +96,7 @@ Converted shapes are inserted by writing data to your device's own clipboard, wh
 
 - The Chrome extension (version 1.3.0) transmits no SVG data anywhere. Files never reach our servers, so there is nothing for us to store or protect.
 
-- The Chrome extension keeps its settings in Chrome's local extension storage on your computer: whether the toolbar and the Layers panel are open, your snapping settings, layer names you typed, the colors you used recently (since version 1.4.0), where you moved the toolbar and the Layers panel (since version 1.4.2), and a flag so the “what’s new” note after an update shows once. So that Outline text and stroke position can be reversed later, it also keeps a record of up to 400 of those changes, which includes the original text of text boxes you outlined. All of this stays on your computer. It is not synced to other devices and is never sent to us or to anyone else. Removing the extension deletes it.
+- The Chrome extension keeps its settings in Chrome's local extension storage on your computer: whether the toolbar and the Layers panel are open, your snapping settings, layer names you typed, the colors you used recently (since version 1.4.0), where you moved the toolbar and the Layers panel (since version 1.4.2), and a flag so the “what’s new” note after an update shows once. Since version 1.4.3 it also keeps which icons the icon finder placed in each presentation (the icon’s set, name and style, for the newest 600), the icons you placed recently, the icon style you picked, which text boxes you set to auto width, and whether the text bar stays open. So that Outline text and stroke position can be reversed later, it also keeps a record of up to 400 of those changes, which includes the original text of text boxes you outlined. All of this stays on your computer. It is not synced to other devices and is never sent to us or to anyone else. Removing the extension deletes it.
 
 - We do not maintain a separate database of user data, so there is no additional data store to secure beyond the Drive folder and Cloud Run's transient request handling.
 
