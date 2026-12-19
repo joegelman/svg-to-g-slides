@@ -184,7 +184,7 @@
   "2026-12-10"
  ],
  "doc:release-notes": [
-  "f3e2aed1dbb70451",
+  "6e8a8edc328b3372",
   "2026-12-19"
  ],
  "doc:release-notes/1-0": [
@@ -208,7 +208,7 @@
   "2026-12-19"
  ],
  "doc:release-notes/1-4-3": [
-  "1a51de4493b2de5d",
+  "4da11eb006302c58",
   "2026-12-19"
  ],
  "doc:round-corners": [
@@ -500,7 +500,7 @@
   "2026-12-14"
  ],
  "url:/docs": [
-  "ce69d85ea57a5d5d",
+  "14493a0d4d535a87",
   "2026-12-19"
  ],
  "url:/docs/a-z-index": [
@@ -520,7 +520,7 @@
   "2026-12-19"
  ],
  "url:/docs/command-palette": [
-  "983209d3887c0958",
+  "84319e4ece727142",
   "2026-12-19"
  ],
  "url:/docs/commands": [
@@ -552,7 +552,7 @@
   "2026-12-19"
  ],
  "url:/docs/how-conversion-works": [
-  "fb8dc22a25ff3a28",
+  "1815dbbf20e7332e",
   "2026-12-19"
  ],
  "url:/docs/how-shapes-reach-the-slide": [
@@ -560,7 +560,7 @@
   "2026-12-19"
  ],
  "url:/docs/icon-finder": [
-  "e4c87f943042fceb",
+  "463ea3b985949406",
   "2026-12-19"
  ],
  "url:/docs/insert-svg": [
@@ -568,7 +568,7 @@
   "2026-12-19"
  ],
  "url:/docs/install": [
-  "50b844fe53c1981c",
+  "1d43335feda5422d",
   "2026-12-19"
  ],
  "url:/docs/kb": [
@@ -640,7 +640,7 @@
   "2026-12-19"
  ],
  "url:/docs/kb/which-version": [
-  "612697d7bb37a99a",
+  "6c9c0b671d276952",
   "2026-12-19"
  ],
  "url:/docs/keyboard-shortcuts": [
@@ -660,11 +660,11 @@
   "2026-12-19"
  ],
  "url:/docs/outline-stroke-text": [
-  "b2e9af41a0ca1bec",
+  "cc9a7337e5b054fa",
   "2026-12-19"
  ],
  "url:/docs/overview": [
-  "b9b25b20b9ad255f",
+  "759851d5dbb934d1",
   "2026-12-19"
  ],
  "url:/docs/pen": [
@@ -672,7 +672,7 @@
   "2026-12-19"
  ],
  "url:/docs/permissions-privacy": [
-  "b72ebb239054e055",
+  "1aaa0da290d85218",
   "2026-12-19"
  ],
  "url:/docs/point-precision": [
@@ -680,11 +680,11 @@
   "2026-12-19"
  ],
  "url:/docs/quick-start": [
-  "56a041fc8cdb7c82",
+  "136ea02473f67b3e",
   "2026-12-19"
  ],
  "url:/docs/release-notes": [
-  "a726ab1ff24c6a2d",
+  "251fcf9ecc4f97fc",
   "2026-12-19"
  ],
  "url:/docs/release-notes/1-0": [
@@ -708,7 +708,7 @@
   "2026-12-19"
  ],
  "url:/docs/release-notes/1-4-3": [
-  "5845f8c14f70e656",
+  "f53a03ee736da9b4",
   "2026-12-19"
  ],
  "url:/docs/round-corners": [
@@ -724,7 +724,7 @@
   "2026-12-19"
  ],
  "url:/docs/text-boxes": [
-  "8a7c2bfbc0e05501",
+  "2a90e0a9a08ffe67",
   "2026-12-19"
  ],
  "url:/docs/theme-objects": [
@@ -860,7 +860,7 @@
   "2026-12-19"
  ],
  "url:/whats-new": [
-  "7ec53cbc4df8fcc1",
+  "325aab45c30d072b",
   "2026-12-19"
  ]
 }

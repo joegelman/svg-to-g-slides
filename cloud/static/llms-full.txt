@@ -4390,8 +4390,6 @@ Source: https://svgslid.es/terms
 
 Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.3; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on for Google Slides.
 
-Availability: Version 1.4.3 is not in the Chrome Web Store yet. The store installs version 1.4.2. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
-
 Google Slides has no SVG import. An SVG placed on a slide is flattened into a picture. SVG to Slides converts each path of the SVG into a native Slides shape, so the result can be selected, recolored, resized and reshaped like a shape drawn in Slides.
 
 ## The three products
@@ -4446,8 +4444,6 @@ Source: https://svgslid.es/docs/overview (SVG to Slides Documentation, Getting S
 
 Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.3.
 
-Availability: Version 1.4.3 is not in the Chrome Web Store yet. The store installs version 1.4.2. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
-
 The extension installs from the Chrome Web Store and needs no account. It runs only on Google Slides editor pages. Chrome updates it automatically.
 
 ## Requirements
@@ -4500,8 +4496,6 @@ Source: https://svgslid.es/docs/install (SVG to Slides Documentation, Getting St
 # Quick start: your first SVG
 
 Applies to: SVG to Slides Chrome extension, version 1.2.0 and later.
-
-Availability: Version 1.4.3 is not in the Chrome Web Store yet. The store installs version 1.4.2. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
 
 Drag an .svg file onto a slide, click where it goes, and it lands as native shapes. This topic walks through the first insert and the three things most people do next.
 
@@ -4687,8 +4681,6 @@ Source: https://svgslid.es/docs/insert-svg (SVG to Slides Documentation, User's 
 
 Applies to: SVG to Slides Chrome extension, version 1.4.3 and later.
 
-Availability: Version 1.4.3 is not in the Chrome Web Store yet. The store installs version 1.4.2. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
-
 **Insert** on the toolbar, or Option+2, opens the icon finder. Type a word and click an icon: it lands on the slide as editable shapes, in the set, weight, color and size of the icons already in the deck. Paste SVG code or drop SVG files there to place your own.
 
 **To place an icon**
@@ -4762,8 +4754,6 @@ Source: https://svgslid.es/docs/icon-finder (SVG to Slides Documentation, User's
 # Text boxes that fit their words
 
 Applies to: SVG to Slides Chrome extension, version 1.4.3 and later.
-
-Availability: Version 1.4.3 is not in the Chrome Web Store yet. The store installs version 1.4.2. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
 
 **New text box** (Option+Shift+T) makes a box that grows sideways with its words, the way Figma does. One toolbar button opens a bar with size, line height, letter spacing, padding, alignment, case and the resizing modes.
 
@@ -5474,8 +5464,6 @@ Source: https://svgslid.es/docs/theme-objects (SVG to Slides Documentation, User
 
 Applies to: SVG to Slides Chrome extension, version 1.3.0 and later; The names Turn stroke into shape and Turn text into shapes: version 1.4.3. Earlier versions call them Outline stroke and Outline text..
 
-Availability: Version 1.4.3 is not in the Chrome Web Store yet. The store installs version 1.4.2. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
-
 **Turn stroke into shape** makes lines and borders into filled shapes. **Turn text into shapes** makes text into shapes whose points you can edit. On the computer that did it, the same command turns the shapes back into text.
 
 ## Turn stroke into shape
@@ -5698,8 +5686,6 @@ Source: https://svgslid.es/docs/fill-stroke (SVG to Slides Documentation, User's
 # Find a tool
 
 Applies to: SVG to Slides Chrome extension, version 1.3.0 and later; The name Find a tool: version 1.4.3. Earlier versions call it the command palette, opened with the Commands button..
-
-Availability: Version 1.4.3 is not in the Chrome Web Store yet. The store installs version 1.4.2. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
 
 Press Command+\ to search every tool by name, with its shortcut. Type a few letters, move with the arrow keys and press Enter to run it.
 
@@ -6283,8 +6269,6 @@ Source: https://svgslid.es/docs/svg-compatibility (SVG to Slides Documentation, 
 
 Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.3; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on for Google Slides.
 
-Availability: Version 1.4.3 is not in the Chrome Web Store yet. The store installs version 1.4.2. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
-
 The extension has no access to your Google account and runs only on Google Slides editor pages. Version 1.3.0 holds one Chrome permission, storage, and converts every file inside your browser.
 
 ## Chrome permissions by version
@@ -6836,8 +6820,6 @@ Source: https://svgslid.es/docs/a-z-index (SVG to Slides Documentation, Referenc
 # How conversion works
 
 Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.3; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on for Google Slides.
-
-Availability: Version 1.4.3 is not in the Chrome Web Store yet. The store installs version 1.4.2. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
 
 Conversion turns every drawable element of the SVG into a path, and every path into one Slides shape with one fill. The extension and the add-on write the shapes in Slides' own form. The Web Uploader writes a presentation file.
 
@@ -7746,8 +7728,6 @@ Article ID: Q100117. Last reviewed: December 19, 2026.
 
 Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.3.
 
-Availability: Version 1.4.3 is not in the Chrome Web Store yet. The store installs version 1.4.2. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
-
 Type chrome://extensions in Chrome's address bar and find SVG to Slides. The version number is beside the name. On the slide, versions 1.3.0 and later show a round toolbar button at the left of the canvas, and in version 1.4.0 the paint bucket opens a color panel.
 
 **To check the version**
@@ -7782,13 +7762,13 @@ Source: https://svgslid.es/docs/kb/which-version (SVG to Slides Documentation, K
 
 Applies to: SVG to Slides Chrome extension, versions 1.0.0 through 1.4.3; SVG to Slides Web Uploader; SVG to Slides Workspace Add-on.
 
-Version 1.4.3 is the newest version of the Chrome extension. It is not in the Chrome Web Store yet, and the store installs version 1.4.2. Version 1.4.3 adds an icon finder that searches 550,000 open-license icons and places them in the deck's style, text boxes that fit their words as you type, and color changes that reach the whole slide or presentation. Commands is now called Find a tool. Version 1.4.2 lets you drag the toolbar and panels out of the way, gives strokes sharp corners, and adds a toolbar button for stroke corners and line ends. Version 1.4.0 adds a color panel with opacity and an eyedropper, a gradient builder, Replace a color across a slide or the whole presentation, live preview, and image masks that keep their shape. SVG gradients and transparency now come across on import. Each release has a technical changelog below.
+Version 1.4.3 is the current release of the Chrome extension. Version 1.4.3 adds an icon finder that searches 550,000 open-license icons and places them in the deck's style, text boxes that fit their words as you type, and color changes that reach the whole slide or presentation. Commands is now called Find a tool. Version 1.4.2 lets you drag the toolbar and panels out of the way, gives strokes sharp corners, and adds a toolbar button for stroke corners and line ends. Version 1.4.0 adds a color panel with opacity and an eyedropper, a gradient builder, Replace a color across a slide or the whole presentation, live preview, and image masks that keep their shape. SVG gradients and transparency now come across on import. Each release has a technical changelog below.
 
 ## Chrome extension versions
 
 | Version | Date | What it added | Download | Installed | Chrome permissions |
 |---|---|---|---|---|---|
-| [1.4.3](https://svgslid.es/docs/release-notes/1-4-3.md) | Not in the Chrome Web Store yet | Icon finder (550,000 open-license icons, placed in the deck's style; your own SVG by paste or drop), text boxes that fit their words, one button for text size, spacing and resizing, color changes for the selection, the slide or all slides, Find a tool (was Commands), one-step undo for new text boxes and text settings | 498 KB | 1.4 MB | storage |
+| [1.4.3](https://svgslid.es/docs/release-notes/1-4-3.md) | December 2026 | Icon finder (550,000 open-license icons, placed in the deck's style; your own SVG by paste or drop), text boxes that fit their words, one button for text size, spacing and resizing, color changes for the selection, the slide or all slides, Find a tool (was Commands), one-step undo for new text boxes and text settings | 498 KB | 1.4 MB | storage |
 | [1.4.2](https://svgslid.es/docs/release-notes/1-4-2.md) | December 11, 2026 | Drag the toolbar and panels out of the way, sharp stroke corners, Stroke corners and ends, square corners on outlined text in a font with no bold, a one-time question after the first insert, a share link on the rating card | 436 KB | 1.3 MB | storage |
 | 1.4.1 | December 2026 | Asks for a Chrome Web Store rating after a few days of use, at most twice; opens a feedback page when removed |  |  | storage |
 | [1.4.0](https://svgslid.es/docs/release-notes/1-4-0.md) | November 24, 2026 | Color panel, gradient builder, text color, Replace a color, live preview, masks that keep their shape, the picture adjustable under its mask, gradients and transparency on import | 434 KB | 1.3 MB | storage |
@@ -7883,14 +7863,12 @@ Source: https://svgslid.es/docs/release-notes (SVG to Slides Documentation, Rele
 
 Applies to: SVG to Slides Chrome extension, version 1.4.3.
 
-Availability: Version 1.4.3 is not in the Chrome Web Store yet. The store installs version 1.4.2. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
-
 Version 1.4.3 adds an icon finder that searches 550,000 open-license icons and places them in the deck's style, and text boxes that fit their words as you type. Fill and Stroke can change a color on the selection, the slide or every slide. The toolbar puts Insert first, and Commands is now called Find a tool.
 
 | Item | Detail |
 |---|---|
 | Version | 1.4.3 |
-| Date | Not in the Chrome Web Store yet |
+| Date | December 2026 |
 | Download size | 498 KB (1.4.2: 436 KB) |
 | Installed size | 1.4 MB (1.4.2: 1.3 MB) |
 | Chrome permissions | storage (unchanged) |
