@@ -5,7 +5,7 @@
 // it can't get in the way of Slides' paste target.
 (() => {
   const FONT = "'Google Sans', Roboto, Arial, sans-serif";
-  const URL_WHATS_NEW = 'https://svgslid.es/whats-new?utm_source=extension&utm_medium=whats_new_card&utm_content=1.4.2#v142';
+  const URL_WHATS_NEW = 'https://svgslid.es/whats-new?utm_source=extension&utm_medium=whats_new_card&utm_content=1.4.3#v143';
 
   function el(tag, attrs = {}, ...kids) {
     const n = document.createElement(tag);
@@ -60,10 +60,10 @@
       el('div', { class: 't' }, 'SVG to Slides got an upgrade'),
       el('div', { class: 'v' }, 'Version ' + version),
       el('ul', {},
-        el('li', {}, el('b', {}, 'Move it out of the way. '), 'Drag the toolbar or any panel by an empty spot or the bar at the top. Double-click to put it back.'),
-        el('li', {}, el('b', {}, 'Sharp corners. '), 'Strokes the extension draws get square corners, not Slides’ rounded ones. A new toolbar button sets corners and line ends on any shape.'),
-        el('li', {}, el('b', {}, 'Outline text in bold. '), 'Fonts with no bold of their own, like Anton, keep their square corners.')),
-      el('div', { class: 'also' }, 'New in 1.4: a color picker, gradients, Replace a color and masks you can adjust. ', key('fillColor')),
+        el('li', {}, el('b', {}, 'Icons, logos, your own SVG. '), 'Insert searches 550,000 open-license icons and places them in your deck’s style. Paste SVG code or drop files there too. ', key('icons')),
+        el('li', {}, el('b', {}, 'Text boxes that fit. '), 'A new text box hugs its words as you type. One button sets size, spacing and resizing. ', key('textNew')),
+        el('li', {}, el('b', {}, 'One color, everywhere. '), 'Fill and Stroke can change a color on the selection, the slide or every slide.')),
+      el('div', { class: 'also' }, 'Commands is now Find a tool. ', key('palette')),
       el('div', { class: 'row' }, more, ok));
     root.append(style, card);
     card.style.left = Math.max(12, r.left + 16) + 'px';
