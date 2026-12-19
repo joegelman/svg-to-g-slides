@@ -560,6 +560,7 @@ post(
 <p>The workaround has costs, and it&rsquo;s better to know them up front. The first is delay. A 15-minute mirror plus the flow&rsquo;s own timing is fine for messaging and wrong for anything urgent. The script does only write when the Messages tab has actually changed, though, so the flow doesn&rsquo;t fire every 15 minutes regardless.</p>
 <p>The second is ownership. The private sheet and the flow both belong to one person, so write down who that is, and what happens when they leave. Studio also has per-user usage limits that depend on your plan. And if an older flow uses an Ask a Gem step, it will stop working as Gems are phased out. See <a href="%S_SKILLS%">turning your messaging recipes into Gemini skills</a> for what replaces it.</p>
 <p>For the meeting side of the same idea, see <a href="%S_MEET%">logging objections per slide from Meet notes</a>.</p>
+<p><i>Update, Dec 2026:</i> since December 14, any action step in a Studio flow can <a href="https://workspaceupdates.googleblog.com/2026/12/more-control-over-workspace-studio-flows-with-per-step-approvals-custom-Gmail-label-triggers-and-webhook-headers.html">require your approval</a>. Turn on <b>My approval required</b> in the step&rsquo;s settings and the flow pauses there each time until you respond, on the Studio Approvals page or in Chat if notifications are on. On this flow it belongs on the Chat step, so nobody announces a changed line before you&rsquo;ve read Gemini&rsquo;s summary.</p>
 
 <h2 id="status">What we have tested</h2>
 <p>We haven&rsquo;t run the mirror script and the flow together. The script is written against the Apps Script reference. Test on copies.</p>
@@ -726,6 +727,7 @@ post(
 <h2 id="card">From matrix to battlecard</h2>
 {fig:matrix-to-battlecard|Matrix rows marked OK feeding a battlecard; each claim on the card has a numbered footnote that matches a source URL|Only confirmed rows reach the card, each with its footnote.}
 <p>The battlecard is the matrix, filtered. Filter to Status = OK for one competitor, and those rows, and only those, go on the card, each with a numbered footnote to its source. That way a rep can open the source in front of a prospect, which is the whole point. Put the competitor&rsquo;s logo on the card as a vector so it prints cleanly: here is <a href="%G_LOGOS%">how to add a logo to Google Slides</a>.</p>
+<p><i>Update, Dec 2026:</i> Sheets&rsquo; <b>Filter by values</b> menu now has an <a href="https://workspaceupdates.googleblog.com/2026/12/filter-data-to-single-value-in-one-click-in-Google-Sheets.html">Only button</a>. Hover over a competitor and click <b>Only</b> to show just that one, without unchecking the rest. Stepping through competitors for their battlecards is now one click each. It&rsquo;s on Sheets on the web, rolling out from December 14.</p>
 <p>Customer proof on the same card has its own expiry dates, which belong in a <a href="%S_PROOF%">proof library</a>. And charts that compare you with the competitor should match your brand, so <a href="%S_CHARTS%">draw them as native shapes</a>.</p>
 
 <h2 id="status">What we have tested</h2>
@@ -839,6 +841,7 @@ post(
 <h2 id="status">What we have tested</h2>
 <p>We haven&rsquo;t run the script against a Gemini edit, because whole-deck editing hadn&rsquo;t reached our account when we wrote this. Google said rollout could take longer than 15 days. The script is written against the <a href="%U_SLIDESAPP%">SlidesApp reference</a>, so run it on copies.</p>
 <p><i>Update, Nov 2026:</i> part 1 of our collateral series puts this to work: <a href="%P1%">update Google Slides collateral from one messaging sheet with Gemini</a>.</p>
+<p><i>Update, Dec 2026:</i> on December 18, Google began moving Gemini in Slides, including generating and editing whole presentations, to a new model, <a href="https://workspaceupdates.googleblog.com/2026/12/introducing-gemini-helium-in-google-workspace.html">Gemini Helium</a>. It&rsquo;s an extended rollout that may take longer than 15 days. A new model is a good reason to rerun this diff on a copy before you trust prompts that behaved under the old one.</p>
 
 <h2 id="rules">Rules of thumb</h2>
 <p>Gemini&rsquo;s change list tells you what to look at. The diff tells you what happened:</p>
@@ -1221,6 +1224,7 @@ post(
 <h2 id="what">What changed</h2>
 <p>On November 16, Google <a href="%U_PICS%">upgraded Google Pics to Nano Banana 2.1</a>. Its post lists four changes: more detailed images with more natural light, edits that stay closer to the original with fewer unrequested changes to backgrounds or brand elements, cleaner and more accurate typography in new images and when editing text inside existing ones, and speed comparable to the previous model.</p>
 <p>The upgrade also applies when you edit images with Pics inside Google Docs or Google Slides, and there&rsquo;s no setting to turn on. In other words, the image tool already inside your deck now writes legible words.</p>
+<p><i>Update, Dec 2026:</i> on December 8, Pics moved again, to Nano Banana 3, which adds layer editing, one-click object removal and one-click background removal. What that means on a slide, and why a logo still shouldn&rsquo;t be cut out of a picture, is in <a href="/blog/remove-image-background-google-slides">how to remove an image background in Google Slides</a>.</p>
 
 <h2 id="trap">The real problem</h2>
 <p>While AI images misspelled words, nobody was tempted to put a headline inside one. Now the text comes out clean, and it&rsquo;s tempting to generate the whole slide as a single picture: background, headline, stat and logo together. It looks finished. It isn&rsquo;t editable, and that matters more than the spelling ever did.</p>
@@ -1465,6 +1469,7 @@ post(
 
 <h2 id="status">What we have tested</h2>
 <p>We checked the <code>update_presentation</code> schema as an MCP client receives it, from an agent session connected to Google Slides. We haven&rsquo;t yet run a drawing session through the MCP server.</p>
+<p><i>Update, Dec 2026:</i> on December 18, Google <a href="https://workspaceupdates.googleblog.com/2026/12/new-workspace-mcp-and-cli-updates-and-workspace-studio-approval-controls.html">added Google Tasks and Google Chat tools</a> to the Workspace MCP servers and CLI. Workspace Studio now also shows a read-only log of past approvals for third-party MCP tools, and <b>Permissions</b> in Studio settings revokes a saved <b>Always allow</b> at any time. If you clicked Always allow for an agent while testing it on a deck, that&rsquo;s where to take it back.</p>
 
 <h2 id="rules">Rules of thumb</h2>
 <p>An agent&rsquo;s reach on a slide is the Slides API&rsquo;s request list, and no more. Plan around it:</p>

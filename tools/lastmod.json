@@ -248,8 +248,8 @@
   "2026-12-10"
  ],
  "post:ai-image-text-google-slides-editable": [
-  "ffa354a5b1291e03",
-  "2026-12-10"
+  "29974551a783452d",
+  "2026-12-19"
  ],
  "post:apps-script-for-gtm-part-1": [
   "ed2dc91f9f22417a",
@@ -260,8 +260,8 @@
   "2026-12-06"
  ],
  "post:audit-gemini-whole-deck-edits-google-slides": [
-  "c67010bfdec38ccc",
-  "2026-12-10"
+  "710ecd1f39920ab3",
+  "2026-12-19"
  ],
  "post:battlecard-site-gemini-notebook": [
   "a3b476e6010ce63a",
@@ -272,8 +272,8 @@
   "2026-12-13"
  ],
  "post:competitor-matrix-google-sheets-gemini-citations": [
-  "80521fe1a3289bcc",
-  "2026-12-06"
+  "07347516a3555435",
+  "2026-12-19"
  ],
  "post:customer-proof-points-expiry-google-sheets": [
   "f6568bd3ac1461e1",
@@ -300,8 +300,8 @@
   "2026-12-10"
  ],
  "post:google-slides-mcp-server-ai-agents-shapes": [
-  "12ce6ab206209c26",
-  "2026-12-10"
+  "2725e3c12ff26252",
+  "2026-12-19"
  ],
  "post:google-slides-shape-features": [
   "363a759fc40e00f9",
@@ -310,6 +310,14 @@
  "post:google-slides-text-spacing-kerning-line-paragraph": [
   "605d148930db37cc",
   "2026-12-13"
+ ],
+ "post:google-vids-one-pager-pitch-video": [
+  "6f57960c00526c20",
+  "2026-12-19"
+ ],
+ "post:html-files-google-drive-preview-sites": [
+  "921c312414801499",
+  "2026-12-17"
  ],
  "post:insert-svg-google-slides-every-method": [
   "38c6b46863b9a8fa",
@@ -343,6 +351,10 @@
   "ad2df942110eb3d3",
   "2026-12-13"
  ],
+ "post:remove-image-background-google-slides": [
+  "fab831019ede7299",
+  "2026-12-15"
+ ],
  "post:sales-enablement-quiz-google-forms": [
   "edb16aa405b69fe1",
   "2026-12-06"
@@ -360,24 +372,24 @@
   "2026-12-13"
  ],
  "post:workspace-studio-shared-files-messaging-flow": [
-  "c183ea1085d3922b",
-  "2026-12-10"
+  "233873f3f290d54d",
+  "2026-12-19"
  ],
  "url:/": [
-  "3e16cd40e7039390",
-  "2026-12-10"
+  "797a8e8cefda95ce",
+  "2026-12-19"
  ],
  "url:/about": [
   "ff4a8cce1d682809",
   "2026-12-10"
  ],
  "url:/blog": [
-  "9bbbd7ad52335b63",
-  "2026-12-13"
+  "678694f4c7b44512",
+  "2026-12-19"
  ],
  "url:/blog/ai-image-text-google-slides-editable": [
-  "3cb91c09a783db45",
-  "2026-12-13"
+  "14462fd3c8f12dff",
+  "2026-12-19"
  ],
  "url:/blog/apps-script-for-gtm-part-1": [
   "f3443e623f27354b",
@@ -388,8 +400,8 @@
   "2026-12-10"
  ],
  "url:/blog/audit-gemini-whole-deck-edits-google-slides": [
-  "a9fe2409fafa6465",
-  "2026-12-13"
+  "9a70a1651a4e6473",
+  "2026-12-19"
  ],
  "url:/blog/battlecard-site-gemini-notebook": [
   "366d03edab308757",
@@ -400,8 +412,8 @@
   "2026-12-19"
  ],
  "url:/blog/competitor-matrix-google-sheets-gemini-citations": [
-  "deeacbff7d183e6a",
-  "2026-12-10"
+  "0060669ff00e6bb6",
+  "2026-12-19"
  ],
  "url:/blog/customer-proof-points-expiry-google-sheets": [
   "397e00bfc9f9294d",
@@ -428,8 +440,8 @@
   "2026-12-13"
  ],
  "url:/blog/google-slides-mcp-server-ai-agents-shapes": [
-  "06205829a1c66ab9",
-  "2026-12-13"
+  "4d9cdc90742a74f4",
+  "2026-12-19"
  ],
  "url:/blog/google-slides-shape-features": [
   "7a2f8f4ed11b05cc",
@@ -438,6 +450,14 @@
  "url:/blog/google-slides-text-spacing-kerning-line-paragraph": [
   "0909b9a9e6ba3761",
   "2026-12-19"
+ ],
+ "url:/blog/google-vids-one-pager-pitch-video": [
+  "a1eab12d058d773a",
+  "2026-12-19"
+ ],
+ "url:/blog/html-files-google-drive-preview-sites": [
+  "da67456560297981",
+  "2026-12-17"
  ],
  "url:/blog/insert-svg-google-slides-every-method": [
   "574f1ede0a0ca7c1",
@@ -471,6 +491,10 @@
   "cd7555f97c53a178",
   "2026-12-19"
  ],
+ "url:/blog/remove-image-background-google-slides": [
+  "22aa41e7cbfddaed",
+  "2026-12-15"
+ ],
  "url:/blog/sales-enablement-quiz-google-forms": [
   "aad2db1b6406c504",
   "2026-12-10"
@@ -488,8 +512,8 @@
   "2026-12-19"
  ],
  "url:/blog/workspace-studio-shared-files-messaging-flow": [
-  "f134f3805b927f1c",
-  "2026-12-13"
+  "e5b7ee8f21abdd4f",
+  "2026-12-19"
  ],
  "url:/convert": [
   "5d7c12786dd2e1e8",
@@ -764,8 +788,8 @@
   "2026-12-10"
  ],
  "url:/guides": [
-  "c37afdbf73713755",
-  "2026-12-13"
+  "74d5dc9f10d0c014",
+  "2026-12-19"
  ],
  "url:/guides/combine-shapes-google-slides": [
   "38d91c07cd485de7",

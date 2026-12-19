@@ -16,6 +16,7 @@ For two years the advice was simple: don’t put text in AI images, because the 
 
 On November 16, Google upgraded Google Pics to Nano Banana 2.1 (https://workspaceupdates.googleblog.com/2026/11/google-pics-upgrades-to-nano-banana-21-for-higher-quality-image-generation-and-editing.html). Its post lists four changes: more detailed images with more natural light, edits that stay closer to the original with fewer unrequested changes to backgrounds or brand elements, cleaner and more accurate typography in new images and when editing text inside existing ones, and speed comparable to the previous model.
 The upgrade also applies when you edit images with Pics inside Google Docs or Google Slides, and there’s no setting to turn on. In other words, the image tool already inside your deck now writes legible words.
+*Update, Dec 2026:* on December 8, Pics moved again, to Nano Banana 3, which adds layer editing, one-click object removal and one-click background removal. What that means on a slide, and why a logo still shouldn’t be cut out of a picture, is in how to remove an image background in Google Slides (https://svgslid.es/blog/remove-image-background-google-slides).
 
 ## The real problem
 

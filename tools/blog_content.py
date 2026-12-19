@@ -115,6 +115,7 @@ POSTS.insert(0, _PDF_SPACING)
 
 import blog_appscript  # noqa: F401  (appends to blog_workspace.POSTS)
 import blog_aeo  # noqa: F401  (Dec 10 answer posts; appends to blog_workspace.POSTS)
+import blog_dec19  # noqa: F401  (Dec 15-19 posts on December Workspace releases)
 from blog_workspace import POSTS as _WORKSPACE
 POSTS.extend(_WORKSPACE)
 _PRODUCT = {"letter-spacing-google-slides": "slides", "letter-spacing-google-slides-pdf-export": "slides", "google-slides-collateral-messaging-sheet-gemini": "slides",
@@ -167,6 +168,9 @@ _META = {
     "google-slides-mcp-server-ai-agents-shapes": ("Google Slides MCP Server: What AI Agents Can Draw", "The Google Slides MCP server lets AI agents add preset shapes, lines, tables, text and images, not custom vector paths. Split the work with SVG to Slides."),
     "scatter-chart-lines-excel-google-sheets-slides": ("Google Sheets Scatter Charts with Lines, From Excel to Slides", "Google Sheets adds scatter charts with straight and smooth lines and per-series styling; Excel import keeps the lines. When to use them, how to style them."),
     "google-meet-demo-call-deck-link-video-recap": ("Google Meet Deck Links and Video Recaps After a Demo Call", "Google Meet now shares the link to the presented deck and makes AI video recaps. How to use both on sales calls without sending the wrong file."),
+    "remove-image-background-google-slides": ("How to Remove an Image Background in Google Slides (2026)", "Remove an image background in Google Slides with Remove background or Google Pics on Nano Banana 3, a free route, and why logos should be vectors."),
+    "html-files-google-drive-preview-sites": ("HTML Files in Google Drive: Preview, Share, Publish", "Google Drive now previews HTML files as working pages and opens them in Google Sites. We tested what loads (inline SVG, scripts) and what doesn't."),
+    "google-vids-one-pager-pitch-video": ("Turn a One-Pager into a Pitch Video with Google Vids", "Google Vids turns a Doc or PDF into a pitch, summary or how-to video of 30 seconds to 3 minutes. Keep the script on approved messaging."),
     "localize-one-pager-google-slides": (None, "A Sheets-first way to localize Google Slides one-pagers and decks: a budget per slot per language, AI translations held to it, and a fit check."),
 }
 # Search titles kept to about 60 characters, so Google shows them whole.
@@ -201,7 +205,7 @@ LANES = [
      ["insert-svg-google-slides-every-method", "google-slides-shape-features", "chrome-extension-vs-add-on-google-slides",
       "powerpoint-shape-tools-google-slides", "svg-not-working-google-slides", "google-slides-text-spacing-kerning-line-paragraph",
       "letter-spacing-google-slides-pdf-export", "native-ui-mockups-google-slides", "on-brand-charts-google-slides", "letter-spacing-google-slides",
-      "ai-image-text-google-slides-editable", "google-slides-mcp-server-ai-agents-shapes", "scatter-chart-lines-excel-google-sheets-slides"]),
+      "ai-image-text-google-slides-editable", "remove-image-background-google-slides", "google-slides-mcp-server-ai-agents-shapes", "scatter-chart-lines-excel-google-sheets-slides"]),
     ("pmm", "Product marketing in Google Workspace",
      "Sheets, Slides, Forms and Gemini setups that keep messaging and collateral current.", None),
 ]

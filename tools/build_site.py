@@ -532,6 +532,8 @@ PRODUCTS = {  # key: (label, chip bg, chip text, text color on white)
     "forms": ("Google Forms", "#7248B9", "#FFFFFF", "#6A3FB0"),
     "appsscript": ("Apps Script", "#1A73E8", "#FFFFFF", "#1967D2"),
     "docs": ("Google Docs", "#4285F4", "#FFFFFF", "#1B5FCC"),
+    "drive": ("Google Drive", "#455A64", "#FFFFFF", "#455A64"),
+    "vids": ("Google Vids", "#C2185B", "#FFFFFF", "#AD1457"),
 }
 BLOG_CSS += """
 .pchip{display:inline-block;font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 10px 2px;margin-right:10px;vertical-align:1px;background:var(--pc,#f9c80e);color:var(--pci,#1c1e22)}
@@ -981,7 +983,9 @@ def main():
         doc = add_sitejs(doc)
         (STATIC / "guides" / f"{p['slug']}.html").write_text(doc)
         (MD / "guides" / f"{p['slug']}.md").write_text(landing_md(p))
-    lobby, lobby_md = P.guides_lobby(ctx, B.POSTS)
+    # The guides lobby is about Slides graphics, so its blog cards come from the design lane first.
+    LOBBY_POSTS = [x for x in B.POSTS if B.lane_of(x["slug"]) == "design"] + [x for x in B.POSTS if B.lane_of(x["slug"]) != "design"]
+    lobby, lobby_md = P.guides_lobby(ctx, LOBBY_POSTS)
     (STATIC / "guides" / "index.html").write_text(lobby)
     (MD / "guides.md").write_text(lobby_md)
     # one prebuilt lobby per possible featured guide; main.py picks one per request
@@ -989,7 +993,7 @@ def main():
     shutil.rmtree(lob, ignore_errors=True)
     lob.mkdir()
     for p in C.PAGES:
-        (lob / f"{p['slug']}.html").write_text(P.guides_lobby(ctx, B.POSTS, p["slug"], "auto")[0])
+        (lob / f"{p['slug']}.html").write_text(P.guides_lobby(ctx, LOBBY_POSTS, p["slug"], "auto")[0])
     feat, source = P.featured_slug()
     (lob / "featured.json").write_text(json.dumps({"override": feat if source == "override" else None,
                                                    "default": C.DEFAULT_FEATURED,

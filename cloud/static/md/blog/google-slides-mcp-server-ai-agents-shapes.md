@@ -71,6 +71,7 @@ The post doesn’t mention Apps Script, and scripts like the ones in Apps Script
 ## What we have tested
 
 We checked the `update_presentation` schema as an MCP client receives it, from an agent session connected to Google Slides. We haven’t yet run a drawing session through the MCP server.
+*Update, Dec 2026:* on December 18, Google added Google Tasks and Google Chat tools (https://workspaceupdates.googleblog.com/2026/12/new-workspace-mcp-and-cli-updates-and-workspace-studio-approval-controls.html) to the Workspace MCP servers and CLI. Workspace Studio now also shows a read-only log of past approvals for third-party MCP tools, and **Permissions** in Studio settings revokes a saved **Always allow** at any time. If you clicked Always allow for an agent while testing it on a deck, that’s where to take it back.
 
 ## Rules of thumb
 

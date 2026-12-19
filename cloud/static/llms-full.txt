@@ -843,6 +843,234 @@ No. SVG conversion happens in the browser, and the extension runs only on Google
 
 ---
 
+# A pitch video should say what the one-pager says
+
+*Dec 19, 2026 · svgslid.es blog*
+
+Google Vids now turns a Doc or PDF into a summary, a pitch or a step-by-step video, from 30 seconds to 3 minutes, in a style you choose. For product marketing, the risk isn’t the visuals. It’s a script that drifts from approved copy.
+
+## TL;DR
+- On December 17, Google upgraded Docs-to-video in Vids. Pick a summary, a pitch or a step-by-step guide, or use the document’s own text as the script.
+- Lengths are 30 seconds, 1 minute or 2 to 3 minutes. Styles are 3D illustration, graphic pop and mid-century minimalism, or a reference image you upload.
+- Vids pulls images from the Doc or PDF, so the one-pager’s screenshots and logos end up in the video.
+- For anything a customer sees, use the document text as the script, or check a generated script against your messaging line by line.
+
+Launch week, and sales asks for a one-minute video of the one-pager to send after first calls. The one-pager is approved: every claim on it went through product, legal and the messaging review. A video made from it should make the same claims, and no others.
+On December 17, Google announced an upgrade to turning Google Docs and PDFs into videos with Google Vids (https://workspaceupdates.googleblog.com/2026/12/turn-google-docs-and-pdfs-into-higher-quality-customizable-videos-with-Google-Vids.html), and its post names this case: sales and marketing teams turning a one-pager into a pitch video in minutes. Docs-to-video first arrived in September (https://workspaceupdates.googleblog.com/2026/09/turn-google-docs-pdfs-and-word-files-into-video-summaries-in-Google-Vids.html) as video summaries of Docs, PDFs and Word files. This version adds choices:
+
+| Setting | Options |
+|---|---|
+| Video type | Summary, pitch, step-by-step guide, or your document’s text as the script |
+| Length | 30 seconds, 1 minute, or 2 to 3 minutes |
+| Visual style | 3D illustration, graphic pop, mid-century minimalism, or a reference image you upload |
+| Images | Vids adds relevant images from the Doc or PDF |
+| Start from | Google Vids or Google Docs |
+
+The feature is rolling out to Rapid and Scheduled Release domains, gradually from December 10, with up to 15 days for it to appear. It’s available on Business and Enterprise Starter, Standard and Plus, Education Plus, Google AI Plus, Pro and Ultra, Nonprofits, and the Google AI Pro for Education and Teaching and Learning add-ons. There’s no admin control and no user setting.
+
+## The script is the claim
+
+The choice that matters most is the video type, because it decides who writes the words. A summary or a pitch is a script written by Gemini from your document. It will be fluent, and it may paraphrase a claim into something your one-pager never said: “reduces” becomes “eliminates,” and a qualified number loses its qualifier.
+The fourth option, using the document’s text as the script, keeps the approved wording. That makes it the default for anything a customer will see. Use the pitch type when you want a draft to react to. Then check every line of its script against the source, the way you’d check any new copy: if you keep approved lines in a messaging sheet (https://svgslid.es/blog/google-slides-collateral-messaging-sheet-gemini), check against that.
+A one-pager’s text rarely fits a 30-second video, though. Write a short version for the script, in its own doc, built only from approved lines, and make the video from that.
+
+## The images come with it
+
+Vids adds relevant images from the document to the video, which is convenient and worth checking. A product screenshot from last quarter is now in a video too. Logos in the doc are pictures, and they’ll be scaled and animated as pictures. Before you generate, update the screenshots in the source, or replace them with UI mockups made of shapes (https://svgslid.es/blog/native-ui-mockups-google-slides), which you can keep current in the deck.
+For the style, the reference-image option is the one that can look like your brand. Export a slide from your brand deck as an image and upload it, rather than accepting a preset style that doesn’t match anything else you ship.
+
+## If you already have a deck
+
+Vids also converts Google Slides decks into videos, and since April it has let you see and edit the script for each slide (https://workspaceupdates.googleblog.com/2026/04/edit-your-ai-generated-scripts-when-you-convert-slides-to-vids.html) before the voiceover is generated. If the pitch already exists as a deck, start there instead: a script per slide is easier to check than one for a whole document. For the call itself, see sharing the deck link and video recap from Google Meet (https://svgslid.es/blog/google-meet-demo-call-deck-link-video-recap).
+
+## What we have tested
+
+We haven’t run Docs-to-video for this post. The options, editions and rollout come from Google’s December 17 announcement. Google’s post doesn’t say how far you can edit a generated script, or in which languages the new options work, so check both in your own account before you plan around them.
+
+## Rules of thumb
+
+A pitch video stays safe when its words come from the same place as the one-pager’s:
+
+- **Use the document text for customer-facing videos.** Generated scripts paraphrase claims.
+- **Write the short version first.** Build a script-length doc from approved lines.
+- **Update the images before you generate.** Vids takes them from the source.
+
+## Questions
+
+### Can Google Vids turn a Google Doc into a video?
+
+Yes. Start from Google Vids or Google Docs and choose a summary, a pitch, a step-by-step guide, or your document's text as the script. Vids also accepts PDFs, and it adds relevant images from the document.
+
+### How long can a video made from a Doc be in Google Vids?
+
+The December 2026 version offers three lengths: 30 seconds, 1 minute, or 2 to 3 minutes.
+
+### Can Google Vids use my exact text instead of writing a script?
+
+Yes. One of the options uses your document's text as the video script, which keeps approved wording. The summary and pitch options write a new script from the document.
+
+### Which Google plans include Docs-to-video in Vids?
+
+Per Google's December 2026 announcement: Business and Enterprise Starter, Standard and Plus, Education Plus, Google AI Plus, Pro and Ultra, Nonprofits, and the Google AI Pro for Education and Teaching and Learning add-ons.
+We make SVG to Slides, which is named in this post. Google Slides, Google Drive, Google Sites, Google Docs, Google Vids, Google Pics, Google Workspace and Gemini are trademarks of Google LLC.
+
+
+---
+
+# Drive runs your HTML now. Build it as one file.
+
+*Dec 17, 2026 · svgslid.es blog*
+
+Google Drive now shows an HTML file as a working page instead of its source, and one click turns it into a Google Sites draft. We uploaded a test page to see what the preview actually loads. Everything inside the file works. Almost nothing outside it does.
+
+## TL;DR
+- Since December 10, Drive renders HTML files as interactive pages in a secure, isolated preview, which people can view and comment on with the file’s Drive permissions.
+- Google says every asset has to be inside the one file. In our test, inline SVG, data-URI images and scripts worked. Linked images, from the same folder or another site, didn’t.
+- Edit with Google Sites turns the file into a new, private site draft and leaves the original alone. Publish the draft like any other site.
+- For a one-pager or a calculator, that means inline styles, inline SVG graphics, embedded images and no calls to outside data.
+
+Someone on the team built the launch one-pager as an HTML file, or exported an ROI calculator, or saved a page from an AI tool. Until this month, sharing it from Drive was awkward. Drive opened HTML as source code, so every reviewer had to download the file and open it in a browser, and their comments went to email.
+On December 10, Google announced that Drive previews HTML files natively (https://workspaceupdates.googleblog.com/2026/12/preview-html-files-natively-in-google-drive.html). The file opens as a rendered, interactive page in a secure, isolated preview, and people can view it, share it and comment on it under the same Drive permissions as any other file. The post sets one condition: CSS, scripts and images must all be inside the single file, because relative files and externally hosted resources won’t load. The preview is coming to all Workspace customers and personal accounts, in a gradual rollout of up to 15 days.
+The same day, Google added a second route. An HTML file in Drive can now be opened in Google Sites (https://www.techrepublic.com/article/news-google-drive-html-google-sites/): open the file and choose **Edit with Google Sites**, or right-click it and choose **Open with › Google Sites**. Sites adds the page to a new, private site draft and leaves the original file as it was. Nobody else sees it until you publish.
+
+## What we have tested
+
+To find where “everything inside the file” draws its line, we uploaded a test page to Drive on December 19 and opened it in Chrome, on a personal Google account. Each block tried one thing:
+
+| What the page tried | In Drive’s preview |
+|---|---|
+| Inline `<svg>` graphic | Rendered |
+| Image embedded as a data URI | Rendered |
+| Script driving a slider and a live total | Ran: the total updated as we dragged |
+| `localStorage` | Available |
+| Web font from Google Fonts | Loaded |
+| Image from our own site, by full URL | Didn’t load |
+| Image beside the file in the same folder | Didn’t load |
+| `fetch()` to our own site | Failed with a TypeError |
+
+Most of that matches Google’s rule. The exception is the font. Google’s post says externally hosted resources won’t load, yet a stylesheet and font from Google Fonts did. Don’t build on that. It may be an allowance for Google’s own font service, and it may change. The failed `fetch()` is also ambiguous: the preview may block outside requests, or our server may refuse requests from that origin. Either way, a page that needs live data won’t get it.
+The toolbar around the preview has a switch between the rendered page and its source, plus **Comment**, download, full screen, **Edit with Google Sites** and **Share**. We opened the Sites route but didn’t take a draft through to publishing, so the Sites details here come from Google’s announcement as reported.
+
+## Build the file for the preview
+
+The rule that follows is simple: if the page needs it, it goes inside the file. Three habits cover most one-pagers.
+Put the styles in a `<style>` block, not a linked stylesheet. Draw graphics as inline `<svg>`, which stays sharp at any zoom and costs a few hundred bytes for an icon. An open-license icon library (https://svgslid.es/icons) gives you SVG you can paste straight into the page. And embed photos as data URIs. They make the file larger, but a picture that’s a link is a broken image in the preview.
+For fonts, list a system fallback even if you load a web font, so the page reads properly if the font is blocked later. And leave out anything that calls an API at view time. A pricing calculator should carry its numbers in the script itself.
+
+## Drive, Sites or a deck
+
+The two new routes do different jobs. Drive’s preview is for review: the people who already have access open the page and leave comments where they’d leave them on a doc. Sites is for publishing, to your organization or beyond, at a site address, with the page editable in the Sites editor.
+Neither replaces a deck for a live meeting, and neither replaces a sheet for numbers that change. If the page is a battlecard, compare it with building it as a Gemini Notebook site (https://svgslid.es/blog/battlecard-site-gemini-notebook), and if it’s a table, a published Sheets canvas (https://svgslid.es/blog/share-competitor-matrix-sheets-canvas-link) keeps the source private and the numbers live.
+
+## Rules of thumb
+
+An HTML file behaves in Drive when it depends on nothing outside itself:
+
+- **Put everything in the one file.** Styles, scripts, graphics and images.
+- **Draw graphics as inline SVG.** They render, stay sharp and weigh little.
+- **Review in Drive, publish from Sites.** The preview is for comments, the draft for readers.
+
+## Questions
+
+### Can Google Drive open HTML files?
+
+Yes. Since December 2026, Drive on the web renders an HTML file as an interactive page in an isolated preview instead of showing its source. People with access can view it and comment on it. The rollout to all accounts takes up to 15 days.
+
+### Why are images missing from my HTML file in Google Drive?
+
+Drive's preview only loads what is inside the file. Images linked from the same folder or from another site don't load. Embed images as data URIs, or draw graphics as inline SVG.
+
+### Do scripts run in Google Drive's HTML preview?
+
+In our test, yes. A script that drove a slider and a running total worked, and localStorage was available. A fetch() call to an outside site failed, so a page can't load live data.
+
+### Can I publish an HTML file from Google Drive as a website?
+
+Yes, through Google Sites. Open the file in Drive and choose Edit with Google Sites, or Open with › Google Sites. It becomes a new, private site draft, which you publish like any other site. The original file doesn't change.
+We make SVG to Slides, which is named in this post. Google Slides, Google Drive, Google Sites, Google Docs, Google Vids, Google Pics, Google Workspace and Gemini are trademarks of Google LLC.
+
+
+---
+
+# A cut-out is still a picture
+
+*Dec 15, 2026 · svgslid.es blog*
+
+Google Slides removes an image’s background in one click, and Google Pics, now on Nano Banana 3, can pull objects into layers. Both leave you with a picture on a transparent background. For a product photo that’s what you want. For a logo or an icon it isn’t.
+
+## TL;DR
+- In Google Slides, select the image and choose Edit image › Remove background, or right-click it. The command needs an eligible Gemini plan and a computer.
+- On December 8, Google Pics moved to Nano Banana 3, which adds layer editing, one-click object removal and background removal. Google says most editing features also work inside Slides.
+- Without a Gemini plan, cut the image out in another tool and insert the PNG. Slides keeps its transparency.
+- Every route gives you a picture. A logo or an icon should be a vector converted into shapes, which has no background to remove.
+
+The product shot arrives on a white background, and the slide is dark navy. Placed as it is, the photo sits in a white box that looks like a mistake. So you want the background gone, and in Google Slides that now takes one click, if your plan includes it.
+On December 8, Google upgraded Google Pics to Nano Banana 3 (https://workspaceupdates.googleblog.com/2026/12/google-pics-upgrades-to-nano-banana-3-with-layer-editing-one-click-image-tools-and-visual-inspiration.html). Pics is Workspace’s image editor, and it opens inside Slides when you edit an image. The upgrade adds *editing with layers*, which turns objects in a picture into layers you can move, resize, rotate and crop before they’re blended back into the scene. It also adds one-click removal or replacement of objects, and one-click background removal that isolates the subject on a transparent background.
+
+## Four routes
+
+There are three ways to cut a picture out in Slides, and a fourth that applies when the picture shouldn’t be a picture at all:
+
+| Route | Where | What you need | What you get |
+|---|---|---|---|
+| **Remove background** | Select the image, then **Edit image › Remove background**, or right-click it | An eligible Gemini plan, on a computer | The same picture, background gone |
+| Google Pics inside Slides | Select the image, click **Edit image**, edit in Pics, then **Replace image** | A plan that includes Pics | An edited picture: background, objects, layers |
+| An outside remover | Cut the image out elsewhere, then insert the PNG | Any Slides account | A PNG with a transparent background |
+| A vector file | Convert the SVG into shapes | The logo or icon as an SVG | Native shapes, with no background at all |
+
+The first route is the quickest. Google’s help page for removing image backgrounds (https://support.google.com/docs/answer/14665097) puts it under **Edit image** on a selected image, and it works the same way in Google Drawings and Google Vids. It needs an eligible Google Workspace or Google AI subscription. If the command doesn’t appear, that’s the likely reason, not a fault in the image.
+Pics goes further. According to Google’s help page on editing Slides images with Google Pics (https://support.google.com/docs/answer/17499039), clicking **Edit image** opens Pics within Slides. You can minimize it and keep working on the slide while an image is generated, and **Replace image** puts the result back on the slide.
+
+## What Nano Banana 3 changes, and where
+
+Google’s post says the full set of new features is in the Pics app and its Drive integration, and that most editing features also work in the Slides and Docs integrations. It doesn’t say which ones, so expect to find a feature in Pics before you find it in Slides.
+Three more limits come from the same post. The new features are in English for now, with more languages promised. Rollout began on December 8 for Rapid Release domains and on December 15 for Scheduled Release domains, with features visible within 1 to 3 days. And the upgrade is limited to Business Standard and Plus, Enterprise Standard and Plus, Google AI Pro and Ultra, Google AI Pro for Education and AI Expanded Access.
+Layers matter most for composite images. Say you have a photo of a laptop on a desk and want the laptop moved left to make room for a headline. Before, that meant a new image or a prompt and some luck. With layers, you move the laptop as its own object and Pics blends it back with shadows and lighting that match.
+
+## Why a cut-out is still a picture
+
+Whichever route you take, the result is still a picture. It’s made of pixels, so it blurs when you enlarge it past its size, and you can’t recolor one part of it. That’s fine for photos of people and products, which are pictures anyway.
+It’s the wrong tool for a logo, an icon or a diagram on a white background. Removing the background leaves the logo as pixels, with whatever edge the model drew around it, and no way to turn it white for a dark slide. The better fix is upstream: get the logo as an SVG and convert it into Slides’ native shapes, which have no background to remove. Our guide to logos and icons in Google Slides (https://svgslid.es/guides/svg-logos-icons-google-slides) covers where to find the file, and every way to insert an SVG (https://svgslid.es/blog/insert-svg-google-slides-every-method) compares the conversion routes.
+The same split applies to words. Pics can now render clean text in an image, but a headline in a picture can’t be edited, found or translated. See why AI image text still isn’t editable (https://svgslid.es/blog/ai-image-text-google-slides-editable).
+
+## Keep the original
+
+One detail is easy to miss. Google’s help for the experimental version of the feature says an image whose background was removed can’t be restored with Reset image (https://support.google.com/docs/answer/14205477). Undo or version history brings the original back. If you might want the background again, duplicate the image or the slide before you remove it.
+
+## What we have tested
+
+We haven’t tried Nano Banana 3 or Remove background for this post. The steps and limits come from Google’s announcement and help pages. That an SVG converted into shapes has no background is how SVG to Slides works: each path becomes a shape, and the empty space around it stays empty.
+
+## Rules of thumb
+
+Cut-outs go well when you decide first whether the thing should be a picture at all:
+
+- **Cut out photos, not logos.** A logo should arrive as a vector.
+- **Duplicate before you remove.** Reset image won’t bring the background back.
+- **Check the edge at full size.** A cut-out that looks clean in a thumbnail can show a halo on a projector.
+
+## Questions
+
+### How do I remove the background from an image in Google Slides?
+
+Select the image, then click Edit image and choose Remove background. You can also right-click the image. The command needs an eligible Gemini plan in Google Workspace or a Google AI subscription, on a computer.
+
+### Why don't I see Remove background in Google Slides?
+
+Usually because your plan doesn't include it, or because you're on a phone or tablet. On a free account, remove the background in another tool, save a PNG with transparency and insert that instead.
+
+### Can Google Pics remove backgrounds inside Google Slides?
+
+Yes. Click an image and choose Edit image to open Pics inside Slides, edit it, then click Replace image. Pics on Nano Banana 3 adds one-click background removal and layer editing, and Google says most of its editing features work inside Slides.
+
+### Should I remove the background from a logo in Google Slides?
+
+Better not. Removing the background leaves the logo as a picture that blurs when enlarged and can't be recolored. Get the logo as an SVG and convert it into native shapes, which have no background at all.
+We make SVG to Slides, which is named in this post. Google Slides, Google Drive, Google Sites, Google Docs, Google Vids, Google Pics, Google Workspace and Gemini are trademarks of Google LLC.
+
+
+---
+
 # Every way to get an SVG into Google Slides, and what each one keeps
 
 *Dec 10, 2026 · svgslid.es blog*
@@ -1670,6 +1898,7 @@ The post doesn’t mention Apps Script, and scripts like the ones in Apps Script
 ## What we have tested
 
 We checked the `update_presentation` schema as an MCP client receives it, from an agent session connected to Google Slides. We haven’t yet run a drawing session through the MCP server.
+*Update, Dec 2026:* on December 18, Google added Google Tasks and Google Chat tools (https://workspaceupdates.googleblog.com/2026/12/new-workspace-mcp-and-cli-updates-and-workspace-studio-approval-controls.html) to the Workspace MCP servers and CLI. Workspace Studio now also shows a read-only log of past approvals for third-party MCP tools, and **Permissions** in Studio settings revokes a saved **Always allow** at any time. If you clicked Always allow for an agent while testing it on a deck, that’s where to take it back.
 
 ## Rules of thumb
 
@@ -2023,6 +2252,7 @@ For two years the advice was simple: don’t put text in AI images, because the 
 
 On November 16, Google upgraded Google Pics to Nano Banana 2.1 (https://workspaceupdates.googleblog.com/2026/11/google-pics-upgrades-to-nano-banana-21-for-higher-quality-image-generation-and-editing.html). Its post lists four changes: more detailed images with more natural light, edits that stay closer to the original with fewer unrequested changes to backgrounds or brand elements, cleaner and more accurate typography in new images and when editing text inside existing ones, and speed comparable to the previous model.
 The upgrade also applies when you edit images with Pics inside Google Docs or Google Slides, and there’s no setting to turn on. In other words, the image tool already inside your deck now writes legible words.
+*Update, Dec 2026:* on December 8, Pics moved again, to Nano Banana 3, which adds layer editing, one-click object removal and one-click background removal. What that means on a slide, and why a logo still shouldn’t be cut out of a picture, is in how to remove an image background in Google Slides (https://svgslid.es/blog/remove-image-background-google-slides).
 
 ## The real problem
 
@@ -3101,6 +3331,7 @@ If your decks are localized, run the diff on every language version, because a f
 
 We haven’t run the script against a Gemini edit, because whole-deck editing hadn’t reached our account when we wrote this. Google said rollout could take longer than 15 days. The script is written against the SlidesApp reference (https://developers.google.com/apps-script/reference/slides), so run it on copies.
 *Update, Nov 2026:* part 1 of our collateral series puts this to work: update Google Slides collateral from one messaging sheet with Gemini (https://svgslid.es/blog/google-slides-collateral-messaging-sheet-gemini).
+*Update, Dec 2026:* on December 18, Google began moving Gemini in Slides, including generating and editing whole presentations, to a new model, Gemini Helium (https://workspaceupdates.googleblog.com/2026/12/introducing-gemini-helium-in-google-workspace.html). It’s an extended rollout that may take longer than 15 days. A new model is a good reason to rerun this diff on a copy before you trust prompts that behaved under the old one.
 
 ## Rules of thumb
 
@@ -3166,6 +3397,7 @@ That handles all three ways a matrix misleads. Not checked holds back a value no
 [Figure: Only confirmed rows reach the card, each with its footnote.]
 
 The battlecard is the matrix, filtered. Filter to Status = OK for one competitor, and those rows, and only those, go on the card, each with a numbered footnote to its source. That way a rep can open the source in front of a prospect, which is the whole point. Put the competitor’s logo on the card as a vector so it prints cleanly: here is how to add a logo to Google Slides (https://svgslid.es/guides/svg-logos-icons-google-slides).
+*Update, Dec 2026:* Sheets’ **Filter by values** menu now has an Only button (https://workspaceupdates.googleblog.com/2026/12/filter-data-to-single-value-in-one-click-in-Google-Sheets.html). Hover over a competitor and click **Only** to show just that one, without unchecking the rest. Stepping through competitors for their battlecards is now one click each. It’s on Sheets on the web, rolling out from December 14.
 Customer proof on the same card has its own expiry dates, which belong in a proof library (https://svgslid.es/blog/customer-proof-points-expiry-google-sheets). And charts that compare you with the competitor should match your brand, so draw them as native shapes (https://svgslid.es/blog/on-brand-charts-google-slides).
 
 ## What we have tested
@@ -3355,6 +3587,7 @@ On October 9, Google added nested conditionals and new search steps (https://wor
 The workaround has costs, and it’s better to know them up front. The first is delay. A 15-minute mirror plus the flow’s own timing is fine for messaging and wrong for anything urgent. The script does only write when the Messages tab has actually changed, though, so the flow doesn’t fire every 15 minutes regardless.
 The second is ownership. The private sheet and the flow both belong to one person, so write down who that is, and what happens when they leave. Studio also has per-user usage limits that depend on your plan. And if an older flow uses an Ask a Gem step, it will stop working as Gems are phased out. See turning your messaging recipes into Gemini skills (https://svgslid.es/blog/gemini-skills-messaging-recipes) for what replaces it.
 For the meeting side of the same idea, see logging objections per slide from Meet notes (https://svgslid.es/blog/google-meet-notes-screenshots-slide-objections).
+*Update, Dec 2026:* since December 14, any action step in a Studio flow can require your approval (https://workspaceupdates.googleblog.com/2026/12/more-control-over-workspace-studio-flows-with-per-step-approvals-custom-Gmail-label-triggers-and-webhook-headers.html). Turn on **My approval required** in the step’s settings and the flow pauses there each time until you respond, on the Studio Approvals page or in Chat if notifications are on. On this flow it belongs on the Chat step, so nobody announces a changed line before you’ve read Gemini’s summary.
 
 ## What we have tested
 

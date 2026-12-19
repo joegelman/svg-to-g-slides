@@ -28,9 +28,11 @@ PC = {  # dominant color, darker tone, light tint, ink on dominant
     "forms": ("#7248B9", "#56338F", "#EEE7F8", "#FFFFFF"),
     "appsscript": ("#1A73E8", "#1557B0", "#E8F0FE", "#FFFFFF"),
     "docs": ("#4285F4", "#1B5FCC", "#E6EEFD", "#FFFFFF"),
+    "drive": ("#455A64", "#263238", "#ECEFF1", "#FFFFFF"),
+    "vids": ("#C2185B", "#880E4F", "#FCE4EC", "#FFFFFF"),
 }
 LABEL = {"slides": "Google Slides", "sheets": "Google Sheets", "gemini": "Gemini", "studio": "Workspace Studio",
-         "meet": "Google Meet", "forms": "Google Forms", "appsscript": "Apps Script", "docs": "Google Docs"}
+         "meet": "Google Meet", "forms": "Google Forms", "appsscript": "Apps Script", "docs": "Google Docs", "drive": "Google Drive", "vids": "Google Vids"}
 
 EXTRA = """
 .ico.d{background:#4285f4}.ico.f{background:#7248b9}.ico.m{background:#00897b}.ico.c{background:#188038}.ico.w{background:#e8710a}

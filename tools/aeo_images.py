@@ -15,9 +15,9 @@ CARD = "background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(60,64,67,.3
 NAMES = []
 
 
-def fig(name):
+def fig(name, product="slides"):
     NAMES.append(name)
-    return W.fig(name, "slides")
+    return W.fig(name, product)
 
 
 def pill(txt, bg, fg="#fff"):
@@ -112,6 +112,60 @@ def hero_spacing():
             + sample("Paragraph spacing", '<div style="font:500 14px Roboto;color:#1c1e22">First paragraph<div style="height:12px"></div>Second, 12 pt after</div>', "Before and after, in points")
             + "</div>")
     return W.hero("slides", "Text spacing in Google Slides", card, foot="Four controls, one you can&rsquo;t set")
+
+
+# ====================================================================== Dec 15-19 posts (tools/blog_dec19.py)
+@fig("hero-rmbg")
+def hero_rmbg():
+    chk = ('background-image:linear-gradient(45deg,#e3e5e8 25%,transparent 25%),linear-gradient(-45deg,#e3e5e8 25%,transparent 25%),'
+           'linear-gradient(45deg,transparent 75%,#e3e5e8 75%),linear-gradient(-45deg,transparent 75%,#e3e5e8 75%);'
+           'background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0')
+    prod = ('<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-46%);width:92px;height:62px;border-radius:8px;background:#1c1e22">'
+            '<div style="position:absolute;left:8px;top:7px;right:8px;bottom:12px;border-radius:3px;background:#3B5BDB"></div></div>'
+            '<div style="position:absolute;left:50%;top:50%;transform:translate(-50%,170%);width:118px;height:8px;border-radius:2px;background:#5f6368"></div>')
+    def tile(label, sub, bg, inner, pillhtml):
+        return (f'<div style="{CARD};width:200px;padding:14px"><div style="position:relative;height:130px;border-radius:8px;overflow:hidden;{bg}">{inner}</div>'
+                f'<div style="font-size:14px;font-weight:500;margin-top:10px;color:#1c1e22">{label}</div>'
+                f'<div style="font-size:12px;color:#5f6368;margin:2px 0 8px">{sub}</div>{pillhtml}</div>')
+    logo = ('<svg viewBox="0 0 120 80" style="position:absolute;left:40px;top:25px;width:120px;height:80px">'
+            '<circle cx="30" cy="40" r="22" fill="#F4B400"/><rect x="60" y="22" width="44" height="36" rx="8" fill="#1c1e22"/></svg>')
+    a = tile("Photo on white", "As delivered", "background:#fff;border:1px solid #dadce0", prod, NO)
+    b = tile("Remove background", "Edit image &rsaquo; Remove background", chk, prod, NO)
+    c = tile("Logo as SVG", "Converted to shapes", "background:#1c1e22", logo, YES)
+    card = f'<div style="display:flex;gap:16px">{a}{b}{c}</div>'
+    return W.hero("slides", "Remove an image background in Slides", card, foot="Cut out photos, convert logos")
+
+
+@fig("hero-drive-html", "drive")
+def hero_drive_html():
+    ok = '<b style="color:#188038">Loaded</b>'
+    no = '<b style="color:#d93025">Didn&rsquo;t load</b>'
+    items = [("Inline &lt;svg&gt;", "Inside the file", ok), ("Data-URI image", "Inside the file", ok),
+             ("Script and localStorage", "Slider and running total", ok),
+             ("Image by full URL", "From another site", no), ("Image in the same folder", "Relative path", no),
+             ("fetch() to another site", "Live data", no)]
+    card = rows(items, 600)
+    return W.hero("drive", "What Drive&rsquo;s HTML preview loads", card, foot="Tested Dec 19, 2026")
+
+
+@fig("hero-vids-doc", "vids")
+def hero_vids_doc():
+    doc = ('<div style="width:170px;height:220px;background:#fff;box-shadow:0 1px 3px rgba(60,64,67,.3);border-radius:4px;padding:16px;box-sizing:border-box">'
+           '<div style="font:800 15px Overpass,sans-serif;color:#1c1e22;line-height:1.1">Launch one-pager</div>'
+           + "".join(f'<div style="height:6px;margin-top:9px;background:#e3e5e8;border-radius:2px;width:{w}%"></div>' for w in (100, 92, 96, 70))
+           + '<div style="height:52px;margin-top:12px;background:#E6EBFC;border-radius:4px"></div>'
+           + "".join(f'<div style="height:6px;margin-top:9px;background:#e3e5e8;border-radius:2px;width:{w}%"></div>' for w in (100, 84))
+           + '</div>')
+    def opt(k, v):
+        return (f'<div style="display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #e3e5e8;font-size:13.5px">'
+                f'<span style="color:#5f6368">{k}</span><b style="color:#1c1e22;font-weight:500">{v}</b></div>')
+    panel = (f'<div style="{CARD};width:330px">'
+             '<div style="font:800 16px Overpass,sans-serif;color:#1c1e22;margin-bottom:6px">Make a video</div>'
+             + opt("Type", "Document text as script") + opt("Length", "1 minute") + opt("Style", "Your reference image")
+             + opt("Images", "From the document") + '</div>')
+    arrow = '<div style="font-size:34px;color:#fff">&rarr;</div>'
+    card = f'<div style="display:flex;align-items:center;gap:22px">{doc}{arrow}{panel}</div>'
+    return W.hero("vids", "From one-pager to pitch video", card, foot="Google Vids, December 2026")
 
 
 if __name__ == "__main__":

@@ -49,6 +49,7 @@ That handles all three ways a matrix misleads. Not checked holds back a value no
 [Figure: Only confirmed rows reach the card, each with its footnote.]
 
 The battlecard is the matrix, filtered. Filter to Status = OK for one competitor, and those rows, and only those, go on the card, each with a numbered footnote to its source. That way a rep can open the source in front of a prospect, which is the whole point. Put the competitor’s logo on the card as a vector so it prints cleanly: here is how to add a logo to Google Slides (https://svgslid.es/guides/svg-logos-icons-google-slides).
+*Update, Dec 2026:* Sheets’ **Filter by values** menu now has an Only button (https://workspaceupdates.googleblog.com/2026/12/filter-data-to-single-value-in-one-click-in-Google-Sheets.html). Hover over a competitor and click **Only** to show just that one, without unchecking the rest. Stepping through competitors for their battlecards is now one click each. It’s on Sheets on the web, rolling out from December 14.
 Customer proof on the same card has its own expiry dates, which belong in a proof library (https://svgslid.es/blog/customer-proof-points-expiry-google-sheets). And charts that compare you with the competitor should match your brand, so draw them as native shapes (https://svgslid.es/blog/on-brand-charts-google-slides).
 
 ## What we have tested

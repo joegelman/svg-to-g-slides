@@ -93,6 +93,7 @@ If your decks are localized, run the diff on every language version, because a f
 
 We haven’t run the script against a Gemini edit, because whole-deck editing hadn’t reached our account when we wrote this. Google said rollout could take longer than 15 days. The script is written against the SlidesApp reference (https://developers.google.com/apps-script/reference/slides), so run it on copies.
 *Update, Nov 2026:* part 1 of our collateral series puts this to work: update Google Slides collateral from one messaging sheet with Gemini (https://svgslid.es/blog/google-slides-collateral-messaging-sheet-gemini).
+*Update, Dec 2026:* on December 18, Google began moving Gemini in Slides, including generating and editing whole presentations, to a new model, Gemini Helium (https://workspaceupdates.googleblog.com/2026/12/introducing-gemini-helium-in-google-workspace.html). It’s an extended rollout that may take longer than 15 days. A new model is a good reason to rerun this diff on a copy before you trust prompts that behaved under the old one.
 
 ## Rules of thumb
 

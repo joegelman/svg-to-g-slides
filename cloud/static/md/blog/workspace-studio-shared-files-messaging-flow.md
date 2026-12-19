@@ -63,6 +63,7 @@ On October 9, Google added nested conditionals and new search steps (https://wor
 The workaround has costs, and it’s better to know them up front. The first is delay. A 15-minute mirror plus the flow’s own timing is fine for messaging and wrong for anything urgent. The script does only write when the Messages tab has actually changed, though, so the flow doesn’t fire every 15 minutes regardless.
 The second is ownership. The private sheet and the flow both belong to one person, so write down who that is, and what happens when they leave. Studio also has per-user usage limits that depend on your plan. And if an older flow uses an Ask a Gem step, it will stop working as Gems are phased out. See turning your messaging recipes into Gemini skills (https://svgslid.es/blog/gemini-skills-messaging-recipes) for what replaces it.
 For the meeting side of the same idea, see logging objections per slide from Meet notes (https://svgslid.es/blog/google-meet-notes-screenshots-slide-objections).
+*Update, Dec 2026:* since December 14, any action step in a Studio flow can require your approval (https://workspaceupdates.googleblog.com/2026/12/more-control-over-workspace-studio-flows-with-per-step-approvals-custom-Gmail-label-triggers-and-webhook-headers.html). Turn on **My approval required** in the step’s settings and the flow pauses there each time until you respond, on the Studio Approvals page or in Chat if notifications are on. On this flow it belongs on the Chat step, so nobody announces a changed line before you’ve read Gemini’s summary.
 
 ## What we have tested
 
