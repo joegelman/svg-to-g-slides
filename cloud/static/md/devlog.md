@@ -2,6 +2,54 @@
 
 Notes from building SVG to Slides, as it happened. Newest first.
 
+## 1.4.3, for real (1.4.3)
+
+Sat, Dec 19, 2026 13:33
+
+Last time, 1.4.3 lasted eleven minutes. This one sticks.
+
+Some news first. 1.4.2 went live in the store on Dec 11. The site had it a day early, so that's fixed.
+
+1.4.3 carries everything since: the icon finder, text boxes that fit, the six-round review and the new toolbar head.
+
+So the store summary needed a rewrite. Icons go first now.
+
+extension/manifest.json · 62bb8e9:
+
+```
+-  "version": "1.4.2",
+-  "description": "Import, edit, combine and draw vector graphics natively in Google Slides™.",
++  "version": "1.4.3",
++  "description": "Search icons, bring in SVGs, and draw, edit and combine vector shapes natively in Google Slides™.",
+```
+
+The What's new card is back on, with `ANNOUNCE = '1.4.3'`. Three bullets: icons, text boxes that fit, one color everywhere. Plus a heads-up that Commands is now Find a tool.
+
+Zipped: 498 KB, up from 436. 21 files.
+
+Permissions: `storage`, and the content script on Slides pages. No `host_permissions`. No `eval` or `new Function` anywhere.
+
+One wrinkle. The store counts that content script's URL pattern as host access. So the Privacy practices tab still wants a host permission justification. Now it mentions the icon search, too.
+
+Then, the order of things. The site goes first, so the live privacy policy describes 1.4.3 when I submit.
+
+Merged. The policy lists what 1.4.3 stores, effective Dec 19. There's a [changelog](https://svgslid.es/docs/release-notes/1-4-3), plus new guide pages for the [icon finder](https://svgslid.es/docs/icon-finder) and [text boxes](https://svgslid.es/docs/text-boxes).
+
+The docs call 1.4.3 the newest version. Not in the store yet, though.
+
+The changelog owns up to its limits:
+
+- Icon search needs svgslid.es. A word the server hasn't seen lately can take a few seconds.
+- Swapping and restyling icons works on the current slide.
+- Which icons the finder placed is remembered on this computer. Another computer, or a reinstall, starts without them.
+- Line spacing, letter spacing, anchor and case go through Slides' Format menu. The extension reads that menu in English only.
+
+The checks (run, text, icons, drag, join, bridge exports, fakebold, caret undo): zero failures.
+
+One draft PR waits for the listing to show 1.4.3. Then the docs drop “not in the store yet.”
+
+Commits: [62bb8e9](https://github.com/joegelman/svg-to-g-slides/commit/62bb8e94007812eb71b14d8f61ee5d7020821797), [25a2355](https://github.com/joegelman/svg-to-g-slides/commit/25a235594b3ae1b33f41d2349d408d3a433e7fdd), [54db7b3](https://github.com/joegelman/svg-to-g-slides/commit/54db7b3b95bac0c982731e556671565d75cd737a)
+
 ## Data, not code
 
 Sun, Dec 13, 2026 02:28

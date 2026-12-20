@@ -643,12 +643,41 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   fetch('https://svgslid.es' + msg.icons, { credentials: 'omit' })
 """
 
+S_MANIFEST_143 = r"""
+-  "version": "1.4.2",
+-  "description": "Import, edit, combine and draw vector graphics natively in Google Slides™.",
++  "version": "1.4.3",
++  "description": "Search icons, bring in SVGs, and draw, edit and combine vector shapes natively in Google Slides™.",
+"""
+
 def code_label(path, h):
     return f'{path} &middot; <a href="{GH(h)}">{h}</a>'
 
 
 # ------------------------------------------------------------- entries
 ENTRIES = [
+    dict(id="2026-12-19", date="2026-12-19", time="13:33", title="1.4.3, for real", tag="1.4.3", blocks=[
+        P("Last time, [1.4.3 lasted eleven minutes](#2026-12-10-1834). This one sticks."),
+        P("Some news first. 1.4.2 went live in the store on Dec 11. The site had it a day early, so that's fixed."),
+        P("1.4.3 carries everything since: the [icon finder](#2026-12-12-1805), [text boxes that fit](#2026-12-12), the [six-round review](#2026-12-13) and [the new toolbar head](#2026-12-13-0205)."),
+        P("So the store summary needed a rewrite. Icons go first now."),
+        CODE(code_label("extension/manifest.json", "62bb8e9"), S_MANIFEST_143, diff=True),
+        P("The What's new card is back on, with `ANNOUNCE = '1.4.3'`. Three bullets: icons, text boxes that fit, one color everywhere. Plus a heads-up that Commands is now Find a tool."),
+        P("Zipped: 498 KB, up from 436. 21 files."),
+        P("Permissions: `storage`, and the content script on Slides pages. No `host_permissions`. No `eval` or `new Function` anywhere."),
+        P("One wrinkle. The store counts that content script's URL pattern as host access. So the Privacy practices tab still wants a host permission justification. Now it mentions the icon search, too."),
+        P("Then, the order of things. The site goes first, so the live privacy policy describes 1.4.3 when I submit."),
+        P("Merged. The policy lists what 1.4.3 stores, effective Dec 19. There's a [changelog](/docs/release-notes/1-4-3), plus new guide pages for the [icon finder](/docs/icon-finder) and [text boxes](/docs/text-boxes)."),
+        P("The docs call 1.4.3 the newest version. Not in the store yet, though."),
+        P("The changelog owns up to its limits:"),
+        UL("Icon search needs svgslid.es. A word the server hasn't seen lately can take a few seconds.",
+           "Swapping and restyling icons works on the current slide.",
+           "Which icons the finder placed is remembered on this computer. Another computer, or a reinstall, starts without them.",
+           "Line spacing, letter spacing, anchor and case go through Slides' Format menu. The extension reads that menu in English only."),
+        P("The checks (run, text, icons, drag, join, bridge exports, fakebold, caret undo): zero failures."),
+        P("One draft PR waits for the listing to show 1.4.3. Then the docs drop &ldquo;not in the store yet.&rdquo;"),
+        COMMITS_("62bb8e9", "25a2355", "54db7b3"),
+    ]),
     dict(id="2026-12-13-0228", date="2026-12-13", time="02:28", title="Data, not code", blocks=[
         P("A loose end from [the icon finder](#2026-12-12-1805). It's a new network call, so the privacy policy needed a line before it ships."),
         P("Until now, the docs said the extension makes one kind of request. Turn text into shapes downloads its font from Google Fonts."),

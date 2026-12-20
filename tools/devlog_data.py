@@ -6,6 +6,9 @@ DAYS: commits per day across every branch, for the cadence strip.
 """
 
 COMMITS = {
+    '62bb8e9': ('62bb8e94007812eb71b14d8f61ee5d7020821797', "Release 1.4.3: version, What's new card (icon finder, text boxes that fit, one color everywhere, Find a tool), store summary mentions icons", '2026-12-19 13:33'),
+    '25a2355': ('25a235594b3ae1b33f41d2349d408d3a433e7fdd', '1.4.2 is in the store: published Dec 11 (RELEASED_ISO 2026-12-11); site rebuilt', '2026-12-19 13:34'),
+    '54db7b3': ('54db7b3b95bac0c982731e556671565d75cd737a', "Site for 1.4.3: VERSION 1.4.3 (store still 1.4.2), release notes and changelog, What's new post, guide pages for the icon finder and text boxes, Text boxes commands, storage rows, privacy policy lists what 1.4.3 stores (effective Dec 19), specs at 1.4.3", '2026-12-19 13:39'),
     '0f2aa09': ('0f2aa09db43c6dc1c7f7f94cc8b0ebafa0e9039d', "Privacy policy and docs: the icon finder's search to svgslid.es (words, set and style; no cookies; Cloud Run request log), effective Dec 13, 2026", '2026-12-13 02:28'),
     '6d4dfaa': ('6d4dfaac68b7c276634e1d5d286d4a8902a7682d', 'Strategy changes: Insert-first toolbar head (Insert, New text box, Pen, Edit Shape, Layers, Find a tool); one text button that shows the resizing mode and opens the size pill; Fill and Stroke can change a solid color for the selection, this slide or all slides; stroke position, corners and ends in one flyout; renames: Find a tool (magnifier), Turn stroke into shape, Turn text into shapes, Turn shapes back into text; mask tip mentions Stroke off', '2026-12-13 02:05'),
     'd1eb7f1': ('d1eb7f1528918ee93694712aa814d87898d063f4', "Whole-product review cycle 1: one door for bringing graphics in (paste SVG code or drop/choose files in the icon palette, placed clear of everything), Commands palette finds Slides' words (border, crop, colour, font, insert) by word start, Insert group with Icons and Insert SVG files, finder placements count as inserts, first-run says 'graphic'", '2026-12-12 23:50'),
@@ -149,4 +152,6 @@ DAYS = {
     '2026-12-11': 41,
     '2026-12-12': 28,
     '2026-12-13': 19,
+    '2026-12-14': 2,
+    '2026-12-19': 9,
 }
