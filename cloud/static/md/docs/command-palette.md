@@ -2,8 +2,6 @@
 
 Applies to: SVG to Slides Chrome extension, version 1.3.0 and later; The name Find a tool: version 1.4.3. Earlier versions call it the command palette, opened with the Commands button..
 
-Availability: Version 1.4.3 is not in the Chrome Web Store yet. The store installs version 1.4.2. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
-
 Press Command+\ to search every tool by name, with its shortcut. Type a few letters, move with the arrow keys and press Enter to run it.
 
 **To run a tool by name**
