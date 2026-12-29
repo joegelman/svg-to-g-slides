@@ -656,6 +656,13 @@ def code_label(path, h):
 
 # ------------------------------------------------------------- entries
 ENTRIES = [
+    dict(id="2026-12-21", date="2026-12-21", title="93% in two days", tag="1.4.3", blocks=[
+        P("[Last time](#2026-12-19), 1.4.3 was packaged and the site was ready. The store was still on 1.4.2."),
+        P("Not anymore. 1.4.3 rolled out on Dec 21."),
+        P("158 of 260 daily users had it on day one. By Dec 23, 228 of 245."),
+        P("93%. In two days."),
+        P("So the icon finder and text boxes that fit are out there now."),
+    ]),
     dict(id="2026-12-19", date="2026-12-19", time="13:33", title="1.4.3, for real", tag="1.4.3", blocks=[
         P("Last time, [1.4.3 lasted eleven minutes](#2026-12-10-1834). This one sticks."),
         P("Some news first. 1.4.2 went live in the store on Dec 11. The site had it a day early, so that's fixed."),

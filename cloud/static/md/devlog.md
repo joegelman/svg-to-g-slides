@@ -2,6 +2,20 @@
 
 Notes from building SVG to Slides, as it happened. Newest first.
 
+## 93% in two days (1.4.3)
+
+Mon, Dec 21, 2026
+
+Last time, 1.4.3 was packaged and the site was ready. The store was still on 1.4.2.
+
+Not anymore. 1.4.3 rolled out on Dec 21.
+
+158 of 260 daily users had it on day one. By Dec 23, 228 of 245.
+
+93%. In two days.
+
+So the icon finder and text boxes that fit are out there now.
+
 ## 1.4.3, for real (1.4.3)
 
 Sat, Dec 19, 2026 13:33
