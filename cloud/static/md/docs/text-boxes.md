@@ -2,8 +2,6 @@
 
 Applies to: SVG to Slides Chrome extension, version 1.4.3 and later.
 
-Availability: Version 1.4.3 is not in the Chrome Web Store yet. The store installs version 1.4.2. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
-
 **New text box** (Option+Shift+T) makes a box that grows sideways with its words, the way Figma does. One toolbar button opens a bar with size, line height, letter spacing, padding, alignment, case and the resizing modes.
 
 **To make a text box**

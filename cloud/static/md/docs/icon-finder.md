@@ -2,8 +2,6 @@
 
 Applies to: SVG to Slides Chrome extension, version 1.4.3 and later.
 
-Availability: Version 1.4.3 is not in the Chrome Web Store yet. The store installs version 1.4.2. See [what each version has](https://svgslid.es/docs/release-notes.md#matrix).
-
 **Insert** on the toolbar, or Option+2, opens the icon finder. Type a word and click an icon: it lands on the slide as editable shapes, in the set, weight, color and size of the icons already in the deck. Paste SVG code or drop SVG files there to place your own.
 
 **To place an icon**
